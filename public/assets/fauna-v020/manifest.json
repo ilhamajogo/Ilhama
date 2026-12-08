@@ -1,0 +1,38 @@
+{
+  "version": "0.2.0-fauna-draft-1",
+  "frame": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    122
+  ],
+  "idle": 0,
+  "walk": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "species": [
+    "deer",
+    "young_wolf",
+    "boar",
+    "crab"
+  ],
+  "directions": [
+    "down",
+    "up",
+    "left",
+    "right"
+  ],
+  "sourceArchive": "Ilhama-fauna-v020.zip",
+  "packGitSha": {
+    "deer": "d841c20a5ef0062cbc3999ab53bdaa3596f7602d",
+    "young_wolf": "f9101edf5d039c6d98cad17384544377291dcb0d",
+    "boar": "33328785ced7be8216d953aa8879e5d646fc47b9",
+    "crab": "b964f457377a98676cb16473272c363f725f5436"
+  },
+  "notes": "Exact embedded PNGs from approved local package. Left mirrored; front and back separate. Existing assets kept as fallback."
+}
