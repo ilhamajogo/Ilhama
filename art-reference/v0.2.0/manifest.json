@@ -1,0 +1,60 @@
+{
+  "version": "0.2.0-reference",
+  "approved": "2026-12-08",
+  "status": "approved_concept_not_production_sprites",
+  "master": "referencia-mestra.png",
+  "archive": {
+    "name": "Ilhama-referencia-oficial-v0.2.0.zip",
+    "sha256": "8af667518972251a48917dfd0467549b3383fdc0f5927e5aa9d47effd77a63f6",
+    "storage": "external conversation archive; binary originals not uploaded in this commit"
+  },
+  "originals": [
+    {
+      "file": "referencia-mestra.png",
+      "bytes": 2577781,
+      "sha256": "6b6be64e24355bf6ad4441ced98695bd7cb1da8f8c745e1c663c689818158f88"
+    },
+    {
+      "file": "personagem-feminino-referencia.png",
+      "bytes": 2044014,
+      "sha256": "eb4c4ec207d94329c3573d9b537becb154507d347aeaaa0aa9d1167fe5317eee"
+    },
+    {
+      "file": "cenario-original.png",
+      "bytes": 2638914,
+      "sha256": "0db4cfeee7c96165ddd018e4e38c60f0e0aae72caa93753abe47b8f58d2c55e9"
+    },
+    {
+      "file": "grama-comparativo.png",
+      "bytes": 2622723,
+      "sha256": "9a0eb6b1546b9b6d2776f7d70c5d03ffde47379678f4fcc471c7bec9a8c666d8"
+    },
+    {
+      "file": "terra-comparativo.png",
+      "bytes": 3238172,
+      "sha256": "440b9266d7110f3ca9702c85f875fae0306e747375390fe34ba8257d59ccaab3"
+    },
+    {
+      "file": "areia-comparativo.png",
+      "bytes": 2658032,
+      "sha256": "a747e16ead082b38ac685b47b112ed7513886d69508fd32e71e9a62a12ffe544"
+    }
+  ],
+  "approvedTerrain": {
+    "grass_base": "original",
+    "grass_tropical": "C",
+    "dirt_rustic": "B",
+    "sand_tropical": "C"
+  },
+  "scope": [
+    "terrain",
+    "water",
+    "vegetation",
+    "objects",
+    "characters",
+    "animals",
+    "equipment",
+    "ui"
+  ],
+  "policy": "append new versions; preserve every original byte-for-byte"
+}

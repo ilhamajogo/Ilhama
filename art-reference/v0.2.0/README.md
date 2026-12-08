@@ -1,0 +1,3 @@
+# Referência mestra Ilhama v0.2.0
+
+A prancha aprovada e os seis originais estão no ZIP externo identificado pelo manifesto. Este commit registra metadados e regras, não os PNGs binários. Preservar originais; acrescentar versões derivadas com IDs estáveis, origem, hash, dimensões, pivô, quadros e direção. Aplicar a todos os recursos, inclusive grama, água, animais, personagens, roupas e interface. Estilo medieval tropical realista, sem magia. Pele, cabelo e roupa opaca são camadas independentes. Validar transparência, alinhamento, animações e compatibilidade de equipamentos antes de publicar. Prancha é conceito, não sprites finais.
