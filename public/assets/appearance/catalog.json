@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "body": [
+    "male",
+    "female"
+  ],
+  "skin": [
+    "original",
+    "light",
+    "warm",
+    "medium",
+    "brown",
+    "deep"
+  ],
+  "hairColor": [
+    "original",
+    "black",
+    "brown",
+    "blond",
+    "red",
+    "gray"
+  ],
+  "hairStyle": [
+    "original",
+    "short",
+    "medium",
+    "long",
+    "tied",
+    "braided",
+    "shaved",
+    "curly"
+  ],
+  "hairStyleReady": [
+    "original"
+  ],
+  "defaults": {
+    "body": "male",
+    "skin": "original",
+    "hairColor": "original",
+    "hairStyle": "original"
+  },
+  "editableAfterCreation": true,
+  "cosmeticOnly": true,
+  "frames": {
+    "directions": [
+      "down",
+      "up",
+      "left",
+      "right"
+    ],
+    "count": 5
+  },
+  "status": "prototype"
+}
