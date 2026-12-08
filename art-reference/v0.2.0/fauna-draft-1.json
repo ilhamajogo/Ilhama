@@ -1,0 +1,81 @@
+{
+  "version": "0.2.0-fauna-draft-1",
+  "status": "local_review",
+  "archive": "Ilhama-fauna-v020.zip",
+  "sourceFiles": [
+    {
+      "file": "a_clean_png_sprite_sheet_on_a_transparent_checkerb.png",
+      "sha256": "abe1d1384305cd17144822f5c66b607f119f14a0b3ead32ebb84960fbbc11d69"
+    },
+    {
+      "file": "a_clean_pixel_art_sprite_sheet_on_a_transparent_ba.png",
+      "sha256": "e64a0382d7723956717c15422c9f3ae0cc0c491344e5cab2b258dc30d2a191a9"
+    }
+  ],
+  "frame": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    122
+  ],
+  "atlas": [
+    640,
+    128
+  ],
+  "idle": 0,
+  "walk": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "frameMs": 140,
+  "animals": [
+    {
+      "id": "deer",
+      "paths": {
+        "down": "sprites/deer/down.png",
+        "up": "sprites/deer/up.png",
+        "left": "sprites/deer/left.png",
+        "right": "sprites/deer/right.png"
+      }
+    },
+    {
+      "id": "young_wolf",
+      "paths": {
+        "down": "sprites/young_wolf/down.png",
+        "up": "sprites/young_wolf/up.png",
+        "left": "sprites/young_wolf/left.png",
+        "right": "sprites/young_wolf/right.png"
+      }
+    },
+    {
+      "id": "boar",
+      "paths": {
+        "down": "sprites/boar/down.png",
+        "up": "sprites/boar/up.png",
+        "left": "sprites/boar/left.png",
+        "right": "sprites/boar/right.png"
+      }
+    },
+    {
+      "id": "crab",
+      "paths": {
+        "down": "sprites/crab/down.png",
+        "up": "sprites/crab/up.png",
+        "left": "sprites/crab/left.png",
+        "right": "sprites/crab/right.png"
+      }
+    }
+  ],
+  "frames": 80,
+  "atlasCount": 16,
+  "notes": [
+    "Frente e costas próprias; perfil esquerdo espelhado de quadros de perfil.",
+    "Originais preservados no ZIP externo.",
+    "Reações e validação no jogo ainda pendentes.",
+    "Binários não enviados ao GitHub neste commit."
+  ]
+}
