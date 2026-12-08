@@ -1,0 +1,50 @@
+{
+  "id": "set_naufrago_tecido",
+  "version": "1.0",
+  "status": "referencia_artistica_aprovada",
+  "archive": "Ilhama-set-naufrago-tecido-v1.zip",
+  "originals": [
+    {
+      "model": "masculino",
+      "file": "masculino-original.png",
+      "sha256": "13f6e85fdcc9774cd4dfb67e5f1bdd8f30208d6fbff869ecf42e8ea572891540",
+      "bytes": 2063560,
+      "dimensions": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "model": "feminino",
+      "file": "feminino-original.png",
+      "sha256": "769d4f8af67a4236ade873fd1f3d054ee10b5865af5dcb8f8a186922012caff9",
+      "bytes": 2986988,
+      "dimensions": [
+        1448,
+        1086
+      ]
+    }
+  ],
+  "slots": [
+    "head",
+    "shirt",
+    "gloves",
+    "pants",
+    "boots"
+  ],
+  "directions": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "productionReady": false,
+  "storage": "Originais PNG preservados no ZIP externo; este registro contém metadados, não binários.",
+  "rules": [
+    "Peças isoladas sem pele ou corpo, modelos próprios, fundo alfa real.",
+    "Preservar originais e acrescentar versões derivadas.",
+    "Alinhar cada peça ao quadro original do personagem; manter cores de pele e cabelo independentes.",
+    "Completar quadros ausentes e remover resíduos de fundo antes de publicar.",
+    "Aplicar este padrão a todos os próximos sets."
+  ]
+}
