@@ -1,5 +1,6 @@
 'use strict';
 const {randomUUID}=require('node:crypto');
+const Clothing=require('./clothing');
 const SIZE=40, SPAWN={x:20,y:36}, BOAT={x:20,y:38};
 const boatCells=[{x:18,y:38},{x:19,y:38},{x:20,y:38},{x:21,y:38},{x:22,y:38},{x:19,y:37},{x:20,y:37},{x:21,y:37}];
 const boatAt=(x,y)=>boatCells.some(c=>c.x===x&&c.y===y);
@@ -12,6 +13,7 @@ function treeType(tree){return treeById[tree.species]||treeSpecies[0];}
 const items={stick:'Graveto',wood:'Madeira',stone:'Pedra',fiber:'Fibra',berry:'Fruta',meat:'Carne',cooked:'Carne assada',axe:'Machado de pedra',bandage:'Bandagem',raft:'Jangada'};
 Object.assign(items,Object.fromEntries(treeSpecies.map(t=>[t.item,t.label])));
 const recipes={axe:{name:'Machado de pedra',cost:{stick:3,stone:2,fiber:2},xp:25},campfire:{name:'Fogueira',cost:{stick:4,stone:5},kind:'campfire',xp:40},shelter:{name:'Abrigo de palha',cost:{stick:8,fiber:10},kind:'shelter',xp:80},bandage:{name:'Bandagem',cost:{fiber:3},xp:10},cooked:{name:'Carne assada',cost:{meat:1},fire:true,xp:15},raft:{name:'Jangada',cost:{stick:25,fiber:20},level:20,xp:0}};
+for(const [id,d] of Object.entries(Clothing.catalog)){items[id]=d.name;recipes[id]={name:d.name,cost:d.cost,xp:d.xp};}
 const key=(x,y)=>x+','+y;
 const dist=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
 function terrain(x,y){const d=((x-19.5)/19)**2+((y-20)/19)**2; if(d>1)return 'water';if(d>.72||y>=33)return 'sand'; if((x<10&&y<22)||(x>29&&y<15))return 'rock';return 'forest';}
