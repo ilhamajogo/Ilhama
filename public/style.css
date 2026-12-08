@@ -2,3 +2,5 @@
 #menuNotice{margin:8px 0 12px;padding:9px 10px;border-radius:8px;background:#1b261c;border:1px solid #9e875960;color:#f4dfa5;font-size:12px}#worldScreen:fullscreen{width:100%;height:100%}
 
 .equipSlot{display:flex;gap:9px;align-items:center;margin:0 0 16px;padding:10px;border:1px solid #9c895f;border-radius:10px;background:#1a2b20;color:#ead6a5}.bag button[aria-pressed=true]{outline:2px solid #e2c476;background:#52613b}.equipSlot .itemIcon{width:34px;height:34px}
+
+#cutProgress{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 240px);width:min(76vw,320px);padding:9px;background:#19271feb;border:1px solid #b19b69;border-radius:10px;text-align:center;color:#f1d597;font-size:12px;pointer-events:none}#cutProgress progress,.cutSkill progress{width:100%;height:9px;accent-color:#d7b35b;display:block;margin:6px 0}.cutSkill{border:1px solid #8b7951;padding:10px;margin-bottom:10px;border-radius:10px}.cutSkill details{margin-top:8px}.cutSkill details div div{padding:4px 0;font-size:12px;color:#e4d8bb}
