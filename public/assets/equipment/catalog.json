@@ -1,0 +1,506 @@
+{
+  "version": 1,
+  "status": "planned",
+  "style": "pixel art HD tropical medieval realista",
+  "frame": {
+    "width": 64,
+    "height": 96,
+    "columns": 5,
+    "directions": [
+      "down",
+      "up",
+      "left",
+      "right"
+    ],
+    "idle": 0,
+    "walk": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "pivot": [
+      32,
+      88
+    ]
+  },
+  "bodies": [
+    "male",
+    "female"
+  ],
+  "slots": [
+    "head",
+    "shirt",
+    "pants",
+    "boots",
+    "gloves",
+    "body",
+    "back",
+    "right_hand",
+    "left_hand",
+    "ammo"
+  ],
+  "items": [
+    {
+      "id": "shirt_linen",
+      "name": "Camisa de linho",
+      "slot": "shirt",
+      "icon": "ui/items/shirt_linen.png",
+      "layers": {
+        "male": "equipment/shirt_linen/male/{direction}.png",
+        "female": "equipment/shirt_linen/female/{direction}.png"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "shirt_wool",
+      "name": "Camisa de lã",
+      "slot": "shirt",
+      "icon": "ui/items/shirt_wool.png",
+      "layers": {
+        "male": "equipment/shirt_wool/male/{direction}.png",
+        "female": "equipment/shirt_wool/female/{direction}.png"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "shirt_leather",
+      "name": "Gibão de couro",
+      "slot": "shirt",
+      "icon": "ui/items/shirt_leather.png",
+      "layers": {
+        "male": "equipment/shirt_leather/male/{direction}.png",
+        "female": "equipment/shirt_leather/female/{direction}.png"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "pants_linen",
+      "name": "Calça de linho",
+      "slot": "pants",
+      "icon": "ui/items/pants_linen.png",
+      "layers": {
+        "male": "equipment/pants_linen/male/{direction}.png",
+        "female": "equipment/pants_linen/female/{direction}.png"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "pants_wool",
+      "name": "Calça de lã",
+      "slot": "pants",
+      "icon": "ui/items/pants_wool.png",
+      "layers": {
+        "male": "equipment/pants_wool/male/{direction}.png",
+        "female": "equipment/pants_wool/female/{direction}.png"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "pants_leather",
+      "name": "Calça de couro",
+      "slot": "pants",
+      "icon": "ui/items/pants_leather.png",
+      "layers": {
+        "male": "equipment/pants_leather/male/{direction}.png",
+        "female": "equipment/pants_leather/female/{direction}.png"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "gloves_cloth",
+      "name": "Luvas de pano",
+      "slot": "gloves",
+      "icon": "ui/items/gloves_cloth.png",
+      "layers": {
+        "male": "equipment/gloves_cloth/male/{direction}.png",
+        "female": "equipment/gloves_cloth/female/{direction}.png"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "gloves_leather",
+      "name": "Luvas de couro",
+      "slot": "gloves",
+      "icon": "ui/items/gloves_leather.png",
+      "layers": {
+        "male": "equipment/gloves_leather/male/{direction}.png",
+        "female": "equipment/gloves_leather/female/{direction}.png"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "gloves_iron",
+      "name": "Manoplas de ferro",
+      "slot": "gloves",
+      "icon": "ui/items/gloves_iron.png",
+      "layers": {
+        "male": "equipment/gloves_iron/male/{direction}.png",
+        "female": "equipment/gloves_iron/female/{direction}.png"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "boots_cloth",
+      "name": "Sapatos de pano",
+      "slot": "boots",
+      "icon": "ui/items/boots_cloth.png",
+      "layers": {
+        "male": "equipment/boots_cloth/male/{direction}.png",
+        "female": "equipment/boots_cloth/female/{direction}.png"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "boots_leather",
+      "name": "Botas de couro",
+      "slot": "boots",
+      "icon": "ui/items/boots_leather.png",
+      "layers": {
+        "male": "equipment/boots_leather/male/{direction}.png",
+        "female": "equipment/boots_leather/female/{direction}.png"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "boots_reinforced",
+      "name": "Botas reforçadas",
+      "slot": "boots",
+      "icon": "ui/items/boots_reinforced.png",
+      "layers": {
+        "male": "equipment/boots_reinforced/male/{direction}.png",
+        "female": "equipment/boots_reinforced/female/{direction}.png"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "hood_cloth",
+      "name": "Capuz de pano",
+      "slot": "head",
+      "icon": "ui/items/hood_cloth.png",
+      "layers": {
+        "male": "equipment/hood_cloth/male/{direction}.png",
+        "female": "equipment/hood_cloth/female/{direction}.png"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "helmet_iron",
+      "name": "Elmo de ferro",
+      "slot": "head",
+      "icon": "ui/items/helmet_iron.png",
+      "layers": {
+        "male": "equipment/helmet_iron/male/{direction}.png",
+        "female": "equipment/helmet_iron/female/{direction}.png"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "armor_leather",
+      "name": "Colete de couro",
+      "slot": "body",
+      "icon": "ui/items/armor_leather.png",
+      "layers": {
+        "male": "equipment/armor_leather/male/{direction}.png",
+        "female": "equipment/armor_leather/female/{direction}.png"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "armor_iron",
+      "name": "Armadura de ferro",
+      "slot": "body",
+      "icon": "ui/items/armor_iron.png",
+      "layers": {
+        "male": "equipment/armor_iron/male/{direction}.png",
+        "female": "equipment/armor_iron/female/{direction}.png"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "backpack_cloth",
+      "name": "Mochila de pano",
+      "slot": "back",
+      "icon": "ui/items/backpack_cloth.png",
+      "layers": {
+        "male": "equipment/backpack_cloth/male/{direction}.png",
+        "female": "equipment/backpack_cloth/female/{direction}.png"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "backpack_leather",
+      "name": "Mochila de couro",
+      "slot": "back",
+      "icon": "ui/items/backpack_leather.png",
+      "layers": {
+        "male": "equipment/backpack_leather/male/{direction}.png",
+        "female": "equipment/backpack_leather/female/{direction}.png"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "axe",
+      "name": "Machado de pedra",
+      "slot": "right_hand",
+      "icon": "ui/items/axe.png",
+      "layers": {
+        "male": "equipment/axe/male/{direction}.png",
+        "female": "equipment/axe/female/{direction}.png"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "axe_iron",
+      "name": "Machado de ferro",
+      "slot": "right_hand",
+      "icon": "ui/items/axe_iron.png",
+      "layers": {
+        "male": "equipment/axe_iron/male/{direction}.png",
+        "female": "equipment/axe_iron/female/{direction}.png"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "sword_iron",
+      "name": "Espada de ferro",
+      "slot": "right_hand",
+      "icon": "ui/items/sword_iron.png",
+      "layers": {
+        "male": "equipment/sword_iron/male/{direction}.png",
+        "female": "equipment/sword_iron/female/{direction}.png"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "sword_steel",
+      "name": "Espada de aço",
+      "slot": "right_hand",
+      "icon": "ui/items/sword_steel.png",
+      "layers": {
+        "male": "equipment/sword_steel/male/{direction}.png",
+        "female": "equipment/sword_steel/female/{direction}.png"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "bow",
+      "name": "Arco",
+      "slot": "right_hand",
+      "icon": "ui/items/bow.png",
+      "layers": {
+        "male": "equipment/bow/male/{direction}.png",
+        "female": "equipment/bow/female/{direction}.png"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "sling",
+      "name": "Estilingue",
+      "slot": "right_hand",
+      "icon": "ui/items/sling.png",
+      "layers": {
+        "male": "equipment/sling/male/{direction}.png",
+        "female": "equipment/sling/female/{direction}.png"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "spear",
+      "name": "Lança de madeira",
+      "slot": "right_hand",
+      "icon": "ui/items/spear.png",
+      "layers": {
+        "male": "equipment/spear/male/{direction}.png",
+        "female": "equipment/spear/female/{direction}.png"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "shield_wood",
+      "name": "Escudo de madeira",
+      "slot": "left_hand",
+      "icon": "ui/items/shield_wood.png",
+      "layers": {
+        "male": "equipment/shield_wood/male/{direction}.png",
+        "female": "equipment/shield_wood/female/{direction}.png"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "shield_iron",
+      "name": "Escudo de ferro",
+      "slot": "left_hand",
+      "icon": "ui/items/shield_iron.png",
+      "layers": {
+        "male": "equipment/shield_iron/male/{direction}.png",
+        "female": "equipment/shield_iron/female/{direction}.png"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "stone",
+      "name": "Pedras",
+      "slot": "ammo",
+      "icon": "ui/items/stone.png",
+      "layers": {
+        "male": "equipment/stone/male/{direction}.png",
+        "female": "equipment/stone/female/{direction}.png"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "arrow",
+      "name": "Flechas",
+      "slot": "ammo",
+      "icon": "ui/items/arrow.png",
+      "layers": {
+        "male": "equipment/arrow/male/{direction}.png",
+        "female": "equipment/arrow/female/{direction}.png"
+      },
+      "status": "planned"
+    }
+  ],
+  "animals": [
+    {
+      "id": "crab",
+      "style": "same",
+      "status": "planned",
+      "directions": 4,
+      "animation": [
+        "idle",
+        "walk"
+      ]
+    },
+    {
+      "id": "deer",
+      "style": "same",
+      "status": "planned",
+      "directions": 4,
+      "animation": [
+        "idle",
+        "walk"
+      ]
+    },
+    {
+      "id": "boar",
+      "style": "same",
+      "status": "planned",
+      "directions": 4,
+      "animation": [
+        "idle",
+        "walk"
+      ]
+    },
+    {
+      "id": "young_wolf",
+      "style": "same",
+      "status": "planned",
+      "directions": 4,
+      "animation": [
+        "idle",
+        "walk"
+      ]
+    },
+    {
+      "id": "horse",
+      "style": "same",
+      "status": "planned",
+      "directions": 4,
+      "animation": [
+        "idle",
+        "walk"
+      ]
+    },
+    {
+      "id": "bear",
+      "style": "same",
+      "status": "planned",
+      "directions": 4,
+      "animation": [
+        "idle",
+        "walk"
+      ]
+    },
+    {
+      "id": "rabbit",
+      "style": "same",
+      "status": "planned",
+      "directions": 4,
+      "animation": [
+        "idle",
+        "walk"
+      ]
+    },
+    {
+      "id": "fox",
+      "style": "same",
+      "status": "planned",
+      "directions": 4,
+      "animation": [
+        "idle",
+        "walk"
+      ]
+    },
+    {
+      "id": "goat",
+      "style": "same",
+      "status": "planned",
+      "directions": 4,
+      "animation": [
+        "idle",
+        "walk"
+      ]
+    },
+    {
+      "id": "sheep",
+      "style": "same",
+      "status": "planned",
+      "directions": 4,
+      "animation": [
+        "idle",
+        "walk"
+      ]
+    },
+    {
+      "id": "cow",
+      "style": "same",
+      "status": "planned",
+      "directions": 4,
+      "animation": [
+        "idle",
+        "walk"
+      ]
+    },
+    {
+      "id": "chicken",
+      "style": "same",
+      "status": "planned",
+      "directions": 4,
+      "animation": [
+        "idle",
+        "walk"
+      ]
+    },
+    {
+      "id": "duck",
+      "style": "same",
+      "status": "planned",
+      "directions": 4,
+      "animation": [
+        "idle",
+        "walk"
+      ]
+    },
+    {
+      "id": "dog",
+      "style": "same",
+      "status": "planned",
+      "directions": 4,
+      "animation": [
+        "idle",
+        "walk"
+      ]
+    }
+  ]
+}
