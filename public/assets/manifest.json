@@ -28,20 +28,28 @@
     {
       "id": "dirt",
       "category": "terrain",
-      "status": "planned",
+      "status": "approved_crop",
       "frame": [
         64,
         64
-      ]
+      ],
+      "choice": "B",
+      "path": "terrain/dirt_rustic.png",
+      "edgeMatch": false,
+      "source": "Prancha de comparação aprovada pelo usuário"
     },
     {
       "id": "sand_dry",
       "category": "terrain",
-      "status": "planned",
+      "status": "approved_crop",
       "frame": [
         64,
         64
-      ]
+      ],
+      "choice": "C",
+      "path": "terrain/sand_tropical.png",
+      "edgeMatch": false,
+      "source": "Prancha de comparação aprovada pelo usuário"
     },
     {
       "id": "sand_wet",
@@ -224,5 +232,15 @@
       "source": "Prancha de comparação aprovada pelo usuário; recorte e redução de resolução, sem regeneração",
       "edgeMatch": false
     }
-  ]
+  ],
+  "artDirection": {
+    "approved": [
+      "grass_base",
+      "grass_tropical",
+      "dirt",
+      "sand_dry"
+    ],
+    "style": "Pixel art HD tropical medieval realista, cores naturais, vegetação rica, terra rústica, areia dourada",
+    "remainingChoices": "Direção artística delegada; manter intactas as texturas aprovadas."
+  }
 }
