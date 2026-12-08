@@ -2,7 +2,7 @@
 window.IlhamaCoast = (function createCoast(){
   'use strict';
   const N=40,S=32,DIR=[[0,-1],[1,0],[0,1],[-1,0]];
-  let terrain=null,layer=null,coast=[],boat=null;
+  let terrain=null,layer=null,coast=[],boat=null,trees=[];
   const rnd=(x,y,s=0)=>{let n=Math.imul(x+7919,374761393)^Math.imul(y+113,668265263)^Math.imul(s+5,1274126177);n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967296;};
   const at=(x,y)=>x<0||y<0||x>=N||y>=N?'water':terrain[y*N+x];
   const rect=(g,x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.floor(x),Math.floor(y),w,h);};
@@ -11,7 +11,7 @@ window.IlhamaCoast = (function createCoast(){
     water:['#245c70','#286779','#2d7182','#347b88'],
     shallow:['#387f86','#408e8e','#4a9994','#52a39a'],
     sand:['#c5a675','#d3b681','#d8bc88','#e0c795'],
-    forest:['#526b40','#587445','#607b48','#68814b'],
+    forest:['#3e592f','#4f6c38','#608044','#75934d'],
     rock:['#73796f','#7c8277','#858b80','#8d9285']
   };
   function surface(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
@@ -24,7 +24,7 @@ window.IlhamaCoast = (function createCoast(){
   }
   function init(tiles){
     if(tiles===terrain&&layer)return;
-    terrain=tiles;coast=Array.from({length:N*N},()=>[]);
+    terrain=tiles;trees=[];coast=Array.from({length:N*N},()=>[]);
     layer=surface(N*S,N*S);const g=layer.getContext('2d');g.imageSmoothingEnabled=false;
     const atlas={};
     for(const [name,p] of Object.entries(palettes)){
@@ -42,9 +42,9 @@ window.IlhamaCoast = (function createCoast(){
           const x=2+Math.floor(rnd(k,i,11)*28),y=2+Math.floor(rnd(i,k,12)*28);
           rect(a,x,y,i%4===0?2:1,1,i%3===0?'#eddbac':'#b79766');
         }
-        if(name==='forest')for(let i=0;i<9;i++){
+        if(name==='forest')for(let i=0;i<21;i++){
           const x=2+Math.floor(rnd(k,i,23)*27),y=3+Math.floor(rnd(i,k,24)*26);
-          rect(a,x,y,1,3,'#435c35');pixel(a,x+1,y,'#86a45c');pixel(a,x-1,y+1,'#718f51');
+          rect(a,x,y,1,3,'#354e2d');pixel(a,x+1,y,'#93af61');pixel(a,x-1,y+1,'#77964e');if(i%4===0){pixel(a,x+2,y-1,'#b1bf72');pixel(a,x-1,y+2,'#698547');}
         }
         if(name==='rock')for(let i=0;i<4;i++){
           const x=3+Math.floor(rnd(k,i,35)*23),y=3+Math.floor(rnd(i,k,36)*23);
@@ -80,11 +80,12 @@ window.IlhamaCoast = (function createCoast(){
         const a=ox+6+Math.floor(rnd(x,y,34)*17),b=oy+8+Math.floor(rnd(x,y,35)*17);
         rect(g,a,b+2,5,2,'#b19b71');rect(g,a+1,b,3,3,'#f0dfbf');pixel(g,a+2,b+1,'#bca281');
       }
-      if(type==='forest'&&rnd(x,y,52)>.77){
-        const a=ox+16,b=oy+18;
-        rect(g,a-8,b+7,19,4,'#405733');rect(g,a-2,b-1,4,11,'#655038');rect(g,a-1,b+1,1,7,'#9a8053');
-        rect(g,a-8,b-12,16,16,'#354f31');rect(g,a-11,b-8,22,10,'#405f35');rect(g,a-7,b-13,14,10,'#537744');
-        for(let i=0;i<20;i++){const px=a-8+Math.floor(rnd(x+i,y,62)*16),py=b-11+Math.floor(rnd(x,y+i,63)*12);rect(g,px,py,2,2,i%3===0?'#709252':'#496b3a');}
+      if(type==='forest'){
+        for(let d=0;d<4;d++){const [dx,dy]=DIR[d];if(at(x+dx,y+dy)==='sand')for(let i=0;i<S;i+=2){const n=2+Math.floor(rnd(x*S+i,y,d+81)*7);edge(g,ox,oy,d,i,0,2,n,'#8b8852');edge(g,ox,oy,d,i,0,2,Math.max(1,n-3),'#b29c66');}}
+        if(rnd(x,y,52)>.82)trees.push({x,y,v:Math.floor(rnd(x,y,53)*3)});
+        if(rnd(x,y,74)>.83){for(let i=0;i<8;i++){const a=ox+8+Math.floor(rnd(x+i,y,75)*17),b=oy+9+Math.floor(rnd(x,y+i,76)*15);rect(g,a,b,2,2,i%3===0?'#bdaf76':'#839c4f');}}
+      }else if(type==='sand'){
+        for(let d=0;d<4;d++){const [dx,dy]=DIR[d];if(at(x+dx,y+dy)==='forest')for(let i=0;i<S;i+=2){const n=Math.floor(rnd(x*S+i,y,d+82)*5);if(n>0){edge(g,ox,oy,d,i,0,2,n,'#a39b60');if(n>2)edge(g,ox,oy,d,i,0,1,n-1,'#758d4c');}}}
       }
     }
     boat=surface(S,S);const b=boat.getContext('2d');
@@ -121,5 +122,5 @@ window.IlhamaCoast = (function createCoast(){
     g.restore();
   }
   function drawBoat(g,x,y,cell){if(boat)g.drawImage(boat,x,y,cell,cell);}
-  return {draw,drawBoat};
+  return {draw,drawBoat,trees:()=>trees};
 })();
