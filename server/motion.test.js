@@ -1,0 +1,4 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),P=require('../public/motion');
+test('projeção e toque preservam SQMs',()=>{for(const tilt of [.75,1]){const c={x:3.4,y:8.2};const p=P.screen(12.5,14.5,c,48,tilt);assert.deepEqual(P.tile(...p,c,48,tilt),{x:12,y:14});}});
+test('quatro direções e pose final',()=>{for(const [x,y,dir] of [[2,1,'right'],[0,1,'left'],[1,0,'up'],[1,2,'down']]){const a=P.advance(null,{x:1,y:1},0),b=P.advance(a,{x,y},300);assert.equal(b.dir,dir);assert.equal(P.position(b,430).walking,true);assert.deepEqual(P.position(b,600),{x,y,dir,walking:false});assert.equal(P.advance(b,{x,y},700),b);}});
+test('teleporte não interpola o mapa inteiro',()=>{const a=P.advance(null,{x:1,y:1},0),b=P.advance(a,{x:30,y:30},300);assert.equal(P.position(b,310).walking,false);});
