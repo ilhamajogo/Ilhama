@@ -1,0 +1,23 @@
+{
+  "sourceBranch": "45678c47110111da29832fbc0a0f9e544cb9c808",
+  "source": "verified-packs/characters",
+  "frames": 112,
+  "atlases": 40,
+  "maskStatus": "candidate, not final",
+  "active": [
+    "base",
+    "idle",
+    "walk",
+    "collect",
+    "use",
+    "react-atlas-available",
+    "skin",
+    "hairColor"
+  ],
+  "pending": [
+    "equipment clothing",
+    "independent hair styles",
+    "reaction event integration"
+  ],
+  "originalsPreserved": true
+}
