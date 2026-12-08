@@ -1,0 +1,4 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),G=require('./world');
+test('mapa e caminho válidos',()=>{const w=G.makeWorld();assert.equal(G.tiles.length,1600);assert.ok(G.land(G.SPAWN.x,G.SPAWN.y));assert.equal(G.land(0,0),false);assert.equal(G.path(w,G.SPAWN,{x:20,y:30}).length,4);});
+test('coleta e respawn sem duplicar',()=>{const w=G.makeWorld(),r=[...w.resources.values()][0],p={x:r.x,y:r.y,bag:{},skills:{mining:0,gathering:0},level:1,xp:0};G.interact(w,p,r,100);G.interact(w,p,r,101);assert.equal(p.bag[r.item],1);G.interact(w,p,r,15100);assert.equal(p.bag[r.item],2);});
+test('crafting valida custo e nível',()=>{const w=G.makeWorld(),p={id:'p',x:20,y:34,bag:{stick:3,stone:2,fiber:2},skills:{building:0},level:1,xp:0};assert.match(G.craft(w,p,'raft'),/Nível/);G.craft(w,p,'axe');assert.equal(p.bag.axe,1);assert.equal(p.bag.stick,undefined);assert.match(G.craft(w,p,'axe'),/insuficientes/);});
