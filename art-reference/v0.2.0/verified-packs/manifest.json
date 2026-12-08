@@ -1,0 +1,43 @@
+{
+  "status": "verified transfer of existing embedded sprite PNGs; character masks and clothes remain experimental",
+  "characters": {
+    "frames": 112,
+    "packs": {
+      "female": {
+        "idle": "5f39a97a7e14baa1ee69e9954010bf5fd0e715a2",
+        "walk": "ec660749ae12a0e100d7c921d48381b78a323673",
+        "collect": "4e38d78153fe0db526a62c04753f9d614d9a68a0",
+        "use": "8ee5dbd35db9a38720c096617fc21c638198e9e4",
+        "react": "721ec3a16e1a870295751e5513f13cf6633188c3"
+      },
+      "male": {
+        "idle": "c105b48777aa0d005c8304c632c41b4099c1092d",
+        "walk": "9ea23270d4bef0b4e64d6e63a6ec06caadab22c7",
+        "collect": "7a80e608f976d3b4e7823c2e72a483c46e3044cb",
+        "use": "577bbf5593e0dd6e6b9a358ad34c524180782f5e",
+        "react": "7a38ad1a472d29ca0e58172c15984558a3670f8d"
+      }
+    },
+    "baseAtlases": 40,
+    "masks": 40,
+    "clothing": 200,
+    "hair": 80
+  },
+  "animals": {
+    "frames": 80,
+    "packs": {
+      "deer": "d841c20a5ef0062cbc3999ab53bdaa3596f7602d",
+      "young_wolf": "f9101edf5d039c6d98cad17384544377291dcb0d",
+      "boar": "33328785ced7be8216d953aa8879e5d646fc47b9",
+      "crab": "b964f457377a98676cb16473272c363f725f5436"
+    },
+    "atlases": 16
+  },
+  "icons": 6,
+  "originalSourcePranchas": "preserved in external ZIP, not included as original image bytes in these packs",
+  "production": {
+    "fauna": "main v0.1.10",
+    "characters": "not activated"
+  },
+  "policy": "Do not overwrite; create new versioned paths."
+}
