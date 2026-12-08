@@ -1,0 +1,77 @@
+{
+  "version": "0.2.0-characters-draft-2",
+  "status": "local_review",
+  "archive": "Ilhama-personagens-v020-completo.zip",
+  "sources": {
+    "female": {
+      "file": "folha_de_sprites_da_aventureira.png",
+      "sha256": "eb4c4ec207d94329c3573d9b537becb154507d347aeaaa0aa9d1167fe5317eee",
+      "preserved": true
+    },
+    "male": {
+      "file": "masculino-draft-1.png",
+      "sha256": "c4a90206ba06cc57532d0bc743a432207f22309aa3b1feb8cb57ff097d9c7343",
+      "preserved": true
+    }
+  },
+  "frame": [
+    96,
+    128
+  ],
+  "pivot": [
+    48,
+    123
+  ],
+  "directions": [
+    "down",
+    "up",
+    "left",
+    "right"
+  ],
+  "actions": [
+    {
+      "id": "idle",
+      "frames": 2
+    },
+    {
+      "id": "walk",
+      "frames": 4
+    },
+    {
+      "id": "collect",
+      "frames": 3
+    },
+    {
+      "id": "use",
+      "frames": 3
+    },
+    {
+      "id": "react",
+      "frames": 2
+    }
+  ],
+  "frameCount": 112,
+  "atlasCount": 40,
+  "maskCount": 20,
+  "maskStatus": {
+    "female": "candidate only",
+    "male": "pending"
+  },
+  "verified": [
+    "RGBA dimensions",
+    "nonempty frames",
+    "foot baseline",
+    "female sprites preserved byte for byte",
+    "ZIP integrity",
+    "preview JavaScript syntax",
+    "static contact sheet review"
+  ],
+  "limitations": [
+    "independent equipment and hairstyle layers pending",
+    "male skin masks pending",
+    "animations not tested in real browser",
+    "originals and binaries in local ZIP only; this commit contains metadata",
+    "not integrated into production"
+  ],
+  "productionReady": false
+}
