@@ -37,5 +37,13 @@
   cache.set(key,c);return c;
  }
  function draw(g,x,y,cell,dir,phase,other){const s=Math.round(cell*1.18);g.drawImage(avatar(dir,phase,other),Math.round(x+(cell-s)/2),Math.round(y+cell-s),s,s);}
- return {clamp,position,advance,screen,tile,draw};
+ function playerLook(player,local){
+ const source=local&&player.id===local.id?local:player;
+ return {appearance:source.appearance,equipment:{...(source.gear||{}),main:source.equipped||null}};
+ }
+ function drawPlayer(renderer,ctx,player,local,dir,frame,x,y,w,h,pose=null){
+ const {appearance,equipment}=playerLook(player,local);
+ return renderer.character(ctx,appearance,dir,frame,x,y,w,h,pose,equipment);
+ }
+ return {clamp,position,advance,screen,tile,draw,playerLook,drawPlayer};
 })();if(typeof module==='object'&&module.exports)module.exports=P;else window.IlhamaMotion=P;})();
