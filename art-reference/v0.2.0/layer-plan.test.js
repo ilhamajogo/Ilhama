@@ -1,0 +1,4 @@
+const test=require('node:test'),assert=require('node:assert/strict'),P=require('./layer-plan');
+test('mesmo contrato para mapa e retrato',()=>{for(const body of ['male','female'])for(const dir of ['down','up','left','right']){const p=P.plan({body,style:'long'},{shirt:true,boots:true},'walk',dir,3);assert.equal(p.sourceX,288);assert.equal(p.layers[0].kind,'hair-extension');assert.equal(p.layers[1].kind,'base');assert.equal(p.layers.length,4);}});
+test('capuz suprime extensão e mantém base',()=>{const p=P.plan({body:'female',style:'tied'},{head:true},'collect','up',2);assert.equal(p.layers[0].kind,'base');assert.equal(p.layers[1].kind,'head');});
+test('fauna usa atlas direcional e repouso distinto',()=>{for(const id of ['deer','young_wolf','boar','crab'])for(const dir of ['down','up','left','right']){assert.equal(P.animalPlan(id,dir,false,3).sourceX,0);assert.equal(P.animalPlan(id,dir,true,3).sourceX,512);assert.equal(P.animalPlan(id,dir,true,4).sourceX,128);}});

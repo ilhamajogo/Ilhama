@@ -1,0 +1,104 @@
+{
+  "version": "0.2.0-local-integrated-draft",
+  "status": "local_review",
+  "archive": "Ilhama-v020-laboratorio.zip",
+  "entry": "laboratorio.html",
+  "characters": {
+    "frames": 112,
+    "atlases": 40,
+    "frame": [
+      96,
+      128
+    ],
+    "pivot": [
+      48,
+      123
+    ]
+  },
+  "animals": {
+    "frames": 80,
+    "atlases": 16,
+    "frame": [
+      128,
+      128
+    ],
+    "pivot": [
+      64,
+      122
+    ]
+  },
+  "candidateMasks": 40,
+  "candidateClothingAtlases": 200,
+  "candidateHairAtlases": 80,
+  "body": [
+    "male",
+    "female"
+  ],
+  "directions": [
+    "down",
+    "up",
+    "left",
+    "right"
+  ],
+  "actions": {
+    "idle": 2,
+    "walk": 4,
+    "collect": 3,
+    "use": 3,
+    "react": 2
+  },
+  "slots": [
+    "head",
+    "shirt",
+    "pants",
+    "gloves",
+    "boots",
+    "back",
+    "main",
+    "off",
+    "ammo",
+    "accessory"
+  ],
+  "previewSlots": [
+    "head",
+    "shirt",
+    "pants",
+    "gloves",
+    "boots",
+    "main"
+  ],
+  "skin": [
+    "original",
+    "light",
+    "medium",
+    "brown",
+    "deep"
+  ],
+  "hairColor": [
+    "original",
+    "black",
+    "brown",
+    "blond",
+    "red",
+    "gray"
+  ],
+  "hairStyle": [
+    "original",
+    "long",
+    "tied"
+  ],
+  "checks": {
+    "preservedOriginals": 10,
+    "preservedSpriteAtlases": 56,
+    "exclusiveMasks": 40,
+    "validLayerDimensions": 280,
+    "isolatedBrowser": "appearance, equip, movement, collect, action selection passed"
+  },
+  "productionReady": false,
+  "limitations": [
+    "Binary originals and derived assets remain in the external ZIP; not uploaded in this commit.",
+    "Masks and clothing silhouettes are candidates, not final artwork.",
+    "No complete hair occlusion, run cycle, full fauna reactions or online equipment persistence.",
+    "No real Android or online multiplayer tests."
+  ]
+}
