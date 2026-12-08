@@ -1,0 +1,29 @@
+{
+  "id": "set_naufrago_tecido",
+  "revision": "encaixe-v5",
+  "status": "experimental_local",
+  "reference": "set-naufrago-tecido-v1.json",
+  "archive": "Ilhama-tecido-encaixe-v5.zip",
+  "frames": 112,
+  "atlases": 200,
+  "icons": 10,
+  "slots": [
+    "head",
+    "shirt",
+    "pants",
+    "gloves",
+    "boots"
+  ],
+  "tests": [
+    "PNG dimensions and nonempty frames",
+    "ZIP integrity",
+    "Chromium simulated mobile: both models, all directions and actions, hood toggle"
+  ],
+  "productionReady": false,
+  "limitations": [
+    "Only metadata committed; binary assets remain in local ZIP.",
+    "Head covering and sleeve and leg occlusion need visual correction.",
+    "Base sprites not verified byte-identical to production.",
+    "No production deploy or Android hardware test."
+  ]
+}
