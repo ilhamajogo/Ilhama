@@ -1,0 +1,212 @@
+{
+  "version": 1,
+  "tileSize": 64,
+  "projection": "orthographic-2.5d",
+  "light": "upper-left",
+  "assets": [
+    {
+      "id": "grass_base",
+      "category": "terrain",
+      "status": "planned",
+      "frame": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "grass_variants",
+      "category": "terrain",
+      "status": "planned",
+      "frame": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "dirt",
+      "category": "terrain",
+      "status": "planned",
+      "frame": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "sand_dry",
+      "category": "terrain",
+      "status": "planned",
+      "frame": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "sand_wet",
+      "category": "terrain",
+      "status": "planned",
+      "frame": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "rock",
+      "category": "terrain",
+      "status": "planned",
+      "frame": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "grass_sand_edges",
+      "category": "terrain",
+      "status": "planned",
+      "frame": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "deep_sea",
+      "category": "water",
+      "status": "planned",
+      "frame": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "frameMs": 180
+    },
+    {
+      "id": "shallow_sea",
+      "category": "water",
+      "status": "planned",
+      "frame": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "frameMs": 180
+    },
+    {
+      "id": "foam_edges",
+      "category": "water",
+      "status": "planned",
+      "frame": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "frameMs": 180
+    },
+    {
+      "id": "foam_corners",
+      "category": "water",
+      "status": "planned",
+      "frame": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "frameMs": 180
+    },
+    {
+      "id": "oak",
+      "category": "vegetation",
+      "status": "planned",
+      "transparent": true
+    },
+    {
+      "id": "bush",
+      "category": "vegetation",
+      "status": "planned",
+      "transparent": true
+    },
+    {
+      "id": "fern",
+      "category": "vegetation",
+      "status": "planned",
+      "transparent": true
+    },
+    {
+      "id": "grass_tuft",
+      "category": "vegetation",
+      "status": "planned",
+      "transparent": true
+    },
+    {
+      "id": "flowers",
+      "category": "vegetation",
+      "status": "planned",
+      "transparent": true
+    },
+    {
+      "id": "boulder",
+      "category": "objects",
+      "status": "planned",
+      "transparent": true
+    },
+    {
+      "id": "driftwood",
+      "category": "objects",
+      "status": "planned",
+      "transparent": true
+    },
+    {
+      "id": "shipwreck",
+      "category": "objects",
+      "status": "planned",
+      "transparent": true
+    },
+    {
+      "id": "campfire",
+      "category": "objects",
+      "status": "planned",
+      "transparent": true
+    },
+    {
+      "id": "shelter",
+      "category": "objects",
+      "status": "planned",
+      "transparent": true
+    },
+    {
+      "id": "human_base",
+      "category": "characters",
+      "status": "planned",
+      "frame": [
+        64,
+        96
+      ],
+      "directions": [
+        "down",
+        "up",
+        "left",
+        "right"
+      ],
+      "idle": 1,
+      "walk": 4
+    },
+    {
+      "id": "crab",
+      "category": "animals",
+      "status": "planned"
+    },
+    {
+      "id": "deer",
+      "category": "animals",
+      "status": "planned"
+    },
+    {
+      "id": "boar",
+      "category": "animals",
+      "status": "planned"
+    },
+    {
+      "id": "young_wolf",
+      "category": "animals",
+      "status": "planned"
+    }
+  ]
+}
