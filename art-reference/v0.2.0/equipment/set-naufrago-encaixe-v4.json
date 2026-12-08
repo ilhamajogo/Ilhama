@@ -1,0 +1,41 @@
+{
+  "id": "set_naufrago_tecido",
+  "revision": "encaixe-v4",
+  "status": "experimental_local",
+  "reference": "set-naufrago-tecido-v1.json",
+  "archive": "Ilhama-tecido-encaixe-v4.zip",
+  "preview": "Ilhama-previa-tecido-v4.html",
+  "frames": 112,
+  "atlases": 160,
+  "slots": [
+    "shirt",
+    "pants",
+    "gloves",
+    "boots"
+  ],
+  "directions": [
+    "down",
+    "up",
+    "left",
+    "right"
+  ],
+  "actions": [
+    "idle",
+    "walk",
+    "collect",
+    "use",
+    "react"
+  ],
+  "tests": [
+    "PNG dimensions and RGBA",
+    "ZIP integrity",
+    "isolated Chromium: loading, model/direction/action change, clothing toggle"
+  ],
+  "limitations": [
+    "Local assets not uploaded to repository; this commit registers metadata only.",
+    "Body frames reconstructed from original sheets, not verified byte-identical with production.",
+    "Sleeves, leg occlusion, boots and complex poses require artistic alignment.",
+    "Helmet not yet included; no production deploy."
+  ],
+  "productionReady": false
+}
