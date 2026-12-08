@@ -210,6 +210,19 @@
       "id": "young_wolf",
       "category": "animals",
       "status": "planned"
+    },
+    {
+      "id": "grass_tropical",
+      "category": "terrain",
+      "status": "approved_crop",
+      "choice": "C",
+      "frame": [
+        64,
+        64
+      ],
+      "path": "terrain/grass_tropical.png",
+      "source": "Prancha de comparação aprovada pelo usuário; recorte e redução de resolução, sem regeneração",
+      "edgeMatch": false
     }
   ]
 }
