@@ -1,0 +1,7 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),G=require('./world'),F=require('./focus');
+const setup=(kind='animal')=>{const w=G.makeWorld(),a=kind==='animal'?[...w.animals.values()][0]:[...w.trees.values()].find(t=>t.species==='pine'),p={id:'p',x:a.x,y:a.y,hp:100,bag:{axe:1},equipped:'axe',skills:{},route:[],target:null};return {w,a,p};};
+test('manual selects but never repeats without button',()=>{const {w,a,p}=setup();assert.ok(F.select(w,p,a,100));assert.equal(F.next(w,p,100),null);assert.equal(F.next(w,p,100,true).x,a.x);});
+test('automatic only selects same available animal, no switching',()=>{const {w,a,p}=setup();F.select(w,p,a,100);F.setMode(p,'auto');assert.equal(F.next(w,p,100).x,a.x);p.pendingAction={};assert.equal(F.next(w,p,100),null);p.pendingAction=null;a.ready=2000;assert.equal(F.next(w,p,100),null);assert.equal(p.focus,null);});
+test('tree requires button even in auto mode',()=>{const {w,a,p}=setup('tree');F.select(w,p,a,100);F.setMode(p,'auto');assert.equal(F.next(w,p,100),null);assert.equal(F.next(w,p,100,true).x,a.x);assert.equal(F.status(w,p,100).selected.seconds,5);});
+test('invalid or distant selection and cancellation',()=>{const {w,a,p}=setup();assert.equal(F.select(w,p,{x:-1,y:0},100),false);F.select(w,p,a,100);F.setMode(p,'auto');p.x+=3;assert.equal(F.next(w,p,100),null);F.clear(p);assert.equal(F.status(w,p,100).selected,null);assert.equal(F.setMode(p,'invalid'),false);});
