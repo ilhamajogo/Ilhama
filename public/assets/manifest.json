@@ -7,11 +7,14 @@
     {
       "id": "grass_base",
       "category": "terrain",
-      "status": "planned",
+      "status": "prepared",
       "frame": [
         64,
         64
-      ]
+      ],
+      "path": "terrain/grass_base.png",
+      "source": "Arte gerada com OpenAI para Ilhama; recorte e preparação de tile",
+      "edgeMatch": true
     },
     {
       "id": "grass_variants",
