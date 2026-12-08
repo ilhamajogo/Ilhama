@@ -1,0 +1,162 @@
+{
+  "version": "0.2.0-character-draft-1",
+  "status": "local_review",
+  "archive": "Ilhama-personagem-v020.zip",
+  "source": {
+    "file": "folha_de_sprites_da_aventureira.png",
+    "sha256": "eb4c4ec207d94329c3573d9b537becb154507d347aeaaa0aa9d1167fe5317eee",
+    "preserved": true
+  },
+  "frame": [
+    96,
+    128
+  ],
+  "pivot": [
+    48,
+    123
+  ],
+  "directions": [
+    "down",
+    "up",
+    "left",
+    "right"
+  ],
+  "body": "female",
+  "actions": [
+    {
+      "id": "idle",
+      "frames": 2,
+      "atlases": {
+        "down": {
+          "sprite": "sprites/female/idle/down.png",
+          "mask": "masks/female/idle/down.png"
+        },
+        "up": {
+          "sprite": "sprites/female/idle/up.png",
+          "mask": "masks/female/idle/up.png"
+        },
+        "left": {
+          "sprite": "sprites/female/idle/left.png",
+          "mask": "masks/female/idle/left.png"
+        },
+        "right": {
+          "sprite": "sprites/female/idle/right.png",
+          "mask": "masks/female/idle/right.png"
+        }
+      }
+    },
+    {
+      "id": "walk",
+      "frames": 4,
+      "atlases": {
+        "down": {
+          "sprite": "sprites/female/walk/down.png",
+          "mask": "masks/female/walk/down.png"
+        },
+        "up": {
+          "sprite": "sprites/female/walk/up.png",
+          "mask": "masks/female/walk/up.png"
+        },
+        "left": {
+          "sprite": "sprites/female/walk/left.png",
+          "mask": "masks/female/walk/left.png"
+        },
+        "right": {
+          "sprite": "sprites/female/walk/right.png",
+          "mask": "masks/female/walk/right.png"
+        }
+      }
+    },
+    {
+      "id": "collect",
+      "frames": 3,
+      "atlases": {
+        "down": {
+          "sprite": "sprites/female/collect/down.png",
+          "mask": "masks/female/collect/down.png"
+        },
+        "up": {
+          "sprite": "sprites/female/collect/up.png",
+          "mask": "masks/female/collect/up.png"
+        },
+        "left": {
+          "sprite": "sprites/female/collect/left.png",
+          "mask": "masks/female/collect/left.png"
+        },
+        "right": {
+          "sprite": "sprites/female/collect/right.png",
+          "mask": "masks/female/collect/right.png"
+        }
+      }
+    },
+    {
+      "id": "use",
+      "frames": 3,
+      "atlases": {
+        "down": {
+          "sprite": "sprites/female/use/down.png",
+          "mask": "masks/female/use/down.png"
+        },
+        "up": {
+          "sprite": "sprites/female/use/up.png",
+          "mask": "masks/female/use/up.png"
+        },
+        "left": {
+          "sprite": "sprites/female/use/left.png",
+          "mask": "masks/female/use/left.png"
+        },
+        "right": {
+          "sprite": "sprites/female/use/right.png",
+          "mask": "masks/female/use/right.png"
+        }
+      }
+    },
+    {
+      "id": "react",
+      "frames": 2,
+      "atlases": {
+        "down": {
+          "sprite": "sprites/female/react/down.png",
+          "mask": "masks/female/react/down.png"
+        },
+        "up": {
+          "sprite": "sprites/female/react/up.png",
+          "mask": "masks/female/react/up.png"
+        },
+        "left": {
+          "sprite": "sprites/female/react/left.png",
+          "mask": "masks/female/react/left.png"
+        },
+        "right": {
+          "sprite": "sprites/female/react/right.png",
+          "mask": "masks/female/react/right.png"
+        }
+      }
+    }
+  ],
+  "frameCount": 56,
+  "atlasCount": 20,
+  "maskCount": 20,
+  "maskChannels": {
+    "red": "candidate skin",
+    "green": "candidate hair",
+    "blue": "candidate fabric"
+  },
+  "verified": [
+    "dimensions",
+    "alpha channel",
+    "nonempty frame",
+    "foot baseline",
+    "exclusive mask channels",
+    "ZIP integrity",
+    "preview JS syntax"
+  ],
+  "limitations": [
+    "masks are approximate and require manual pixel-level review",
+    "no independent hairstyle or equipment artwork yet",
+    "male base pending",
+    "binary files in local archive, not uploaded to GitHub",
+    "not integrated or tested in production"
+  ],
+  "productionReady": false
+}
