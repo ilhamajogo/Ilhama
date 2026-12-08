@@ -1,0 +1,96 @@
+{
+  "version": "0.2.0",
+  "reference": "../art-reference/v0.2.0/manifest.json",
+  "source": {
+    "file": "a_clean_png_sprite_sheet_on_a_transparent_checkerb.png",
+    "sha256": "abe1d1384305cd17144822f5c66b607f119f14a0b3ead32ebb84960fbbc11d69",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "format": "RGBA",
+    "storage": "conversation original; not uploaded to repository",
+    "status": "reference_lateral_only"
+  },
+  "directions": [
+    "down",
+    "up",
+    "left",
+    "right"
+  ],
+  "animals": [
+    {
+      "id": "deer",
+      "required": {
+        "idle": 2,
+        "walk": 4,
+        "reaction": 2
+      },
+      "directionStatus": {
+        "right": "reference_only",
+        "left": "pending",
+        "up": "pending",
+        "down": "pending"
+      },
+      "productionReady": false
+    },
+    {
+      "id": "young_wolf",
+      "required": {
+        "idle": 2,
+        "walk": 4,
+        "reaction": 2
+      },
+      "directionStatus": {
+        "right": "reference_only",
+        "left": "pending",
+        "up": "pending",
+        "down": "pending"
+      },
+      "productionReady": false
+    },
+    {
+      "id": "boar",
+      "required": {
+        "idle": 2,
+        "walk": 4,
+        "reaction": 2
+      },
+      "directionStatus": {
+        "right": "reference_only",
+        "left": "pending",
+        "up": "pending",
+        "down": "pending"
+      },
+      "productionReady": false
+    },
+    {
+      "id": "crab",
+      "required": {
+        "idle": 2,
+        "walk": 4,
+        "reaction": 2
+      },
+      "directionStatus": {
+        "right": "reference_only",
+        "left": "pending",
+        "up": "pending",
+        "down": "pending"
+      },
+      "productionReady": false
+    }
+  ],
+  "rules": [
+    "Preservar fontes originais; derivar novos arquivos sem sobrescrever.",
+    "Frente e costas devem ser desenhadas como direções próprias, não comprimidas a partir do perfil.",
+    "Espelhamento lateral só pode ser usado se coerente com anatomia e iluminação; validar cada quadro.",
+    "Validar fundo alfa, contorno sem resíduos, pés alinhados e movimento das pernas.",
+    "Não substituir sprites online até concluir e testar todas as direções."
+  ],
+  "portrait": {
+    "source": "same player sprite renderer and same approved character assets as world",
+    "appearance": "same body, skin, hair style, hair color, equipped layers",
+    "pose": "down idle",
+    "noGenericPortrait": true
+  }
+}
