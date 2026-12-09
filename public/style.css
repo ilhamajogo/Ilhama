@@ -95,3 +95,28 @@
 #cutProgress{bottom:calc(env(safe-area-inset-bottom,0px) + 170px);pointer-events:auto}
 #activityCancel{min-height:32px;padding:4px 12px;font-size:11px}
 @media(orientation:landscape) and (max-height:550px){#joystick{width:74px;height:74px}#stickKnob{width:30px;height:30px;margin:-15px}.touchControls{bottom:calc(env(safe-area-inset-bottom,0px) + 44px)}#cutProgress{bottom:calc(env(safe-area-inset-bottom,0px) + 100px)}#miniMap #quickBag{min-height:30px}}
+
+/* Compact original Ilhama bottom dock and translucent RPG chat. */
+#socialDock{position:absolute;bottom:0;left:0;right:0;z-index:8;pointer-events:none;--dock-height:58px}
+#gameChat{pointer-events:auto;width:min(100%,540px);margin:0 auto;background:#1b2b20b8;color:#efe0b9;border:1px solid #8e8058;border-bottom:0;border-radius:9px 9px 0 0;overflow:hidden}
+#gameChat.chatSolid{background:#18291fee}
+.chatHead{display:flex;align-items:center;gap:4px;padding:0 4px}
+#chatToggle{flex:1;display:flex;align-items:center;gap:8px;border:0;min-height:31px;padding:5px 9px;background:none;color:#edd5a1;font-weight:600;font-size:12px;text-align:left}
+#chatChevron{margin-left:auto;font-size:17px}#chatUnread{font-size:10px;color:#ffe2a4;background:#665533;border-radius:8px;padding:1px 5px}
+#chatOpacity{min-height:32px;width:34px;padding:0;background:none;border:0;font-size:18px}
+#chatBody{display:flex;flex-direction:column;min-height:0}
+#chatTabs{display:flex;border-top:1px solid #a08c5c55;border-bottom:1px solid #a08c5c55}
+#chatTabs button{flex:1;border:0;border-radius:0;padding:5px 2px;min-height:30px;background:none;font-size:11px}
+#chatTabs button[aria-pressed=true]{border-bottom:2px solid #d6b674;color:#ffe4aa}
+#chatMessages{height:clamp(80px,24dvh,210px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:7px 10px;font-size:12px;text-shadow:0 1px 2px #142018}
+.chatLine{overflow-wrap:anywhere;margin:3px 0;line-height:1.4}.chatLine small{margin-right:5px;color:#c0c5ae;font-size:10px}.chatLine b{color:#e6c783}.chatEmpty{color:#c9c8b4;font-size:11px}
+#chatForm{display:flex;gap:5px;padding:5px}#chatInput{flex:1;min-width:0;min-height:36px;padding:5px 8px;background:#152018e8;border-radius:5px;font-size:16px}#chatSend{min-height:36px;font-size:12px;padding:4px 10px}
+#chatStatus{margin:0 8px;color:#f1c79c;font-size:10px}.chatSafety{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0 7px 4px;font-size:9px;color:#d4d1b9}.chatSafety button{padding:2px 4px;min-height:22px;border:0;background:none;font-size:10px;text-decoration:underline}
+#bottomMenu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));pointer-events:auto;background:linear-gradient(#304032f5,#17241cf5);border-top:1px solid #a28a60;padding:3px max(5px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(5px,env(safe-area-inset-left,0px));box-shadow:0 -2px 12px #0004}
+#bottomMenu button,#bottomMenu #quickBag{display:grid;justify-items:center;align-content:center;gap:2px;border:0;border-radius:5px;width:100%;min-height:49px;padding:2px;color:#f0dfba;background:none;font-size:11px}
+#bottomMenu img{width:29px;height:29px;filter:drop-shadow(0 2px 1px #0b150e);image-rendering:auto}
+#bottomMenu button:active{background:#56614488}.moreGrid{display:grid;gap:8px}
+.touchControls{bottom:calc(env(safe-area-inset-bottom,0px) + 101px)}
+#worldScreen:has(.chatExpanded) .touchControls{bottom:calc(env(safe-area-inset-bottom,0px) + 101px + clamp(80px,24dvh,210px) + 110px)}
+#worldScreen:has(.chatExpanded) #cutProgress{bottom:calc(env(safe-area-inset-bottom,0px) + 180px + clamp(80px,24dvh,210px) + 110px)}
+@media(orientation:landscape) and (max-height:550px){#chatMessages{height:60px}#bottomMenu button,#bottomMenu #quickBag{min-height:36px;display:flex;align-items:center;justify-content:center;gap:5px}#bottomMenu img{width:23px;height:23px}.touchControls{bottom:calc(env(safe-area-inset-bottom,0px) + 81px)}#worldScreen:has(.chatExpanded) .touchControls{bottom:calc(env(safe-area-inset-bottom,0px) + 81px);visibility:hidden}#worldScreen:has(.chatExpanded) #cutProgress{bottom:calc(env(safe-area-inset-bottom,0px) + 240px)}}
