@@ -3,10 +3,10 @@
 'use strict';
 const dirs=['down','up','left','right'], bodies=['male','female'];
 const order={
- down:['back','pants','boots','shirt','body','head','gloves','ammo','left_hand','right_hand'],
- up:['left_hand','right_hand','pants','boots','shirt','body','gloves','head','back','ammo'],
- left:['right_hand','back','pants','boots','shirt','body','head','gloves','ammo','left_hand'],
- right:['left_hand','back','pants','boots','shirt','body','head','gloves','ammo','right_hand']
+ down:['back','pants','boots','shirt','body','head','ammo','left_hand','right_hand'],
+ up:['left_hand','right_hand','pants','boots','shirt','body','head','back','ammo'],
+ left:['right_hand','back','pants','boots','shirt','body','head','ammo','left_hand'],
+ right:['left_hand','back','pants','boots','shirt','body','head','ammo','right_hand']
 };
 function plan(catalog,appearance,dir,frame){
  if(!dirs.includes(dir)||!bodies.includes(appearance.body)||!Number.isInteger(frame)||frame<0||frame>4)throw new Error('Aparência ou quadro inválido');

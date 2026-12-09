@@ -1,0 +1,23 @@
+{
+  "id": "set_naufrago_tecido",
+  "version": "2.0",
+  "status": "active",
+  "slots": [
+    "head",
+    "shirt",
+    "pants",
+    "boots"
+  ],
+  "directions": [
+    "down",
+    "up",
+    "left",
+    "right"
+  ],
+  "frames": 112,
+  "atlases": 160,
+  "icons": 8,
+  "productionCommit": "64cb98b841700a9b7fb9e597bbdcc85918c1f423",
+  "source": "public/assets/clothing-v5",
+  "note": "Referência ativa de quatro peças. Não utilizar arquivos de revisões anteriores."
+}

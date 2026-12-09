@@ -28,7 +28,7 @@
     ]
   },
   "candidateMasks": 40,
-  "candidateClothingAtlases": 200,
+  "candidateClothingAtlases": 160,
   "candidateHairAtlases": 80,
   "body": [
     "male",
@@ -51,7 +51,6 @@
     "head",
     "shirt",
     "pants",
-    "gloves",
     "boots",
     "back",
     "main",
@@ -63,7 +62,6 @@
     "head",
     "shirt",
     "pants",
-    "gloves",
     "boots",
     "main"
   ],

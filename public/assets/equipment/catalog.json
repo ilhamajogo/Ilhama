@@ -33,7 +33,6 @@
     "shirt",
     "pants",
     "boots",
-    "gloves",
     "body",
     "back",
     "right_hand",
@@ -104,39 +103,6 @@
       "layers": {
         "male": "equipment/pants_leather/male/{direction}.png",
         "female": "equipment/pants_leather/female/{direction}.png"
-      },
-      "status": "planned"
-    },
-    {
-      "id": "gloves_cloth",
-      "name": "Luvas de pano",
-      "slot": "gloves",
-      "icon": "ui/items/gloves_cloth.png",
-      "layers": {
-        "male": "equipment/gloves_cloth/male/{direction}.png",
-        "female": "equipment/gloves_cloth/female/{direction}.png"
-      },
-      "status": "planned"
-    },
-    {
-      "id": "gloves_leather",
-      "name": "Luvas de couro",
-      "slot": "gloves",
-      "icon": "ui/items/gloves_leather.png",
-      "layers": {
-        "male": "equipment/gloves_leather/male/{direction}.png",
-        "female": "equipment/gloves_leather/female/{direction}.png"
-      },
-      "status": "planned"
-    },
-    {
-      "id": "gloves_iron",
-      "name": "Manoplas de ferro",
-      "slot": "gloves",
-      "icon": "ui/items/gloves_iron.png",
-      "layers": {
-        "male": "equipment/gloves_iron/male/{direction}.png",
-        "female": "equipment/gloves_iron/female/{direction}.png"
       },
       "status": "planned"
     },
