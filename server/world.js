@@ -57,18 +57,51 @@ const tutorialSteps=[
 {event:'fish',title:'Aprenda a pescar',text:'Fabrique uma vara com 4 gravetos e 6 fibras, cave terra úmida para obter minhocas e pesque uma sardinha a até 5 SQMs da margem.',xp:30,gold:15},
 {event:'cook',title:'Prepare uma refeição',text:'Fabrique uma fogueira com 4 gravetos e 5 pedras, coloque-a em chão livre e asse uma sardinha ou carne.',xp:35,gold:20},
 {event:'captain',title:'Encontre o capitão',text:'Vá até a praia norte, do outro lado da ilha. O capitão espera ao lado do barco intacto que seguirá para a Grande Ilhama.',xp:40,gold:25}];
-function tutorialState(p){const t=p.skills?.tutorial;if(!t?.started)return null;if(t.version===2)return t;const old=Number.isInteger(t.stage)?t.stage:0;const stage=old<=0?0:old===1?1:old<=5?2:old<=8?3:4;return {version:2,started:true,stage,done:t.done===true&&[0,1,5,8].includes(old)};}
+// Persistent quest state: one active tutorial quest, explicit acceptance and claim.
+function tutorialState(p){
+ const t=p.skills?.tutorial;if(!t?.started)return null;
+ if(t.version===3)return t;
+ if(t.version===2)return {...t,version:3,accepted:t.stage<tutorialSteps.length};
+ const old=Number.isInteger(t.stage)?t.stage:0,stage=old<=0?0:old===1?1:old<=5?2:old<=8?3:4;
+ return {version:3,started:true,stage,accepted:true,done:t.done===true&&[0,1,5,8].includes(old)};
+}
 function goldBalance(p){return Number.isSafeInteger(p.skills?.gold)&&p.skills.gold>=0?p.skills.gold:0;}
-function tutorialView(p,npc='veteran'){const t=tutorialState(p),total=tutorialSteps.length,balance=goldBalance(p);
-if(npc==='captain'&&(!t||t.stage<4))return {stage:t?.stage??-1,title:'Capitão',text:'Termine primeiro o treinamento com o náufrago veterano, na praia sul.',locked:true,total,balance};
-if(!t)return {stage:-1,title:'Bem-vindo ao Ilhama',text:'Você sobreviveu ao naufrágio! Vou ensinar o básico. Tenho um machado de pedra para você começar.',button:'Aceitar primeira missão',total,balance};
-const stage=Math.max(0,Math.min(total,Number.isInteger(t.stage)?t.stage:0)),q=tutorialSteps[stage];
-if(!q)return {stage,title:'Passagem liberada',text:'O capitão confirmou sua passagem para a Grande Ilhama. A travessia será ativada quando o novo mapa estiver disponível.',complete:true,total,balance};
-const captain=stage===4,ready=captain?npc==='captain':t.done===true;
-return {stage,title:q.title,text:q.text,ready,button:ready?(captain?'Confirmar passagem':'Concluir missão'):null,xp:q.xp,gold:q.gold,total,balance,captain};}
-function tutorialEvent(p,event){const t=tutorialState(p);if(t&&t.stage<4&&!t.done&&tutorialSteps[t.stage]?.event===event){t.done=true;p.skills.tutorial=t;}}
-function tutorialAct(w,p,expected){const t=tutorialState(p),captain=t?.stage===4,near=captain?w.captain:w.npc;if(!near||dist(p,near)>1||p.pendingAction)return {error:captain?'Aproxime-se do capitão na praia norte.':'Aproxime-se do náufrago veterano.'};
-const v=tutorialView(p,captain?'captain':'veteran');if(expected!==v.stage)return {error:'A missão já foi atualizada.'};if(v.stage===-1){if(!Tools.has(p,'axe')){if(!Bag.allows(p,{}, {axe:1}))return {error:'Libere um espaço na bolsa para receber o machado.'};gain(p,'axe');}p.skills??={};p.skills.tutorial={version:2,started:true,stage:0,done:false};return {message:'Primeira missão aceita.'};}if(v.complete||!v.ready)return {error:'Conclua o objetivo antes de retornar.'};const q=tutorialSteps[v.stage];addXP(p,q.xp);p.skills.gold=goldBalance(p)+q.gold;p.skills.tutorial={version:2,started:true,stage:v.stage+1,done:false};if(captain)p.skills.passageUnlocked=true;return {message:'Missão concluída! +'+q.xp+' XP · +'+q.gold+' ouro.'};}
+function tutorialView(p,npc='veteran'){
+ const t=tutorialState(p),total=tutorialSteps.length,balance=goldBalance(p),stage=t?Math.max(0,Math.min(total,Number.isInteger(t.stage)?t.stage:0)):-1;
+ const current=stage<0?0:stage,accepted=t?.accepted===true,complete=stage>=total,final=current===4;
+ const q=tutorialSteps[current],npcName=npc==='captain'?'Capitão':'Náufrago veterano';
+ const ready=!complete&&accepted&&(final?npc==='captain':t?.done===true);
+ const journal=tutorialSteps.map((step,i)=>({id:i,title:step.title,text:step.text,xp:step.xp,gold:step.gold,from:'Náufrago veterano',to:i===4?'Capitão':'Náufrago veterano',status:i<current||complete?'completed':i>current?'locked':!accepted?'available':t?.done&&i!==4?'ready':'active'}));
+ const markers={veteran:complete?'none':!accepted?'available':final?'none':t?.done?'ready':'active',captain:complete?'none':final&&accepted?'ready':'none'};
+ const view={stage,total,balance,npc,npcName,journal,markers,complete,accepted,captain:final,ready:false};
+ if(complete)return {...view,title:'Passagem liberada',text:'O capitão confirmou sua passagem para a Grande Ilhama. A travessia será ativada quando o novo mapa estiver disponível.'};
+ if(npc==='captain'&&(!final||!accepted))return {...view,title:'Capitão',text:'Converse primeiro com o náufrago veterano, na praia sul, e aceite a missão para me encontrar.',locked:true};
+ if(!q)return view;
+ const offer=!accepted&&npc==='veteran',canClaim=ready&&(final?npc==='captain':npc==='veteran');
+ return {...view,title:q.title,text:stage<0?'Você sobreviveu ao naufrágio! Tenho um machado de pedra para você começar. '+q.text:q.text,xp:q.xp,gold:q.gold,ready:canClaim,action:offer?'accept':canClaim?'claim':null,button:offer?'Aceitar missão':canClaim?'Entregar missão e receber recompensa':null};
+}
+function tutorialEvent(p,event){
+ const t=tutorialState(p);if(t?.accepted&&t.stage<4&&!t.done&&tutorialSteps[t.stage]?.event===event){t.done=true;p.skills.tutorial=t;}
+}
+function tutorialAct(w,p,request){
+ const t=tutorialState(p),stage=t?.stage??-1;
+ if(!request||typeof request!=='object'||!Number.isInteger(request.stage)||!['accept','claim'].includes(request.action)||!['veteran','captain'].includes(request.npc))return {error:'Ação de missão inválida.'};
+ if(request.stage!==stage)return {error:'A missão já foi atualizada.'};
+ const npc=request.npc==='captain'?w.captain:w.npc;
+ if(!npc||dist(p,npc)>1||p.pendingAction||p.hp<=0)return {error:'Aproxime-se de '+(request.npc==='captain'?'o capitão.':'o náufrago veterano.')};
+ const v=tutorialView(p,request.npc);
+ if(v.action!==request.action)return {error:'Esta missão não está disponível para esta ação.'};
+ if(request.action==='accept'){
+  if(stage===-1&&!Tools.has(p,'axe')){if(!Bag.allows(p,{}, {axe:1}))return {error:'Libere um espaço na bolsa para receber o machado.'};gain(p,'axe');}
+  p.skills??={};p.skills.tutorial={version:3,started:true,stage:Math.max(0,stage),accepted:true,done:false};
+  return {message:'Missão aceita: '+tutorialSteps[Math.max(0,stage)].title+'.',accepted:true};
+ }
+ const q=tutorialSteps[stage];if(!q)return {error:'Missão indisponível.'};
+ addXP(p,q.xp);p.skills.gold=goldBalance(p)+q.gold;
+ p.skills.tutorial={version:3,started:true,stage:stage+1,accepted:false,done:false};
+ if(stage===4)p.skills.passageUnlocked=true;
+ return {message:'Missão entregue! +'+q.xp+' XP · +'+q.gold+' ouro.',claimed:true};
+}
 function walkable(w,x,y){return land(x,y)&&!rocky(x,y)&&!w.trees?.has(key(x,y))&&!w.resources?.get(key(x,y))?.solid&&!npcAt(w,x,y)&&w.buildings.get(key(x,y))?.kind!=='shelter';}
 const directions=Object.freeze({up:[0,-1],down:[0,1],left:[-1,0],right:[1,0],upLeft:[-1,-1],upRight:[1,-1],downLeft:[-1,1],downRight:[1,1]});
 function directionValid(dir){return typeof dir==='string'&&Object.hasOwn(directions,dir);}
