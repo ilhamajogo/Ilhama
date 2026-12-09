@@ -54,18 +54,22 @@ function tintClothingPixels(data,tint){for(let i=0;i<data.length;i+=4){if(!data[
 function drawEquippedFrame(g,look,dir,action,frame,footX,footY,height,equipment,resolve){const body=look?.body||'male';if(!readyBodies.has(body))return false;dir=dirs.includes(dir)?dir:'down';action=Object.hasOwn(counts,action)?action:'idle';frame=Math.max(0,Math.min(counts[action]-1,Math.floor(Number(frame)||0)));const B=root.IlhamaBackpack,bag=B?.plan(body,dir,action,frame,equipment);const base=()=>{if(bag)B.paint(g,bag,footX,footY,height,'behind');if(!draw(g,look,dir,action,frame,footX,footY,height))return false;const w=height*.75,x=Math.round(footX-w/2),y=Math.round(footY-height*123/128);for(const slot of slots){if(equipment?.[slot]!=='cloth_'+slot)continue;const key=body+'/'+action+'/'+dir;const layer=(slot==='boots'&&equipment?.pants==='cloth_pants'&&joinedBoots.get(key))||clothes.get(key+'/'+slot);if(layer){const tint=equipment?.npcPalette?.[slot],fixed=slot==='shirt'&&tint&&!seamRows.has(key)?npcShirtFrame(key,frame,layer,tint,dir):null;if(fixed)g.drawImage(fixed,x,y,Math.round(w),Math.round(height));else g.drawImage(npcLayer(layer,tint),frame*96,0,96,128,...layerDestination(body,action,dir,slot,x,y,Math.round(w),Math.round(height),revisionBodies.has(body),frame));}}if(bag)B.paint(g,bag,footX,footY,height,'front');return true;};const A=root.IlhamaAttachments;if(!equipment||!A||typeof resolve!=='function')return base();return A.compose(g,A.plan(body,dir,action,frame,footX,footY,height,equipment),resolve,base);}
 // Idle with clothing uses one fitted native pose, composited before scaling.
  // The breath moves the entire dressed character together, never the bare body independently.
-const idleComposites=new Map(),IDLE_SIZE=224,IDLE_X=112,IDLE_Y=166;
+const dressedComposites=new Map(),IDLE_SIZE=224,IDLE_X=112,IDLE_Y=166,COMPOSITE_LIMIT=128;
 function idlePlan(action,frame,equipment){const dressed=slots.some(s=>equipment?.[s]==='cloth_'+s);const atomic=action==='idle'&&dressed;return {atomic,frame:atomic?0:frame,breath:atomic&&frame===1?1.016:1};}
+function compositePlan(action,frame,equipment){const idle=idlePlan(action,frame,equipment);return {...idle,atomic:slots.some(s=>equipment?.[s]==='cloth_'+s)&&!Number.isFinite(equipment?.rodAngle)};}
 function idleDestination(footX,footY,height,breath=1){const s=height/128,sy=s*breath;return [Math.round(footX-IDLE_X*s),Math.round(footY-IDLE_Y*sy),Math.round(IDLE_SIZE*s),Math.round(IDLE_SIZE*sy)];}
 function drawEquipped(g,look,dir,action,frame,footX,footY,height,equipment,resolve){
- const plan=idlePlan(action,frame,equipment);if(!plan.atomic||typeof document==='undefined'||Number.isFinite(equipment?.rodAngle))return drawEquippedFrame(g,look,dir,action,plan.frame,footX,footY,height,equipment,resolve);
  const body=look?.body||'male';if(!readyBodies.has(body))return false;
- const key=JSON.stringify([look,dir,equipment]);let tile=idleComposites.get(key);
- if(!tile){const c=document.createElement('canvas');c.width=c.height=IDLE_SIZE;const ctx=c.getContext('2d');if(!ctx)return drawEquippedFrame(g,look,dir,action,0,footX,footY,height,equipment,resolve);
- ctx.imageSmoothingEnabled=false;if(!drawEquippedFrame(ctx,look,dir,'idle',0,IDLE_X,IDLE_Y,128,equipment,resolve))return false;
- if(idleComposites.size>=64)idleComposites.clear();idleComposites.set(key,c);tile=c;}
+ dir=dirs.includes(dir)?dir:'down';action=Object.hasOwn(counts,action)?action:'idle';frame=Math.max(0,Math.min(counts[action]-1,Math.floor(Number(frame)||0)));
+ const plan=compositePlan(action,frame,equipment);
+ if(!plan.atomic||typeof document==='undefined')return drawEquippedFrame(g,look,dir,action,plan.frame,footX,footY,height,equipment,resolve);
+ const key=JSON.stringify([look,dir,action,plan.frame,equipment]);let tile=dressedComposites.get(key);
+ if(!tile){const c=document.createElement('canvas');c.width=c.height=IDLE_SIZE;const ctx=c.getContext('2d');if(!ctx)return drawEquippedFrame(g,look,dir,action,plan.frame,footX,footY,height,equipment,resolve);
+ ctx.imageSmoothingEnabled=false;if(!drawEquippedFrame(ctx,look,dir,action,plan.frame,IDLE_X,IDLE_Y,128,equipment,resolve))return false;
+ if(dressedComposites.size>=COMPOSITE_LIMIT)dressedComposites.delete(dressedComposites.keys().next().value);dressedComposites.set(key,c);tile=c;
+ }else{dressedComposites.delete(key);dressedComposites.set(key,tile);}
  g.drawImage(tile,...idleDestination(footX,footY,height,plan.breath));return true;
 }
 function clothingReady(body){return readyBodies.has(body)&&Object.keys(counts).every(action=>dirs.every(dir=>['shirt','pants','boots'].every(slot=>clothes.has(body+'/'+action+'/'+dir+'/'+slot))));}
-const api={idlePlan,idleDestination,tintClothingPixels,load,draw,drawEquipped,pose,tintPixels,layerDestination,ready:b=>readyBodies.has(b),clothingReady,revisionReady:b=>revisionBodies.has(b),fitReady:b=>Object.keys(counts).every(a=>dirs.every(d=>fitFrames.has(b+'/'+a+'/'+d))),seamReady:b=>Object.keys(counts).every(a=>dirs.every(d=>seamRows.has(b+'/'+a+'/'+d))),itemIcon:(id,body)=>icons.get(body+'/'+id)||null,counts,dirs};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaCharacters=api;
+const api={idlePlan,compositePlan,idleDestination,tintClothingPixels,load,draw,drawEquipped,pose,tintPixels,layerDestination,ready:b=>readyBodies.has(b),clothingReady,revisionReady:b=>revisionBodies.has(b),fitReady:b=>Object.keys(counts).every(a=>dirs.every(d=>fitFrames.has(b+'/'+a+'/'+d))),seamReady:b=>Object.keys(counts).every(a=>dirs.every(d=>seamRows.has(b+'/'+a+'/'+d))),itemIcon:(id,body)=>icons.get(body+'/'+id)||null,counts,dirs};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaCharacters=api;
 })(typeof window==='undefined'?globalThis:window);
