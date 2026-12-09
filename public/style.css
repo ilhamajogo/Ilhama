@@ -17,3 +17,6 @@
 
 /* Four garment slots on the left, five existing utility slots on the right. */
 .gearColumn{align-content:center}
+
+/* Small north-up local radar, below header and clear of the health HUD. */
+#miniMap{position:absolute;right:max(10px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 64px);width:clamp(80px,26vw,116px);padding:5px;border:1px solid #998456b0;border-radius:10px;background:#18251be8;box-shadow:0 4px 16px #0005;pointer-events:none}.radarTitle{display:flex;justify-content:space-between;align-items:center;font-size:9px;color:#e8d2a0;padding:0 2px 3px}.radarTitle b{font-size:10px}#miniMapCanvas{width:100%;height:auto;display:block;image-rendering:pixelated;border-radius:4px}#artState{top:calc(env(safe-area-inset-top,0px) + 204px);max-width:42vw;font-size:9px}@media(orientation:landscape) and (max-height:550px){#miniMap{top:51px;width:90px}#artState{top:157px}}@media(max-width:350px) and (orientation:portrait){#artState{top:180px}}
