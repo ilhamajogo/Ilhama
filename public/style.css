@@ -211,3 +211,6 @@
 /* Fullscreen shortcut next to the character portrait. */
 .characterHeader #fullscreen{flex:0 0 30px;width:30px;height:32px;min-height:32px;padding:0;display:grid;place-items:center;border:1px solid #93845a80;border-radius:6px;background:#18251cb0;color:#e8d4a3;box-shadow:none}.characterHeader #fullscreen svg{width:18px;height:18px}.characterHeader #fullscreen[aria-pressed=true]{background:#40543a;border-color:#c5a66a}.characterHeader #fullscreen:active{background:#526348}
 @media(orientation:landscape) and (max-height:550px){.characterHeader #fullscreen{flex-basis:27px;width:27px;height:29px;min-height:29px}.characterHeader #fullscreen svg{width:16px;height:16px}}
+
+/* Fullscreen is the first control, aligned to the top-left of the character row. */
+.characterHeader #fullscreen{align-self:flex-start;margin:0;flex-shrink:0}
