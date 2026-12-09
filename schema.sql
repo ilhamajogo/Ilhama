@@ -42,8 +42,8 @@ begin
  delete from public.inventory where player_id=pid and slot_type='bag';
  insert into public.inventory(player_id,item_id,quantity) select pid,key,value::integer from jsonb_each_text(bag) where value::integer>0;
  if p ? 'gear' then
-  if jsonb_typeof(p->'gear') <> 'object' or exists(select 1 from jsonb_each_text(p->'gear') as e(slot,item) where (slot,item) not in (('shirt','cloth_shirt'),('pants','cloth_pants'),('boots','cloth_boots'),('gloves','cloth_gloves'),('head','cloth_head'))) then raise exception 'Invalid clothing slots'; end if;
-  delete from public.inventory where player_id=pid and slot_type='equipment' and item_id in ('cloth_shirt','cloth_pants','cloth_boots','cloth_gloves','cloth_head');
+  if jsonb_typeof(p->'gear') <> 'object' or exists(select 1 from jsonb_each_text(p->'gear') as e(slot,item) where (slot,item) not in (('shirt','cloth_shirt'),('pants','cloth_pants'),('boots','cloth_boots'),('gloves','cloth_gloves'),('head','cloth_head'),('back','cloth_bag'))) then raise exception 'Invalid clothing slots'; end if;
+  delete from public.inventory where player_id=pid and slot_type='equipment' and item_id in ('cloth_shirt','cloth_pants','cloth_boots','cloth_gloves','cloth_head','cloth_bag');
   insert into public.inventory(player_id,item_id,quantity,slot_type) select pid,value,1,'equipment' from jsonb_each_text(p->'gear');
  end if;
  insert into public.world_buildings(id,owner_id,x,y,kind,material,hp,locked)
