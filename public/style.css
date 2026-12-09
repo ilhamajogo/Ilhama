@@ -166,3 +166,44 @@
 #islandLoadRetry,#islandLoadBack{margin-top:10px;width:100%}#islandLoadRetry{background:linear-gradient(#8d7042,#5c472a);color:#fff0c7;border-color:#c3a16a}
 @media(orientation:landscape) and (max-height:550px){.islandLoadInner{width:min(95%,780px);grid-template-columns:1fr 1fr;gap:24px;align-items:center}.islandLoadBrand img{max-height:65dvh}.islandLoadPanel{padding:20px 14px 14px}.islandLoadPanel h1{margin-bottom:12px}}
 @media(prefers-reduced-motion:reduce){#islandLoadBar::-webkit-progress-value{transition:none}}
+
+/* Character status spans the top; compact skills drawer and independent party remain below. */
+.characterHeader.worldHeader{position:absolute;top:0;left:0;right:0;z-index:6;display:grid;gap:5px;padding:calc(env(safe-area-inset-top,0px) + 6px) max(8px,env(safe-area-inset-right,0px)) 5px max(8px,env(safe-area-inset-left,0px));border:0;border-bottom:1px solid #a28b605f;border-radius:0;background:linear-gradient(145deg,#293a2eee,#17261ff5);box-shadow:0 3px 10px #07120e55;pointer-events:auto}
+.characterTop{display:flex;align-items:center;gap:7px;min-width:0}
+#topPortraitButton{flex:none;width:48px;height:53px;min-height:0;padding:0;border:0;border-radius:7px;background:radial-gradient(ellipse,#40534270,transparent 75%);display:grid;place-items:center}
+#topPortrait{display:block;width:44px;height:53px;image-rendering:pixelated}
+.topIdentity{flex:1;min-width:0;display:grid;gap:2px}
+.topIdentity #name{font:700 clamp(13px,3.9vw,20px) system-ui,sans-serif;color:#f3e6c9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.25px}
+.topIdentity #level{font-size:12px;font-weight:600;color:#d7bd83}
+.topIdentity .worldBrand{font-size:9px;color:#b9bdab;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topAccount{display:grid;justify-items:end;gap:4px;flex:none}
+.characterHeader #connection{margin:0;font-size:9px;padding:3px 5px;background:#15241bcc;border-color:#8d815144;line-height:1}
+.topGold{display:flex;align-items:center;gap:3px;font-size:12px;font-variant-numeric:tabular-nums;color:#edc97f}
+.characterHeader #topMenuToggle{flex:none;width:32px;height:34px;min-height:34px;margin:0;border-radius:6px}
+.characterHeader #topMenuToggle svg{width:19px;height:19px}
+.topVitals{display:grid;grid-template-columns:1fr 1fr;gap:6px;min-width:0}
+.topVital{position:relative;display:block;min-width:0;height:20px;border:1px solid #a28a6055;border-radius:5px;overflow:hidden;background:#101b16}
+.topVital progress{display:block;width:100%;height:100%;margin:0;appearance:none;border:0;border-radius:0;background:transparent}
+.topVital progress::-webkit-progress-bar{background:#101b16}.topVital.life #hp::-webkit-progress-value{background:linear-gradient(#be6557,#873c34)}.topVital.food #hunger::-webkit-progress-value{background:linear-gradient(#dcb76b,#99702e)}
+.topVital.life progress::-moz-progress-bar{background:#a64d40}.topVital.food progress::-moz-progress-bar{background:#c39a4e}
+.topVital>span{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;gap:3px;padding:0 5px;color:#fff4df;font-weight:600;font-size:11px;text-shadow:0 1px 2px #1b170e;pointer-events:none}
+.topExperience{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px;color:#cfccae;font-size:10px;line-height:1.2}
+.topExperience progress{width:100%;height:6px;margin:0;appearance:none;border:0;border-radius:3px;overflow:hidden;background:#101b16;accent-color:#97c079}
+.topExperience progress::-webkit-progress-bar{background:#101b16}.topExperience #xp::-webkit-progress-value{background:linear-gradient(90deg,#57834d,#a1ce7a)}.topExperience progress::-moz-progress-bar{background:#97c079}.topExperience b{font-variant-numeric:tabular-nums;font-size:10px;color:#e5d7b5}
+.topGearRow{display:flex;gap:3px;align-items:center;overflow-x:auto;overscroll-behavior-x:contain;touch-action:pan-x;scrollbar-width:none;min-width:0}
+.topGearRow::-webkit-scrollbar{display:none}
+.topGearSlot{display:grid;place-items:center;flex:0 0 clamp(25px,9.8vw,37px);height:31px;min-height:31px;padding:2px;background:#18251c90;border:1px solid #93845a50;border-radius:5px;color:#a29e86}
+.topGearSlot.equipped{background:radial-gradient(#53634566,#1b2b21);border-color:#bc9e6266}
+.topGearSlot.unavailable{opacity:.42}.topGearSlot svg{width:20px;height:20px}.topGearSlot .itemIcon{width:27px;height:27px;max-width:100%;max-height:100%;object-fit:contain;image-rendering:auto}.topGearSlot .itemFallback{font-size:11px}
+#leftHud.hud,#miniMap{top:calc(var(--character-header-bottom,145px) + 7px)}
+#topMenu{top:calc(var(--character-header-bottom,145px) + 4px)}
+#leftHud.hud{background:transparent;border:0;padding:0;box-shadow:none;width:min(155px,42vw);pointer-events:none}
+#hudSkills{background:#1b2b20de;border:1px solid #a28a605f;border-radius:7px;margin:0;padding:0 5px 4px;pointer-events:auto}
+#hudSkills:not(:has(#hudSkillsBody:not([hidden]))){width:76px;padding:0 4px}
+.hudSkillsHead{display:block}
+#hudSkillsToggle{display:flex;align-items:center;justify-content:space-between;gap:5px;width:100%;font-size:11px;min-height:28px;padding:3px 4px}
+#hudSkillsChevron{font-size:17px;line-height:1}
+#hudSkillsBody{max-height:min(25dvh,175px)}
+#partyHud{margin-top:5px;padding:4px;border:1px solid #a28a605f;border-radius:7px;background:#1b2b20c9}
+@media(orientation:landscape) and (max-height:550px){.characterHeader.worldHeader{grid-template-columns:minmax(165px,1.1fr) minmax(160px,1fr) minmax(180px,1fr);gap:3px 9px;align-items:center;padding:4px 8px}.characterTop{grid-row:1/3;grid-column:1}.topVitals{grid-column:2;grid-row:1}.topExperience{grid-column:2;grid-row:2}.topGearRow{grid-column:3;grid-row:1/3}.topGearSlot{flex-basis:27px;height:29px;min-height:29px}.topGearSlot .itemIcon{width:24px;height:24px}.topIdentity #name{font-size:13px}#topPortraitButton{width:37px;height:43px}#topPortrait{width:36px;height:43px}.topIdentity .worldBrand{display:none}.topAccount{gap:3px}#leftHud.hud{width:140px}#hudSkillsBody{max-height:21dvh}}
+@media(max-width:360px) and (orientation:portrait){.characterTop{gap:4px}.topGearRow{gap:2px}.topGearSlot{flex-basis:calc((100% - 16px)/9);height:29px;min-height:29px}#topPortraitButton{width:42px}#topPortrait{width:40px;height:48px}.topIdentity .worldBrand{font-size:8px}}
