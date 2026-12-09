@@ -217,3 +217,20 @@
 
 /* Missing resource tool: visible alert above the game controls, not only in focus tooltip. */
 #notice.toolWarning{z-index:30;bottom:auto;top:46%;left:50%;transform:translate(-50%,-50%);max-width:min(86vw,380px);padding:11px 16px;background:#392820f5;border:1px solid #d9a36b;color:#ffe7b9;font-weight:700;font-size:13px;box-shadow:0 4px 18px #0009;pointer-events:none;text-align:center}
+
+/* Separate right-side cards: transparent radar and independent mission tracker. */
+#rightHud{position:absolute;right:max(8px,env(safe-area-inset-right,0px));top:calc(var(--character-header-bottom,145px) + 7px);width:clamp(98px,29vw,132px);display:flex;flex-direction:column;align-items:flex-end;gap:7px;pointer-events:none;z-index:3}
+#rightHud #miniMap{position:relative;top:auto;right:auto;width:100%;padding:4px;background:radial-gradient(ellipse,#b1b69519,#243b2b24 70%);border:1px solid #d8d0a859;box-shadow:none;border-radius:8px}
+#rightHud #miniMap[hidden]{display:none!important}
+#rightHud #miniMapCanvas{opacity:.56;max-width:116px}
+#rightHud .radarTitle{color:#f0e2ba;text-shadow:0 1px 3px #14251d,0 0 4px #14251d}
+#rightHud #miniMapToggle{background:#243b2b45;border-color:#d8d0a859;text-shadow:0 1px 3px #14251d}
+#rightHud #miniMap.sideCollapsed{height:0;min-height:0;padding:0;border:0;background:none;box-shadow:none;margin-bottom:27px}
+#rightHud #questTracker{width:100%;min-width:0;margin:0;padding:4px;gap:3px;background:#242d22db;border:1px solid #ac956080;border-radius:7px;box-shadow:none;pointer-events:auto}
+#rightHud .questTrackerHead{gap:0}
+#rightHud #questTrackerMenu{min-width:0;font-size:10px;white-space:normal;padding:3px}
+#rightHud #questTrackerToggle{width:24px;flex:none;padding:2px}
+#rightHud #questTrackerGo{overflow-wrap:anywhere;padding:5px;min-height:38px}
+#rightHud #questTrackerDestination{overflow-wrap:anywhere;line-height:1.25}
+#rightHud #questTracker.sideCollapsed{width:28px;padding:0;background:none;border:0}
+@media(orientation:landscape) and (max-height:550px){#rightHud{width:116px;gap:5px}#rightHud #miniMapCanvas{max-width:76px}#rightHud #questTrackerGo{min-height:28px}}
