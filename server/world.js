@@ -102,6 +102,26 @@ function tutorialAct(w,p,request){
  if(stage===4)p.skills.passageUnlocked=true;
  return {message:'Missão entregue! +'+q.xp+' XP · +'+q.gold+' ouro.',claimed:true};
 }
+// NPC movement uses authoritative tiles, not a visual-only offset.
+function npcDirection(a,b){return Math.abs(b.x-a.x)>Math.abs(b.y-a.y)?(b.x<a.x?'left':'right'):(b.y<a.y?'up':'down');}
+function npcView(n){return {id:n.id,name:n.name,x:n.x,y:n.y,dir:n.dir||'down',moveMs:n.moveMs||520};}
+function moveNpcs(w,players,now=Date.now(),random=Math.random){
+ const active=[...players].filter(p=>p.socket!==null&&p.hp>0);
+ for(const n of [w.npc,w.captain].filter(Boolean)){
+  n.home??={x:n.x,y:n.y};n.dir??='down';n.moveMs=520;
+  const nearby=active.filter(p=>dist(p,n)<=2).sort((a,b)=>dist(a,n)-dist(b,n));
+  if(nearby.length){if(now>=(n.movingUntil||0)&&dist(nearby[0],n)>0)n.dir=npcDirection(n,nearby[0]);n.nextWalk=now+900;continue;}
+  if(n.nextWalk==null){n.nextWalk=now+1100;continue;}
+  if(now<n.nextWalk)continue;
+  const options=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>({x:n.x+dx,y:n.y+dy})).filter(q=>{
+   const k=key(q.x,q.y);return dist(q,n.home)<=3&&dist(q,SPAWN)>=2&&terrain(q.x,q.y)==='sand'&&walkable(w,q.x,q.y)&&!w.resources.has(k)&&!w.buildings.has(k)&&!w.animals.has(k)&&!w.drops.has(k)&&!active.some(p=>dist(p,q)<=1||p.route?.slice(0,2).some(v=>dist(v,q)===0));
+  });
+  if(!options.length){n.nextWalk=now+1100;n.walkLeft=0;continue;}
+  if(!(n.walkLeft>0))n.walkLeft=1+Math.floor(random()*3);
+  const fresh=options.filter(q=>key(q.x,q.y)!==n.previous),pool=fresh.length?fresh:options,q=pool[Math.min(pool.length-1,Math.floor(random()*pool.length))];
+  n.previous=key(n.x,n.y);n.dir=npcDirection(n,q);n.x=q.x;n.y=q.y;n.movingUntil=now+n.moveMs;n.walkLeft--;n.nextWalk=now+n.moveMs+(n.walkLeft>0?120:1400+Math.floor(random()*1900));
+ }
+}
 function walkable(w,x,y){return land(x,y)&&!rocky(x,y)&&!w.trees?.has(key(x,y))&&!w.resources?.get(key(x,y))?.solid&&!npcAt(w,x,y)&&w.buildings.get(key(x,y))?.kind!=='shelter';}
 const directions=Object.freeze({up:[0,-1],down:[0,1],left:[-1,0],right:[1,0],upLeft:[-1,-1],upRight:[1,-1],downLeft:[-1,1],downRight:[1,1]});
 function directionValid(dir){return typeof dir==='string'&&Object.hasOwn(directions,dir);}
@@ -154,4 +174,4 @@ if(dist(a,p)<=1){a.alert.next=now+(wolf?1100:1600);a.facing=facing(a,p);a.attack
 const duration=wolf?550:720;a.alert.next=now+duration;const opts=animalOptions(w,a,active).sort((u,v)=>dist(u,p)-dist(v,p));const next=opts[0];if(next&&dist(next,p)<dist(a,p))animalStep(w,a,next,now,'run',duration);
 }return events;}
 function migrateTutorialPosition(w,p){p.skills??={};if(p.skills.mapRevision!==MAP_REVISION){Object.assign(p,SPAWN);p.skills.mapRevision=MAP_REVISION;return true;}return false;}
-module.exports={DEPARTURE_BOAT,departureCells,departureBoatAt,npcAt,goldBalance,MAP_REVISION,migrateTutorialPosition,relocateNpc,populateNatural,tutorialView,tutorialAct,tutorialEvent,tutorialSteps,FISH_RANGE,fishingReach,directionValid,stepTarget,canStep,moveDuration,movePlayer,PLACEMENT_RANGE,DROP_LIFETIME,editBuilding,dropItem,pickDrop,expireDrops,placeItem,placementError,actionView,animalView,FIRE_LIFETIME,activeFire,expireFires,startCooking,bait,equipBait,waterAt,fishingChance,xpNeeded,rocky,zone,habitat,treeSpecies,treeType,cutting,cuttingGain,cancelInteraction,wildlifeTick,equipped,equip,startInteraction,finishInteraction,boatCells,boatAt,moveAnimals,SIZE,SPAWN,BOAT,items,recipes,key,dist,tiles,valid,land,makeWorld,walkable,path,targetPath,interact,craft,consume};
+module.exports={moveNpcs,npcView,npcDirection,DEPARTURE_BOAT,departureCells,departureBoatAt,npcAt,goldBalance,MAP_REVISION,migrateTutorialPosition,relocateNpc,populateNatural,tutorialView,tutorialAct,tutorialEvent,tutorialSteps,FISH_RANGE,fishingReach,directionValid,stepTarget,canStep,moveDuration,movePlayer,PLACEMENT_RANGE,DROP_LIFETIME,editBuilding,dropItem,pickDrop,expireDrops,placeItem,placementError,actionView,animalView,FIRE_LIFETIME,activeFire,expireFires,startCooking,bait,equipBait,waterAt,fishingChance,xpNeeded,rocky,zone,habitat,treeSpecies,treeType,cutting,cuttingGain,cancelInteraction,wildlifeTick,equipped,equip,startInteraction,finishInteraction,boatCells,boatAt,moveAnimals,SIZE,SPAWN,BOAT,items,recipes,key,dist,tiles,valid,land,makeWorld,walkable,path,targetPath,interact,craft,consume};
