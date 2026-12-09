@@ -1,0 +1,4 @@
+const test=require('node:test'),assert=require('node:assert/strict'),F=require('../public/fire-visual');
+test('campfire cycles through four poses and seven moving particles',()=>{assert.equal(new Set([0,110,220,330].map(t=>F.sample(t,0,0).frame)).size,4);assert.equal(F.sample(0,0,0).particles.length,7);assert.ok(JSON.stringify(F.sample(0,0,0).particles)!==JSON.stringify(F.sample(400,0,0).particles));});
+test('reduced motion is stable with no flying particles',()=>{assert.deepEqual(F.sample(0,0,0,true),F.sample(9000,20,20,true));assert.equal(F.sample(0,0,0,true).particles.length,0);});
+test('draw restores canvas state',()=>{let depth=0,count=0;const g={save(){depth++},restore(){depth--},translate(){},scale(){},beginPath(){},ellipse(){},fill(){},moveTo(){},lineTo(){},closePath(){},fillRect(){count++}};assert.equal(F.draw(g,100,100,64,1234,3,4),true);assert.equal(depth,0);assert.ok(count>10);});
