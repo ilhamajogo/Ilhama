@@ -255,3 +255,5 @@
 @media(prefers-reduced-motion:reduce){.tutorialHighlight{animation:none!important}}
 #tutorialGuideLabel{position:absolute;z-index:4;transform:translateX(-50%);max-width:130px;width:max-content;text-align:center;font-size:10px;line-height:1.25;color:#fff0b7;background:#26291cdd;border:1px solid #e7c66288;border-radius:5px;padding:3px 6px;pointer-events:none}
 #tutorialGuideLabel[hidden]{display:none!important}.guideSetting{display:flex;gap:8px;align-items:center}.guideSetting input{width:auto}
+
+#accountForm label[hidden],#emailVerificationForm[hidden]{display:none!important}.accountInfo{display:grid;gap:8px;padding:10px;border:1px solid #8e8055;border-radius:8px;background:#26352b}.accountInfo strong{overflow-wrap:anywhere;font-size:13px}.accountInfo small{color:#c9b991}.accountInfo #settingsEmailStatus{font-size:12px;color:#e7c47d}.accountInfo #settingsEmailStatus.verified{color:#a9d08c}#emailVerificationForm{display:grid;gap:6px}#emailVerificationMessage:empty{display:none}.accountInfo input{width:100%;min-width:0}
