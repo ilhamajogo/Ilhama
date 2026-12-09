@@ -234,3 +234,10 @@
 #rightHud #questTrackerDestination{overflow-wrap:anywhere;line-height:1.25}
 #rightHud #questTracker.sideCollapsed{width:28px;padding:0;background:none;border:0}
 @media(orientation:landscape) and (max-height:550px){#rightHud{width:116px;gap:5px}#rightHud #miniMapCanvas{max-width:76px}#rightHud #questTrackerGo{min-height:28px}}
+
+/* Each menu has one title and its own content. Section-specific filters remain. */
+#gameMenu .menuHead{gap:10px;margin-bottom:10px}
+#gameMenu .menuHead h2{font-size:19px;line-height:1.25;min-width:0;overflow-wrap:anywhere}
+#gameMenu #menuClose{flex:none;width:36px;height:36px;min-height:36px;padding:0;display:grid;place-items:center}
+#gameMenu [data-panel][hidden]{display:none!important}
+#gameMenu [data-panel]>p.hint:first-child{margin-top:0}
