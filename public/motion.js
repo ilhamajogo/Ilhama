@@ -41,8 +41,8 @@
  const source=local&&player.id===local.id?local:player;
  return {appearance:source.appearance,equipment:{...(source.gear||{}),main:source.equipped||null}};
  }
- function drawPlayer(renderer,ctx,player,local,dir,frame,x,y,w,h,pose=null){
- const {appearance,equipment}=playerLook(player,local);
+ function drawPlayer(renderer,ctx,player,local,dir,frame,x,y,w,h,pose=null,temporaryTool=undefined){
+ const {appearance,equipment}=playerLook(player,local);if(temporaryTool!==undefined)equipment.main=temporaryTool;
  return renderer.character(ctx,appearance,dir,frame,x,y,w,h,pose,equipment);
  }
  return {clamp,position,advance,screen,tile,draw,playerLook,drawPlayer};
