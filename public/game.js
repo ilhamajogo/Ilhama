@@ -157,14 +157,15 @@ $('questTrackerCancel').onclick=()=>{if(socket.connected)socket.emit('focusClear
 $('questTrackerToggle').onclick=()=>{const b=$('questTrackerBody'),toggle=$('questTrackerToggle');b.hidden=!b.hidden;toggle.textContent=b.hidden?'‹':'›';$('questTracker').classList.toggle('sideCollapsed',b.hidden);toggle.setAttribute('aria-expanded',String(!b.hidden));toggle.setAttribute('aria-label',b.hidden?'Expandir missões':'Recolher missões');};
 function sideToggle(panelId,contentId,buttonId,side){const panel=$(panelId),content=$(contentId),button=$(buttonId);button.onclick=()=>{const closed=panel.classList.toggle('sideCollapsed');content.hidden=closed;button.textContent=side==='left'?(closed?'›':'‹'):(closed?'‹':'›');button.setAttribute('aria-expanded',String(!closed));button.setAttribute('aria-label',(closed?'Expandir ':'Recolher ')+(side==='left'?'painel esquerdo':'minimapa'));};}sideToggle('miniMap','miniMapContent','miniMapToggle','right');
 for(const b of document.querySelectorAll('[data-quest-filter]'))b.onclick=()=>{questFilter=b.dataset.questFilter;for(const other of document.querySelectorAll('[data-quest-filter]'))other.setAttribute('aria-pressed',String(other===b));questSignature='';updateQuestJournal();};
+function renderQuestObjectives(el,objectives=[]){const sig=JSON.stringify(objectives);if(el.dataset.signature===sig)return;el.dataset.signature=sig;el.replaceChildren(...objectives.map(o=>{const row=document.createElement('span');row.className='questObjective'+(o.done?' done':'');const mark=document.createElement('span');mark.textContent=o.done?'✓':'○';mark.setAttribute('aria-hidden','true');const name=document.createElement('span');name.textContent=o.label;const count=document.createElement('b');count.textContent=o.count+'/'+o.total;row.append(mark,name,count);row.setAttribute('aria-label',o.label+': '+o.count+' de '+o.total+(o.done?', concluído':', faltam '+o.remaining));return row;}));}
 function updateQuestJournal(){
  const q=self?.tutorial,tracker=$('questTracker');tracker.hidden=!q;if(!q)return;
  const list=q.journal||[],open=list.filter(questOpen),current=open[0],focus=self.focusState?.selected,walking=focus?.questRoute===true&&focus.approaching;
  $('questOpenCount').textContent='('+open.length+')';$('questTrackerGo').hidden=!current&&!q.complete;$('questTrackerGo').disabled=!current;
  $('questTrackerTitle').textContent=q.complete?'Tutorial concluído':current?.title||'Missões';
- $('questTrackerStatus').textContent=walking?'Caminhando até '+focus.name:q.complete?'Passagem liberada':current?.status==='ready'?'Pronta para entregar':current?.status==='available'?'Disponível para aceitar':'Em andamento';
+ $('questTrackerStatus').textContent=walking?'Caminhando até '+focus.name:q.complete?'Passagem liberada':current?.status==='ready'?'Finalizado — entregar ao NPC':current?.status==='available'?'Disponível para aceitar':'Em andamento';
  $('questTrackerDestination').textContent=current&&!walking?'Ir até '+questDestination(current):'';
- $('questTrackerCancel').hidden=!walking;
+ $('questTrackerCancel').hidden=!walking;renderQuestObjectives($('questTrackerObjectives'),current?.objectives||[]);tracker.classList.toggle('questReady',current?.status==='ready');
  const sig=JSON.stringify([list,q.balance,questFilter]);if(sig===questSignature)return;questSignature=sig;
  $('questSummary').textContent=list.filter(v=>v.status==='completed').length+' / '+q.total+' concluídas · '+q.balance+' ouro';
  const visible=list.filter(v=>questFilter==='all'||(questFilter==='open'?questOpen(v):v.status==='completed'));
@@ -174,7 +175,7 @@ function updateQuestJournal(){
   const text=document.createElement('p');text.textContent=v.text;
   const npc=document.createElement('small');npc.className='questNpc';npc.textContent='Receber: '+v.from+' · Entregar: '+v.to;
   const reward=document.createElement('div');reward.className='questReward';reward.textContent='+'+v.xp+' XP  ·  +'+v.gold+' ouro';
-  card.append(top);if(v.status!=='locked')card.append(text,npc);card.append(reward);
+  card.append(top);if(v.status!=='locked'){const goals=document.createElement('div');goals.className='questObjectives';renderQuestObjectives(goals,v.objectives||[]);card.append(text,goals,npc);}card.append(reward);
   if(questOpen(v)){const go=document.createElement('button');go.type='button';go.className='questGo';go.textContent='Ir até '+questDestination(v)+' ›';go.onclick=()=>goQuest(v.id);card.append(go);}
   return card;
  });if(!entries.length){const empty=document.createElement('p');empty.className='hint';empty.textContent=questFilter==='completed'?'Nenhuma missão concluída ainda.':'Nenhuma missão aberta.';entries.push(empty);}
@@ -183,7 +184,7 @@ function updateQuestJournal(){
 function showTutorial(q){
  if(!self||!q)return;resetJoy();keyboard=null;setTopMenu(false);
  tutorialRequest=q.action?{stage:q.stage,action:q.action,npc:q.npc}:null;
- const portrait=$('tutorialPortrait'),pg=portrait.getContext('2d');pg.clearRect(0,0,portrait.width,portrait.height);window.IlhamaNPCVisual.draw(pg,q.npc||'veteran',portrait.width/2,portrait.height-5,portrait.height-8,0,true);$('tutorialNpc').textContent=q.npcName||'NPC';$('tutorialTitle').textContent=q.title;$('tutorialText').textContent=q.text;
+ const portrait=$('tutorialPortrait'),pg=portrait.getContext('2d');pg.clearRect(0,0,portrait.width,portrait.height);window.IlhamaNPCVisual.draw(pg,q.npc||'veteran',portrait.width/2,portrait.height-5,portrait.height-8,0,true);$('tutorialNpc').textContent=q.npcName||'NPC';$('tutorialTitle').textContent=q.title;$('tutorialText').textContent=q.text;renderQuestObjectives($('tutorialObjectives'),q.objectives||[]);
  $('tutorialProgress').textContent=q.complete?'Missões iniciais concluídas':q.locked?'Treinamento necessário':'Missão '+(Math.max(0,q.stage)+1)+' / '+q.total;
  $('tutorialReward').hidden=q.complete||q.locked||!Number.isFinite(q.xp);$('tutorialReward').textContent='Recompensa: +'+q.xp+' XP · +'+q.gold+' ouro';
  $('tutorialStatus').textContent=q.ready?'Objetivo concluído. Entregue a missão.':q.complete?'Passagem confirmada.':q.locked?'':q.action==='accept'?'Disponível para aceitar.':q.captain?'Vá até o capitão na praia norte.':'Objetivo em andamento. Retorne quando concluir.';
