@@ -33,3 +33,5 @@
 
 /* Keep the actual joystick knob centered even on short mobile viewports. */
 #quickBag{touch-action:manipulation}#interactNear{white-space:nowrap}#notice{overflow-wrap:anywhere}#cutProgress{overflow-wrap:anywhere}#gameMenu [data-panel]{min-width:0}
+
+.placeableItem{touch-action:none;user-select:none;cursor:grab}.placeableItem:active{cursor:grabbing}#placementBar{position:absolute;z-index:8;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 150px);width:min(86vw,290px);padding:9px 11px;border:1px solid #b09a63;border-radius:10px;background:#202c22f2;text-align:center;display:grid;gap:5px;box-shadow:0 4px 14px #0005}#placementBar strong{font-size:13px;color:#f0d4a2}#placementStatus{font-size:11px;min-height:15px}#placementBar>div{display:flex;gap:6px}#placementBar button{flex:1;min-height:44px;padding:6px}#placementConfirm:not(:disabled){background:#566e3e;border-color:#a1bd7c}@media(orientation:landscape) and (max-height:550px){#placementBar{bottom:calc(env(safe-area-inset-bottom,0px) + 10px);width:min(38vw,280px)}}
