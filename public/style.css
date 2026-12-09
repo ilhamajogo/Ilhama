@@ -248,3 +248,10 @@
 .questObjectives{display:grid;gap:4px;margin:6px 0;text-align:left}.questObjective{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:4px;font-size:11px;line-height:1.25;color:#e6d8b4}.questObjective b{font-size:inherit;white-space:nowrap;color:#e9c883}.questObjective.done,.questObjective.done b{color:#a7d08b}.questObjective>span:nth-child(2){overflow-wrap:anywhere}#questTrackerObjectives{gap:4px;margin:4px 0}#questTrackerObjectives .questObjective{font-size:9px;gap:2px}#questTracker.questReady #questTrackerGo{border-color:#a7d08b;background:#31452b}#questTracker.questReady #questTrackerStatus{color:#bce29f;font-weight:700}
 
 #questTrackerHint{display:block;font-size:9px;line-height:1.3;color:#e4cb90;overflow-wrap:anywhere}#questTrackerHint:empty{display:none}.questNextHint{font-size:12px;line-height:1.4;background:#c9af6b12;border-left:2px solid #b8a067;padding:6px 8px;color:#e8d6a6}.questNextHint:empty{display:none}
+
+/* Slow, non-flashing tutorial cue. No overlay intercepts input. */
+.tutorialHighlight{outline:2px solid #ffdb66!important;outline-offset:2px;box-shadow:0 0 0 3px #ffdb6633,0 0 12px #ffdb6680!important;animation:tutorialPulse 1.6s ease-in-out infinite}
+@keyframes tutorialPulse{0%,100%{box-shadow:0 0 0 2px #ffdb6630,0 0 6px #ffdb6655}50%{box-shadow:0 0 0 5px #ffdb6640,0 0 15px #ffdb6680}}
+@media(prefers-reduced-motion:reduce){.tutorialHighlight{animation:none!important}}
+#tutorialGuideLabel{position:absolute;z-index:4;transform:translateX(-50%);max-width:130px;width:max-content;text-align:center;font-size:10px;line-height:1.25;color:#fff0b7;background:#26291cdd;border:1px solid #e7c66288;border-radius:5px;padding:3px 6px;pointer-events:none}
+#tutorialGuideLabel[hidden]{display:none!important}.guideSetting{display:flex;gap:8px;align-items:center}.guideSetting input{width:auto}

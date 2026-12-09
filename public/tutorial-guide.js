@@ -1,0 +1,27 @@
+(function(root){'use strict';
+const cloth=['cloth_head','cloth_shirt','cloth_pants','cloth_boots'],dirs=[[1,0],[-1,0],[0,1],[0,-1]],key=o=>o.x+','+o.y,dist=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y),neighbors=o=>dirs.map(([x,y])=>({x:o.x+x,y:o.y+y}));
+function plan(p,recipes={},w={}){const q=p?.tutorial;if(!q||q.complete)return null;const j=q.journal?.find(x=>['active','available','ready'].includes(x.status));if(!j)return null;const bag=p.bag||{},has=id=>bag[id]>0;
+const npc=id=>({kind:'npc',id,label:id==='captain'?'Converse com o capitão':'Converse com o veterano'});
+const resource=(id,label)=>({kind:'resource',id,label});
+const gather=()=>has('axe')?resource('wood','Toque no coqueiro ou pinheiro'):craft('axe',true);
+function craft(id,recovery=false){const recipe=recipes[id];if(!recipe)return null;const missing=Object.entries(recipe.cost||{}).find(([k,n])=>!((bag[k]||0)>=n));if(missing){const [k]=missing;if(k==='stone')return resource('stone','Recolha pedras pequenas');if(['stick','fiber','wood'].includes(k))return recovery&&!has('axe')?npc('veteran'):gather();return null;}return {kind:'craft',id,label:'Fabrique '+recipe.name};}
+const item=(id,action,label)=>({kind:'item',id,action,label});
+const fish=()=>!has('fishing_rod')?craft('fishing_rod'):!has('worm')?resource('worm','Toque na terra úmida para cavar'):{kind:'water',label:'Toque na água para pescar'};
+if(j.status==='available')return npc('veteran');if(j.status==='ready')return npc(j.id===4?'captain':'veteran');
+const e=j.objectives?.find(o=>!o.done)?.event;if(!e)return null;
+if(['wood','fiber','stick'].includes(e))return gather();if(e==='stone_small')return resource('stone','Recolha pedras pequenas');if(e==='mine')return has('pickaxe')?resource('rock','Toque na rocha para minerar'):craft('pickaxe');if(e==='worm')return resource('worm','Toque na terra úmida para cavar');if(e==='fish')return fish();if(e==='captain')return npc('captain');
+if(e==='craft:clothing')return craft(cloth.find(id=>!p.gear?.[id.slice(6)]&&recipes[id])||'cloth_head');
+if(e.startsWith('craft:'))return craft(e.slice(6));
+if(e==='wear:cloth_bag')return has('cloth_bag')?item('cloth_bag','Equipar','Equipe a bolsa'):craft('cloth_bag');
+if(e==='wear:clothing'){const id=cloth.find(id=>has(id)&&!p.gear?.[id.slice(6)]);return id?item(id,'Equipar','Equipe uma roupa'):craft(cloth.find(id=>!p.gear?.[id.slice(6)])||'cloth_head');}
+if(e==='place:campfire')return has('campfire')?item('campfire','Posicionar','Posicione a fogueira'):craft('campfire');
+if(e==='cook'){if(!has('sardine')&&!has('meat'))return fish();if((w.buildings||[]).some(b=>b.kind==='campfire'&&b.remainingMs>10000))return {kind:'fire',label:'Toque na fogueira para assar'};return has('campfire')?item('campfire','Posicionar','Posicione uma fogueira'):craft('campfire');}
+if(e==='eat'){const id=['cooked_sardine','cooked'].find(has);if(id)return item(id,'Consumir','Consuma a refeição');if(!has('sardine')&&!has('meat'))return fish();return (w.buildings||[]).some(b=>b.kind==='campfire'&&b.remainingMs>10000)?{kind:'fire',label:'Prepare uma refeição'}:has('campfire')?item('campfire','Posicionar','Posicione uma fogueira'):craft('campfire');}
+return null;}
+function target(p,w,m,goal){if(!goal||!m?.tiles)return null;const size=Math.round(Math.sqrt(m.tiles.length)),terrain=o=>o.x>=0&&o.y>=0&&o.x<size&&o.y<size?m.tiles[o.y*size+o.x]:null;const npcs=w.npcs||[m.npc,m.captain].filter(Boolean),boat=[...(m.boat?.cells||[]),...(m.departureBoat?.cells||[])],blocked=new Set([...boat,...npcs,...(w.trees||[]),...(w.resources||[]).filter(o=>o.solid),...(w.buildings||[]).filter(o=>o.kind==='shelter')].map(key));const pass=o=>!!terrain(o)&&!['rock','water'].includes(terrain(o))&&!blocked.has(key(o));const queue=[{x:p.x,y:p.y}],reached=new Map([[key(p),0]]);for(let i=0;i<queue.length;i++){const a=queue[i];for(const b of neighbors(a))if(pass(b)&&!reached.has(key(b))){reached.set(key(b),reached.get(key(a))+1);queue.push(b);}}
+let candidates=[];if(goal.kind==='npc')candidates=npcs.filter(n=>n.id===goal.id).map(n=>({...n,kind:'npc'}));if(goal.kind==='resource'){const rs=(w.resources||[]).filter(r=>!r.depleted&&(goal.id==='wood'?r.item==='fiber':r.item===goal.id));candidates=rs.map(r=>({...r,kind:'resource'}));if(goal.id==='wood')candidates.push(...(w.trees||[]).filter(t=>!t.down&&(t.speciesInfo?.level||1)<=(p.cutting?.level||1)).map(t=>({...t,kind:'tree'})));}if(goal.kind==='fire')candidates=(w.buildings||[]).filter(b=>b.kind==='campfire'&&b.remainingMs>10000).map(b=>({...b,kind:'fire'}));
+if(goal.kind==='water'){const boatKeys=new Set(boat.map(key));for(const a of queue){for(const b of neighbors(a))if(terrain(b)==='water'&&!boatKeys.has(key(b)))candidates.push({...b,kind:'water',shore:a,cost:reached.get(key(a))});}}
+const cost=o=>o.cost??Math.min(reached.get(key(o))??Infinity,...neighbors(o).map(n=>reached.get(key(n))??Infinity));return candidates.filter(o=>Number.isFinite(cost(o))).sort((a,b)=>cost(a)-cost(b)||dist(p,a)-dist(p,b)||a.y-b.y||a.x-b.x)[0]||null;}
+function selectedMatches(f,t){return !!f&&!!t&&f.x===t.x&&f.y===t.y;}
+const api={plan,target,selectedMatches};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaTutorialGuide=api;
+})(typeof window==='undefined'?globalThis:window);
