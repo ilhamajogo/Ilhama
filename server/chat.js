@@ -5,4 +5,5 @@ const text=data.text.normalize('NFKC').replace(/[\u0000-\u001f\u007f-\u009f\u200
 if(/https?:|www\.|\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b|(?:\d[\s().+-]*){8,}|(?:discord\.gg|t\.me|wa\.me)|\b(?:whatsapp|telegram|instagram|snapchat|discord)\b|(?:^|\s)@[\w.]+/i.test(text))return {error:'Não envie links, contatos ou dados pessoais.'};
 return {channel:data.channel,text};}
 function recipients(players,sender,channel){return [...players].filter(p=>p.socket&&(channel==='global'||Math.abs(p.x-sender.x)+Math.abs(p.y-sender.y)<=LOCAL_RANGE));}
-module.exports={validate,recipients,MAX,LOCAL_RANGE};
+function senderLevel(p){return Number.isSafeInteger(p?.level)&&p.level>0?p.level:1;}
+module.exports={validate,recipients,senderLevel,MAX,LOCAL_RANGE};
