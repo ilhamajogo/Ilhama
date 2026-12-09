@@ -2,7 +2,7 @@
 (function(root){
 'use strict';
 const labels={head:'Cabeça',shirt:'Torso',gloves:'Mãos',pants:'Pernas',boots:'Pés',back:'Costas / Bolsa',main:'Mão direita',off:'Mão esquerda',ammo:'Munição',accessory:'Acessório'};
-const enabled=['shirt','gloves','pants','boots','main'];
+const enabled=['head','shirt','gloves','pants','boots','main'];
 function slotState(p,slot,items={}){
  const active=enabled.includes(slot),id=active?(slot==='main'?p.equipped:p.gear?.[slot])||null:null;
  return {slot,label:labels[slot],active,id,name:id?(items[id]||id):active?'Vazio':'Em preparo'};
