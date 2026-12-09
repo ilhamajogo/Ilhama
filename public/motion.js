@@ -1,6 +1,9 @@
 /* Projeção 2.5D e sprites direcionais originais. */
 (function(){const P=(function presentation(){
  const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+ function joystickDirection(dx,dy,dead=0){if(!Number.isFinite(dx)||!Number.isFinite(dy)||Math.hypot(dx,dy)<=dead)return null;const sectors=['right','downRight','down','downLeft','left','upLeft','up','upRight'];return sectors[(Math.round(Math.atan2(dy,dx)/(Math.PI/4))+8)%8];}
+ function stepInterval(dir){return /^(up|down)(Left|Right)$/.test(dir||'')?425:300;}
+ function keyboardDirection(dirs){const a=new Set(dirs);return joystickDirection(Number(a.has('right'))-Number(a.has('left')),Number(a.has('down'))-Number(a.has('up')));}
  function position(m,now){const f=clamp((now-m.start)/(m.duration||260),0,1);return {x:m.from.x+(m.to.x-m.from.x)*f,y:m.from.y+(m.to.y-m.from.y)*f,dir:m.dir,walking:f<1&&(m.from.x!==m.to.x||m.from.y!==m.to.y)};}
  function advance(m,p,now,duration=260){if(m&&m.to.x===p.x&&m.to.y===p.y)return m;const to={x:p.x,y:p.y};let from=m?position(m,now):to;const dx=m?p.x-m.to.x:0,dy=m?p.y-m.to.y:0;const dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):dy?(dy>0?'down':'up'):(m?.dir||'down');if(Math.abs(from.x-to.x)+Math.abs(from.y-to.y)>2.1)from=to;return {from,to,dir,start:now,duration};}
  function screen(x,y,camera,cell,tilt){return [(x-camera.x)*cell,(y-camera.y)*cell*tilt];}
@@ -45,5 +48,5 @@
  const {appearance,equipment}=playerLook(player,local);if(temporaryTool!==undefined)equipment.main=temporaryTool;
  return renderer.character(ctx,appearance,dir,frame,x,y,w,h,pose,equipment);
  }
- return {clamp,position,advance,screen,tile,draw,playerLook,drawPlayer};
+ return {clamp,joystickDirection,stepInterval,keyboardDirection,position,advance,screen,tile,draw,playerLook,drawPlayer};
 })();if(typeof module==='object'&&module.exports)module.exports=P;else window.IlhamaMotion=P;})();
