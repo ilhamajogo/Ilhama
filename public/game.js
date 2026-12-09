@@ -104,23 +104,44 @@ window.addEventListener('pointercancel',e=>{if(placementDrag?.id===e.pointerId){
 let dropping=null;
 function openDrop(id){if(!self?.bag?.[id]||self.activeAction)return notice('Termine a atividade atual.');dropping=id;$('dropText').textContent=(meta.items[id]||id)+' · '+self.bag[id]+' na bolsa';$('dropQuantity').max=self.bag[id];$('dropQuantity').value=1;$('dropError').textContent='';$('dropConfirm').disabled=false;$('dropDialog').showModal();}
 $('dropClose').onclick=()=>$('dropDialog').close();$('dropDialog').addEventListener('close',()=>{dropping=null;});$('dropConfirm').onclick=()=>{const id=dropping,n=Number($('dropQuantity').value);if(!id||!Number.isInteger(n)||n<1||n>(self?.bag?.[id]||0)){$('dropError').textContent='Quantidade inválida.';return;}$('dropConfirm').disabled=true;socket.timeout(5000).emit('dropItem',{item:id,quantity:n},(err,result)=>{if(dropping!==id)return;$('dropConfirm').disabled=false;if(result?.ok){$('dropDialog').close();return;}$('dropError').textContent=result?.error||'Sem resposta. Confira a bolsa.';});};
-let tutorialRequest=null,questSignature='';
+let tutorialRequest=null,questSignature='',questFilter='open',questNavPending=false;
 const questLabels={available:'Disponível',active:'Em andamento',ready:'Pronta para entregar',completed:'Concluída',locked:'Bloqueada'};
+const questOpen=q=>['available','active','ready'].includes(q.status);
+const questDestination=q=>q.id===4&&q.status!=='available'?'Capitão':'Náufrago veterano';
+function goQuest(id){
+ if(!self||!socket.connected||questNavPending)return;
+ const q=self.tutorial?.journal?.find(v=>v.id===id);if(!q||!questOpen(q))return;
+ if(placement?.busy)return notice('Termine o posicionamento primeiro.');
+ if(self.activeAction||actions.has(self.id))return notice('Termine a atividade atual antes de caminhar até o NPC.');
+ endPlacement();resetJoy();keyboard=null;setTopMenu(false);if(menu.open)menu.close();questNavPending=true;
+ socket.timeout(8000).emit('questNavigate',id,(err,r)=>{questNavPending=false;if(err||r?.error)notice(r?.error||'Sem resposta do servidor.');});
+}
+$('questTrackerGo').onclick=()=>{const q=self?.tutorial?.journal?.find(questOpen);if(q)goQuest(q.id);};
+$('questTrackerCancel').onclick=()=>{if(socket.connected)socket.emit('focusClear');};
+$('questTrackerToggle').onclick=()=>{const b=$('questTrackerBody'),toggle=$('questTrackerToggle');b.hidden=!b.hidden;toggle.textContent=b.hidden?'+':'−';toggle.setAttribute('aria-expanded',String(!b.hidden));toggle.setAttribute('aria-label',b.hidden?'Expandir missões':'Recolher missões');};
+for(const b of document.querySelectorAll('[data-quest-filter]'))b.onclick=()=>{questFilter=b.dataset.questFilter;for(const other of document.querySelectorAll('[data-quest-filter]'))other.setAttribute('aria-pressed',String(other===b));questSignature='';updateQuestJournal();};
 function updateQuestJournal(){
  const q=self?.tutorial,tracker=$('questTracker');tracker.hidden=!q;if(!q)return;
- const list=q.journal||[],current=list.find(v=>v.status==='active'||v.status==='ready'||v.status==='available');
+ const list=q.journal||[],open=list.filter(questOpen),current=open[0],focus=self.focusState?.selected,walking=focus?.questRoute===true&&focus.approaching;
+ $('questOpenCount').textContent='('+open.length+')';$('questTrackerGo').hidden=!current&&!q.complete;$('questTrackerGo').disabled=!current;
  $('questTrackerTitle').textContent=q.complete?'Tutorial concluído':current?.title||'Missões';
- $('questTrackerStatus').textContent=q.complete?'Passagem liberada':current?.status==='ready'?'Retorne ao NPC':current?.id===4&&current.status==='active'?'Fale com o capitão':current?.status==='available'?'Fale com o veterano':'Em andamento';
- const sig=JSON.stringify([list,q.balance]);if(sig===questSignature)return;questSignature=sig;
+ $('questTrackerStatus').textContent=walking?'Caminhando até '+focus.name:q.complete?'Passagem liberada':current?.status==='ready'?'Pronta para entregar':current?.status==='available'?'Disponível para aceitar':'Em andamento';
+ $('questTrackerDestination').textContent=current&&!walking?'Ir até '+questDestination(current):'';
+ $('questTrackerCancel').hidden=!walking;
+ const sig=JSON.stringify([list,q.balance,questFilter]);if(sig===questSignature)return;questSignature=sig;
  $('questSummary').textContent=list.filter(v=>v.status==='completed').length+' / '+q.total+' concluídas · '+q.balance+' ouro';
- $('questList').replaceChildren(...list.map(v=>{
+ const visible=list.filter(v=>questFilter==='all'||(questFilter==='open'?questOpen(v):v.status==='completed'));
+ const entries=visible.map(v=>{
   const card=document.createElement('article');card.className='questCard';card.dataset.status=v.status;
   const top=document.createElement('div');top.className='questCardHead';const title=document.createElement('b');title.textContent=(v.id+1)+'. '+v.title;const status=document.createElement('small');status.textContent=questLabels[v.status]||v.status;top.append(title,status);
   const text=document.createElement('p');text.textContent=v.text;
   const npc=document.createElement('small');npc.className='questNpc';npc.textContent='Receber: '+v.from+' · Entregar: '+v.to;
   const reward=document.createElement('div');reward.className='questReward';reward.textContent='+'+v.xp+' XP  ·  +'+v.gold+' ouro';
-  card.append(top);if(v.status!=='locked')card.append(text,npc);card.append(reward);return card;
- }));
+  card.append(top);if(v.status!=='locked')card.append(text,npc);card.append(reward);
+  if(questOpen(v)){const go=document.createElement('button');go.type='button';go.className='questGo';go.textContent='Ir até '+questDestination(v)+' ›';go.onclick=()=>goQuest(v.id);card.append(go);}
+  return card;
+ });if(!entries.length){const empty=document.createElement('p');empty.className='hint';empty.textContent=questFilter==='completed'?'Nenhuma missão concluída ainda.':'Nenhuma missão aberta.';entries.push(empty);}
+ $('questList').replaceChildren(...entries);
 }
 function showTutorial(q){
  if(!self||!q)return;resetJoy();keyboard=null;setTopMenu(false);
