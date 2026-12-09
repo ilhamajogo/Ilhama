@@ -53,3 +53,29 @@
 
 /* Side handles remain available even when entire overlays are tucked away. */
 #leftHud,#miniMap{overflow:visible;transition:width .16s ease,padding .16s ease}#hudToggle,#miniMapToggle{position:absolute;top:0;min-height:32px;width:28px;padding:0;display:grid;place-items:center;pointer-events:auto;background:#26372be8;color:#f0d6a0;border:1px solid #aa925e;font-size:23px;line-height:1;z-index:2}#hudToggle{right:-27px;border-radius:0 7px 7px 0}#miniMapToggle{left:-27px;border-radius:7px 0 0 7px}#leftHud.sideCollapsed,#miniMap.sideCollapsed{width:0!important;padding:0;border:0;background:none;box-shadow:none}#hudContent[hidden],#miniMapContent[hidden]{display:none!important}#questTracker.sideCollapsed{width:32px;padding:0;background:none;border:none}#questTracker.sideCollapsed #questTrackerMenu{display:none}#questTracker.sideCollapsed #questTrackerToggle{border:1px solid #9b895b;background:#26372b;border-radius:5px}#questTrackerToggle{pointer-events:auto}#miniMapToggle:active,#hudToggle:active{background:#526348}@media(prefers-reduced-motion:reduce){#leftHud,#miniMap{transition:none}}
+
+/* HUD: live skills below vital meters, quests below exploration radar. */
+#hudSkills{margin-top:7px;padding-top:4px;border-top:1px solid #9b895b66;pointer-events:auto}
+.hudSkillsHead{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.hudSkillsHead button{padding:3px 5px;min-height:26px;border:0;background:transparent;color:#e8d4a3;font-size:11px;font-weight:600}
+#hudSkillsToggle{font-size:17px;width:30px;flex:none}
+#hudSkillsBody{max-height:min(38dvh,230px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#a28b60 transparent}
+#hudSkillList{padding:0 3px 3px 0}
+.hudSkillMeter{margin:4px 0 0}
+.hudSkillMeter>span{display:flex;align-items:baseline;justify-content:space-between;gap:3px;font-size:10px}
+.hudSkillMeter>span>span{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hudSkillMeter b{color:#e6c88d;white-space:nowrap;font-size:10px}
+.hudSkillMeter progress{height:4px;accent-color:#87b879}
+.hudSkillMeter progress::-webkit-progress-value{background:linear-gradient(90deg,#477049,#92c67b)}
+#miniMap{width:clamp(100px,31vw,150px)}
+#miniMapCanvas{width:100%;max-width:116px;margin-inline:auto}
+#miniMap #questTracker{margin-top:7px;padding:4px;min-width:0;width:100%}
+#miniMap .questTrackerHead{gap:0}
+#miniMap #questTrackerMenu{min-width:0;font-size:10px;white-space:normal;padding:3px}
+#miniMap #questTrackerToggle{width:24px;flex:none;padding:2px}
+#miniMap #questTrackerGo{overflow-wrap:anywhere;padding:5px;min-height:38px}
+#miniMap #questTrackerTitle{font-size:10px}
+#miniMap #questTrackerDestination{overflow-wrap:anywhere;line-height:1.25}
+#miniMap #questTracker.sideCollapsed{width:28px;margin-left:auto;padding:0;background:none}
+@media(max-width:460px){#leftHud:not(.sideCollapsed){width:min(180px,46vw)}#miniMap:not(.sideCollapsed){width:clamp(98px,29vw,132px)}#hudToggle{right:-23px;width:24px}#miniMapToggle{left:-23px;width:24px}}
+@media(orientation:landscape) and (max-height:550px){#hudSkillsBody{max-height:24dvh}#miniMap:not(.sideCollapsed){width:116px}#miniMapCanvas{max-width:76px}#miniMap #questTrackerGo{min-height:28px}#hudSkills{margin-top:3px;padding-top:1px}.hudSkillMeter{margin-top:2px}}
