@@ -165,7 +165,7 @@ function updateQuestJournal(){
  $('questTrackerTitle').textContent=q.complete?'Tutorial concluído':current?.title||'Missões';
  $('questTrackerStatus').textContent=walking?'Caminhando até '+focus.name:q.complete?'Passagem liberada':current?.status==='ready'?'Finalizado — entregar ao NPC':current?.status==='available'?'Disponível para aceitar':'Em andamento';
  $('questTrackerDestination').textContent=current&&!walking?'Ir até '+questDestination(current):'';
- $('questTrackerCancel').hidden=!walking;renderQuestObjectives($('questTrackerObjectives'),current?.objectives||[]);tracker.classList.toggle('questReady',current?.status==='ready');
+ $('questTrackerCancel').hidden=!walking;$('questTrackerHint').textContent=current?.status==='active'&&!walking?current.hint||'':'';renderQuestObjectives($('questTrackerObjectives'),current?.objectives||[]);tracker.classList.toggle('questReady',current?.status==='ready');
  const sig=JSON.stringify([list,q.balance,questFilter]);if(sig===questSignature)return;questSignature=sig;
  $('questSummary').textContent=list.filter(v=>v.status==='completed').length+' / '+q.total+' concluídas · '+q.balance+' ouro';
  const visible=list.filter(v=>questFilter==='all'||(questFilter==='open'?questOpen(v):v.status==='completed'));
@@ -175,7 +175,7 @@ function updateQuestJournal(){
   const text=document.createElement('p');text.textContent=v.text;
   const npc=document.createElement('small');npc.className='questNpc';npc.textContent='Receber: '+v.from+' · Entregar: '+v.to;
   const reward=document.createElement('div');reward.className='questReward';reward.textContent='+'+v.xp+' XP  ·  +'+v.gold+' ouro';
-  card.append(top);if(v.status!=='locked'){const goals=document.createElement('div');goals.className='questObjectives';renderQuestObjectives(goals,v.objectives||[]);card.append(text,goals,npc);}card.append(reward);
+  card.append(top);if(v.status!=='locked'){const goals=document.createElement('div');goals.className='questObjectives';renderQuestObjectives(goals,v.objectives||[]);card.append(text,goals);if(v.hint){const hint=document.createElement('p');hint.className='questNextHint';hint.textContent=v.hint;card.append(hint);}card.append(npc);}card.append(reward);
   if(questOpen(v)){const go=document.createElement('button');go.type='button';go.className='questGo';go.textContent='Ir até '+questDestination(v)+' ›';go.onclick=()=>goQuest(v.id);card.append(go);}
   return card;
  });if(!entries.length){const empty=document.createElement('p');empty.className='hint';empty.textContent=questFilter==='completed'?'Nenhuma missão concluída ainda.':'Nenhuma missão aberta.';entries.push(empty);}
@@ -184,7 +184,7 @@ function updateQuestJournal(){
 function showTutorial(q){
  if(!self||!q)return;resetJoy();keyboard=null;setTopMenu(false);
  tutorialRequest=q.action?{stage:q.stage,action:q.action,npc:q.npc}:null;
- const portrait=$('tutorialPortrait'),pg=portrait.getContext('2d');pg.clearRect(0,0,portrait.width,portrait.height);window.IlhamaNPCVisual.draw(pg,q.npc||'veteran',portrait.width/2,portrait.height-5,portrait.height-8,0,true);$('tutorialNpc').textContent=q.npcName||'NPC';$('tutorialTitle').textContent=q.title;$('tutorialText').textContent=q.text;renderQuestObjectives($('tutorialObjectives'),q.objectives||[]);
+ const portrait=$('tutorialPortrait'),pg=portrait.getContext('2d');pg.clearRect(0,0,portrait.width,portrait.height);window.IlhamaNPCVisual.draw(pg,q.npc||'veteran',portrait.width/2,portrait.height-5,portrait.height-8,0,true);$('tutorialNpc').textContent=q.npcName||'NPC';$('tutorialTitle').textContent=q.title;$('tutorialText').textContent=q.text;renderQuestObjectives($('tutorialObjectives'),q.objectives||[]);$('tutorialHint').textContent=q.hint||'';$('tutorialHint').hidden=!q.hint;
  $('tutorialProgress').textContent=q.complete?'Missões iniciais concluídas':q.locked?'Treinamento necessário':'Missão '+(Math.max(0,q.stage)+1)+' / '+q.total;
  $('tutorialReward').hidden=q.complete||q.locked||!Number.isFinite(q.xp);$('tutorialReward').textContent='Recompensa: +'+q.xp+' XP · +'+q.gold+' ouro';
  $('tutorialStatus').textContent=q.ready?'Objetivo concluído. Entregue a missão.':q.complete?'Passagem confirmada.':q.locked?'':q.action==='accept'?'Disponível para aceitar.':q.captain?'Vá até o capitão na praia norte.':'Objetivo em andamento. Retorne quando concluir.';
