@@ -79,3 +79,19 @@
 #miniMap #questTracker.sideCollapsed{width:28px;margin-left:auto;padding:0;background:none}
 @media(max-width:460px){#leftHud:not(.sideCollapsed){width:min(180px,46vw)}#miniMap:not(.sideCollapsed){width:clamp(98px,29vw,132px)}#hudToggle{right:-23px;width:24px}#miniMapToggle{left:-23px;width:24px}}
 @media(orientation:landscape) and (max-height:550px){#hudSkillsBody{max-height:24dvh}#miniMap:not(.sideCollapsed){width:116px}#miniMapCanvas{max-width:76px}#miniMap #questTrackerGo{min-height:28px}#hudSkills{margin-top:3px;padding-top:1px}.hudSkillMeter{margin-top:2px}}
+
+/* Mobile HUD: transparent, compact movement control; lower area reserved for future chat. */
+#joystick{width:84px;height:84px;background:radial-gradient(circle,#b1b69519,#243b2b24 70%);border:1px solid #d8d0a859;box-shadow:none}
+#stickKnob{width:34px;height:34px;margin:-17px;opacity:1;background:radial-gradient(circle at 35% 25%,#b3ba9270,#40513b55);border:1px solid #d8d0a88a;box-shadow:none}
+#joystick .axis{font-size:10px;opacity:.48}
+#joystick .diag{font-size:10px;opacity:.38}
+#joystick .axis.top{top:5px}#joystick .axis.bottom{bottom:5px}#joystick .axis.left{left:6px}#joystick .axis.right{right:6px}
+.touchControls{bottom:calc(env(safe-area-inset-bottom,0px) + 76px);align-items:flex-end}
+.rightControls{pointer-events:none}
+#focusControls{pointer-events:auto}
+.hudBagRow{display:flex;justify-content:flex-end;margin-top:6px;pointer-events:none}
+#miniMap #quickBag{pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:5px;width:100%;min-height:36px;padding:4px 6px;border-radius:7px;font-size:11px;background:#263326c9}
+#miniMap #quickBag svg{width:19px;height:19px}
+#cutProgress{bottom:calc(env(safe-area-inset-bottom,0px) + 170px);pointer-events:auto}
+#activityCancel{min-height:32px;padding:4px 12px;font-size:11px}
+@media(orientation:landscape) and (max-height:550px){#joystick{width:74px;height:74px}#stickKnob{width:30px;height:30px;margin:-15px}.touchControls{bottom:calc(env(safe-area-inset-bottom,0px) + 44px)}#cutProgress{bottom:calc(env(safe-area-inset-bottom,0px) + 100px)}#miniMap #quickBag{min-height:30px}}
