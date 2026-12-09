@@ -12,7 +12,7 @@ function viewport(view,width,height,tilt=.75,cell=64){
 }
 function valid(x,y){return Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&y>=0&&x<SIZE&&y<SIZE;}
 function reveal(seen,x,y){if(!valid(x,y))return false;let changed=false;for(let dy=-RADIUS;dy<=RADIUS;dy++)for(let dx=-RADIUS;dx<=RADIUS;dx++){if(dx*dx+dy*dy>RADIUS*RADIUS||!valid(x+dx,y+dy))continue;const i=(y+dy)*SIZE+x+dx;if(!seen[i]){seen[i]=1;changed=true;}}return changed;}
-function storageKey(id){return 'ilhama-explored-v1:'+id;}
+function storageKey(id){return 'ilhama-explored-tutorial-compact-v1:'+id;}
 function load(storage,id){const seen=new Uint8Array(SIZE*SIZE);try{const raw=storage.getItem(storageKey(id));if(typeof raw==='string'&&raw.length===seen.length&&/^[01]+$/.test(raw))for(let i=0;i<seen.length;i++)seen[i]=raw.charCodeAt(i)-48;}catch{}return seen;}
 function save(storage,id,seen){try{storage.setItem(storageKey(id),Array.from(seen).join(''));return true;}catch{return false;}}
 const palette={water:'#31596c',sand:'#b6a477',forest:'#536c43',grass:'#677a4a',dirt:'#8b7350',rock:'#777d78'};

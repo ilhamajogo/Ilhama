@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),G=require('./world');
-const setup=species=>{const w=G.makeWorld(),a=[...w.animals.values()].find(a=>a.species===species);w.animals.clear();w.animals.set(G.key(a.x,a.y),a);const p={id:'p',socket:'s',x:a.x,y:a.y,hp:100,hunger:100,level:1,xp:0,bag:{},skills:{melee:0,gathering:0,mining:0}};return {w,a,p};};
+const setup=species=>{const w=G.makeWorld({advanced:true}),a=[...w.animals.values()].find(a=>a.species===species);w.animals.clear();w.animals.set(G.key(a.x,a.y),a);const p={id:'p',socket:'s',x:a.x,y:a.y,hp:100,hunger:100,level:1,xp:0,bag:{},skills:{melee:0,gathering:0,mining:0}};return {w,a,p};};
 test('wolf notices nearby player without provocation',()=>{const {w,a,p}=setup('Lobo jovem');assert.equal(a.hp,20);assert.equal(G.wildlifeTick(w,[p],100).length,0);assert.equal(a.alert.playerId,p.id);assert.equal(G.wildlifeTick(w,[p],1000).length,1);assert.equal(p.hp,93);});
 test('boar waits for provocation and repeated attacks do not delay its response',()=>{const {w,a,p}=setup('Javali');assert.equal(a.hp,16);assert.equal(G.wildlifeTick(w,[p],100).length,0);assert.equal(a.alert,null);G.interact(w,p,a,200);G.interact(w,p,a,800);assert.equal(G.wildlifeTick(w,[p],1400).length,1);assert.equal(p.hp,95);});
 test('wolf does not acquire a target in safe habitat',()=>{const {w,a,p}=setup('Lobo jovem');Object.assign(p,G.SPAWN);assert.equal(G.wildlifeTick(w,[p],100).length,0);assert.equal(a.alert,null);});
