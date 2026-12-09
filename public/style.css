@@ -241,3 +241,6 @@
 #gameMenu #menuClose{flex:none;width:36px;height:36px;min-height:36px;padding:0;display:grid;place-items:center}
 #gameMenu [data-panel][hidden]{display:none!important}
 #gameMenu [data-panel]>p.hint:first-child{margin-top:0}
+
+/* Compact inventory: item actions appear only after tapping a slot. */
+.bag .bagSlot{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;min-height:88px;padding:7px 5px;font-size:11px;overflow-wrap:anywhere}.bagSlot .itemIcon{width:36px;height:36px;object-fit:contain}.bagSlotName{line-height:1.2}.bagSlotCount{font-size:10px;color:#e4c98b}.bagSlot .toolLife{max-width:85px}.bagSlot .toolLifeText{font-size:9px}#itemDialog{width:min(84vw,340px);max-height:80dvh}#itemDialogInfo{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:12px;color:#e0d1ab}#itemDialogInfo .itemIcon{width:42px;height:42px;object-fit:contain}#itemActions{display:grid;gap:7px}#itemActions button{width:100%;min-height:40px;text-align:left;padding:9px 12px}#itemActions .hint{margin:0;font-size:11px}.destroyItemOption{background:#52312b!important;border-color:#af7160!important;color:#ffe1cd!important}
