@@ -124,3 +124,21 @@
 #accountDialog{width:min(92vw,360px);padding:24px;border:1px solid #a28b60;border-radius:14px;background:#1c3024;color:#e8d5ac}#accountForm{display:grid;gap:12px}#accountForm h1{margin:0;font-family:Georgia,serif;letter-spacing:3px;color:#ecd09a;text-align:center}#accountForm label{display:grid;gap:5px;font-size:12px}#accountForm input{min-height:44px;width:100%;font-size:16px}#accountForm button{min-height:44px}#accountStatus{font-size:12px;line-height:1.4;margin:0}#accountMode{background:transparent}
 
 #socialSearch,#socialForm{display:flex;gap:6px;margin:8px 0}#socialSearch input,#socialForm input{min-width:0;flex:1;font-size:16px}#socialSearch button,#socialForm button{flex:none}.socialRow,#socialProfile{border:1px solid #a28a6059;border-radius:8px;background:#2c3c2d99;padding:8px;margin:7px 0}.socialRow>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.socialPresence{color:#b8b9ab}.socialPresence.online{color:#a1d48b}.socialPresence.away{color:#dfc17a}.socialActions{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 0}.socialActions button{min-height:30px;font-size:11px;padding:4px 8px}.chatPlayerName{background:none!important;border:0!important;color:#e6c783!important;font-weight:700;font-size:inherit;padding:0!important;min-height:0!important;text-decoration:underline;display:inline!important}#socialMessages{height:130px;overflow:auto;padding:7px;border:1px solid #a28a6059;border-radius:6px}#socialBadge{color:#edc27b;font-size:11px}#socialConversation{margin:12px 0}
+
+/* Party directly below Skills, with compact real-time member cards. */
+#partyHud{margin-top:7px;padding-top:4px;border-top:1px solid #9b895b66;pointer-events:auto}
+.partyHead{display:flex;justify-content:space-between;gap:3px}.partyHead button{background:none;border:0;min-height:26px;font-size:11px;padding:3px 4px;color:#e8d4a3;font-weight:600}#partyToggle{font-size:17px;width:26px}
+#partyHudBody{max-height:min(24dvh,170px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+#partyHudMembers,#partyMenuMembers{display:grid;gap:4px}
+.partyMember{display:grid;gap:3px;text-align:left;width:100%;padding:5px 6px;min-height:34px;border:1px solid #9c8c6280;border-radius:7px;background:#27382ce8;color:#ebddbe;font-size:11px}
+.partyMember>span{display:flex;align-items:center;gap:4px;justify-content:space-between;min-width:0}
+.partyMember b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.partyMember small{font-size:9px;color:#dfc38b;flex:none}
+.partyMember progress{width:100%;height:5px;display:block;margin:0;border-radius:3px}
+.partyMember .partyHp{accent-color:#85bd70}.partyMember .partyHunger{accent-color:#d2a45d}.partyMember .partyHp::-webkit-progress-value{background:#85bd70}.partyMember .partyHunger::-webkit-progress-value{background:#d2a45d}
+.partyMember[data-status=away]{opacity:.75}
+.partyInvite{display:grid;gap:3px;padding:6px;margin:4px 0;border:1px solid #9b895b;border-radius:6px;background:#333e2a;color:#e8d4a3;font-size:10px;overflow-wrap:anywhere}
+.partyInviteActions{display:flex;gap:4px}.partyInviteActions button{flex:1;min-width:0;min-height:28px;padding:3px;font-size:10px}
+#partyBadge{color:#edc27b;font-size:11px}#partyLeave{margin-top:10px;width:100%}
+#leftHud:has(#partyHud:not([hidden])) #hudSkillsBody{max-height:min(22dvh,146px)}
+@media(orientation:landscape) and (max-height:550px){#leftHud:has(#partyHud:not([hidden])) #hudSkillsBody{max-height:12dvh}#partyHudBody{max-height:20dvh}.partyMember{padding:3px 4px;gap:2px}.partyMember progress{height:4px}}

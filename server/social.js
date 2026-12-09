@@ -5,6 +5,7 @@ const pair=(a,b)=>a<b?{a,b}:{a:b,b:a};
 const pairKey=(a,b)=>[a,b].sort().join(':');
 const status=(p,now=Date.now())=>p?.socket?'online':P.present(p,now)?'away':'offline';
 const canMessage=(accepted,consent,blocked)=>!blocked&&(accepted||consent);
+function memberView(p,now=Date.now()){if(!p||!P.present(p,now))return null;return {id:p.id,name:p.name,level:Chat.senderLevel(p),hp:Math.max(0,Math.min(100,Number(p.hp)||0)),hunger:Math.max(0,Math.min(100,Number(p.hunger)||0)),status:status(p,now)};}
 const checked=r=>{if(r.error)throw Error(r.error.message);return r.data;};
 function create(db,players,io){
  const invites=new Map(),consents=new Map(),groups=new Map(),membership=new Map(),rates=new Map(),evidence=new Map();
@@ -20,6 +21,7 @@ function create(db,players,io){
  function leave(id){const gid=membership.get(id);if(!gid)return;membership.delete(id);const group=groups.get(gid);if(!group)return;group.delete(id);for(const member of group)signal(member);if(group.size<2){for(const member of group)membership.delete(member);groups.delete(gid);}signal(id);}
  function sweep(now=Date.now()){for(const [k,v] of invites)if(v.until<=now){invites.delete(k);signal(v.to);signal(v.from);}for(const [k,v] of consents)if(v<=now)consents.delete(k);for(const id of membership.keys())if(!P.present(players.get(id),now))leave(id);for(const [k,v] of rates)if(now-v>600000)rates.delete(k);for(const [k,v] of evidence)if(now-v.at>3600000)evidence.delete(k);}
  function groupOf(id){return groups.get(membership.get(id));}
+ function partyView(id,now=Date.now()){return {members:[...(groupOf(id)||[])].map(x=>memberView(players.get(x),now)).filter(Boolean),invites:[...invites.values()].filter(v=>v.to===id&&v.type==='party'&&v.until>now).map(v=>({id:v.from,name:v.name,until:v.until}))};}
  async function list(id){const hide=await hidden(id),rows=checked(await db.from('player_friends').select('a,b,requester,status').or('a.eq.'+id+',b.eq.'+id)),bs=await blocks(id);
  const ids=[...new Set([...rows.map(v=>v.a===id?v.b:v.a),...bs.filter(v=>v.owner===id).map(v=>v.blocked)])];const names=ids.length?checked(await db.from('players').select('id,name').in('id',ids)):[],nm=new Map(names.map(v=>[v.id,v.name]));
  return {friends:rows.map(v=>{const other=v.a===id?v.b:v.a;return {id:other,name:nm.get(other)||'Personagem',relation:v.status==='accepted'?'friend':v.requester===id?'sent':'received',status:v.status==='accepted'?status(players.get(other)):'offline'};}).filter(v=>!hide.has(v.id)),blocked:bs.filter(v=>v.owner===id).map(v=>({id:v.blocked,name:nm.get(v.blocked)||'Personagem'})),invites:[...invites.values()].filter(v=>v.to===id&&!hide.has(v.from)).map(v=>({type:v.type,id:v.from,name:v.name})),conversations:[...consents].filter(([k,until])=>until>Date.now()&&k.split(':').includes(id)).map(([k])=>k.split(':').find(x=>x!==id)).filter(x=>!hide.has(x)).map(x=>({id:x,name:players.get(x)?.name||'Personagem',status:status(players.get(x))})),party:[...(groupOf(id)||[])].filter(x=>!hide.has(x)).map(x=>({id:x,name:players.get(x)?.name||'Personagem',status:status(players.get(x))}))};
@@ -47,6 +49,6 @@ function create(db,players,io){
  function run(p,socketId,d){const op=d?.op;if(!['list','request','acceptFriend','removeFriend','block','unblock','report','inviteDM','inviteParty','answerInvite','message','leaveParty'].includes(op))return Promise.resolve({error:'Operação inválida.'});if(op==='list')return handle(p,socketId,op,d);const result=serial.then(()=>handle(p,socketId,op,d));serial=result.catch(()=>{});return result;}
  async function chatTargets(p,channel){const hide=await hidden(p.id),group=channel==='party'?groupOf(p.id):null;if(channel==='party'&&!group)return [];return [...players.values()].filter(v=>v.socket&&!hide.has(v.id)&&(channel==='party'?group.has(v.id):channel==='global'||Math.abs(v.x-p.x)+Math.abs(v.y-p.y)<=8));}
  function recordChat(sender,targets,text){const at=Date.now();for(const p of targets)if(p.id!==sender){evidence.set(p.id+':'+sender,{text,at});if(evidence.size>1000)evidence.delete(evidence.keys().next().value);}}
- return {run,sweep,chatTargets,recordChat};
+ return {run,sweep,chatTargets,recordChat,partyView};
 }
-module.exports={create,pair,validId,status,canMessage};
+module.exports={create,pair,validId,status,canMessage,memberView};
