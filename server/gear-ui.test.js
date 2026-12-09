@@ -8,3 +8,5 @@ test('slot updates icon, name and empty silhouette without duplicates',()=>{let 
 test('slot de cabeça filtra capuzes',()=>{const p={gear:{head:'cloth_head'}};assert.equal(G.slotState(p,'head').id,'cloth_head');assert.deepEqual(G.entries({cloth_head:1,cloth_shirt:2},'head',{...catalog,cloth_head:{slot:'head'}}),[['cloth_head',1]]);});
 
 test('retired slot and item are absent even with stale bag',()=>{assert.equal(Object.hasOwn(G.labels,'gloves'),false);assert.deepEqual(G.entries({cloth_gloves:3,cloth_head:1},null,catalog),[['cloth_head',1]]);});
+
+test('nomes dos slots Bag/Bolsa, Arma e Escudo',()=>{assert.equal(G.labels.back,'Bag/Bolsa');assert.equal(G.labels.main,'Arma');assert.equal(G.labels.off,'Escudo');assert.equal(G.slotState({equipped:'axe'},'main').id,'axe');assert.equal(G.slotState({},'back').active,false);assert.equal(G.slotState({},'off').active,false);});

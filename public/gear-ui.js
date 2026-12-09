@@ -1,7 +1,7 @@
 /* Ilhama - equipment slot presentation; the server remains authoritative. */
 (function(root){
 'use strict';
-const labels={head:'Cabeça',shirt:'Torso',pants:'Pernas',boots:'Pés',back:'Costas / Bolsa',main:'Mão direita',off:'Mão esquerda',ammo:'Munição',accessory:'Acessório'};
+const labels={head:'Cabeça',shirt:'Torso',pants:'Pernas',boots:'Pés',back:'Bag/Bolsa',main:'Arma',off:'Escudo',ammo:'Munição',accessory:'Acessório'};
 const enabled=['head','shirt','pants','boots','main'];
 function slotState(p,slot,items={}){
  const active=enabled.includes(slot),id=active?(slot==='main'?p.equipped:p.gear?.[slot])||null:null;
