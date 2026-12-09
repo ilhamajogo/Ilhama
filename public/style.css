@@ -39,3 +39,5 @@
 .bagItem{display:grid;gap:3px;min-width:0}.bagItem>button:first-child{width:100%}.bagItem>.dropItem{min-height:34px;font-size:10px;padding:4px 2px;background:#3e3627;border-color:#8f7952;color:#e4cda4}#dropQuantity{width:100%;min-height:44px}#dropConfirm{width:100%}#dropError{font-size:12px;color:#f0cb9c}#fireEdit{margin:8px 0}#fireMove{width:100%}#placementBar{pointer-events:auto}#placementBar>div button{min-width:0}
 
 #joystick .diag{font-size:12px;opacity:.52;line-height:1}#joystick .nw{left:15%;top:12%}#joystick .ne{right:15%;top:12%}#joystick .sw{left:15%;bottom:12%}#joystick .se{right:15%;bottom:12%}
+
+#tutorialDialog{max-width:min(92vw,390px);padding:16px;background:#1e3024;color:#f1dfbd;border:1px solid #b39c6e;border-radius:14px}#tutorialText{line-height:1.5}#tutorialStatus{font-size:12px;color:#d7c69b}#tutorialAct{width:100%;min-height:44px}
