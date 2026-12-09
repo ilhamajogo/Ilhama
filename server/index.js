@@ -12,7 +12,7 @@ const hash=t=>crypto.createHash('sha256').update(t).digest('hex');
 function checked(res){if(res.error)throw Error(res.error.message);return res.data;}
 app.use(express.static(path.join(__dirname,'../public')));app.get('/health',(_,res)=>res.status(ready?200:503).json({ready}));
 const Skills=require('./skills'),Tools=require('./tools');
-function state(p){const tools=Tools.view(p);const {id,name,x,y,level,xp,hp,hunger,skills,bag,appearance}=p;return {id,name,x,y,level,xp,hp,hunger,skills,bag,appearance,tools,xpNeeded:G.xpNeeded(level),ammo:G.bait(p),equipped:G.equipped(p),gear:Clothing.snapshot(p),bagSpace:Bag.status(p),cutting:G.cutting(p),skillProgress:Skills.snapshot(p),focusState:Focus.status(world,p)};}
+function state(p){const tools=Tools.view(p);const {id,name,x,y,level,xp,hp,hunger,skills,bag,appearance}=p;return {id,name,x,y,level,xp,hp,hunger,skills,bag,appearance,tools,xpNeeded:G.xpNeeded(level),ammo:null,equipped:G.equipped(p),gear:Clothing.snapshot(p),bagSpace:Bag.status(p),cutting:G.cutting(p),skillProgress:Skills.snapshot(p),focusState:Focus.status(world,p)};}
 function notify(p,msg){if(msg&&p.socket)io.to(p.socket).emit('notice',msg);}
 function broadcastAction(p,r){if(r.action){const {kind,tool,target,duration,label}=r.action;io.emit('actionFx',{id:p.id,kind,tool,target,duration,label});}}
 function begin(p,t){const r=G.startInteraction(world,p,t);if(r.fire){p.route=[];p.target=null;Focus.clear(p);io.to(p.socket).emit('campfireMenu',r.fire);return;}if(r.error||r.message)notify(p,r.error||r.message);if(r.instant){p.route=[];p.target=null;io.emit('actionFx',{id:p.id,...r.instant});io.emit('actionResult',{id:p.id,kind:'collect',target:r.instant.target,damage:0});publish();}broadcastAction(p,r);}

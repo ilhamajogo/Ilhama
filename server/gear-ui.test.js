@@ -10,3 +10,5 @@ test('slot de cabeça filtra capuzes',()=>{const p={gear:{head:'cloth_head'}};as
 test('retired slot and item are absent even with stale bag',()=>{assert.equal(Object.hasOwn(G.labels,'gloves'),false);assert.deepEqual(G.entries({cloth_gloves:3,cloth_head:1},null,catalog),[['cloth_head',1]]);});
 
 test('nomes dos slots Bag/Bolsa, Arma e Escudo',()=>{assert.equal(G.labels.back,'Bag/Bolsa');assert.equal(G.labels.main,'Arma');assert.equal(G.labels.off,'Escudo');assert.equal(G.slotState({equipped:'axe'},'main').id,'axe');assert.equal(G.slotState({},'back').active,true);assert.equal(G.slotState({},'off').active,false);});
+
+test('ammo is reserved and does not accept worms even from old sessions',()=>{const p={ammo:'worm',bag:{worm:3},gear:{ammo:'worm'}};assert.equal(G.slotState(p,'ammo').active,false);assert.equal(G.slotState(p,'ammo').id,null);assert.equal(G.compatible('ammo','worm'),false);assert.deepEqual(G.entries(p.bag,'ammo',{}),[]);});
