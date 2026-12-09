@@ -9,7 +9,8 @@ function setMode(p,value){if(value!=='manual'&&value!=='auto')return false;p.foc
 function clear(p){if(p.approach)p.route=[];p.approach=null;p.focus=null;p.autoArmed=false;}
 function stop(p){clear(p);p.route=[];p.target=null;}
 function stopApproach(p){if(p.approach)p.route=[];p.approach=null;}
-function routeTo(w,p,a){if(G.dist(p,a)<=1)return [];return [[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>G.path(w,p,{x:a.x+dx,y:a.y+dy})).filter(r=>r.length).sort((a,b)=>a.length-b.length)[0]||[];}
+function routeCost(start,route){let last=start,cost=0;for(const t of route){cost+=G.moveDuration(last,t);last=t;}return cost;}
+function routeTo(w,p,a){if(G.dist(p,a)<=1)return [];return [[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>G.path(w,p,{x:a.x+dx,y:a.y+dy})).filter(r=>r.length).sort((a,b)=>routeCost(p,a)-routeCost(p,b))[0]||[];}
 function inRange(w,p,a){return p.focus?.kind==='water'?G.fishingReach(w,p,a):G.dist(p,a)<=1;}
 function approach(w,p,now=Date.now(),queued=false){const a=current(w,p,now);if(!a)return false;if(p.focus.kind==='water'){stopApproach(p);return inRange(w,p,a);}if(G.dist(p,a)<=1){stopApproach(p);return true;}const route=routeTo(w,p,a);if(!route.length){stopApproach(p);return false;}p.target=null;p.route=route;p.approach={x:a.x,y:a.y,queued:!!queued};return true;}
 function advance(w,p,now=Date.now()){if(!p.approach)return {state:'idle'};const a=current(w,p,now);if(!a)return {state:'lost'};const queued=p.approach.queued;if(G.dist(p,a)<=1){stopApproach(p);return {state:'arrived',target:{x:a.x,y:a.y},queued};}if(a.x!==p.approach.x||a.y!==p.approach.y||!p.route.length){if(!approach(w,p,now,queued))return {state:'blocked'};}return {state:'walking'};}
