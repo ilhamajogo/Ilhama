@@ -1,7 +1,7 @@
 /* Per-frame clothing registration. Original art and color masks are never changed. */
 (function(root){
 'use strict';
-const slots=['pants','boots','shirt','gloves','head'];
+const slots=['pants','boots','shirt','head'];
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),median=a=>a.sort((x,y)=>x-y)[Math.floor(a.length/2)];
 function box(im,j,y0=0,y1=128,x0=0,x1=96){let l=96,t=128,r=0,b=0;for(let y=Math.max(0,y0);y<Math.min(128,y1);y++)for(let x=Math.max(0,x0);x<Math.min(96,x1);x++){const i=(y*im.w+j*96+x)*4;if(im.p[i+3]>100){l=Math.min(l,x);r=Math.max(r,x+1);t=Math.min(t,y);b=Math.max(b,y+1);}}return r?[l,t,r,b]:null;}
 function preserveLegPose(a,d,j){return (a==='walk'&&(d==='left'||d==='right'))||(a==='collect'&&j>0);}
@@ -20,7 +20,6 @@ function fitFrame(b,a,d,j,base,images){
   if(stable||walk)nh=H+clamp(boxes.boots[1]+5-bot,-4,2);
  }
  if(s==='boots'&&(stable||walk)){const foot=box(base,j,Math.max(t+3,whole[3]-10),whole[3],l-5,r+5);if(foot){nw=clamp(foot[2]-foot[0]+2,W*.85,W*1.15);nx=clamp((foot[0]+foot[2])/2,cx-3,cx+3)-nw/2;nh=clamp(whole[3],bot-2,bot+2)-t;}}
- if(s==='gloves'){ny=t-1;nh=H+2;}
  if(s==='head'){const head=box(base,j,whole[1],Math.min(whole[1]+(b==='female'?23:18),128));if(head){nw=clamp(head[2]-head[0]+3,W*.95,W+4);nx=clamp((head[0]+head[2])/2,cx-2,cx+2)-nw/2;}nh=H+(stable||walk?(b==='female'?(d==='up'?4:3):3):2);}
  nw=Math.max(1,Math.round(nw));nh=Math.max(1,Math.round(nh));nx=Math.round(nx);ny=Math.round(ny);
  if(nx<0||ny<0||nx+nw>96||ny+nh>128){nx=l;ny=t;nw=W;nh=H;}

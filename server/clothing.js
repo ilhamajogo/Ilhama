@@ -1,8 +1,10 @@
 'use strict';
-const catalog=Object.freeze({"cloth_head":{"slot":"head","name":"Capuz de tecido","cost":{"fiber":4},"xp":12},"cloth_shirt":{"slot":"shirt","name":"Camisa de tecido","cost":{"fiber":5},"xp":15},"cloth_pants":{"slot":"pants","name":"Calça de tecido","cost":{"fiber":6},"xp":18},"cloth_boots":{"slot":"boots","name":"Botas de tecido","cost":{"fiber":4},"xp":12},"cloth_gloves":{"slot":"gloves","name":"Luvas de tecido","cost":{"fiber":3},"xp":10}});
-const slots=Object.freeze(['head','shirt','pants','boots','gloves']);
+const catalog=Object.freeze({"cloth_head":{"slot":"head","name":"Capuz de tecido","cost":{"fiber":4},"xp":12},"cloth_shirt":{"slot":"shirt","name":"Camisa de tecido","cost":{"fiber":5},"xp":15},"cloth_pants":{"slot":"pants","name":"Calça de tecido","cost":{"fiber":6},"xp":18},"cloth_boots":{"slot":"boots","name":"Botas de tecido","cost":{"fiber":4},"xp":12}});
+const slots=Object.freeze(['head','shirt','pants','boots']);
 function readRows(rows){const gear={};for(const row of rows||[]){const d=Object.hasOwn(catalog,row.item_id)?catalog[row.item_id]:null;if(d&&row.slot_type==='equipment'&&row.quantity===1)gear[d.slot]=row.item_id;}return gear;}
 function snapshot(p){const out={};for(const slot of slots){const id=p.gear?.[slot];if(typeof id==='string'&&Object.hasOwn(catalog,id)&&catalog[id].slot===slot)out[slot]=id;}return out;}
 function wear(p,id){if(typeof id!=='string'||!Object.hasOwn(catalog,id))return 'Roupa inválida.';const d=catalog[id],gear=snapshot(p);if(gear[d.slot])return 'Retire a peça atual primeiro.';if(!Number.isInteger(p.bag?.[id])||p.bag[id]<1)return 'Peça indisponível na bolsa.';if(--p.bag[id]===0)delete p.bag[id];gear[d.slot]=id;p.gear=gear;return d.name+' equipada.';}
 function remove(p,slot){if(!slots.includes(slot))return 'Slot inválido.';const gear=snapshot(p),id=gear[slot];if(!id)return 'Slot vazio.';if((p.bag[id]||0)>=999)return 'Bolsa cheia para esta peça.';p.bag[id]=(p.bag[id]||0)+1;delete gear[slot];p.gear=gear;return catalog[id].name+' guardada na bolsa.';}
-module.exports={catalog,slots,readRows,snapshot,wear,remove};
+// Retired item is discarded on login; normal inventory save also removes old rows.
+function cleanRetired(p){if(p.bag)delete p.bag.cloth_gloves;if(p.gear)delete p.gear.gloves;return p;}
+module.exports={catalog,slots,readRows,snapshot,wear,remove,cleanRetired};

@@ -1,14 +1,14 @@
 /* Ilhama - equipment slot presentation; the server remains authoritative. */
 (function(root){
 'use strict';
-const labels={head:'Cabeça',shirt:'Torso',gloves:'Mãos',pants:'Pernas',boots:'Pés',back:'Costas / Bolsa',main:'Mão direita',off:'Mão esquerda',ammo:'Munição',accessory:'Acessório'};
-const enabled=['head','shirt','gloves','pants','boots','main'];
+const labels={head:'Cabeça',shirt:'Torso',pants:'Pernas',boots:'Pés',back:'Costas / Bolsa',main:'Mão direita',off:'Mão esquerda',ammo:'Munição',accessory:'Acessório'};
+const enabled=['head','shirt','pants','boots','main'];
 function slotState(p,slot,items={}){
  const active=enabled.includes(slot),id=active?(slot==='main'?p.equipped:p.gear?.[slot])||null:null;
  return {slot,label:labels[slot],active,id,name:id?(items[id]||id):active?'Vazio':'Em preparo'};
 }
 function compatible(slot,id,catalog={}){return slot==='main'?id==='axe':enabled.includes(slot)&&Object.hasOwn(catalog,id)&&catalog[id].slot===slot;}
-function entries(bag,slot,catalog){return Object.entries(bag||{}).filter(([id,n])=>n>0&&(!slot||compatible(slot,id,catalog)));}
+function entries(bag,slot,catalog){return Object.entries(bag||{}).filter(([id,n])=>id!=='cloth_gloves'&&n>0&&(!slot||compatible(slot,id,catalog)));}
 function renderSlot(button,status,state,iconFor){
  const placeholder=button.querySelector('svg');let image=button.querySelector('.gearItemIcon');
  if(image)image.remove();
