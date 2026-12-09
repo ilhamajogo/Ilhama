@@ -149,3 +149,20 @@
 
 /* Transparent official logo, original proportions. */
 #accountDialog{background:radial-gradient(ellipse at top,#263b2b 0%,#18251d 48%,#131a15 100%)}.loginBrand{background:transparent}.loginBrand img{height:auto;object-fit:contain;filter:none;opacity:1;transform:none}
+
+/* Ilhama entry screen: opaque full-screen gate, original transparent logo, real progress. */
+.beforeIsland #worldScreen{visibility:hidden;pointer-events:none}
+#islandLoading{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:auto;padding:max(20px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));background:radial-gradient(ellipse at 50% 36%,#39513b 0%,#223c32 30%,#142b28 62%,#0b1718 100%);color:#eee2bf}
+#islandLoading::before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(165deg,#071b1755,transparent 36%,#071b1777 74%,#071515);opacity:.85}
+.islandLoadInner{position:relative;display:grid;justify-items:center;gap:18px;width:min(100%,490px);margin:auto}
+.islandLoadBrand{width:100%;display:grid;place-items:center}.islandLoadBrand img{display:block;width:100%;max-height:42dvh;height:auto;object-fit:contain;filter:none;transform:none;opacity:1}.islandLoadBrand strong{font:bold clamp(34px,9vw,65px) Georgia,serif;letter-spacing:.09em;color:#e7bd70}
+.islandLoadPanel{position:relative;width:100%;padding:28px 22px 22px;border:1px solid #b2945f;outline:1px solid #57482f;outline-offset:4px;border-radius:13px;background:linear-gradient(145deg,#1f302a,#111d1c);box-shadow:inset 0 0 0 3px #121a18,0 12px 38px #07110f88;text-align:center}
+.islandLoadOrnament{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);background:#24342b;color:#d4b478;border:1px solid #b2945f;width:31px;height:31px;display:grid;place-items:center;border-radius:7px;font-size:18px}
+.islandLoadPanel h1{font:700 clamp(16px,4.3vw,23px) Georgia,serif;letter-spacing:.13em;text-transform:uppercase;color:#f2e4c2;margin:4px 0 19px}
+#islandLoadBar{display:block;width:100%;height:15px;appearance:none;border:1px solid #88734e66;border-radius:10px;overflow:hidden;background:#0c1413;accent-color:#d5b36b;box-shadow:inset 0 2px 4px #0008}
+#islandLoadBar::-webkit-progress-bar{background:#0c1413}#islandLoadBar::-webkit-progress-value{background:linear-gradient(90deg,#8c703d,#d9b969,#eed59c);border-radius:9px;transition:width .2s ease}#islandLoadBar::-moz-progress-bar{background:#d9b969}
+#islandLoadPercent{display:block;font:700 19px Georgia,serif;color:#f1e0ba;margin:11px 0 0;font-variant-numeric:tabular-nums}
+#islandLoadStatus{min-height:18px;margin:12px 0 0;font-size:12px;line-height:1.4;color:#c9c8af}
+#islandLoadRetry,#islandLoadBack{margin-top:10px;width:100%}#islandLoadRetry{background:linear-gradient(#8d7042,#5c472a);color:#fff0c7;border-color:#c3a16a}
+@media(orientation:landscape) and (max-height:550px){.islandLoadInner{width:min(95%,780px);grid-template-columns:1fr 1fr;gap:24px;align-items:center}.islandLoadBrand img{max-height:65dvh}.islandLoadPanel{padding:20px 14px 14px}.islandLoadPanel h1{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){#islandLoadBar::-webkit-progress-value{transition:none}}
