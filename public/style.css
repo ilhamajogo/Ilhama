@@ -214,3 +214,6 @@
 
 /* Fullscreen is the first control, aligned to the top-left of the character row. */
 .characterHeader #fullscreen{align-self:flex-start;margin:0;flex-shrink:0}
+
+/* Missing resource tool: visible alert above the game controls, not only in focus tooltip. */
+#notice.toolWarning{z-index:30;bottom:auto;top:46%;left:50%;transform:translate(-50%,-50%);max-width:min(86vw,380px);padding:11px 16px;background:#392820f5;border:1px solid #d9a36b;color:#ffe7b9;font-weight:700;font-size:13px;box-shadow:0 4px 18px #0009;pointer-events:none;text-align:center}
