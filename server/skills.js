@@ -4,7 +4,7 @@ const threshold=level=>5*(level-1)*level;
 const max=threshold(100);
 const catalog=Object.freeze([
  {id:'cutting',name:'Lenhador',key:'cuttingXp',active:true,benefit:'Desbloqueia espécies de madeira.'},
- {id:'fishing',name:'Pescaria',key:'fishingXp',active:false,benefit:'Peixes e iscas por nível.'},
+ {id:'fishing',name:'Pescaria',key:'fishingXp',active:true,benefit:'Aumenta a chance de captura; novas espécies em preparo.'},
  {id:'mining',name:'Minerador',key:'miningXp',legacy:'mining',rate:4,active:true,benefit:'Treino com pedras; minérios avançados em preparo.'},
  {id:'gathering',name:'Coleta',key:'gatheringXp',legacy:'gathering',rate:4,active:true,benefit:'Treino ao coletar recursos naturais.'},
  {id:'melee',name:'Corpo a corpo',key:'meleeXp',legacy:'melee',rate:2,active:true,benefit:'Treino geral; bônus de combate em preparo.'},
