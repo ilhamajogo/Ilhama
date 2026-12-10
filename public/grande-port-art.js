@@ -31,7 +31,7 @@ function stone(g,x,y,cell,tilt,p){g.drawImage(texture('stone',p.x,p.y),Math.roun
 function deck(g,x,y,cell,tilt,p,edge){const h=cell*tilt;
  if(edge.s){const bottom=y+h;g.fillStyle='#50351f';g.fillRect(x,bottom-1,cell,cell*.18);g.fillStyle='#926338';g.fillRect(x,bottom,cell,cell*.055);g.fillStyle='#38291d';g.fillRect(x,bottom+cell*.15,cell,2);
  if(p.x%2===0){const px=x+cell*.13,w=cell*.15;g.fillStyle='#59402a';g.fillRect(px,bottom+cell*.07,w,cell*.48);g.fillStyle='#a77a49';g.fillRect(px+2,bottom+cell*.07,w*.4,cell*.43);g.strokeStyle='#8fcecf77';g.lineWidth=1.5;g.beginPath();g.ellipse(px+w*.5,bottom+cell*.52,w*.9,cell*.06,0,0,Math.PI*2);g.stroke();}}
- g.drawImage(texture('wood',p.x,p.y),Math.round(x),Math.round(y),Math.ceil(cell),Math.ceil(h));
+ const source=root.IlhamaMerchantWood;if(source?.complete&&source.naturalWidth===192&&source.naturalHeight===144){const sx=((p.x%3)+3)%3*64,sy=((p.y%3)+3)%3*48;g.drawImage(source,sx,sy,64,48,Math.round(x),Math.round(y),Math.ceil(cell),Math.ceil(h));}else g.drawImage(texture('wood',p.x,p.y),Math.round(x),Math.round(y),Math.ceil(cell),Math.ceil(h));
  for(const side of ['w','e'])if(edge[side]){const xx=side==='w'?x:x+cell-5;g.fillStyle='#76502e';g.fillRect(xx,y,5,h);g.fillStyle='#d8a36a';g.fillRect(xx+1,y,1,h);}}
 function post(g,x,y,cell,tilt,p,edge){const h=cell*tilt;
  const pole=(px,py)=>{const w=cell*.13,ph=cell*.40;g.fillStyle='#3c2a1c55';g.beginPath();g.ellipse(px+3,py+2,w*.8,3,0,0,Math.PI*2);g.fill();
