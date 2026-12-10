@@ -28,7 +28,64 @@ function texture(type,x,y){const key=type+':'+x+':'+y;if(cache.has(key))return c
  else{g.fillStyle='#635341';g.fillRect(0,0,64,48);for(let j=0;j<6;j++){const row=y*6+j,yy=j*8;for(let i=0;i<8;i++){const step=11,phase=(row%2)*5,ix=Math.floor((x*64-phase)/step)+i,xx=ix*step+phase-x*64,r=rnd(ix,row);g.fillStyle=stones[Math.floor(r*stones.length)];g.beginPath();g.moveTo(xx+2,yy+1);g.lineTo(xx+8,yy+1);g.lineTo(xx+10,yy+3);g.lineTo(xx+9,yy+6);g.lineTo(xx+2,yy+7);g.lineTo(xx,yy+5);g.lineTo(xx,yy+3);g.closePath();g.fill();g.fillStyle='#e2cdb040';g.fillRect(xx+2,yy+1,6,1);g.fillStyle='#493e3344';g.fillRect(xx+2,yy+6,6,1);g.fillStyle='#f8e6c22b';g.fillRect(xx+3,yy+3,3,1);}}}
  if(cache.size>=300)cache.delete(cache.keys().next().value);cache.set(key,c);return c;}
 function tileBox(x,y,c,tilt){const l=Math.round(x),t=Math.round(y);return [l,t,Math.round(x+c)-l,Math.round(y+c*tilt)-t];}
-function stone(g,x,y,cell,tilt,p){const b=tileBox(x,y,cell,tilt);if(b[2]>0&&b[3]>0)g.drawImage(texture('stone',p.x,p.y),...b);}
+// Rounded visual contours derived from neighboring tiles. No map data is modified.
+const R=0.32,CORNERS={"nw":["n","w",-1,-1,0,0],"ne":["n","e",1,-1,1,0],"se":["s","e",1,1,1,1],"sw":["s","w",-1,1,0,1]},SIDES={"n":[0,-1,"nw","ne"],"e":[1,0,"ne","se"],"s":[0,1,"se","sw"],"w":[-1,0,"sw","nw"]};
+function floorLayout(tiles,n,covered=new Set()){
+ const valid=(x,y)=>x>=0&&y>=0&&x<n&&y<n,has=(x,y)=>covered.has(x+','+y),stoneAt=(x,y)=>valid(x,y)&&tiles[y*n+x]==='cobble'&&!has(x,y);
+ const natural=(x,y)=>valid(x,y)&&!has(x,y)&&['forest','dirt','sand'].includes(tiles[y*n+x]);
+ const patchAt=(x,y,c)=>{const [, ,dx,dy]=CORNERS[c];return natural(x,y)&&stoneAt(x+dx,y)&&stoneAt(x,y+dy)&&stoneAt(x+dx,y+dy);};
+ const flip=(c,s)=>s==='n'||s==='s'?(c[0]==='n'?'s':'n')+c[1]:c[0]+(c[1]==='w'?'e':'w');
+ const result=[];
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+  if(stoneAt(x,y)){
+   const border={},round={},trim={};
+   for(const [s,[dx,dy]] of Object.entries(SIDES))border[s]=!stoneAt(x+dx,y+dy)&&!has(x+dx,y+dy);
+   for(const [c,[a,b]] of Object.entries(CORNERS))round[c]=border[a]&&border[b];
+   for(const [s,[dx,dy,a,b]] of Object.entries(SIDES))trim[s]=[a,b].map(c=>round[c]||patchAt(x+dx,y+dy,flip(c,s)));
+   const ground=Object.keys(SIDES).map(s=>SIDES[s]).filter(([dx,dy])=>natural(x+dx,y+dy)).map(([dx,dy])=>tiles[(y+dy)*n+x+dx]);
+   const under=ground.sort((a,b)=>ground.filter(v=>v===b).length-ground.filter(v=>v===a).length)[0]||'dirt';
+   result.push({x,y,border,round,trim,under});
+  }else if(natural(x,y)){
+   const patches=Object.keys(CORNERS).filter(c=>patchAt(x,y,c));
+   if(patches.length)result.push({x,y,patches});
+  }
+ }
+ return result;
+}
+function cornerPoints(c){
+ const [,,, ,x,y]=CORNERS[c],a=[x+(x?-R:R),y],b=[x,y+(y?-R:R)];return {v:[x,y],a,b};
+}
+function floorOutline(g,round){
+ g.moveTo(round.nw?R:0,0);g.lineTo(round.ne?1-R:1,0);if(round.ne)g.quadraticCurveTo(1,0,1,R);
+ g.lineTo(1,round.se?1-R:1);if(round.se)g.quadraticCurveTo(1,1,1-R,1);
+ g.lineTo(round.sw?R:0,1);if(round.sw)g.quadraticCurveTo(0,1,0,1-R);
+ g.lineTo(0,round.nw?R:0);if(round.nw)g.quadraticCurveTo(0,0,R,0);g.closePath();
+}
+function floorEdge(g,p){
+ const points={n:[[0,0],[1,0]],e:[[1,0],[1,1]],s:[[1,1],[0,1]],w:[[0,1],[0,0]]};
+ for(const s of Object.keys(SIDES))if(p.border[s]){
+  const [a,b]=points[s],t=p.trim[s],lerp=(k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];
+  g.moveTo(...lerp(t[0]?R:0));g.lineTo(...lerp(t[1]?1-R:1));
+ }
+ for(const c of Object.keys(CORNERS))if(p.round[c]){const {v,a,b}=cornerPoints(c);g.moveTo(...a);g.quadraticCurveTo(...v,...b);}
+}
+function floorStroke(g){
+ g.lineCap='round';g.lineJoin='round';
+ for(const [w,col] of [[.135,'#5c5142'],[.086,'#a28d70'],[.028,'#c9b69a']]){g.lineWidth=w;g.strokeStyle=col;g.stroke();}
+}
+function stone(g,x,y,cell,tilt,p){
+ const b=tileBox(x,y,cell,tilt);if(b[2]<=0||b[3]<=0)return;
+ const tex=texture('stone',p.x,p.y);
+ if(!p.border&&!p.patches){const all={n:true,e:true,s:true,w:true};p={...p,border:all,round:{nw:true,ne:true,se:true,sw:true},trim:{n:[true,true],e:[true,true],s:[true,true],w:[true,true]}};}
+ if(p.border&&!Object.values(p.border).some(Boolean)){g.drawImage(tex,...b);return;}
+ g.save();g.translate(b[0],b[1]);g.scale(b[2],b[3]);g.beginPath();
+ if(p.patches){for(const c of p.patches){const {v,a,b}=cornerPoints(c);g.moveTo(...v);g.lineTo(...a);g.quadraticCurveTo(...v,...b);g.closePath();}}
+ else floorOutline(g,p.round);
+ g.save();g.clip();g.drawImage(tex,0,0,1,1);g.restore();g.beginPath();
+ if(p.patches){for(const c of p.patches){const {v,a,b}=cornerPoints(c);g.moveTo(...a);g.quadraticCurveTo(...v,...b);}}
+ else floorEdge(g,p);
+ floorStroke(g);g.restore();
+}
 function deckSupport(g,x,y,cell,tilt,p,edge){const h=cell*tilt;
  if(edge.s){const bottom=y+h;g.fillStyle='#50351f';g.fillRect(x,bottom-1,cell,cell*.18);g.fillStyle='#926338';g.fillRect(x,bottom,cell,cell*.055);g.fillStyle='#38291d';g.fillRect(x,bottom+cell*.15,cell,2);
  if(p.x%2===0){const px=x+cell*.13,w=cell*.15;g.fillStyle='#59402a';g.fillRect(px,bottom+cell*.07,w,cell*.48);g.fillStyle='#a77a49';g.fillRect(px+2,bottom+cell*.07,w*.4,cell*.43);g.strokeStyle='#8fcecf77';g.lineWidth=1.5;g.beginPath();g.ellipse(px+w*.5,bottom+cell*.52,w*.9,cell*.06,0,0,Math.PI*2);g.stroke();}}
@@ -144,5 +201,5 @@ function finish(g,x,y,cell,tilt,p,kind){
  }
  };for(const side of ['n','s','w','e'])if(edge[side])strip(side);
 }
-root.IlhamaPortArt={stone,deck,deckSupport,post,rail,prop,detailed,finish,tileBox};
-})(window);
+const api={stone,deck,deckSupport,post,rail,prop,detailed,finish,tileBox,floorLayout};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaPortArt=api;
+})(typeof window==='undefined'?globalThis:window);
