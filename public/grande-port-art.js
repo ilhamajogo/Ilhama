@@ -115,6 +115,8 @@ function fenceObject(g,o,x,y,c,tilt){
  return fencePiece(g,asset,x+c/2-o.w*c/2,y+c*tilt-o.h*c,o.w*c,o.h*c);
 }
 function detailed(g,o,x,y,cell,tilt,now=0,reduced=false){
+ const entry=root.IlhamaHarborCatalog?.[o.id];
+ if(entry){const im=root.IlhamaHarborAtlases?.[entry.atlas];if(im?.complete&&im.naturalWidth){const w=Math.max(1,Math.round(o.w*cell)),h=Math.max(1,Math.round(o.h*cell));g.drawImage(im,...entry.rect,Math.round(x+cell/2-w/2),Math.round(y+cell*tilt-h),w,h);return true;}return false;}
  if(fenceObject(g,o,x,y,cell,tilt))return true;
  const r=root.IlhamaPortSpriteRects?.[o.id];if(!r)return false;
  const im=root.IlhamaPortAtlases?.[r[0]];if(!im?.complete||!im.naturalWidth)return false;
