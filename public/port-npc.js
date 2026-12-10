@@ -1,6 +1,7 @@
 /* Ilhama: reusable animated residents, using the official character atlases. */
 (function(root){'use strict';
 const roles={
+ npc_boatman:{label:'Barqueiro original',body:'male',skin:'warm',hairColor:'brown',shirt:[55,100,139],pants:[84,73,57],mode:'patrol',activity:'idle',original:true},
  npc_dockworker:{label:'Estivador',body:'male',skin:'warm',hairColor:'brown',shirt:[132,89,49],pants:[85,66,48],mode:'work',activity:'collect'},
  npc_sailor:{label:'Marinheiro',body:'male',skin:'medium',hairColor:'black',shirt:[55,100,139],pants:[84,73,57],mode:'work',activity:'collect'},
  npc_fisher:{label:'Pescador',body:'male',skin:'warm',hairColor:'gray',shirt:[100,118,82],pants:[89,69,48],mode:'work',activity:'use'},

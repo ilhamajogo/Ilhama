@@ -100,7 +100,7 @@ if(editor){
  setEdit(true);
 }
 // Cosmetic accessories remain separate from both the NPC and the map inventory.
-function npcDraw(o,x,y,now){const footX=x+cell/2,footY=y+cell*tilt,height=cell*1.185,look=NPC.look(o.id),pose=NPC.pose(o,now,reduced.matches),gear=NPC.gear(o.id,o),A=window.IlhamaAttachments,prop=NPC.heldProp(o),ap=NPC.attachmentPose(pose,gear);
+function npcDraw(o,x,y,now){if(window.IlhamaNpcOriginals?.ids.includes(o.id)){shadow(x,y,.24,.09);window.IlhamaNpcOriginals.draw(g,o.id,o.dir||'down',NPC.pose(o,now,reduced.matches),x+cell/2,y+cell*tilt,cell*1.185);return;}const footX=x+cell/2,footY=y+cell*tilt,height=cell*1.185,look=NPC.look(o.id),pose=NPC.pose(o,now,reduced.matches),gear=NPC.gear(o.id,o),A=window.IlhamaAttachments,prop=NPC.heldProp(o),ap=NPC.attachmentPose(pose,gear);
  const drawProp=()=>{if(!prop||!A)return;const entry=window.IlhamaHarborCatalog?.[prop.id],im=window.IlhamaHarborAtlases?.[entry?.atlas];if(!entry||!im?.complete||!im.naturalWidth)return;const hand=A.anchor(look.body,o.dir,ap.action,ap.frame,'main');if(!hand)return;const other=prop.twoHands?A.anchor(look.body,o.dir,ap.action,ap.frame,'off'):null,box=A.layout(footX,footY,height),hx=box.x+(other?(hand[0]+other[0])/2:hand[0])*box.w/96,hy=footY+(box.y+(other?(hand[1]+other[1])/2:hand[1])*box.h/128-footY)*ap.breath,w=cell*prop.width,h=w*entry.rect[3]/entry.rect[2];g.drawImage(im,...entry.rect,Math.round(hx-w/2),Math.round(hy-h*prop.gripY),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)));};
  shadow(x,y,.24,.09);
  if(o.dir==='up')drawProp();
@@ -127,7 +127,7 @@ function frame(now){requestAnimationFrame(frame);if(document.hidden||now-last<10
  const gp=M.globalPosition(editing?(hover&&M.valid(hover.x,hover.y)?hover:{x:Math.max(0,Math.min(M.SECTOR-1,Math.floor(camera.x+canvas.width/cell/2))),y:Math.max(0,Math.min(M.SECTOR-1,Math.floor(camera.y+canvas.height/(cell*tilt)/2)))}):pos);$('coords').textContent=!editing&&(v.walking||d||route.length)?'':('X: '+gp.x+' · Y: '+gp.y);
 }
 boot?.stage('Carregando pisos, objetos e personagens…');
-await Promise.all([HD.load(),C.load()]);if(!HD.ready()||!C.ready(look.body))throw Error('Arte incompleta');
+await Promise.all([HD.load(),C.load(),window.IlhamaNpcOriginals.load()]);if(!HD.ready()||!C.ready(look.body))throw Error('Arte incompleta');
 boot?.stage('Finalizando a biblioteca visual…');if(editor)UI?.loaded();
 requestAnimationFrame(now=>{try{frame(now);$('loading').hidden=true;boot?.ready();}catch(e){boot?.fail(e);}});
 })().catch(e=>{console.error('Porto:',e);if(window.IlhamaPortBoot)window.IlhamaPortBoot.fail(e);else document.getElementById('loadText').textContent='Não foi possível carregar o cenário. Reabra esta página.';});
