@@ -9,7 +9,7 @@ function shadowPlan(o){if(!o||o.kind==='placementPreview'||o.kind==='treeRegrow'
  if(o.kind==='deer')return {width:.50,length:.66,alpha:.23};
  if(o.kind==='crab')return {width:.32,length:.22,alpha:.20};
  if(o.kind==='shelter')return {width:.90,length:.90,alpha:.24};
- if(o.kind==='boat')return {width:1.55,length:1.28,alpha:.22};
+ if(o.kind==='boat')return {width:1.31,length:1.08,alpha:.22};
  return null;}
 function wind(now,x,y,plant='tree',reduced=false){if(reduced)return 0;const t=Math.max(0,now)/1000,phase=x*.73+y*.47,gust=.64+.36*Math.sin(t*.48+x*.23+y*.17),amplitude=plant==='palm'?.025:plant==='shrub'?.032:.016;return amplitude*gust*(Math.sin(t*1.23+phase)*.72+Math.sin(t*2.11+phase*.58)*.28);}
 function fireLight(now,x,y,reduced=false){const t=reduced?0:now/1000+x*.19+y*.21;return {radius:1.55+.09*Math.sin(t*2.3)+.035*Math.sin(t*5.1),alpha:.20+.035*Math.sin(t*2.8)+.012*Math.sin(t*6.2)};}
