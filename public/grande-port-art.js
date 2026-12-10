@@ -123,7 +123,7 @@ function detailed(g,o,x,y,cell,tilt,now=0,reduced=false){
  if(fenceObject(g,o,x,y,cell,tilt))return true;
  const r=root.IlhamaPortSpriteRects?.[o.id];if(!r)return false;
  const im=root.IlhamaPortAtlases?.[r[0]];if(!im?.complete||!im.naturalWidth)return false;
- const w=Math.round(cell*o.w),h=Math.round(cell*o.h),dx=Math.round(x+cell/2-w/2),dy=Math.round(y+cell*tilt-h);
+ const w=Math.max(1,Math.round(cell*o.w)),h=Math.max(1,Math.round(cell*o.h)),dx=Math.round(x+cell/2-w/2),dy=Math.round(y+cell*tilt-h);
  if(o.id==='port_lantern'||o.id==='port_beacon'){
   g.save();const lx=dx+w*(o.id==='port_lantern'?.18:.5),ly=dy+h*(o.id==='port_lantern'?.38:.28),rad=cell*.4,glow=g.createRadialGradient(lx,ly,1,lx,ly,rad);glow.addColorStop(0,'rgba(255,180,64,.18)');glow.addColorStop(1,'rgba(255,180,64,0)');g.fillStyle=glow;g.fillRect(lx-rad,ly-rad,rad*2,rad*2);g.restore();
  }
