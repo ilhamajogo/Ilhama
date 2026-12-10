@@ -8,7 +8,7 @@ const catalog=Object.freeze([
  {id:'mining',name:'Minerador',key:'miningXp',legacy:'mining',rate:4,active:true,benefit:'Treino ao recolher pedras e minerar rochas; minérios avançados em preparo.'},
  {id:'gathering',name:'Coleta',key:'gatheringXp',legacy:'gathering',rate:4,active:true,benefit:'Treino ao coletar recursos naturais.'},
  {id:'melee',name:'Corpo a corpo',key:'meleeXp',legacy:'melee',rate:2,active:true,benefit:'Treino geral; bônus de combate em preparo.'},
- {id:'sword',name:'Ataque com espada',key:'swordXp',active:false,benefit:'Bônus com espadas no jogo.'},
+ {id:'sword',name:'Ataque com espada',key:'swordXp',active:true,benefit:'Treino com espadas; bônus de dano em preparo.'},
  {id:'ranged',name:'Ataque à distância',key:'rangedXp',legacy:'aim',rate:2,active:false,benefit:'Bônus com arcos no jogo.'},
  {id:'shield',name:'Defesa com escudo',key:'shieldXp',active:false,benefit:'Proteção com escudos no jogo.'},
  {id:'crafting',name:'Fabricação',key:'craftingXp',active:true,benefit:'Treino ao fabricar itens.'},

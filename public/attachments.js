@@ -6,6 +6,7 @@ const registry=new Map();
 // Asset-specific grip in source pixels. Other equipment is registered after its own artwork is calibrated.
 register('fishing_rod',{asset:'item/fishing_rod_held',grip:[9,53],source:[64,64],height:70,slot:'main',mirrorLeft:true});
 register('pickaxe',{asset:'item/pickaxe',grip:[20,47],source:[64,64],height:48,slot:'main',mirrorLeft:true});
+register('wood_sword',{asset:'item/wood_sword',grip:[16,49],source:[64,64],height:60,slot:'main',mirrorLeft:true});
 register('axe',{asset:'item/axe_iron',grip:[17,40],source:[64,64],height:39,slot:'main',mirrorLeft:true});
 function register(id,meta){if(typeof id!=='string'||!meta||!['main','off'].includes(meta.slot)||!Array.isArray(meta.grip)||meta.grip.length!==2||!Array.isArray(meta.source)||meta.source.length!==2||!meta.source.every(v=>Number.isFinite(v)&&v>0)||!meta.grip.every((v,i)=>Number.isFinite(v)&&v>=0&&v<meta.source[i])||!Number.isFinite(meta.height)||meta.height<=0||typeof meta.asset!=='string')throw Error('Metadados de encaixe inválidos');registry.set(id,{...meta,grip:[...meta.grip],source:[...meta.source]});}
 function anchor(body,dir,action,frame,slot='main'){const list=points[body]?.[dir]?.[action];if(!list||!Number.isInteger(frame)||frame<0||frame>=list.length)return null;const p=list[frame],n=slot==='main'?0:slot==='off'?2:-1;return n>=0&&p.length>n?[p[n],p[n+1]]:null;}
