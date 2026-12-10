@@ -11,26 +11,16 @@ function pending(p){return p?.skills?.storyIntro==='pending'&&!p.skills?.tutoria
 function acknowledge(p){if(p?.skills?.storyIntro!=='pending')return false;p.skills.storyIntro='seen';return true;}
 function sequence(kind){return kind==='ending'?ending:scenes;}
 
-// Exclusive cinematic rig. Each keyframe has independent joint positions;
-// no whole-body rotation, stretching or reuse of the collection animation.
-const wakeKeys=[
- [0,[112,99],[98,111],[68,115],[44,116],[22,119],[15,121],[47,111],[25,114],[18,116],[112,118],[123,121],[107,113],[119,117],.78],
- [620,[112,99],[98,111],[68,115],[44,116],[22,119],[15,121],[47,111],[25,114],[18,116],[112,118],[123,121],[107,113],[119,117],.78],
- [1150,[110,87],[98,103],[69,114],[46,115],[24,119],[17,121],[49,110],[27,114],[20,117],[108,114],[121,121],[104,110],[115,117],.48],
- [1780,[103,72],[91,90],[65,109],[47,118],[26,119],[19,121],[50,112],[31,115],[24,118],[102,106],[105,122],[97,104],[98,118],.30],
- [2370,[96,56],[83,75],[66,96],[63,117],[43,119],[36,121],[83,111],[67,119],[74,122],[94,96],[99,121],[84,96],[88,119],.20],
- [2950,[98,49],[86,67],[68,87],[63,116],[43,120],[36,122],[91,98],[80,119],[88,122],[98,88],[100,110],[89,89],[91,109],.12],
- [3450,[96,42],[85,60],[74,83],[88,101],[77,119],[84,122],[66,104],[64,119],[71,122],[96,79],[96,98],[83,80],[84,99],.07],
- [4000,[85,32],[78,48],[76,77],[83,99],[79,119],[87,122],[70,99],[71,118],[78,121],[85,66],[86,85],[74,67],[75,85],.02],
- [4480,[80,28],[76,44],[76,77],[76,99],[76,119],[85,122],[72,99],[73,118],[80,121],[76,64],[77,83],[72,64],[73,83],0]
-];
+// End the cinematic with the survivor still lying on the beach.
+// The NPC approaches, then a short fade cuts directly to the playable world.
+const restingJoints=[[112,99],[98,111],[68,115],[44,116],[22,119],[15,121],[47,111],[25,114],[18,116],[112,118],[123,121],[107,113],[119,117]];
 function awakeningPose(time,reduced=false){
- const t=Math.max(0,Number(time)||0);
- if(reduced||t>=5100)return {dir:'down',action:'idle',frame:0,rig:false};
- if(t>=4480)return {dir:'right',action:'idle',frame:0,rig:false};
- let i=0;while(i+1<wakeKeys.length-1&&t>=wakeKeys[i+1][0])i++;
- const a=wakeKeys[i],b=wakeKeys[i+1],v=Math.max(0,Math.min(1,(t-a[0])/(b[0]-a[0]))),u=v*v*(3-2*v);
- return {dir:'right',action:'idle',frame:0,rig:true,joints:a.slice(1,-1).map((p,j)=>p.map((x,k)=>x+(b[j+1][k]-x)*u)),tilt:a.at(-1)+(b.at(-1)-a.at(-1))*u};
+ return {dir:'right',action:'idle',frame:0,rig:true,joints:restingJoints.map(p=>p.slice()),tilt:.78};
+}
+function awakeningFade(time,reduced=false){
+ if(reduced)return 0;
+ const duration=scenes.find(s=>s.id==='awakening').ms;
+ return Math.max(0,Math.min(1,(time-(duration-750))/750));
 }
 let wakeArt=null,wakeKey=null;
 const skinBase={light:[238,193,154],warm:[212,153,95],medium:[177,120,79],brown:[136,87,57],deep:[90,59,46]};
@@ -97,7 +87,7 @@ function draw(g,HD,N,meta,world,player,id,time,reduced=false){
    else sprite(o.sprite,o,o.w||1.4,o.h||1.8);
   }
  }
- const shade=g.createLinearGradient(0,0,0,H);shade.addColorStop(0,'rgba(5,15,20,.30)');shade.addColorStop(.52,'rgba(5,15,20,0)');shade.addColorStop(1,'rgba(5,15,20,.72)');g.fillStyle=shade;g.fillRect(0,0,W,H);return true;
+ const shade=g.createLinearGradient(0,0,0,H);shade.addColorStop(0,'rgba(5,15,20,.30)');shade.addColorStop(.52,'rgba(5,15,20,0)');shade.addColorStop(1,'rgba(5,15,20,.72)');g.fillStyle=shade;g.fillRect(0,0,W,H);if(id==='awakening'){const fade=awakeningFade(time,reduced);if(fade>0){g.fillStyle='rgba(0,0,0,'+fade+')';g.fillRect(0,0,W,H);}}return true;
 }
-const api={scenes,ending,sequence,newSkills,pending,acknowledge,awakeningPose,draw};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaStory=api;
+const api={scenes,ending,sequence,newSkills,pending,acknowledge,awakeningPose,awakeningFade,draw};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaStory=api;
 })(typeof window==='undefined'?globalThis:window);
