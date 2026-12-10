@@ -26,6 +26,10 @@ function create(base){
  function objectAt(p){if(!p||!valid(p.x,p.y))return null;const o=objectMap.get(k(p.x,p.y));return o?{...o,...catalog[o.id]}:null;}
  function changeObject(p,change){const old=objectAt(p);if(!old)return false;const next=snapshot(),i=next.objects.findIndex(o=>o.x===p.x&&o.y===p.y);next.objects[i]=normalize({...next.objects[i],...change});return replace(next);}
  function moveObject(from,to){if(!from||!to||!valid(to.x,to.y)||!objectAt(from))return false;if(from.x===to.x&&from.y===to.y)return false;if(objectAt(to))return false;return changeObject(from,{x:to.x,y:to.y});}
+ function deleteObject(p){if(!objectAt(p))return false;const next=snapshot();next.objects=next.objects.filter(o=>o.x!==p.x||o.y!==p.y);return replace(next);}
+ function duplicateObject(p){const o=objectAt(p);if(!o)return null;let target=null;
+ for(let r=1;r<N&&!target;r++){for(const [dx,dy] of [[1,0],[0,1],[-1,0],[0,-1],[1,1],[-1,1],[-1,-1],[1,-1]]){const x=p.x+dx*r,y=p.y+dy*r;if(valid(x,y)&&!objectAt({x,y})){target={x,y};break;}}}
+ if(!target)return null;const next=snapshot();next.objects.push(normalize({id:o.id,...target,rotation:o.rotation,flip:o.flip}));return replace(next)?target:null;}
  function flipObject(p){const o=objectAt(p);return !!o&&changeObject(p,{flip:!o.flip});}
  function setRotation(p,value){return !!objectAt(p)&&Number.isFinite(value)&&changeObject(p,{rotation:angle(value)});}
  function rotateObject(p,delta=15){const o=objectAt(p);return !!o&&Number.isFinite(delta)&&setRotation(p,o.rotation+delta);}
@@ -38,7 +42,7 @@ function create(base){
  function save(storage){storage.setItem(KEY,JSON.stringify(state));}
  function load(storage){const raw=storage.getItem(KEY);return raw?replace(JSON.parse(raw)):false;}
  reindex();
- return {SECTOR:N,origin:base.origin,spawn:base.spawn,globalPosition:base.globalPosition,valid,walkable,canStep,path,nearest,brush,fitMerchant,objectAt,moveObject,flipObject,rotateObject,setRotation,replace,snapshot,save,load,undo:undoOne,redo:redoOne,reset:()=>replace(baseline),get revision(){return revision},get tiles(){return state.tiles},get landing(){return [...landingSet].map(i=>({x:i%N,y:Math.floor(i/N)}))},get hiddenFence(){return [...state.hiddenFence]},get dock(){return state.dock.map(i=>({x:i%N,y:Math.floor(i/N)}))},get decor(){return state.objects.map(o=>({...o,...catalog[o.id]}))},get canUndo(){return undo.length>0},get canRedo(){return redo.length>0}};
+ return {SECTOR:N,origin:base.origin,spawn:base.spawn,globalPosition:base.globalPosition,valid,walkable,canStep,path,nearest,brush,fitMerchant,objectAt,moveObject,deleteObject,duplicateObject,flipObject,rotateObject,setRotation,replace,snapshot,save,load,undo:undoOne,redo:redoOne,reset:()=>replace(baseline),get revision(){return revision},get tiles(){return state.tiles},get landing(){return [...landingSet].map(i=>({x:i%N,y:Math.floor(i/N)}))},get hiddenFence(){return [...state.hiddenFence]},get dock(){return state.dock.map(i=>({x:i%N,y:Math.floor(i/N)}))},get decor(){return state.objects.map(o=>({...o,...catalog[o.id]}))},get canUndo(){return undo.length>0},get canRedo(){return redo.length>0}};
 }
 const api={create,catalog,terrain,canRotateFlat:id=>Object.hasOwn(catalog,id)};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaMapEditor=api;
 })(typeof window==='undefined'?globalThis:window);
