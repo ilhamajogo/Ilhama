@@ -2,7 +2,7 @@
 (function(root){'use strict';
 const SECTOR=40,GRID=32,WORLD_SIZE=SECTOR*GRID;
 const REGIONS=Object.freeze({porto:{name:'Porto de Entrada',sx:6,sy:23},vila:{name:'Vila Inicial',sx:7,sy:19},floresta:{name:'Floresta Central',sx:7,sy:11},campos:{name:'Campos do Lago',sx:15,sy:15},cordilheira:{name:'Cordilheira de Ilhama',sx:14,sy:4},mata:{name:'Mata Selvagem',sx:24,sy:7},costa:{name:'Costa Longa',sx:26,sy:19}});
-const port=REGIONS.porto,origin={x:port.sx*SECTOR,y:port.sy*SECTOR},spawn={x:20,y:31},ship={x:26,y:32};
+const port=REGIONS.porto,origin={x:port.sx*SECTOR,y:port.sy*SECTOR},spawn={x:20,y:31},ship={x:24,y:31};
 const valid=(x,y)=>Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&y>=0&&x<SECTOR&&y<SECTOR;
 // Porto v2: waterfront plaza, a broad quay and separate mooring arms.
 const coast=x=>24+Math.round(1.8*Math.sin((x-7)*.23)+1.4*Math.cos(x*.37));
@@ -32,7 +32,7 @@ const dock=Object.freeze(Array.from({length:SECTOR*SECTOR},(_,i)=>({x:i%SECTOR,y
 const docks=new Set(dock.map(p=>p.y*SECTOR+p.x));
 const rand=(x,y)=>{const r=Math.sin(x*127.1+y*311.7+19.19)*43758.5453;return r-Math.floor(r);};
 const decorList=[];
-const add=(x,y,id,w,h,solid=false)=>{if(!valid(x,y)||docks.has(y*SECTOR+x)||decorList.some(o=>o.x===x&&o.y===y))return;decorList.push({x,y,id,w,h,solid});};
+const add=(x,y,id,w,h,solid=false,onDock=false)=>{if(!valid(x,y)||(!onDock&&docks.has(y*SECTOR+x))||decorList.some(o=>o.x===x&&o.y===y))return;decorList.push({x,y,id,w,h,solid});};
 for(let y=0;y<SECTOR;y++)for(let x=0;x<SECTOR;x++){
  const t=tiles[y*SECTOR+x],r=rand(x,y);
  if(t==='forest'){
@@ -44,6 +44,15 @@ for(let y=0;y<SECTOR;y++)for(let x=0;x<SECTOR;x++){
 }
 // Waterfront cargo and natural borders. Keep the central road and landing clear.
 for(const [x,y,id,w,h] of [[11,23,'crate',.7,.72],[12,23,'barrel',.55,.75],[28,23,'crate',.7,.72],[29,23,'barrel',.55,.75],[8,20,'boulder',1.1,.95],[8,22,'palm',1.3,2.1],[32,20,'boulder',1.1,.95]])add(x,y,id,w,h,true);
+// Cargo clusters placed on the timber itself, leaving a central walking lane.
+for(const [x,y,id,w,h,solid] of [
+ [11,25,'barrel',.55,.75,true],[12,25,'crate',.7,.72,true],[13,25,'crate',.7,.72,true],[11,26,'barrel',.55,.75,true],
+ [15,24,'port_lantern',.55,1.45,true],[25,24,'port_lantern',.55,1.45,true],
+ [27,26,'barrel',.55,.75,true],[28,26,'crate',.7,.72,true],[30,27,'barrel',.55,.75,true],
+ [31,26,'crate',.7,.72,true],[32,27,'port_lantern',.55,1.45,true],
+ [17,29,'port_rope',.65,.27,false],[22,30,'port_rope',.65,.27,false],[17,32,'port_lantern',.55,1.45,true],
+ [14,28,'port_rope',.65,.27,false],[28,25,'port_rope',.65,.27,false]
+])add(x,y,id,w,h,solid,true);
 const decor=Object.freeze(decorList);
 const solid=new Set(decor.filter(o=>o.solid).map(o=>o.y*SECTOR+o.x));
 const at=(x,y)=>valid(x,y)?tiles[y*SECTOR+x]:'water';
