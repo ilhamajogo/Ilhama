@@ -1,0 +1,32 @@
+/* Grande Ilhama: editor local de rascunhos, sem acesso de escrita ao servidor. */
+(function(root){'use strict';
+const VERSION=1,KEY='ilhama:grande:porto:draft:v1',terrain=['forest','dirt','sand','water','rock'];
+const catalog=Object.freeze({tree_medium:{w:1.35,h:1.8,solid:true},tree_large:{w:1.8,h:2.4,solid:true},palm:{w:1.3,h:2.1,solid:true},fern:{w:.65,h:.6,solid:false},bush:{w:.75,h:.68,solid:false},flowers:{w:.55,h:.4,solid:false},boulder:{w:1.1,h:.95,solid:true},crate:{w:.7,h:.72,solid:true},barrel:{w:.55,h:.75,solid:true},departure_ship:{w:4.3,h:3.225,solid:true}});
+const clone=v=>JSON.parse(JSON.stringify(v));
+function create(base){
+ const N=base.SECTOR,valid=(x,y)=>Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&y>=0&&x<N&&y<N;
+ const k=(x,y)=>y*N+x;
+ const baseline={version:VERSION,sector:'06/23',tiles:[...base.tiles],dock:base.dock.map(p=>k(p.x,p.y)),objects:[...base.decor.map(o=>({x:o.x,y:o.y,id:o.id})),{...base.ship,id:'departure_ship'}]};
+ const snapshot=()=>clone(state);
+ let state=clone(baseline),undo=[],redo=[],revision=0,dockSet,objectMap;
+ function reindex(){dockSet=new Set(state.dock);objectMap=new Map(state.objects.map(o=>[k(o.x,o.y),o]));revision++;}
+ function validate(raw){if(!raw||raw.version!==VERSION||raw.sector!==baseline.sector||!Array.isArray(raw.tiles)||raw.tiles.length!==N*N||raw.tiles.some(t=>!terrain.includes(t))||!Array.isArray(raw.dock)||raw.dock.length>N*N||raw.dock.some(i=>!Number.isInteger(i)||i<0||i>=N*N)||!Array.isArray(raw.objects)||raw.objects.length>N*N)throw Error('Arquivo de mapa inválido.');
+ const seen=new Set();for(const o of raw.objects){if(!o||!valid(o.x,o.y)||!Object.hasOwn(catalog,o.id)||seen.has(k(o.x,o.y)))throw Error('Objeto inválido ou duplicado.');seen.add(k(o.x,o.y));}
+ return {version:VERSION,sector:baseline.sector,tiles:[...raw.tiles],dock:[...new Set(raw.dock)],objects:raw.objects.map(o=>({x:o.x,y:o.y,id:o.id}))};}
+ function replace(next,record=true){const checked=validate(next);if(JSON.stringify(checked)===JSON.stringify(state))return false;if(record){undo.push(snapshot());if(undo.length>40)undo.shift();redo=[];}state=checked;reindex();return true;}
+ function brush(points,tool,size=1){if(!Array.isArray(points)||![1,3,5,10].includes(size))return false;const next=snapshot(),docks=new Set(next.dock),objects=new Map(next.objects.map(o=>[k(o.x,o.y),o])),offset=Math.floor((size-1)/2);
+ for(const p of points){if(!valid(p.x,p.y))continue;for(let j=0;j<size;j++)for(let i=0;i<size;i++){const x=p.x+i-offset,y=p.y+j-offset;if(!valid(x,y))continue;const key=k(x,y);if(tool.startsWith('terrain:')){const t=tool.slice(8);if(!terrain.includes(t))continue;next.tiles[key]=t;}else if(tool==='dock')docks.add(key);else if(tool==='remove-dock')docks.delete(key);else if(tool==='erase-object')objects.delete(key);else if(tool.startsWith('object:')){const id=tool.slice(7);if(Object.hasOwn(catalog,id))objects.set(key,{x,y,id});}}}
+ next.dock=[...docks];next.objects=[...objects.values()];return replace(next);}
+ function walkable(x,y){if(!valid(x,y))return false;const key=k(x,y),o=objectMap.get(key);return (dockSet.has(key)||!['water','rock'].includes(state.tiles[key]))&&!(o&&catalog[o.id].solid);}
+ function canStep(a,b){const dx=b.x-a.x,dy=b.y-a.y;return walkable(a.x,a.y)&&walkable(b.x,b.y)&&Math.max(Math.abs(dx),Math.abs(dy))===1&&(!dx||!dy||(walkable(a.x+dx,a.y)&&walkable(a.x,a.y+dy)));}
+ function path(a,b){if(!walkable(a.x,a.y)||!walkable(b.x,b.y))return [];const key=p=>k(p.x,p.y),q=[a],prev=new Map([[key(a),null]]);for(let i=0;i<q.length;i++){const p=q[i];if(key(p)===key(b)){const out=[];for(let z=key(b);prev.get(z)!==null;z=prev.get(z))out.unshift({x:z%N,y:Math.floor(z/N)});return out;}for(const [dx,dy] of [[0,-1],[1,0],[0,1],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]]){const n={x:p.x+dx,y:p.y+dy};if(!canStep(p,n)||prev.has(key(n)))continue;prev.set(key(n),key(p));q.push(n);}}return [];}
+ function nearest(p){let best=null,dist=Infinity;for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(walkable(x,y)){const d=Math.abs(x-p.x)+Math.abs(y-p.y);if(d<dist){best={x,y};dist=d;}}return best;}
+ function undoOne(){if(!undo.length)return false;redo.push(snapshot());state=undo.pop();reindex();return true;}
+ function redoOne(){if(!redo.length)return false;undo.push(snapshot());state=redo.pop();reindex();return true;}
+ function save(storage){storage.setItem(KEY,JSON.stringify(state));}
+ function load(storage){const raw=storage.getItem(KEY);return raw?replace(JSON.parse(raw)):false;}
+ reindex();
+ return {SECTOR:N,origin:base.origin,spawn:base.spawn,globalPosition:base.globalPosition,valid,walkable,canStep,path,nearest,brush,replace,snapshot,save,load,undo:undoOne,redo:redoOne,reset:()=>replace(baseline),get revision(){return revision},get tiles(){return state.tiles},get dock(){return state.dock.map(i=>({x:i%N,y:Math.floor(i/N)}))},get decor(){return state.objects.map(o=>({...o,...catalog[o.id]}))},get canUndo(){return undo.length>0},get canRedo(){return redo.length>0}};
+}
+const api={create,catalog,terrain};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaMapEditor=api;
+})(typeof window==='undefined'?globalThis:window);
