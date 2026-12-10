@@ -5,10 +5,10 @@ const catalog=Object.freeze({tree_medium:{w:1.35,h:1.8,solid:true},tree_large:{w
 const clone=v=>JSON.parse(JSON.stringify(v));
 const angle=v=>((Math.round(v)%360)+360)%360;
 const normalize=o=>({...o,flip:o.flip===true,rotation:angle(o.rotation??0)});
-function create(base){
+function create(base,official=null){
  const N=base.SECTOR,valid=(x,y)=>Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&y>=0&&x<N&&y<N;
  const k=(x,y)=>y*N+x;
- const baseline={version:VERSION,sector:'06/23',tiles:[...base.tiles],dock:base.dock.map(p=>k(p.x,p.y)),hiddenFence:[],objects:[...base.decor.map(o=>({x:o.x,y:o.y,id:o.id})),{x:base.ship.x,y:base.ship.y,id:base.ship.id||'departure_ship'}].map(normalize)};
+ let baseline={version:VERSION,sector:'06/23',tiles:[...base.tiles],dock:base.dock.map(p=>k(p.x,p.y)),hiddenFence:[],objects:[...base.decor.map(o=>({x:o.x,y:o.y,id:o.id})),{x:base.ship.x,y:base.ship.y,id:base.ship.id||'departure_ship'}].map(normalize)};
  const snapshot=()=>clone(state);
  let state=clone(baseline),undo=[],redo=[],revision=0,dockSet,objectMap,blocked,landingSet;
  function reindex(){dockSet=new Set(state.dock);objectMap=new Map(state.objects.map(o=>[k(o.x,o.y),o]));blocked=new Set(state.objects.filter(o=>catalog[o.id].solid).flatMap(o=>base.footprint?base.footprint(o):[o]).filter(p=>valid(p.x,p.y)).map(p=>k(p.x,p.y)));landingSet=new Set(state.objects.flatMap(o=>base.shipSurface?.(o)||[]).map(p=>k(p.x,p.y)));revision++;}
@@ -41,8 +41,8 @@ function create(base){
  function redoOne(){if(!redo.length)return false;undo.push(snapshot());state=redo.pop();reindex();return true;}
  function save(storage){storage.setItem(KEY,JSON.stringify(state));}
  function load(storage){const raw=storage.getItem(KEY);return raw?replace(JSON.parse(raw)):false;}
- reindex();
- return {SECTOR:N,origin:base.origin,spawn:base.spawn,globalPosition:base.globalPosition,valid,walkable,canStep,path,nearest,brush,fitMerchant,objectAt,moveObject,deleteObject,duplicateObject,flipObject,rotateObject,setRotation,replace,snapshot,save,load,undo:undoOne,redo:redoOne,reset:()=>replace(baseline),get revision(){return revision},get tiles(){return state.tiles},get landing(){return [...landingSet].map(i=>({x:i%N,y:Math.floor(i/N)}))},get hiddenFence(){return [...state.hiddenFence]},get dock(){return state.dock.map(i=>({x:i%N,y:Math.floor(i/N)}))},get decor(){return state.objects.map(o=>({...o,...catalog[o.id]}))},get canUndo(){return undo.length>0},get canRedo(){return redo.length>0}};
+ if(official){baseline=validate(official);state=clone(baseline);}reindex();
+ return {SECTOR:N,origin:base.origin,spawn:base.spawn,globalPosition:base.globalPosition,valid,walkable,canStep,path,nearest,brush,fitMerchant,objectAt,moveObject,deleteObject,duplicateObject,flipObject,rotateObject,setRotation,replace,snapshot,markPublished:()=>{baseline=snapshot();},save,load,undo:undoOne,redo:redoOne,reset:()=>replace(baseline),get revision(){return revision},get tiles(){return state.tiles},get landing(){return [...landingSet].map(i=>({x:i%N,y:Math.floor(i/N)}))},get hiddenFence(){return [...state.hiddenFence]},get dock(){return state.dock.map(i=>({x:i%N,y:Math.floor(i/N)}))},get decor(){return state.objects.map(o=>({...o,...catalog[o.id]}))},get canUndo(){return undo.length>0},get canRedo(){return redo.length>0}};
 }
 const api={create,catalog,terrain,canRotateFlat:id=>Object.hasOwn(catalog,id)};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaMapEditor=api;
 })(typeof window==='undefined'?globalThis:window);
