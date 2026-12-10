@@ -1,0 +1,3 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),S=require('../public/assets/npcs/fisher-original'),NPC=require('../public/port-npc');
+test('original fisherman replaces legacy id with four actual directions and preserves boatman frames',()=>{assert.ok(S.ids.includes('npc_fisher'));assert.ok(NPC.roles.npc_fisher.original);for(const [i,dir] of ['down','up','right','left'].entries())assert.deepEqual(S.frameRect('npc_fisher',dir,{action:'idle',frame:0}),[i*48,0,48,60]);assert.deepEqual(S.frameRect('npc_boatman','left',{action:'walk',frame:1}),[288,256,96,128]);const config={mode:'work',dir:'left',radius:2,rest:1};assert.deepEqual(NPC.config('npc_fisher',config),config);});
