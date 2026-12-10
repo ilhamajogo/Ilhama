@@ -1,0 +1,6 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),M=require('../public/grande-map'),E=require('../public/grande-editor'),H=require('../public/harbor-catalog');
+const id='port_ilhama_monument';
+test('monument preserves original art proportions and belongs to decorations',()=>{assert.equal(H[id].category,'Enfeites');assert.equal(E.catalog[id].w,5);assert.equal(E.catalog[id].h/E.catalog[id].w,246/320);assert.equal(E.catalog[id].solid,true);});
+test('five tile base rotates without blocking the full visible height',()=>{assert.deepEqual(M.footprint({id,x:10,y:10}),[8,9,10,11,12].map(x=>({x,y:10})));assert.deepEqual(M.footprint({id,x:10,y:10,rotation:90}),[8,9,10,11,12].map(y=>({x:10,y})));});
+test('monument can be placed, saved, reloaded and removed without changing the rest of the map',()=>{const m=E.create(M),before=m.snapshot();let p;for(let y=4;y<35&&!p;y++)for(let x=4;x<35&&!p;x++)if([-2,-1,0,1,2].every(dx=>m.walkable(x+dx,y)&&!m.objectAt({x:x+dx,y})))p={x,y};assert.ok(p);assert.ok(m.brush([p],'object:'+id));assert.equal(m.objectAt(p).id,id);for(let dx=-2;dx<=2;dx++)assert.equal(m.walkable(p.x+dx,p.y),false);const fresh=E.create(M,m.snapshot());assert.equal(fresh.objectAt(p).id,id);assert.ok(fresh.deleteObject(fresh.objectAt(p)));assert.deepEqual(fresh.snapshot(),before);});
