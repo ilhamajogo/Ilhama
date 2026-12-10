@@ -36,15 +36,9 @@ for(let y=0;y<SECTOR;y++)for(let x=0;x<SECTOR;x++){
  else if(t==='sand'&&r>.82)add(x,y,r>.95?'starfish':'shell',.33,.28);
  else if(t==='rock'&&r>.48)add(x,y,'boulder',1.1,.95,true);
 }
-// Maritime structures and props only. City commerce is reserved for the future village.
-for(const [x,y,id,w,h,solid] of [
- [15,20,'port_reception',2.6,2.0,true],[27,19,'port_shelter',2.4,1.8,true],[9,23,'port_beacon',1.1,3.1,true],
- [16,23,'crate',.7,.72,true],[24,23,'barrel',.55,.75,true],
- [15,25,'barrel',.55,.75,true],[16,25,'crate',.7,.72,true],[17,25,'port_rope',.65,.27,false],
- [24,25,'port_lantern',.55,1.45,true],[18,29,'port_rope',.65,.27,false],[22,30,'port_rope',.65,.27,false],
- [26,26,'crate',.7,.72,true],[28,27,'barrel',.55,.75,true],[28,29,'port_net',1,.65,true],
- [19,17,'port_sign',1,.9,true],[22,24,'port_lantern',.55,1.45,true]
-]){if(!['water','rock'].includes(tiles[y*SECTOR+x])||docks.has(y*SECTOR+x)){const i=decorList.findIndex(o=>o.x===x&&o.y===y);if(i>=0)decorList.splice(i,1);add(x,y,id,w,h,solid,true);}}
+// Port scenery: cargo clusters along the edges, lights at access points and fishing equipment.
+const portProps=[[15,20,"port_reception",2.6,2.61,true],[27,19,"port_shelter",2.4,2.13,true],[9,23,"port_beacon",1.65,2.32,true],[19,17,"port_sign",0.95,1.29,true],[16,23,"port_crates",0.85,1.04,true],[24,23,"port_barrels",0.97,0.99,true],[15,24,"port_lantern",0.96,1.55,true],[15,25,"port_barrels",0.97,0.99,true],[16,25,"port_crates",0.85,1.04,true],[17,25,"port_rope",0.65,0.49,false],[15,26,"port_sacks",0.92,0.79,true],[24,24,"port_lantern",0.96,1.55,true],[24,25,"port_crates",0.85,1.04,true],[18,29,"port_rope",0.65,0.49,false],[22,29,"port_lantern",0.96,1.55,true],[22,30,"port_bollard",0.59,0.49,true],[22,32,"port_barrels",0.97,0.99,true],[19,32,"port_net",1.25,1.04,true],[18,32,"port_bollard",0.59,0.49,true],[26,26,"port_crates",0.85,1.04,true],[28,26,"port_lantern",0.96,1.55,true],[28,27,"port_barrels",0.97,0.99,true],[28,29,"port_net",1.25,1.04,true],[26,30,"port_fishrack",1.5,1.23,true],[28,30,"port_sacks",0.92,0.79,true],[22,24,"port_lantern",0.96,1.55,true]];
+for(const [x,y,id,w,h,solid] of portProps){if(!['water','rock'].includes(tiles[y*SECTOR+x])||docks.has(y*SECTOR+x)){const i=decorList.findIndex(o=>o.x===x&&o.y===y);if(i>=0)decorList.splice(i,1);add(x,y,id,w,h,solid,true);}}
 const decor=Object.freeze(decorList);
 const footprint=o=>['port_reception','port_shelter'].includes(o.id)?[-1,0,1].flatMap(dx=>[-1,0].map(dy=>({x:o.x+dx,y:o.y+dy}))):[{x:o.x,y:o.y}];
 const solid=new Set(decor.filter(o=>o.solid).flatMap(footprint).filter(p=>valid(p.x,p.y)).map(p=>p.y*SECTOR+p.x));
