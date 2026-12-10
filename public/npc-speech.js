@@ -5,7 +5,7 @@ const phrases={
  near:['Hoje o mar está para peixe, hahaha!','Uma boa pescaria exige paciência.','Bom dia, viajante! Veio tentar a sorte?','Este cantinho do cais nunca me decepciona.','O segredo é ouvir o mar.','Chegue mais! A maré está boa hoje.'],
  wait:['Shhh... acho que tem um peixe por aqui.','Só mais um pouquinho de paciência...','Vamos ver o que o mar traz desta vez.','A linha está se mexendo!','O mar guarda suas surpresas.'],
  catch:['Huhull, peguei mais um peixe!','Hoje o mar está para peixe, hahaha!','Olha só o tamanho desse!','Mais um para o jantar!','Essa foi por pouco, hahaha!','Fisguei! Esse não escapou.','Assim o cesto vai encher rapidinho!','Boa! Vamos tentar mais uma vez.','Que beleza de pescaria!','O jantar de hoje está garantido!']},
- npc_boatman:{near:['Bem-vindo ao porto!','O vento está bom para navegar hoje.','Já atravessei mares que você nem imagina.','Cuidado com as tábuas molhadas do cais.','Mais uma viagem me espera.']},
+ npc_boatman:{near:['Aventureiro(a), foi um prazer te trazer com segurança até aqui... Boa jornada!']},
  npc_dockworker:{near:['Tem muita carga para descarregar hoje.','Mais uma caixa e termino por aqui!','Esses navios chegam cada vez mais carregados.','Um pouco de descanso cairia bem.','O porto não para nunca!']},
  npc_sailor:{near:['O mar está calmo hoje.','Bons ventos, viajante!','Já conferi todas as cordas do navio.','O horizonte sempre guarda uma surpresa.','A maré está mudando.']},
  npc_carpenter:{near:['Este navio ainda tem muitas viagens pela frente.','Madeira boa faz um barco resistente.','Uma tábua de cada vez, sem pressa.','Preciso terminar esse reparo antes da maré subir.','Todo bom navio começa com um bom carpinteiro!']},
@@ -26,16 +26,16 @@ function create(){
    const phase=a.id==='npc_fisher'?fishCycle(a).phase:'rest',caught=phase==='catch'&&s.phase!=='catch',waiting=phase==='wait'&&s.phase!=='wait';s.phase=phase;s.near=near;
    if(!near){s.pending=null;if(active?.key===key)active=null;continue;}
    if(caught)s.pending={type:'catch',until:now+1800};
-   else if(entered&&!s.pending)s.pending={type:'near',until:now+3000};
+   else if(entered&&!s.pending)s.pending={type:'near',until:a.id==='npc_boatman'?Infinity:now+3000};
    else if(waiting&&++s.waitCount%3===0&&!s.pending)s.pending={type:'wait',until:now+1300};
    if(s.pending&&s.pending.until<now)s.pending=null;
-   if(s.pending&&(now-s.last>=COOLDOWN||s.pending.type==='catch'&&now-s.last>=DURATION||entered))candidates.push({a,key,s,lines,distance,type:s.pending.type});
+   if(s.pending&&(a.id==='npc_boatman'||now-s.last>=COOLDOWN||s.pending.type==='catch'&&now-s.last>=DURATION||entered))candidates.push({a,key,s,lines,distance,type:s.pending.type});
   }
   for(const key of states.keys())if(!live.has(key))states.delete(key);
   if(active&&(now>=active.until||!live.has(active.key)))active=null;
-  if(!active&&candidates.length&&now-lastGlobal>=DURATION){candidates.sort((a,b)=>(b.type==='catch')-(a.type==='catch')||a.distance-b.distance);
+  if(!active&&candidates.length&&(now-lastGlobal>=DURATION||candidates.some(c=>c.a.id==='npc_boatman'))){candidates.sort((a,b)=>(b.a.id==='npc_boatman')-(a.a.id==='npc_boatman')||(b.type==='catch')-(a.type==='catch')||a.distance-b.distance);
    const c=candidates[0],list=c.lines[c.type],index=c.type+'Index';c.s.last=now;c.s.pending=null;lastGlobal=now;
-   active={key:c.key,text:list[c.s[index]++%list.length],until:now+DURATION};}
+   const line=list[c.s[index]++%list.length],boat=c.a.id==='npc_boatman';active={key:c.key,text:boat?line.replace('Aventureiro(a)',player.body==='female'?'Aventureira':player.body==='male'?'Aventureiro':'Aventureiro(a)'):line,until:now+(boat?6000:DURATION)};}
   if(!active)return [];
   const actor=actors.find(a=>(a.speechKey??a.id+':'+a.x+':'+a.y)===active.key);
   return actor?[{actor,text:active.text}]:[];
