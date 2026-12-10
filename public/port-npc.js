@@ -7,7 +7,8 @@ const roles={
  npc_fisher:{label:'Pescador original',original:true,body:'male',skin:'warm',hairColor:'gray',shirt:[100,118,82],pants:[89,69,48],mode:'work',activity:'use'},
  npc_carpenter:{label:'Carpinteiro naval',body:'male',skin:'brown',hairColor:'black',shirt:[133,101,65],pants:[77,69,52],mode:'work',activity:'use'},
  npc_guard:{label:'Vigia do cais',body:'male',skin:'light',hairColor:'brown',shirt:[53,79,125],pants:[57,65,85],mode:'patrol',activity:'idle'},
- npc_traveler:{label:'Viajante',body:'female',skin:'medium',hairColor:'brown',shirt:[136,80,68],pants:[80,71,52],mode:'patrol',activity:'idle'}
+ npc_traveler:{label:'Viajante',body:'female',skin:'medium',hairColor:'brown',shirt:[136,80,68],pants:[80,71,52],mode:'patrol',activity:'idle'},
+ npc_fish_vendor:{label:'Vendedor de peixe',original:true,stationary:true,mission:true,body:'male',skin:'warm',hairColor:'brown',shirt:[218,201,164],pants:[100,74,51],mode:'idle',activity:'idle'}
 };
 const dirs=['up','down','left','right'],modes=['idle','patrol','work'];
 const catalog=Object.fromEntries(Object.entries(roles).map(([id,r])=>[id,{w:.89,h:1.185,solid:false,npc:true,label:r.label,category:'NPCs'}]));
@@ -33,7 +34,7 @@ function createRuntime(model,random=Math.random){let revision=-1,actors=[];
  if(a.step){if(now<a.step.end)continue;a.pos=a.step.to;a.step=null;}
  if(now<a.until)continue;
  if(a.workStart!==null){if(a.id==='npc_dockworker')a.carrying=!a.carrying;a.workStart=null;}
- if(a.cfg.mode==='idle'){a.phase='rest';a.until=now+1000;continue;}
+ if(a.cfg.mode==='idle'||roles[a.id].stationary){a.phase='rest';a.until=now+1000;continue;}
  if(a.route.length){const next=a.route.shift();if(!inside(a,next)||!model.canStep(a.pos,next)||occupied(next)){a.route=[];a.phase='rest';a.until=now+600;continue;}a.dir=direction(a.pos,next);a.phase='walk';a.step={from:a.pos,to:next,start:now,end:now+360};continue;}
  if(a.cfg.points?.length){
   if(a.target&&same(a.pos,a.target)){const target=a.target;a.target=null;a.dir=target.dir||a.cfg.dir;a.phase=target.home?'rest':a.cfg.mode==='work'?'work':'rest';if(a.phase==='work')startWork(a,now);else a.until=now+a.cfg.rest*1000;a.pointIndex=(a.pointIndex+1)%(a.cfg.points.length+(a.cfg.mode==='work'?1:0));continue;}
