@@ -23,6 +23,17 @@ function install(app,express,options={}){
  const token=crypto.randomBytes(32).toString('hex');sessions.set(digest(token).toString('hex'),now+lifetime);res.cookie(COOKIE,token,{httpOnly:true,secure:true,sameSite:'strict',path:'/',maxAge:lifetime});res.redirect(303,ADMIN_PATH);});
  app.post('/Editmapadmin/logout',(req,res)=>{if(!sameOrigin(req))return res.sendStatus(403);const key=sessionKey(req);if(key)sessions.delete(key);noStore(res);res.clearCookie(COOKIE,{httpOnly:true,secure:true,sameSite:'strict',path:'/'});res.redirect(303,ADMIN_PATH);});
  app.get('/grande-ilhama.html',(_,res)=>{noStore(res);res.sendFile(path.join(__dirname,'../public/grande-ilhama.html'));});
+ const db=options.db,base=require('../public/grande-map'),editor=require('../public/grande-editor');
+ const table='ilhama_map_revisions',sector='06/23';let publishing=false;
+ async function latest(){const {data,error}=await db.from(table).select('revision,snapshot,published_at').eq('sector',sector).order('revision',{ascending:false}).limit(1).maybeSingle();if(error)throw Error(error.message);return data||{revision:0,snapshot:null,published_at:null};}
+ app.get('/api/maps/porto',async(req,res)=>{noStore(res);try{res.json(await latest());}catch(e){console.error('Map read:',e.message);res.status(503).json({error:'Mapa oficial temporariamente indisponível.'});}});
+ app.post('/Editmapadmin/publish',(req,res,next)=>{noStore(res);if(!authenticated(req))return res.status(401).json({error:'Entre novamente na administração.'});if(!sameOrigin(req)||!req.is('application/json'))return res.status(403).json({error:'Solicitação inválida.'});next();},express.json({limit:'500kb'}),async(req,res)=>{
+ if(publishing)return res.status(409).json({error:'Outra publicação em andamento.'});
+ let snapshot;try{const model=editor.create(base);model.replace(req.body?.snapshot);if(!model.walkable(base.spawn.x,base.spawn.y)||!model.path(base.spawn,{x:20,y:0}).length)throw Error('Mantenha o desembarque 258/950 e um caminho livre até o interior do porto.');snapshot=model.snapshot();if(!Number.isSafeInteger(req.body?.revision)||req.body.revision<0)throw Error('Versão inválida.');}catch(e){return res.status(400).json({error:e.message});}
+ publishing=true;try{const current=await latest();if(Number(current.revision)!==req.body.revision)return res.status(409).json({error:'O mapa oficial mudou. Exporte seu rascunho e reabra o editor antes de publicar.'});
+ if(!current.revision){const {error}=await db.from(table).insert({sector,snapshot:editor.create(base).snapshot()});if(error)throw Error(error.message);}
+ const {data,error}=await db.from(table).insert({sector,snapshot}).select('revision,published_at').single();if(error)throw Error(error.message);res.json({ok:true,revision:Number(data.revision),published_at:data.published_at});}catch(e){console.error('Map publish:',e.message);res.status(503).json({error:'Não foi possível publicar. Seu rascunho permanece salvo.'});}finally{publishing=false;}
+ });
  return {authenticated};
 }
 module.exports={install};
