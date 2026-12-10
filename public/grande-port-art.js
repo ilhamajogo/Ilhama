@@ -90,5 +90,30 @@ function prop(g,id,x,y,cell,tilt,now=0,reduced=false){
  const light=g.createRadialGradient(15,-60,1,15,-60,23);light.addColorStop(0,'rgba(255,185,64,.40)');light.addColorStop(1,'rgba(255,180,50,0)');g.fillStyle=light;g.fillRect(-9,-84,48,48);
  g.fillStyle='#38271d';g.fillRect(8,-71,15,23);g.fillStyle='#ba792b';g.fillRect(10,-69,11,18);g.fillStyle='#ffb343';g.fillRect(12,-67,7,14);g.fillStyle='#fff0a1';g.fillRect(14,-64+(reduced?0:Math.sin(now/190)),3,10);g.fillStyle='#422c20';g.fillRect(7,-73,17,4);g.fillRect(7,-51,17,4);g.fillRect(14,-69,1,18);}
  g.restore();return true;}
-root.IlhamaPortArt={stone,deck,post,prop};
+// Sprites recortados da folha de arte original; sem redesenho por Canvas.
+function detailed(g,o,x,y,cell,tilt,now=0,reduced=false){
+ const r=root.IlhamaPortSpriteRects?.[o.id];if(!r)return false;
+ const im=root.IlhamaPortAtlases?.[r[0]];if(!im?.complete||!im.naturalWidth)return false;
+ const w=Math.round(cell*o.w),h=Math.round(cell*o.h),dx=Math.round(x+cell/2-w/2),dy=Math.round(y+cell*tilt-h);
+ if(o.id==='port_lantern'||o.id==='port_beacon'){
+  g.save();const lx=dx+w*(o.id==='port_lantern'?.18:.5),ly=dy+h*(o.id==='port_lantern'?.38:.28),rad=cell*.4,glow=g.createRadialGradient(lx,ly,1,lx,ly,rad);glow.addColorStop(0,'rgba(255,180,64,.18)');glow.addColorStop(1,'rgba(255,180,64,0)');g.fillStyle=glow;g.fillRect(lx-rad,ly-rad,rad*2,rad*2);g.restore();
+ }
+ g.drawImage(im,r[1],r[2],r[3],r[4],dx,dy,w,h);return true;
+}
+function finish(g,x,y,cell,tilt,p,kind){
+ const h=cell*tilt,edge=kind==='wood'?p.join:p.border;if(!edge)return;
+ // Shallow, pixel-scale thresholds and stone edging follow the terrain grid.
+ const strip=(side)=>{const vertical=side==='w'||side==='e',depth=Math.max(3,Math.round(cell*(kind==='wood'?.095:.11))),xx=side==='e'?x+cell-depth:x,yy=side==='s'?y+h-depth:y,w=vertical?depth:cell,hh=vertical?h:depth;
+ if(kind==='wood'){
+  g.fillStyle='#633a23';g.fillRect(xx,yy,w,hh);
+  g.fillStyle='#ae7240';g.fillRect(xx+1,yy+1,Math.max(1,w-2),Math.max(1,hh-2));
+  g.fillStyle='#e1a460';g.fillRect(xx+1,yy+1,vertical?1:Math.max(1,w-2),vertical?Math.max(1,hh-2):1);
+  for(let t=9;t<(vertical?hh:w)-3;t+=19){g.fillStyle='#503526';g.fillRect(xx+(vertical?Math.floor(w/2):t),yy+(vertical?t:Math.floor(hh/2)),1.5,1.5);}
+ }else{
+  g.fillStyle='#655948';g.fillRect(xx,yy,w,hh);
+  const len=vertical?hh:w;for(let t=0,i=0;t<len;t+=12,i++){const n=Math.min(12,len-t);if(n<=1)continue;g.fillStyle=stones[Math.floor(rnd(p.x*7+i,p.y*7+side.charCodeAt(0))*stones.length)];g.fillRect(xx+(vertical?1:t+1),yy+(vertical?t+1:1),vertical?Math.max(1,w-2):n-1,vertical?n-1:Math.max(1,hh-2));g.fillStyle='#e2d1b1';g.fillRect(xx+(vertical?1:t+1),yy+(vertical?t+1:1),vertical?1:n-1,vertical?n-1:1);}
+ }
+ };for(const side of ['n','s','w','e'])if(edge[side])strip(side);
+}
+root.IlhamaPortArt={stone,deck,post,prop,detailed,finish};
 })(window);
