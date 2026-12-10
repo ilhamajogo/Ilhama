@@ -28,7 +28,7 @@ function create(base){
  function flipObject(p){const o=objectAt(p);return !!o&&changeObject(p,{flip:!o.flip});}
  function setRotation(p,value){return !!objectAt(p)&&Number.isFinite(value)&&changeObject(p,{rotation:angle(value)});}
  function rotateObject(p,delta=15){const o=objectAt(p);return !!o&&Number.isFinite(delta)&&setRotation(p,o.rotation+delta);}
- function walkable(x,y){if(!valid(x,y))return false;const key=k(x,y),o=objectMap.get(key);return (dockSet.has(key)||landingSet.has(key)||!['water','rock'].includes(state.tiles[key]))&&!blocked.has(key);}
+ function walkable(x,y){if(!valid(x,y)||base.passageBlocked?.(x,y))return false;const key=k(x,y),o=objectMap.get(key);return (dockSet.has(key)||landingSet.has(key)||!['water','rock'].includes(state.tiles[key]))&&!blocked.has(key);}
  function canStep(a,b){const dx=b.x-a.x,dy=b.y-a.y;return walkable(a.x,a.y)&&walkable(b.x,b.y)&&Math.max(Math.abs(dx),Math.abs(dy))===1&&(!dx||!dy||(walkable(a.x+dx,a.y)&&walkable(a.x,a.y+dy)));}
  function path(a,b){if(!walkable(a.x,a.y)||!walkable(b.x,b.y))return [];const key=p=>k(p.x,p.y),q=[a],prev=new Map([[key(a),null]]);for(let i=0;i<q.length;i++){const p=q[i];if(key(p)===key(b)){const out=[];for(let z=key(b);prev.get(z)!==null;z=prev.get(z))out.unshift({x:z%N,y:Math.floor(z/N)});return out;}for(const [dx,dy] of [[0,-1],[1,0],[0,1],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]]){const n={x:p.x+dx,y:p.y+dy};if(!canStep(p,n)||prev.has(key(n)))continue;prev.set(key(n),key(p));q.push(n);}}return [];}
  function nearest(p){let best=null,dist=Infinity;for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(walkable(x,y)){const d=Math.abs(x-p.x)+Math.abs(y-p.y);if(d<dist){best={x,y};dist=d;}}return best;}
