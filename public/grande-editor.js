@@ -1,7 +1,7 @@
 /* Grande Ilhama: editor local de rascunhos, sem acesso de escrita ao servidor. */
 (function(root){'use strict';
 const VERSION=1,KEY='ilhama:grande:porto:draft:v1',terrain=['forest','dirt','sand','water','rock','cobble'];
-const catalog=Object.freeze({tree_medium:{w:1.35,h:1.8,solid:true},tree_large:{w:1.8,h:2.4,solid:true},palm:{w:1.3,h:2.1,solid:true},fern:{w:.65,h:.6,solid:false},bush:{w:.75,h:.68,solid:false},flowers:{w:.55,h:.4,solid:false},boulder:{w:1.1,h:.95,solid:true},crate:{w:.7,h:.72,solid:true},barrel:{w:.55,h:.75,solid:true},shell:{w:.33,h:.28,solid:false},starfish:{w:.33,h:.28,solid:false},departure_ship:{w:4.3,h:3.225,solid:true}});
+const catalog=Object.freeze({tree_medium:{w:1.35,h:1.8,solid:true},tree_large:{w:1.8,h:2.4,solid:true},palm:{w:1.3,h:2.1,solid:true},fern:{w:.65,h:.6,solid:false},bush:{w:.75,h:.68,solid:false},flowers:{w:.55,h:.4,solid:false},boulder:{w:1.1,h:.95,solid:true},crate:{w:.7,h:.72,solid:true},barrel:{w:.55,h:.75,solid:true},shell:{w:.33,h:.28,solid:false},starfish:{w:.33,h:.28,solid:false},port_lantern:{w:.55,h:1.45,solid:true},port_rope:{w:.65,h:.27,solid:false},departure_ship:{w:4.3,h:3.225,solid:true}});
 const clone=v=>JSON.parse(JSON.stringify(v));
 function create(base){
  const N=base.SECTOR,valid=(x,y)=>Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&y>=0&&x<N&&y<N;
