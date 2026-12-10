@@ -10,7 +10,7 @@ const searchText=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLo
 function thumbnail(cv,t){const g=cv.getContext('2d');g.clearRect(0,0,80,64);g.imageSmoothingEnabled=false;const HD=root.IlhamaHD,A=root.IlhamaPortArt;
  if(t==='dock'){A.deck(g,7,8,66,.72,{x:0,y:0},{});return;}
  if(t.startsWith('terrain:')){const id=t.slice(8);g.fillStyle=colors[id];g.fillRect(7,8,66,48);if(id==='cobble')A.stone(g,7,8,66,.72,{x:0,y:0});else HD.sprite(g,terrainIds[id],7,8,66,.72,1,.72);return;}
- if(t.startsWith('object:')){const id=t.slice(7),o={id,...root.IlhamaMapEditor.catalog[id]};if(!o.w)return;if(o.npc){const N=root.IlhamaPortNPC;HD.character(g,N.look(id),'down',0,40,60,39,54,{action:'idle',frame:0},N.gear(id));return;}const c=Math.min(58/o.h,72/o.w,65),x=40-c/2,y=59-c*.75;
+ if(t.startsWith('object:')){const id=t.slice(7),o={id,...root.IlhamaMapEditor.catalog[id]};if(!o.w)return;if(o.npc){const N=root.IlhamaPortNPC;HD.character(g,N.look(id),'down',0,40,60,39,54,{action:'idle',frame:0},N.gear(id));return;}const c=Math.min(54/o.h,70/o.w),x=40-c/2,y=59-c*.75;
  const im=id==='port_merchant_south'?root.IlhamaMerchantSouth:id==='port_merchant_03'?root.IlhamaMerchant03:id==='port_merchant_02'?root.IlhamaMerchant02:null;
  if(im?.complete&&im.naturalWidth){g.drawImage(im,40-c*o.w/2,59-c*o.h,c*o.w,c*o.h);return;}
  if(A.detailed?.(g,o,x,y,c,.75,0,true)||A.prop?.(g,id,x,y,c,.75,0,true)||HD.sprite(g,id,x,y,c,.75,o.w,o.h))return;}
