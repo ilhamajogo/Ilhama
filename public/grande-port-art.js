@@ -5,20 +5,24 @@ const wood=['#916038','#a97744','#bc8c53','#a46e3e','#c2965b','#98683b'];
 const stones=['#a18c70','#b5a083','#c2ae90','#96846c','#baa68b','#aa977b'];
 function texture(type,x,y){const key=type+':'+x+':'+y;if(cache.has(key))return cache.get(key);const c=document.createElement('canvas');c.width=64;c.height=48;const g=c.getContext('2d');g.imageSmoothingEnabled=false;
  if(type==='wood'){
- // Broad uneven boards with local grain, rather than identical horizontal stripes.
- const palette=['#af7942','#b78048','#9d6837','#c08a50','#ae7540','#b48450'];
- g.fillStyle='#634327';g.fillRect(0,0,64,48);
- for(let j=0;j<4;j++){const row=y*4+j,yy=j*12,offset=Math.floor(rnd(0,row,8)*88);
- for(let xx=0;xx<64;xx++){const wx=x*64+xx,board=Math.floor((wx+offset)/88),local=(wx+offset)%88,r=rnd(board,row,2);
- if(local===0){g.fillStyle='#5e3e25';g.fillRect(xx,yy,1,11);continue;}
- g.fillStyle=palette[Math.floor(r*palette.length)];g.fillRect(xx,yy,1,11);
- for(let k=0;k<11;k++){const grain=Math.sin(wx*.14+row*2.3+k*1.22)+Math.sin(wx*.051-row*1.3+k*.82)+rnd(wx,row,k)*.65;
- if(grain>1.5){g.fillStyle='#4e2b1728';g.fillRect(xx,yy+k,1,1);}else if(grain<-.95){g.fillStyle='#f6cc8638';g.fillRect(xx,yy+k,1,1);}}
- if(local===1){g.fillStyle='#e6b57480';g.fillRect(xx,yy+2,1,8);}
- if(local===4||local===84){g.fillStyle='#4c3827';g.fillRect(xx,yy+3,2,2);g.fillRect(xx,yy+8,2,1);g.fillStyle='#c1a17c';g.fillRect(xx,yy+3,1,1);}
- if(local===Math.floor(20+r*45)){g.fillStyle='#77502c';g.fillRect(xx-3,yy+5,6,2);g.fillStyle='#d5a165';g.fillRect(xx-2,yy+4,4,1);}
+ // Pixel clusters and hand-hewn plank variation, matching the original asset palette.
+ const palette=['#a36b37','#b17a42','#936030','#bf8a4d','#a7733d','#b68449'];
+ g.fillStyle='#4c321e';g.fillRect(0,0,64,48);
+ const widths=[9,11,8,10,10];let yy=0;
+ for(let j=0;j<widths.length;j++){const row=y*5+j,h=widths[j],offset=Math.floor(rnd(0,row,8)*77);
+ for(let xx=0;xx<64;xx++){const wx=x*64+xx,board=Math.floor((wx+offset)/77),local=(wx+offset)%77,r=rnd(board,row,2),base=palette[Math.floor(r*palette.length)];
+ if(local===0){g.fillStyle='#50321e';g.fillRect(xx,yy+1,1,h-2);continue;}
+ g.fillStyle=base;g.fillRect(xx,yy+1,1,h-2);
+ // Dithered woodgrain in irregular short clusters; continuous across map cells.
+ for(let k=1;k<h-1;k++){const wave=Math.sin(wx*.09+row*1.9+k*.95)+Math.sin(wx*.22+k*.46+board)+rnd(Math.floor(wx/2),row,k)*.9;
+ if(wave>1.55){g.fillStyle='#4d291b55';g.fillRect(xx,yy+k,1,1);}else if(wave<-.8){g.fillStyle='#f3c47d55';g.fillRect(xx,yy+k,1,1);}
  }
- g.fillStyle='#6c462940';g.fillRect(0,yy+10,64,1);
+ g.fillStyle='#e7b06c';if(rnd(wx,row,9)>.27)g.fillRect(xx,yy+1,1,1);
+ g.fillStyle='#694124';g.fillRect(xx,yy+h-2,1,1);
+ if(local===4||local===73){g.fillStyle='#35281d';g.fillRect(xx,yy+3,1,2);g.fillRect(xx,yy+h-4,1,1);}
+ if(local>18&&local<23&&r>.5){g.fillStyle='#634322';g.fillRect(xx,yy+Math.floor(h/2),1,2);}
+ }
+ yy+=h;
  }
  }
  else{g.fillStyle='#635341';g.fillRect(0,0,64,48);for(let j=0;j<6;j++){const row=y*6+j,yy=j*8;for(let i=-1;i<7;i++){const xx=i*11+(row%2)*5,ix=x*6+i,r=rnd(ix,row);g.fillStyle=stones[Math.floor(r*stones.length)];g.beginPath();g.moveTo(xx+2,yy+1);g.lineTo(xx+8,yy+1);g.lineTo(xx+10,yy+3);g.lineTo(xx+9,yy+6);g.lineTo(xx+2,yy+7);g.lineTo(xx,yy+5);g.lineTo(xx,yy+3);g.closePath();g.fill();g.fillStyle='#e2cdb040';g.fillRect(xx+2,yy+1,6,1);g.fillStyle='#493e3344';g.fillRect(xx+2,yy+6,6,1);g.fillStyle='#f8e6c22b';g.fillRect(xx+3,yy+3,3,1);}}}
@@ -38,44 +42,6 @@ function post(g,x,y,cell,tilt,p,edge){const h=cell*tilt;
  if(edge.w){rope(x+4,y+4,x+4,y+h-4);pole(x+4,y+4);if(p.y%2===0)pole(x+4,y+h-4);}
  if(edge.e){rope(x+cell-4,y+4,x+cell-4,y+h-4);pole(x+cell-4,y+4);if(p.y%2===0)pole(x+cell-4,y+h-4);}
 }
-// New intact trading sailboat, cached as a transparent sprite; no tutorial asset changes.
-let vessel=null;
-function boatSprite(){if(vessel)return vessel;const c=document.createElement('canvas');c.width=256;c.height=226;const g=c.getContext('2d');
- const fill=(path,color,outline,width=1.5)=>{g.beginPath();path(g);g.fillStyle=color;g.fill();if(outline){g.strokeStyle=outline;g.lineWidth=width;g.stroke();}};
- const line=(points,color,width=1)=>{g.beginPath();g.moveTo(...points[0]);for(const p of points.slice(1))g.lineTo(...p);g.strokeStyle=color;g.lineWidth=width;g.stroke();};
- const poly=(points,color,outline)=>fill(g=>{g.moveTo(...points[0]);for(const p of points.slice(1))g.lineTo(...p);g.closePath();},color,outline);
- const hull=g=>{g.moveTo(14,147);g.bezierCurveTo(50,132,139,140,244,105);g.quadraticCurveTo(243,154,214,180);g.bezierCurveTo(162,219,68,225,30,190);g.quadraticCurveTo(17,172,14,147);g.closePath();};
- fill(hull,'#4b2c1c','#2b2018',3);
- g.save();g.beginPath();hull(g);g.clip();for(let j=0;j<9;j++){const y=136+j*10;fill(g=>{g.moveTo(5,y);g.bezierCurveTo(66,y+21,172,y+15,253,y-30);g.lineTo(253,y-21);g.bezierCurveTo(174,y+25,66,y+31,5,y+9);g.closePath();},wood[(j+2)%wood.length]);g.beginPath();g.moveTo(5,y);g.bezierCurveTo(66,y+21,172,y+15,253,y-30);g.strokeStyle='#54331d';g.lineWidth=2;g.stroke();}
- for(let i=0;i<120;i++){const x=20+rnd(i,8)*225,y=132+rnd(i,13)*84;line([[x,y],[x+4+rnd(i,21)*12,y+(x>130?-2:1)]],i%3?'#57351e55':'#e4b77755');}g.restore();
- fill(g=>{g.moveTo(16,146);g.bezierCurveTo(61,118,164,122,243,105);g.quadraticCurveTo(222,153,156,170);g.quadraticCurveTo(65,194,16,146);g.closePath();},'#d3a060','#4a2d1a',3);
- fill(g=>{g.moveTo(29,146);g.bezierCurveTo(72,129,158,134,230,113);g.quadraticCurveTo(209,149,150,161);g.quadraticCurveTo(68,182,29,146);g.closePath();},'#956235','#f0bd79',2);
- g.save();g.beginPath();g.moveTo(29,146);g.bezierCurveTo(72,129,158,134,230,113);g.quadraticCurveTo(209,149,150,161);g.quadraticCurveTo(68,182,29,146);g.closePath();g.clip();
- for(let i=0;i<14;i++){const xx=20+i*16;line([[xx,120],[xx+31,183]],'#6b462a',2);line([[xx+2,120],[xx+33,183]],'#c89252');}g.restore();
- // Cabin with pitched roof and warm windows.
- poly([[35,112],[86,105],[113,124],[113,159],[61,172],[35,151]],'#76502e','#422a1b');
- poly([[61,129],[113,116],[113,159],[61,172]],'#a7723c','#53351e');poly([[35,112],[61,129],[61,172],[35,151]],'#72482b','#49301f');
- for(let i=0;i<4;i++)line([[64+i*12,130-i*3],[64+i*12,169-i*3]],'#694222');
- for(const [x,y] of [[70,138],[91,132]]){poly([[x,y],[x+12,y-3],[x+12,y+9],[x,y+12]],'#e9b965','#4c3220');line([[x+6,y-1],[x+6,y+10]],'#5d3e24');}
- poly([[28,111],[78,96],[120,119],[61,135]],'#a8703b','#4b2e1c');for(let i=0;i<8;i++)line([[33+i*6,110-i*1.8],[66+i*6,132-i*1.9]],'#dfae6b');
- // Mast, yard, neatly rigged cream sails.
- line([[139,158],[139,19]],'#422d1d',10);line([[137,155],[137,19]],'#a9753e',4);line([[135,20],[135,156]],'#dfb67b',1.5);
- line([[78,43],[196,29]],'#493221',6);line([[78,41],[196,27]],'#c28a4d',2);
- const sail=g=>{g.moveTo(81,44);g.quadraticCurveTo(135,39,192,30);g.bezierCurveTo(173,62,191,103,203,113);g.quadraticCurveTo(142,136,75,122);g.bezierCurveTo(91,98,98,68,81,44);g.closePath();};
- const grad=g.createLinearGradient(78,42,201,113);grad.addColorStop(0,'#fff2cf');grad.addColorStop(.40,'#dec69a');grad.addColorStop(.67,'#f2dfb5');grad.addColorStop(1,'#ad895c');fill(sail,grad,'#826443',1.8);
- g.save();g.beginPath();sail(g);g.clip();for(let i=0;i<7;i++){const x=89+i*15;g.beginPath();g.moveTo(x,38);g.quadraticCurveTo(x+15,75,x-4,128);g.strokeStyle=i%2?'#b18f5f55':'#fff8db66';g.lineWidth=2;g.stroke();}g.restore();
- // Blue harbor pennant and rope rigging.
- poly([[140,18],[177,13],[169,24],[177,31],[140,29]],'#245c96','#183b63');line([[141,18],[175,14]],'#6caae0',1.4);
- for(const p of [[[78,43],[27,143]],[[196,29],[238,108]],[[140,19],[22,143]],[[140,19],[235,108]]]){line(p,'#725132',1.8);line(p,'#d1b382',.8);}
- for(const p of [[35,151],[59,167],[113,166],[159,153],[199,133],[231,113]]){line([[p[0],p[1]-9],[p[0],p[1]+3]],'#5c3b22',3);line([[p[0]-1,p[1]-9],[p[0]-1,p[1]]],'#d7a76a');}
- g.beginPath();g.moveTo(19,148);g.quadraticCurveTo(62,189,151,168);g.quadraticCurveTo(213,153,241,109);g.strokeStyle='#e0af6b';g.lineWidth=3;g.stroke();
- for(let i=0;i<6;i++){const x=62+i*22,y=193-Math.max(0,i-2)*7;g.fillStyle='#4a2e1a';g.beginPath();g.ellipse(x,y,5,4,0,0,Math.PI*2);g.fill();g.strokeStyle='#c39150';g.lineWidth=1.7;g.stroke();}
- vessel=c;return c;}
-function ship(g,x,y,cell,tilt,now=0,reduced=false,moored=false){const sc=cell/64,w=256*sc,h=226*sc,px=x+cell/2-w/2,py=y+cell*tilt-h,bob=reduced?0:Math.sin(now/900)*1.2*sc;
- g.save();g.fillStyle='#123d4f60';g.beginPath();g.ellipse(px+w*.5,y+cell*tilt-4,w*.43,cell*.21,0,0,Math.PI*2);g.fill();
- g.strokeStyle='#a8e5dc95';g.lineWidth=1.6*sc;for(let i=0;i<3;i++){g.beginPath();g.ellipse(px+w*(.26+i*.23),y+cell*tilt-5+i%2*3,w*.10,cell*.065,0,.1,Math.PI*.92);g.stroke();}
- if(moored){g.beginPath();g.moveTo(x-cell*1.5,y+cell*tilt-cell*.35);g.quadraticCurveTo(px-5,y+cell*tilt-5,px+w*.12,py+h*.68+bob);g.strokeStyle='#725031';g.lineWidth=3*sc;g.stroke();g.strokeStyle='#e0be86';g.lineWidth=1.5*sc;g.stroke();}
- g.drawImage(boatSprite(),Math.round(px),Math.round(py+bob),Math.round(w),Math.round(h));g.restore();}
 // Static hand-drawn pixel-scale maritime structures. Cache each reusable sprite.
 const structureCache=new Map();
 function structure(id){
@@ -124,5 +90,5 @@ function prop(g,id,x,y,cell,tilt,now=0,reduced=false){
  const light=g.createRadialGradient(15,-60,1,15,-60,23);light.addColorStop(0,'rgba(255,185,64,.40)');light.addColorStop(1,'rgba(255,180,50,0)');g.fillStyle=light;g.fillRect(-9,-84,48,48);
  g.fillStyle='#38271d';g.fillRect(8,-71,15,23);g.fillStyle='#ba792b';g.fillRect(10,-69,11,18);g.fillStyle='#ffb343';g.fillRect(12,-67,7,14);g.fillStyle='#fff0a1';g.fillRect(14,-64+(reduced?0:Math.sin(now/190)),3,10);g.fillStyle='#422c20';g.fillRect(7,-73,17,4);g.fillRect(7,-51,17,4);g.fillRect(14,-69,1,18);}
  g.restore();return true;}
-root.IlhamaPortArt={stone,deck,post,prop,ship};
+root.IlhamaPortArt={stone,deck,post,prop};
 })(window);
