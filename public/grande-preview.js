@@ -32,6 +32,7 @@ function addPoint(t){if(!t||!stroke)return;const a=stroke.last||t,dx=t.x-a.x,dy=
 if(editor){
  $('editorToggle').onclick=()=>{if(!editing&&mapRevision===0){/* empty initial draft */}setEdit(!editing);};
  $('editorUndo').onclick=()=>{M.undo();selected=null;updateEditor();};$('editorRedo').onclick=()=>{M.redo();selected=null;updateEditor();};
+ if(typeof ResizeObserver==='function'){const panel=$('editorPanel');new ResizeObserver(()=>document.documentElement.style.setProperty('--editor-height',panel.offsetHeight+'px')).observe(panel);}
  if($('editorMove'))$('editorMove').onclick=()=>{$('editorTool').value='select-object';$('editorSize').value='1';updateEditor();say('Toque em um objeto e arraste, ou toque no destino vazio.');};
  if($('editorRotate'))$('editorRotate').onclick=()=>{if(selected&&M.rotateObject(selected))updateEditor();};
  $('editorTool').onchange=()=>{if($('editorTool').value==='select-object')$('editorSize').value='1';updateEditor();};
