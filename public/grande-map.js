@@ -2,7 +2,7 @@
 (function(root){'use strict';
 const SECTOR=40,GRID=32,WORLD_SIZE=SECTOR*GRID;
 const REGIONS=Object.freeze({porto:{name:'Porto de Entrada',sx:6,sy:23},vila:{name:'Vila Inicial',sx:7,sy:19},floresta:{name:'Floresta Central',sx:7,sy:11},campos:{name:'Campos do Lago',sx:15,sy:15},cordilheira:{name:'Cordilheira de Ilhama',sx:14,sy:4},mata:{name:'Mata Selvagem',sx:24,sy:7},costa:{name:'Costa Longa',sx:26,sy:19}});
-const port=REGIONS.porto,origin={x:port.sx*SECTOR,y:port.sy*SECTOR},spawn={x:20,y:31},ship={x:25,y:32};
+const port=REGIONS.porto,origin={x:port.sx*SECTOR,y:port.sy*SECTOR},spawn={x:20,y:31},ship={x:25,y:30};
 const valid=(x,y)=>Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&y>=0&&x<SECTOR&&y<SECTOR;
 const coast=x=>25+Math.round(2*Math.sin((x-7)*.21)+1.3*Math.cos(x*.39));
 function terrain(x,y){
@@ -14,7 +14,7 @@ function terrain(x,y){
  return 'forest';
 }
 const tiles=Object.freeze(Array.from({length:SECTOR*SECTOR},(_,i)=>terrain(i%SECTOR,Math.floor(i/SECTOR))));
-const dock=Object.freeze(Array.from({length:12*5},(_,i)=>({x:18+i%5,y:22+Math.floor(i/5)})).filter(p=>p.y>=coast(p.x)-1));
+const dock=Object.freeze(Array.from({length:11*5},(_,i)=>({x:18+i%5,y:23+Math.floor(i/5)})));
 const docks=new Set(dock.map(p=>p.y*SECTOR+p.x));
 const decor=Object.freeze(Array.from({length:SECTOR*SECTOR},(_,i)=>{const x=i%SECTOR,y=Math.floor(i/SECTOR),t=tiles[i],r=((x*97+y*61+x*y*13)%101)/101;
  if(t==='forest'&&(x<13||x>27||y<13)&&r>.83&&!((x===30&&y===11)||(x===38&&y===19)))return {x,y,id:r>.94?'tree_large':'tree_medium',w:r>.94?1.8:1.35,h:r>.94?2.4:1.8,solid:true};
