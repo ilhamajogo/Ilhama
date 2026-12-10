@@ -110,7 +110,7 @@ function tutorialView(p,npc='veteran'){
  if(npc==='captain'&&(!final||!accepted))return {...view,title:'Capitão',text:'Converse primeiro com o náufrago veterano, na praia sul, e aceite a missão para me encontrar.',locked:true};
  if(!q)return view;
  const offer=!accepted&&npc==='veteran',canClaim=ready&&(final?npc==='captain':npc==='veteran');
- return {...view,objectives:objectiveView(t,current),hint:tutorialHint(p,t,current),title:q.title,text:stage<0?'Você sobreviveu ao naufrágio! Tenho um machado de pedra para você começar. '+q.text:q.text,xp:q.xp,gold:q.gold,ready:canClaim,action:offer?'accept':canClaim?'claim':null,button:offer?'Aceitar missão':canClaim?'Entregar missão e receber recompensa':null};
+ return {...view,objectives:objectiveView(t,current),hint:tutorialHint(p,t,current),title:q.title,text:stage<0?'Finalmente você acordou! A tempestade destruiu nossa embarcação e perdemos quase tudo. Precisamos encontrar recursos para sobreviver. Tenho um machado de pedra para você começar. '+q.text:q.text,xp:q.xp,gold:q.gold,ready:canClaim,action:offer?'accept':canClaim?'claim':null,button:offer?'Aceitar missão':canClaim?'Entregar missão e receber recompensa':null};
 }
 function tutorialEvent(p,event,quantity=1){
  const t=tutorialState(p);if(!t?.accepted||t.stage>=5||t.done||!Number.isSafeInteger(quantity)||quantity<1)return;
