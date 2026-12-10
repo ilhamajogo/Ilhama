@@ -43,6 +43,7 @@ if(editor){
  canvas.addEventListener('pointercancel',e=>{if(stroke?.id===e.pointerId)stroke=null;});
  canvas.addEventListener('lostpointercapture',e=>{if(stroke?.id===e.pointerId)stroke=null;});
  updateEditor();
+ if(q.get('editor')==='1'||location.pathname==='/editor-porto')setEdit(true);
 }
 function frame(now){requestAnimationFrame(frame);if(document.hidden||now-last<1000/30-1)return;const elapsed=now-last;last=now;const motion=P.position(m,now),d=held||P.keyboardDirection([...keys]);if(!editing&&!motion.walking){if(d){route=[];stepDir(d,now);}else if(route.length){const t=route.shift();if(!stepTo(t,now))route=[];}}
  const v=P.position(m,now),goal={x:v.x-(canvas.width/cell-1)/2,y:v.y-(canvas.height/(cell*tilt)-1)/2};if(editing){editCamera=editCamera||camera||goal;if(d&&!stroke){const [dx,dy]=directions[d];const delta=Math.min(60,elapsed)*.008;editCamera={x:P.clamp(editCamera.x+dx*delta,-4,M.SECTOR-2),y:P.clamp(editCamera.y+dy*delta,-4,M.SECTOR-2)};}camera={...editCamera};}else camera=P.followCamera(camera,goal,elapsed);
