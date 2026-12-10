@@ -1,5 +1,5 @@
 'use strict';const G=require('./world'),F=require('./focus'),M=require('./movement'),T=require('./tools');
-function restoreEquipment(p){p.equipped=p.skills?.equippedTool==='axe'&&T.has(p,'axe')?'axe':null;return p.equipped;}
+function restoreEquipment(p){p.equipped=['axe','pickaxe'].includes(p.skills?.equippedTool)&&T.has(p,p.skills.equippedTool)?p.skills.equippedTool:null;return p.equipped;}
 function snapshotEquipment(p){return G.equipped(p);}
 function respawn(w,p){G.cancelInteraction(w,p);F.stop(p);M.clear(p);Object.assign(p,G.SPAWN,{hp:100,hunger:60,route:[],target:null,pendingAction:null,nextMoveAt:0,moveMs:300});return p;}
 module.exports={restoreEquipment,snapshotEquipment,respawn};

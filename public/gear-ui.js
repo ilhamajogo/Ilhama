@@ -7,7 +7,7 @@ function slotState(p,slot,items={}){
  const active=enabled.includes(slot),id=active?(slot==='main'?(p.equipped==='fishing_rod'?null:p.equipped):p.gear?.[slot])||null:null;
  return {slot,label:labels[slot],active,id,name:id?((items[id]||id)+(slot==='ammo'?' ×'+p.bag[id]:'')):active?'Vazio':'Em preparo'};
 }
-function compatible(slot,id,catalog={}){return slot==='main'?id==='axe':slot==='ammo'?false:enabled.includes(slot)&&Object.hasOwn(catalog,id)&&catalog[id].slot===slot;}
+function compatible(slot,id,catalog={}){return slot==='main'?['axe','pickaxe'].includes(id):slot==='ammo'?false:enabled.includes(slot)&&Object.hasOwn(catalog,id)&&catalog[id].slot===slot;}
 function entries(bag,slot,catalog){return Object.entries(bag||{}).filter(([id,n])=>id!=='cloth_gloves'&&n>0&&(!slot||compatible(slot,id,catalog)));}
 function renderSlot(button,status,state,iconFor){
  const placeholder=button.querySelector('svg');let image=button.querySelector('.gearItemIcon');
