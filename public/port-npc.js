@@ -8,7 +8,8 @@ const roles={
  npc_carpenter:{label:'Carpinteiro naval',body:'male',skin:'brown',hairColor:'black',shirt:[133,101,65],pants:[77,69,52],mode:'work',activity:'use'},
  npc_guard:{label:'Vigia do cais',body:'male',skin:'light',hairColor:'brown',shirt:[53,79,125],pants:[57,65,85],mode:'patrol',activity:'idle'},
  npc_traveler:{label:'Viajante',body:'female',skin:'medium',hairColor:'brown',shirt:[136,80,68],pants:[80,71,52],mode:'patrol',activity:'idle'},
- npc_fish_vendor:{label:'Vendedor de peixe',original:true,stationary:true,mission:true,body:'male',skin:'warm',hairColor:'brown',shirt:[218,201,164],pants:[100,74,51],mode:'idle',activity:'idle'}
+ npc_fish_vendor:{label:'Vendedor de peixe',original:true,stationary:true,mission:true,body:'male',skin:'warm',hairColor:'brown',shirt:[218,201,164],pants:[100,74,51],mode:'idle',activity:'idle'},
+ npc_port_leader:{label:'Líder do Porto',original:true,stationary:true,mission:true,body:'male',skin:'warm',hairColor:'brown',shirt:[35,45,77],pants:[82,58,39],mode:'idle',activity:'idle'}
 };
 const dirs=['up','down','left','right'],modes=['idle','patrol','work'];
 const catalog=Object.fromEntries(Object.entries(roles).map(([id,r])=>[id,{w:.89,h:1.185,solid:false,npc:true,label:r.label,category:'NPCs'}]));
