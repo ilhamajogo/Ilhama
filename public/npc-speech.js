@@ -6,7 +6,7 @@ const phrases={
  wait:['Shhh... acho que tem um peixe por aqui.','Só mais um pouquinho de paciência...','Vamos ver o que o mar traz desta vez.','A linha está se mexendo!','O mar guarda suas surpresas.'],
  catch:['Huhull, peguei mais um peixe!','Hoje o mar está para peixe, hahaha!','Olha só o tamanho desse!','Mais um para o jantar!','Essa foi por pouco, hahaha!','Fisguei! Esse não escapou.','Assim o cesto vai encher rapidinho!','Boa! Vamos tentar mais uma vez.','Que beleza de pescaria!','O jantar de hoje está garantido!']},
  npc_boatman:{near:['Aventureiro(a), foi um prazer te trazer com segurança até aqui... Boa jornada!']},
- npc_dockworker:{near:['Tem muita carga para descarregar hoje.','Mais uma caixa e termino por aqui!','Esses navios chegam cada vez mais carregados.','Um pouco de descanso cairia bem.','O porto não para nunca!']},
+ npc_dockworker:{near:['O porto não para nunca!','Chegou na hora certa, aventureiro!','Hoje temos muita rede para recolher.','Essa pescaria rendeu, hein?','Bom trabalho começa cedo!'],net:['Ufa, essa rede está pesada!','Mais um puxão e terminamos!','Olha quanto peixe veio nessa rede!','Vamos lá, mais um pouco de força!','Essa carga vai direto para o mercado.','Hahaha, hoje o porto está cheio de peixe!']},
  npc_sailor:{near:['O mar está calmo hoje.','Bons ventos, viajante!','Já conferi todas as cordas do navio.','O horizonte sempre guarda uma surpresa.','A maré está mudando.']},
  npc_carpenter:{near:['Este navio ainda tem muitas viagens pela frente.','Madeira boa faz um barco resistente.','Uma tábua de cada vez, sem pressa.','Preciso terminar esse reparo antes da maré subir.','Todo bom navio começa com um bom carpinteiro!']},
  npc_guard:{near:['Bem-vindo à Grande Ilhama.','Siga pelo caminho para chegar à vila.','Tudo tranquilo por aqui.','Tenha uma boa viagem!','O porto está movimentado hoje.']},
@@ -21,12 +21,13 @@ function create(){
   const live=new Set(),candidates=[];
   for(const a of actors){const lines=phrases[a.id];if(!lines)continue;
    const key=a.speechKey??a.id+':'+a.x+':'+a.y;live.add(key);
-   let s=states.get(key);if(!s){s={near:false,last:-Infinity,phase:'rest',nearIndex:0,catchIndex:0,waitIndex:0,pending:null,waitCount:0};states.set(key,s);}
+   let s=states.get(key);if(!s){s={near:false,last:-Infinity,phase:'rest',nearIndex:0,catchIndex:0,waitIndex:0,netIndex:0,pending:null,waitCount:0};states.set(key,s);}
    const distance=Math.hypot(a.x-player.x,a.y-player.y),near=distance<=(s.near?EXIT:ENTER),entered=near&&!s.near;
-   const phase=a.id==='npc_fisher'?fishCycle(a).phase:'rest',caught=phase==='catch'&&s.phase!=='catch',waiting=phase==='wait'&&s.phase!=='wait';s.phase=phase;s.near=near;
+   const phase=a.id==='npc_fisher'?fishCycle(a).phase:a.id==='npc_dockworker'&&a.phase==='work'&&a.workElapsed>=1200?'net':'rest',caught=phase==='catch'&&s.phase!=='catch',waiting=phase==='wait'&&s.phase!=='wait',net=phase==='net'&&s.phase!=='net';s.phase=phase;s.near=near;
    if(!near){s.pending=null;if(active?.key===key)active=null;continue;}
    if(caught)s.pending={type:'catch',until:now+1800};
    else if(entered&&!s.pending)s.pending={type:'near',until:a.id==='npc_boatman'?Infinity:now+3000};
+   else if(net&&!s.pending)s.pending={type:'net',until:now+2500};
    else if(waiting&&++s.waitCount%3===0&&!s.pending)s.pending={type:'wait',until:now+1300};
    if(s.pending&&s.pending.until<now)s.pending=null;
    if(s.pending&&(a.id==='npc_boatman'||now-s.last>=COOLDOWN||s.pending.type==='catch'&&now-s.last>=DURATION||entered))candidates.push({a,key,s,lines,distance,type:s.pending.type});

@@ -2,7 +2,7 @@
 (function(root){'use strict';
 const roles={
  npc_boatman:{label:'Barqueiro original',body:'male',skin:'warm',hairColor:'brown',shirt:[55,100,139],pants:[84,73,57],mode:'patrol',activity:'idle',original:true},
- npc_dockworker:{label:'Estivador',body:'male',skin:'warm',hairColor:'brown',shirt:[132,89,49],pants:[85,66,48],mode:'work',activity:'collect'},
+ npc_dockworker:{label:'Estivador original',original:true,body:'male',skin:'warm',hairColor:'brown',shirt:[132,89,49],pants:[85,66,48],mode:'work',activity:'collect'},
  npc_sailor:{label:'Marinheiro',body:'male',skin:'medium',hairColor:'black',shirt:[55,100,139],pants:[84,73,57],mode:'work',activity:'collect'},
  npc_fisher:{label:'Pescador original',original:true,body:'male',skin:'warm',hairColor:'gray',shirt:[100,118,82],pants:[89,69,48],mode:'work',activity:'use'},
  npc_carpenter:{label:'Carpinteiro naval',body:'male',skin:'brown',hairColor:'black',shirt:[133,101,65],pants:[77,69,52],mode:'work',activity:'use'},
@@ -41,7 +41,7 @@ function createRuntime(model,random=Math.random){let revision=-1,actors=[];
  }
  if(a.phase==='walk'){a.phase=a.cfg.mode==='work'?'work':'rest';if(a.phase==='work')startWork(a,now);else a.until=now+a.cfg.rest*1000;continue;}
  if(a.phase==='work'){a.phase='rest';a.until=now+a.cfg.rest*1000;continue;}
- if(a.cfg.mode==='work'&&(a.cfg.radius===0||a.id==='npc_fisher')){startWork(a,now);continue;}
+ if(a.cfg.mode==='work'&&(a.cfg.radius===0||a.id==='npc_fisher'||a.id==='npc_dockworker')){startWork(a,now);continue;}
  a.route=plan(a,occupied);if(!a.route.length){if(a.cfg.mode==='work')startWork(a,now);else{a.phase='rest';a.until=now+1800;}}}
  return actors.filter(a=>model.walkable(a.pos.x,a.pos.y)).map(a=>{const f=a.step?Math.max(0,Math.min(1,(now-a.step.start)/(a.step.end-a.step.start))):0;return {id:a.id,speechKey:a.id+':'+a.home.x+':'+a.home.y,x:a.step?a.step.from.x+(a.step.to.x-a.step.from.x)*f:a.pos.x,y:a.step?a.step.from.y+(a.step.to.y-a.step.from.y)*f:a.pos.y,dir:a.dir,phase:a.phase,walking:!!a.step,activity:roles[a.id].activity,phaseOffset:a.phaseOffset,stepProgress:a.step?f:null,carrying:a.carrying,workElapsed:a.workStart===null?null:Math.max(0,now-a.workStart),water:a.id==='npc_fisher'&&a.phase==='work'?fishingTarget(model,a.pos,a.dir):null,npc:true};});}
  return {tick};}
