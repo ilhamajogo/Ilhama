@@ -2,7 +2,7 @@
 (function(root){'use strict';
 const SECTOR=40,GRID=32,WORLD_SIZE=SECTOR*GRID;
 const REGIONS=Object.freeze({porto:{name:'Porto de Entrada',sx:6,sy:23},vila:{name:'Vila Inicial',sx:7,sy:19},floresta:{name:'Floresta Central',sx:7,sy:11},campos:{name:'Campos do Lago',sx:15,sy:15},cordilheira:{name:'Cordilheira de Ilhama',sx:14,sy:4},mata:{name:'Mata Selvagem',sx:24,sy:7},costa:{name:'Costa Longa',sx:26,sy:19}});
-const port=REGIONS.porto,origin={x:port.sx*SECTOR,y:port.sy*SECTOR},spawn={x:20,y:31},ship={x:15,y:34,id:'port_merchant_south',w:5,h:5*762/480,solid:true};
+const port=REGIONS.porto,origin={x:port.sx*SECTOR,y:port.sy*SECTOR},spawn={x:18,y:30},ship={x:15,y:34,id:'port_merchant_south',w:5,h:5*762/480,solid:true};
 const valid=(x,y)=>Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&y>=0&&x<SECTOR&&y<SECTOR;
 // Porto v4: compact maritime arrival.
 const coast=x=>24+Math.round(1.8*Math.sin((x-7)*.23)+1.4*Math.cos(x*.37));
@@ -51,12 +51,14 @@ const solid=new Set(decor.filter(o=>o.solid).flatMap(footprint).filter(p=>valid(
 // The original drawing includes a small landing, aligned to the west side of the main quay.
 const shipSurface=o=>{if(o.rotation||o.flip)return [];const offsets=o.id==='port_merchant_south'?[[1,-4],[2,-4],[1,-3],[2,-3]]:o.id==='port_merchant_03'?[[1,-1],[2,-1],[3,-1],[3,0]]:[];return offsets.map(([dx,dy])=>({x:o.x+dx,y:o.y+dy})).filter(p=>valid(p.x,p.y));};
 const shipLanding=new Set(shipSurface(ship).map(p=>p.y*SECTOR+p.x));
+// Fixed invisible collision at the gangway entrance, global (257,950) and (257,951).
+const passageBlocked=(x,y)=>x===17&&(y===30||y===31);
 const at=(x,y)=>valid(x,y)?tiles[y*SECTOR+x]:'water';
-function walkable(x,y){return valid(x,y)&&(docks.has(y*SECTOR+x)||shipLanding.has(y*SECTOR+x)||!['water','rock'].includes(at(x,y)))&&!solid.has(y*SECTOR+x);}
+function walkable(x,y){return valid(x,y)&&!passageBlocked(x,y)&&(docks.has(y*SECTOR+x)||shipLanding.has(y*SECTOR+x)||!['water','rock'].includes(at(x,y)))&&!solid.has(y*SECTOR+x);}
 const dirs=[[0,-1],[1,0],[0,1],[-1,0],[1,-1],[1,1],[-1,1],[-1,-1]];
 function canStep(a,b){const dx=b.x-a.x,dy=b.y-a.y;return walkable(a.x,a.y)&&walkable(b.x,b.y)&&Math.max(Math.abs(dx),Math.abs(dy))===1&&(!dx||!dy||(walkable(a.x+dx,a.y)&&walkable(a.x,a.y+dy)));}
 function path(a,b){if(!walkable(a.x,a.y)||!walkable(b.x,b.y))return [];const key=p=>p.y*SECTOR+p.x,q=[a],prev=new Map([[key(a),null]]);for(let i=0;i<q.length;i++){const p=q[i];if(key(p)===key(b)){const out=[];for(let k=key(b);prev.get(k)!==null;k=prev.get(k))out.unshift({x:k%SECTOR,y:Math.floor(k/SECTOR)});return out;}for(const [dx,dy] of dirs){const n={x:p.x+dx,y:p.y+dy},k=key(n);if(!prev.has(k)&&canStep(p,n)){prev.set(k,key(p));q.push(n);}}}return [];}
 const globalPosition=p=>({x:origin.x+p.x,y:origin.y+p.y});
-const api={SECTOR,GRID,WORLD_SIZE,REGIONS,origin,spawn,ship,reserved,footprint,shipSurface,tiles,dock,decor,at,walkable,canStep,path,globalPosition};
+const api={SECTOR,GRID,WORLD_SIZE,REGIONS,origin,spawn,ship,reserved,footprint,shipSurface,passageBlocked,tiles,dock,decor,at,walkable,canStep,path,globalPosition};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaGrandeMap=api;
 })(typeof window==='undefined'?globalThis:window);
