@@ -1,6 +1,8 @@
 /* Local daylight, projected shadows and low-cost atmosphere. Pure geometry + cached light textures. */
 (function(root){'use strict';
 const clamp=(n,a,b)=>Math.min(b,Math.max(a,n)),TAU=Math.PI*2;
+function frameInterval(mode){return mode==='light'?1000/30:1000/60;}
+function nearestStone(resources,p){let best=null,distance=Infinity;for(const r of resources){if(r.item!=='stone'||r.depleted)continue;const d=Math.abs(r.x-p.x)+Math.abs(r.y-p.y);if(d<distance){distance=d;best=r;}}return best;}
 function settings(value){return value==='light'?'light':'natural';}
 function shadowPlan(o){if(!o||o.kind==='placementPreview'||o.kind==='treeRegrow')return null;
  if(o.kind==='natural'){if(o.item==='fiber'&&o.visual==='palm')return {width:.72,length:1.78,alpha:.30};if(o.item==='berry')return {width:.64,length:.62,alpha:.23};if(o.item==='rock'&&!o.depleted)return {width:.71,length:.62,alpha:.25};return null;}
@@ -20,5 +22,5 @@ function create(){let mode='natural';try{mode=settings(root.localStorage?.getIte
  for(const o of objects){if(o.kind!=='campfire')continue;const x=(o.x-camera.x+.5)*cell,y=(o.y-camera.y+1)*cell*tilt,f=fireLight(now,o.x,o.y,reduced),rx=cell*f.radius,ry=rx*tilt;ctx.globalAlpha=f.alpha;ctx.drawImage(light,x-rx,y-ry,rx*2,ry*2);}ctx.restore();}
  function daylight(ctx){if(mode==='light')return;ctx.save();ctx.globalCompositeOperation='source-over';ctx.fillStyle='rgba(255,233,174,0.035)';ctx.fillRect(0,0,ctx.canvas.width,ctx.canvas.height);ctx.restore();}
  return {mode:()=>mode,configure,ground,daylight,wind:(now,x,y,plant,reduced)=>mode==='light'?0:wind(now,x,y,plant,reduced)};}
-const api={settings,shadowPlan,wind,fireLight,create};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaIslandVisual=api;
+const api={settings,frameInterval,nearestStone,shadowPlan,wind,fireLight,create};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaIslandVisual=api;
 })(typeof window==='undefined'?globalThis:window);
