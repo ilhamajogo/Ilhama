@@ -25,14 +25,17 @@ function texture(type,x,y){const key=type+':'+x+':'+y;if(cache.has(key))return c
  yy+=h;
  }
  }
- else{g.fillStyle='#635341';g.fillRect(0,0,64,48);for(let j=0;j<6;j++){const row=y*6+j,yy=j*8;for(let i=-1;i<7;i++){const xx=i*11+(row%2)*5,ix=x*6+i,r=rnd(ix,row);g.fillStyle=stones[Math.floor(r*stones.length)];g.beginPath();g.moveTo(xx+2,yy+1);g.lineTo(xx+8,yy+1);g.lineTo(xx+10,yy+3);g.lineTo(xx+9,yy+6);g.lineTo(xx+2,yy+7);g.lineTo(xx,yy+5);g.lineTo(xx,yy+3);g.closePath();g.fill();g.fillStyle='#e2cdb040';g.fillRect(xx+2,yy+1,6,1);g.fillStyle='#493e3344';g.fillRect(xx+2,yy+6,6,1);g.fillStyle='#f8e6c22b';g.fillRect(xx+3,yy+3,3,1);}}}
+ else{g.fillStyle='#635341';g.fillRect(0,0,64,48);for(let j=0;j<6;j++){const row=y*6+j,yy=j*8;for(let i=0;i<8;i++){const step=11,phase=(row%2)*5,ix=Math.floor((x*64-phase)/step)+i,xx=ix*step+phase-x*64,r=rnd(ix,row);g.fillStyle=stones[Math.floor(r*stones.length)];g.beginPath();g.moveTo(xx+2,yy+1);g.lineTo(xx+8,yy+1);g.lineTo(xx+10,yy+3);g.lineTo(xx+9,yy+6);g.lineTo(xx+2,yy+7);g.lineTo(xx,yy+5);g.lineTo(xx,yy+3);g.closePath();g.fill();g.fillStyle='#e2cdb040';g.fillRect(xx+2,yy+1,6,1);g.fillStyle='#493e3344';g.fillRect(xx+2,yy+6,6,1);g.fillStyle='#f8e6c22b';g.fillRect(xx+3,yy+3,3,1);}}}
  if(cache.size>=300)cache.delete(cache.keys().next().value);cache.set(key,c);return c;}
-function stone(g,x,y,cell,tilt,p){g.drawImage(texture('stone',p.x,p.y),Math.round(x),Math.round(y),Math.ceil(cell),Math.ceil(cell*tilt));}
-function deck(g,x,y,cell,tilt,p,edge){const h=cell*tilt;
+function tileBox(x,y,c,tilt){const l=Math.round(x),t=Math.round(y);return [l,t,Math.round(x+c)-l,Math.round(y+c*tilt)-t];}
+function stone(g,x,y,cell,tilt,p){const b=tileBox(x,y,cell,tilt);if(b[2]>0&&b[3]>0)g.drawImage(texture('stone',p.x,p.y),...b);}
+function deckSupport(g,x,y,cell,tilt,p,edge){const h=cell*tilt;
  if(edge.s){const bottom=y+h;g.fillStyle='#50351f';g.fillRect(x,bottom-1,cell,cell*.18);g.fillStyle='#926338';g.fillRect(x,bottom,cell,cell*.055);g.fillStyle='#38291d';g.fillRect(x,bottom+cell*.15,cell,2);
  if(p.x%2===0){const px=x+cell*.13,w=cell*.15;g.fillStyle='#59402a';g.fillRect(px,bottom+cell*.07,w,cell*.48);g.fillStyle='#a77a49';g.fillRect(px+2,bottom+cell*.07,w*.4,cell*.43);g.strokeStyle='#8fcecf77';g.lineWidth=1.5;g.beginPath();g.ellipse(px+w*.5,bottom+cell*.52,w*.9,cell*.06,0,0,Math.PI*2);g.stroke();}}
- const source=root.IlhamaMerchantWood;if(source?.complete&&source.naturalWidth===192&&source.naturalHeight===144){const sx=((p.x%3)+3)%3*64,sy=((p.y%3)+3)%3*48;g.drawImage(source,sx,sy,64,48,Math.round(x),Math.round(y),Math.ceil(cell),Math.ceil(h));}else g.drawImage(texture('wood',p.x,p.y),Math.round(x),Math.round(y),Math.ceil(cell),Math.ceil(h));
- for(const side of ['w','e'])if(edge[side]){const xx=side==='w'?x:x+cell-5;g.fillStyle='#76502e';g.fillRect(xx,y,5,h);g.fillStyle='#d8a36a';g.fillRect(xx+1,y,1,h);}}
+}
+function deck(g,x,y,cell,tilt,p,edge={}){const h=cell*tilt,b=tileBox(x,y,cell,tilt);if(b[2]<=0||b[3]<=0)return;
+ const source=root.IlhamaMerchantWood;if(source?.complete&&source.naturalWidth===192&&source.naturalHeight===144){const sx=((p.x%3)+3)%3*64,sy=((p.y%3)+3)%3*48;g.drawImage(source,sx,sy,64,48,...b);}else g.drawImage(texture('wood',p.x,p.y),...b);
+ for(const side of ['w','e'])if(edge[side]){const w=Math.max(1,Math.round(cell*.055)),xx=side==='w'?b[0]:b[0]+b[2]-w;g.fillStyle='#76502e';g.fillRect(xx,b[1],w,b[3]);g.fillStyle='#d8a36a';g.fillRect(xx,b[1],Math.max(1,w*.22),b[3]);}}
 function post(g,x,y,cell,tilt,p,edge){if(root.IlhamaFenceAtlas?.complete&&root.IlhamaFenceAtlas.naturalWidth){for(const side of ['n','s','w','e'])if(edge[side])rail(g,x,y,cell,tilt,side);return;}const h=cell*tilt;
  const pole=(px,py)=>{const w=cell*.13,ph=cell*.40;g.fillStyle='#3c2a1c55';g.beginPath();g.ellipse(px+3,py+2,w*.8,3,0,0,Math.PI*2);g.fill();
  g.fillStyle='#50331e';g.fillRect(px-w*.5,py-ph,w,ph+3);g.fillStyle='#9c6c3b';g.fillRect(px-w*.39,py-ph,w*.72,ph);g.fillStyle='#d0a167';g.fillRect(px-w*.30,py-ph+2,w*.18,ph-1);g.fillStyle='#6f4929';g.fillRect(px+w*.22,py-ph+2,w*.18,ph);
@@ -96,11 +99,11 @@ function fencePiece(g,id,x,y,w,h){
  const im=root.IlhamaFenceAtlas,r=root.IlhamaFenceRects?.[id];if(!r||!im?.complete||!im.naturalWidth)return false;
  g.drawImage(im,...r,Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)));return true;
 }
-function rail(g,x,y,c,tilt,side){
+function rail(g,x,y,c,tilt,side,seen=null){
  const h=c*tilt,vertical=side==='w'||side==='e',ax=side==='e'?x+c:x,ay=side==='s'?y+h:y;
  const pw=c*.28,ph=c*.51;
- const pole=(px,py)=>fencePiece(g,'post',px-pw/2,py-ph,pw,ph);
- if(vertical){pole(ax,ay);fencePiece(g,'rope_v',ax-c*.045,ay-ph*.72,c*.09,h);pole(ax,ay+h);}
+ const pole=(px,py)=>{const key=Math.round(px*100)+','+Math.round(py*100);if(seen?.has(key))return;seen?.add(key);fencePiece(g,'post',px-pw/2,py-ph,pw,ph);};
+ if(vertical){fencePiece(g,'rope_v',ax-c*.06,ay-ph*.72,c*.12,h);pole(ax,ay);pole(ax,ay+h);}
  else{fencePiece(g,'rope_h',ax+c*.055,ay-ph*.74,c*.89,c*.18);pole(ax,ay);pole(ax+c,ay);}
 }
 function fenceObject(g,o,x,y,c,tilt){
@@ -141,5 +144,5 @@ function finish(g,x,y,cell,tilt,p,kind){
  }
  };for(const side of ['n','s','w','e'])if(edge[side])strip(side);
 }
-root.IlhamaPortArt={stone,deck,post,prop,detailed,finish};
+root.IlhamaPortArt={stone,deck,deckSupport,post,rail,prop,detailed,finish,tileBox};
 })(window);
