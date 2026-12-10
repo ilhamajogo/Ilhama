@@ -5,7 +5,7 @@
  function stepInterval(dir){return /^(up|down)(Left|Right)$/.test(dir||'')?425:300;}
  function keyboardDirection(dirs){const a=new Set(dirs);return joystickDirection(Number(a.has('right'))-Number(a.has('left')),Number(a.has('down'))-Number(a.has('up')));}
  function position(m,now){const f=clamp((now-m.start)/(m.duration||260),0,1);return {x:m.from.x+(m.to.x-m.from.x)*f,y:m.from.y+(m.to.y-m.from.y)*f,dir:m.dir,walking:f<1&&(m.from.x!==m.to.x||m.from.y!==m.to.y)};}
- function advance(m,p,now,duration=260){if(m&&m.to.x===p.x&&m.to.y===p.y)return m;const to={x:p.x,y:p.y};let from=m?position(m,now):to;const dx=m?p.x-m.to.x:0,dy=m?p.y-m.to.y:0;const dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):dy?(dy>0?'down':'up'):(m?.dir||'down');if(Math.abs(from.x-to.x)+Math.abs(from.y-to.y)>2.1)from=to;return {from,to,dir,diagonal:Math.abs(dx)===1&&Math.abs(dy)===1?joystickDirection(dx,dy):null,start:now,duration};}
+ function advance(m,p,now,duration=260){if(m&&m.to.x===p.x&&m.to.y===p.y)return m;const to={x:p.x,y:p.y};let from=m?position(m,now):to;const dx=m?p.x-m.to.x:0,dy=m?p.y-m.to.y:0;const dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):dy?(dy>0?'down':'up'):(m?.dir||'down');if(m&&(Math.abs(dx)>1||Math.abs(dy)>1))from=to;return {from,to,dir,diagonal:Math.abs(dx)===1&&Math.abs(dy)===1?joystickDirection(dx,dy):null,start:now,duration};}
  function advancePlayer(m,p,now){
  const to={x:p.x,y:p.y},stepMs=clamp(p.moveMs||300,260,450);
  if(!m)return {...advance(null,p,now,stepMs),walkSince:now,warp:false};
@@ -18,6 +18,8 @@
  const duration=stepMs+32-Math.min(70,remaining);
  return {from:{x:from.x,y:from.y},to,dir,diagonal:dx&&dy?joystickDirection(dx,dy):null,start:now,duration,walkSince:now-m.start<=m.duration+70?(m.walkSince??m.start):now,warp:false};
  }
+ function actionDirection(dx,dy,fallback='down'){if(Math.abs(dx)<.001&&Math.abs(dy)<.001)return fallback||'down';return Math.abs(dx)>Math.abs(dy)?dx<0?'left':'right':dy<0?'up':'down';}
+ function remainingEffect(ms,receivedAt,now){return Math.max(0,(Number(ms)||0)-Math.max(0,now-receivedAt));}
  function followCamera(camera,goal,elapsed=16.67,warp=false){if(!camera||warp)return {...goal};const f=1-Math.exp(-clamp(elapsed,0,80)/70);return {x:camera.x+(goal.x-camera.x)*f,y:camera.y+(goal.y-camera.y)*f};}
  function playerPosition(m,now){const v=position(m,now);return {...v,walkElapsed:Math.max(0,now-(m.walkSince??m.start))};}
  function screen(x,y,camera,cell,tilt){return [(x-camera.x)*cell,(y-camera.y)*cell*tilt];}
@@ -62,5 +64,5 @@
  const {appearance,equipment}=playerLook(player,local);if(temporaryTool!==undefined)equipment.main=temporaryTool;if(Number.isFinite(options?.rodAngle))equipment.rodAngle=options.rodAngle;
  return renderer.character(ctx,appearance,dir,frame,x,y,w,h,pose,equipment);
  }
- return {clamp,joystickDirection,stepInterval,keyboardDirection,position,advance,advancePlayer,playerPosition,followCamera,screen,tile,draw,playerLook,drawPlayer};
+ return {clamp,joystickDirection,stepInterval,keyboardDirection,position,advance,advancePlayer,actionDirection,remainingEffect,playerPosition,followCamera,screen,tile,draw,playerLook,drawPlayer};
 })();if(typeof module==='object'&&module.exports)module.exports=P;else window.IlhamaMotion=P;})();
