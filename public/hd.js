@@ -20,7 +20,7 @@ window.IlhamaHD=(function renderer(){
  function buildGround(tiles){const size=N*S,c=document.createElement('canvas');c.width=c.height=size;const g=c.getContext('2d'),image=g.createImageData(size,size),data=image.data,tex=['grass_base','grass_tropical','dirt_rustic','sand_tropical','sand_wet','rock_ground'].map(id=>texture(id)),sea=Array.from({length:4},(_,i)=>texture('deep_sea',i));
  const landCanvas=document.createElement('canvas');landCanvas.width=landCanvas.height=size;const lg=landCanvas.getContext('2d'),landImage=lg.createImageData(size,size),ld=landImage.data,waterMap=new Uint8Array(size*size),shore=new Uint8Array(size*size),coastDepth=new Uint8Array(size*size);
  // Precompute coordinate weights, periodic distortions and terrain codes. No per-pixel maps or allocations.
- const code=t=>t==='water'?0:t==='sand'?1:t==='rock'?2:3,types=new Uint8Array((N+2)*(N+2)),stride=N+2;
+ const explicitRoads=tiles.includes('dirt');const code=t=>t==='water'?0:t==='sand'?1:t==='rock'?2:t==='dirt'?4:3,types=new Uint8Array((N+2)*(N+2)),stride=N+2;
  for(let y=0;y<N;y++)for(let x=0;x<N;x++)types[(y+1)*stride+x+1]=code(at(tiles,x,y));
  const cellIndex=new Int16Array(size),frac=new Float32Array(size),warpA=new Float32Array(size),warpB=new Float32Array(size),waveX=new Float32Array(size),waveY=new Float32Array(size);
  for(let p=0;p<size;p++){const u=(p+.5)/S-.5;cellIndex[p]=Math.floor(u)+1;frac[p]=u-Math.floor(u);warpA[p]=Math.sin(p*.053)*8+Math.sin(p*.017)*11;warpB[p]=Math.sin(p*.079)*5+Math.sin(p*.023)*8;waveX[p]=Math.sin(p*.028);waveY[p]=Math.sin(p*.019);}
@@ -32,7 +32,7 @@ window.IlhamaHD=(function renderer(){
  waterMap[n]=Math.round(water*255);shore[n]=Math.round(Math.max(0,1-Math.abs(w+noise-.67)/.085)*255);coastDepth[n]=Math.round((1-smooth(.72,1,w))*255);
  if(water>.999){ld[i+3]=0;continue;}
  const s=(t0===1?a:0)+(t1===1?b:0)+(t2===1?d:0)+(t3===1?e:0),r=(t0===2?a:0)+(t1===2?b:0)+(t2===2?d:0)+(t3===2?e:0);
- const gm=smooth(.25,.8,.49+.25*Math.sin(wx*.93+wy*.65)+.15*Math.sin(wy*2.13-wx*.4)),path=1-smooth(pw-.18,pw+.22,Math.abs(wx-pc)+noise*2),sand=smooth(.20,.72,s/Math.max(.001,1-w)+noise),rock=smooth(.2,.8,r/Math.max(.001,1-w)+noise)*(1-sand),landWeight=1-sand-rock;
+ const gm=smooth(.25,.8,.49+.25*Math.sin(wx*.93+wy*.65)+.15*Math.sin(wy*2.13-wx*.4)),path=explicitRoads?smooth(.20,.75,((t0===4?a:0)+(t1===4?b:0)+(t2===4?d:0)+(t3===4?e:0))/Math.max(.001,1-w)+noise):1-smooth(pw-.18,pw+.22,Math.abs(wx-pc)+noise*2),sand=smooth(.20,.72,s/Math.max(.001,1-w)+noise),rock=smooth(.2,.8,r/Math.max(.001,1-w)+noise)*(1-sand),landWeight=1-sand-rock;
  // Unmirrored texture coordinates, smoothly offset in two axes to avoid diamonds and repeating rows.
  const ux=mod(Math.round(px+warpA[py]+warpB[px]*.32),S),uy=mod(Math.round(py+warpB[px]+warpA[py]*.19),S),j=(uy*S+ux)*4,j2=(mod(uy+13,S)*S+mod(ux+9,S))*4,blend=.13+.07*waveX[px]*waveY[py];
  const g0=landWeight*(1-path)*(1-gm),g1=landWeight*(1-path)*gm,dirt=landWeight*path,s0=sand*(1-wet*.84),s1=sand*wet*.84;
