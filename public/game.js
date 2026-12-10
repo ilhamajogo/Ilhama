@@ -159,7 +159,7 @@ function goQuest(id){
  endPlacement();resetJoy();keyboard=null;setTopMenu(false);if(menu.open)menu.close();questNavPending=true;
  socket.timeout(8000).emit('questNavigate',id,(err,r)=>{questNavPending=false;if(err||r?.error)notice(r?.error||'Sem resposta do servidor.');});
 }
-$('questTrackerGo').onclick=()=>{const q=self?.tutorial?.journal?.find(questOpen);if(q)goQuest(q.id);};
+$('questTrackerGo').onclick=()=>{const q=self?.tutorial?.journal?.find(questOpen);if(q)goQuest(q.id);else if(self?.tutorial?.complete)openMenu('quests');};
 $('questTrackerCancel').onclick=()=>{if(socket.connected)socket.emit('focusClear');};
 $('questTrackerToggle').onclick=()=>{const b=$('questTrackerBody'),toggle=$('questTrackerToggle');b.hidden=!b.hidden;toggle.textContent=b.hidden?'‹':'›';$('questTracker').classList.toggle('sideCollapsed',b.hidden);toggle.setAttribute('aria-expanded',String(!b.hidden));toggle.setAttribute('aria-label',b.hidden?'Expandir missões':'Recolher missões');};
 function sideToggle(panelId,contentId,buttonId,side){const panel=$(panelId),content=$(contentId),button=$(buttonId);button.onclick=()=>{const closed=panel.classList.toggle('sideCollapsed');content.hidden=closed;button.textContent=side==='left'?(closed?'›':'‹'):(closed?'‹':'›');button.setAttribute('aria-expanded',String(!closed));button.setAttribute('aria-label',(closed?'Expandir ':'Recolher ')+(side==='left'?'painel esquerdo':'minimapa'));};}sideToggle('miniMap','miniMapContent','miniMapToggle','right');
@@ -168,10 +168,10 @@ function renderQuestObjectives(el,objectives=[]){const sig=JSON.stringify(object
 function updateQuestJournal(){
  const q=self?.tutorial,tracker=$('questTracker');tracker.hidden=!q;if(!q)return;
  const list=q.journal||[],open=list.filter(questOpen),current=open[0],focus=self.focusState?.selected,walking=focus?.questRoute===true&&focus.approaching;
- $('questOpenCount').textContent='('+open.length+')';$('questTrackerGo').hidden=!current&&!q.complete;$('questTrackerGo').disabled=!current;
+ $('questOpenCount').textContent='('+open.length+')';$('questTrackerGo').hidden=!current&&!q.complete;$('questTrackerGo').disabled=!current&&!q.complete;
  $('questTrackerTitle').textContent=q.complete?'Tutorial concluído':current?.title||'Missões';
- $('questTrackerStatus').textContent=walking?'Caminhando até '+focus.name:q.complete?'Passagem liberada':current?.status==='ready'?'Finalizado — entregar ao NPC':current?.status==='available'?'Disponível para aceitar':'Em andamento';
- $('questTrackerDestination').textContent=current&&!walking?'Ir automaticamente até '+questDestination(current):'';
+ $('questTrackerStatus').textContent=walking?'Caminhando até '+focus.name:q.complete?'Passagem liberada · travessia em preparo':current?.status==='ready'?'Finalizado — entregar ao NPC':current?.status==='available'?'Disponível para aceitar':'Em andamento';
+ $('questTrackerDestination').textContent=q.complete?'Ver missões concluídas':current&&!walking?'Ir automaticamente até '+questDestination(current):'';
  $('questTrackerCancel').hidden=!walking;$('questTrackerHint').textContent=current?.status==='active'&&!walking?current.hint||'':'';renderQuestObjectives($('questTrackerObjectives'),current?.objectives||[]);tracker.classList.toggle('questReady',current?.status==='ready');
  const sig=JSON.stringify([list,q.balance,questFilter]);if(sig===questSignature)return;questSignature=sig;
  $('questSummary').textContent=list.filter(v=>v.status==='completed').length+' / '+q.total+' concluídas · '+q.balance+' ouro';
@@ -192,9 +192,9 @@ function showTutorial(q){
  if(!self||!q)return;resetJoy();keyboard=null;setTopMenu(false);
  tutorialRequest=q.action?{stage:q.stage,action:q.action,npc:q.npc}:null;
  const portrait=$('tutorialPortrait'),pg=portrait.getContext('2d');pg.clearRect(0,0,portrait.width,portrait.height);window.IlhamaNPCVisual.draw(pg,q.npc||'veteran',portrait.width/2,portrait.height-5,portrait.height-8,0,true);$('tutorialNpc').textContent=q.npcName||'NPC';$('tutorialTitle').textContent=q.title;$('tutorialText').textContent=q.text;renderQuestObjectives($('tutorialObjectives'),q.objectives||[]);$('tutorialHint').textContent=q.hint||'';$('tutorialHint').hidden=!q.hint;
- $('tutorialProgress').textContent=q.complete?'Missões iniciais concluídas':q.locked?'Treinamento necessário':'Missão '+(Math.max(0,q.stage)+1)+' / '+q.total;
+ $('tutorialProgress').textContent=q.complete?q.total+' / '+q.total+' missões concluídas':q.locked?'Treinamento necessário':'Missão '+(Math.max(0,q.stage)+1)+' / '+q.total;
  $('tutorialReward').hidden=q.complete||q.locked||!Number.isFinite(q.xp);$('tutorialReward').textContent='Recompensa: +'+q.xp+' XP · +'+q.gold+' ouro';
- $('tutorialStatus').textContent=q.ready?'Objetivo concluído. Entregue a missão.':q.complete?'Passagem confirmada.':q.locked?'':q.action==='accept'?'Disponível para aceitar.':q.captain?'Vá até o capitão na praia norte.':'Objetivo em andamento. Retorne quando concluir.';
+ $('tutorialStatus').textContent=q.ready?'Objetivo concluído. Entregue a missão.':q.complete?'Destino: '+(q.departure?.destination||'Grande Ilhama')+' · Travessia em preparo.':q.locked?'':q.action==='accept'?'Disponível para aceitar.':q.captain?'Vá até o capitão na praia norte.':'Objetivo em andamento. Retorne quando concluir.';
  $('replaceAxe').hidden=!q.recovery;$('replaceAxe').disabled=false;$('replaceAxe').onclick=()=>{if(!socket.connected)return;$('replaceAxe').disabled=true;socket.timeout(8000).emit('tutorialAct',{stage:q.stage,npc:q.npc,action:'replaceAxe'},(err,r)=>{if(!$('tutorialDialog').open)return;if(err||r?.error){$('tutorialStatus').textContent=r?.error||'Sem resposta.';$('replaceAxe').disabled=false;}else if(r?.view)showTutorial(r.view);});};
  $('tutorialAct').hidden=!tutorialRequest;$('tutorialAct').disabled=false;$('tutorialAct').textContent=q.button||'';
  if(!$('tutorialDialog').open)$('tutorialDialog').showModal();
@@ -207,7 +207,7 @@ $('tutorialAct').onclick=()=>{
   if(!$('tutorialDialog').open)return;
   if(err||result?.error){$('tutorialStatus').textContent=result?.error||'Sem resposta. Converse novamente com o NPC.';$('tutorialAct').disabled=false;return;}
   if(result?.accepted){$('tutorialDialog').close();return;}
-  if(result?.view)showTutorial(result.view);else $('tutorialAct').disabled=false;
+  if(result?.view){showTutorial(result.view);if(result.completed)$('tutorialStatus').textContent='Última missão entregue: +40 XP · +25 ouro. Passagem liberada.';}else $('tutorialAct').disabled=false;
  });
 };
 $('tutorialDialog').addEventListener('close',()=>{tutorialRequest=null;});
