@@ -33,7 +33,7 @@ function deck(g,x,y,cell,tilt,p,edge){const h=cell*tilt;
  if(p.x%2===0){const px=x+cell*.13,w=cell*.15;g.fillStyle='#59402a';g.fillRect(px,bottom+cell*.07,w,cell*.48);g.fillStyle='#a77a49';g.fillRect(px+2,bottom+cell*.07,w*.4,cell*.43);g.strokeStyle='#8fcecf77';g.lineWidth=1.5;g.beginPath();g.ellipse(px+w*.5,bottom+cell*.52,w*.9,cell*.06,0,0,Math.PI*2);g.stroke();}}
  const source=root.IlhamaMerchantWood;if(source?.complete&&source.naturalWidth===192&&source.naturalHeight===144){const sx=((p.x%3)+3)%3*64,sy=((p.y%3)+3)%3*48;g.drawImage(source,sx,sy,64,48,Math.round(x),Math.round(y),Math.ceil(cell),Math.ceil(h));}else g.drawImage(texture('wood',p.x,p.y),Math.round(x),Math.round(y),Math.ceil(cell),Math.ceil(h));
  for(const side of ['w','e'])if(edge[side]){const xx=side==='w'?x:x+cell-5;g.fillStyle='#76502e';g.fillRect(xx,y,5,h);g.fillStyle='#d8a36a';g.fillRect(xx+1,y,1,h);}}
-function post(g,x,y,cell,tilt,p,edge){const h=cell*tilt;
+function post(g,x,y,cell,tilt,p,edge){if(root.IlhamaFenceAtlas?.complete&&root.IlhamaFenceAtlas.naturalWidth){for(const side of ['n','s','w','e'])if(edge[side])rail(g,x,y,cell,tilt,side);return;}const h=cell*tilt;
  const pole=(px,py)=>{const w=cell*.13,ph=cell*.40;g.fillStyle='#3c2a1c55';g.beginPath();g.ellipse(px+3,py+2,w*.8,3,0,0,Math.PI*2);g.fill();
  g.fillStyle='#50331e';g.fillRect(px-w*.5,py-ph,w,ph+3);g.fillStyle='#9c6c3b';g.fillRect(px-w*.39,py-ph,w*.72,ph);g.fillStyle='#d0a167';g.fillRect(px-w*.30,py-ph+2,w*.18,ph-1);g.fillStyle='#6f4929';g.fillRect(px+w*.22,py-ph+2,w*.18,ph);
  g.fillStyle='#d5a972';g.beginPath();g.ellipse(px,py-ph,w*.5,w*.27,0,0,Math.PI*2);g.fill();g.strokeStyle='#865a35';g.lineWidth=1;g.beginPath();g.ellipse(px,py-ph,w*.31,w*.15,0,0,Math.PI*2);g.stroke();for(let j=0;j<3;j++){g.fillStyle=j%2?'#9b7647':'#e1bc7e';g.fillRect(px-w*.53,py-ph*.65+j*2,w*1.06,1.5);}};
@@ -91,7 +91,31 @@ function prop(g,id,x,y,cell,tilt,now=0,reduced=false){
  g.fillStyle='#38271d';g.fillRect(8,-71,15,23);g.fillStyle='#ba792b';g.fillRect(10,-69,11,18);g.fillStyle='#ffb343';g.fillRect(12,-67,7,14);g.fillStyle='#fff0a1';g.fillRect(14,-64+(reduced?0:Math.sin(now/190)),3,10);g.fillStyle='#422c20';g.fillRect(7,-73,17,4);g.fillRect(7,-51,17,4);g.fillRect(14,-69,1,18);}
  g.restore();return true;}
 // Sprites recortados da folha de arte original; sem redesenho por Canvas.
+// Render the approved original texture, not procedural lines. Each edge is composed from separate rope and post art.
+function fencePiece(g,id,x,y,w,h){
+ const im=root.IlhamaFenceAtlas,r=root.IlhamaFenceRects?.[id];if(!r||!im?.complete||!im.naturalWidth)return false;
+ g.drawImage(im,...r,Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)));return true;
+}
+function rail(g,x,y,c,tilt,side){
+ const h=c*tilt,vertical=side==='w'||side==='e',ax=side==='e'?x+c:x,ay=side==='s'?y+h:y;
+ const pw=c*.28,ph=c*.51;
+ const pole=(px,py)=>fencePiece(g,'post',px-pw/2,py-ph,pw,ph);
+ if(vertical){pole(ax,ay);fencePiece(g,'rope_v',ax-c*.045,ay-ph*.72,c*.09,h);pole(ax,ay+h);}
+ else{fencePiece(g,'rope_h',ax+c*.055,ay-ph*.74,c*.89,c*.18);pole(ax,ay);pole(ax+c,ay);}
+}
+function fenceObject(g,o,x,y,c,tilt){
+ const id=o.id;if(id==='port_fence_post')return fencePiece(g,'post',x+c/2-o.w*c/2,y+c*tilt-o.h*c,o.w*c,o.h*c);
+ if(id==='port_fence_stone')return fencePiece(g,'fence_stone',x+c/2-o.w*c/2,y+c*tilt-o.h*c,o.w*c,o.h*c);
+ const d=id.match(/^port_(fence_net|fence_corner|rope_corner|link_rope|fence)_(n|s|e|w|ne|nw|se|sw)$/);if(!d)return false;
+ if(!root.IlhamaFenceAtlas?.complete||!root.IlhamaFenceAtlas.naturalWidth)return false;
+ const [_,type,side]=d,vert=side==='e'||side==='w';
+ if(type==='fence'&&['n','s','w','e'].includes(side)){rail(g,x,y,c,tilt,side);return true;}
+ if(type==='link_rope'){const h=c*tilt,ax=side==='e'?x+c:x,ay=side==='s'?y+h:y;return vert?fencePiece(g,'rope_v',ax-c*.065,ay-c*.37,c*.13,h):fencePiece(g,'rope_h',ax,ay-c*.41,c,c*.23);}
+ const asset=type==='fence_net'?(vert?'net_side_'+side:side==='n'?'net_stone':'net_wood'):type==='fence_corner'?'corner_'+side:side.endsWith('e')?'rope_corner_e':'rope_corner_w';
+ return fencePiece(g,asset,x+c/2-o.w*c/2,y+c*tilt-o.h*c,o.w*c,o.h*c);
+}
 function detailed(g,o,x,y,cell,tilt,now=0,reduced=false){
+ if(fenceObject(g,o,x,y,cell,tilt))return true;
  const r=root.IlhamaPortSpriteRects?.[o.id];if(!r)return false;
  const im=root.IlhamaPortAtlases?.[r[0]];if(!im?.complete||!im.naturalWidth)return false;
  const w=Math.round(cell*o.w),h=Math.round(cell*o.h),dx=Math.round(x+cell/2-w/2),dy=Math.round(y+cell*tilt-h);
