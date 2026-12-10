@@ -56,7 +56,7 @@ function render(now=performance.now()){
  for(const a of world.animals)if(inView(a.x,a.y)){const m=animalMotions.get(a.id),v=m?P.position(m,now):{x:a.x,y:a.y,walking:false,dir:'down'};objects.push({...a,...v,stepElapsed:m?now-m.start:0,stepDuration:m?.duration||620,kind:a.species==='Caranguejo'?'crab':a.species==='Cervo'?'deer':a.species==='Javali'?'boar':'wolf',size:1.05,depth:2});}
  for(const d of world.drops||[])if(inView(d.x,d.y))objects.push({...d,kind:'groundDrop',depth:0});
  for(const c of world.loot||[])if(inView(c.x,c.y))objects.push({...c,kind:'lootBody',depth:0});
- for(const b of world.buildings)if(b.id!==placement?.editId&&inView(b.x,b.y))objects.push({...b,kind:b.kind==='campfire'?'campfire':'shelter',v:b.kind==='campfire'?Math.floor(now/170)%3:0,size:1.2,depth:1});
+ for(const b of world.buildings)if(b.kind!=='shelter'&&b.id!==placement?.editId&&inView(b.x,b.y))objects.push({...b,kind:b.kind==='campfire'?'campfire':'shelter',v:b.kind==='campfire'?Math.floor(now/170)%3:0,size:1.2,depth:1});
  const visible=world.players.map(p=>visual(p,now)).filter(p=>inView(p.x,p.y));if(!visible.some(p=>p.id===self.id)&&inView(current.x,current.y))visible.push(current);
  for(const p of visible)objects.push({...p,kind:'player',depth:3});
  if(placement?.target&&!previewError(placement.target))objects.push({...placement.target,kind:'placementPreview',item:placement.item,rotation:placement.rotation,depth:1});
