@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "item": "cloth_head",
+  "name": "Capuz de Tecido",
+  "source": "/assets/characters-v3/hq/manifest.json?v=2",
+  "cell": [
+    192,
+    256
+  ],
+  "directions": [
+    "down",
+    "up",
+    "left",
+    "right"
+  ],
+  "columns": [
+    "idle",
+    "stride",
+    "ready"
+  ],
+  "bodies": {
+    "male": {
+      "file": "male-head.svg",
+      "anchors": [
+        [
+          [
+            47,
+            11,
+            24
+          ],
+          [
+            48,
+            11,
+            24
+          ],
+          [
+            45,
+            11,
+            26
+          ]
+        ],
+        [
+          [
+            48,
+            11,
+            24
+          ],
+          [
+            49,
+            11,
+            24
+          ],
+          [
+            46,
+            11,
+            24
+          ]
+        ],
+        [
+          [
+            46,
+            11,
+            24
+          ],
+          [
+            46,
+            11,
+            24
+          ],
+          [
+            40.5,
+            11,
+            25
+          ]
+        ],
+        [
+          [
+            48.5,
+            11,
+            23
+          ],
+          [
+            48.5,
+            11,
+            23
+          ],
+          [
+            52,
+            11,
+            24
+          ]
+        ]
+      ]
+    },
+    "female": {
+      "file": "female-head.svg",
+      "anchors": [
+        [
+          [
+            48,
+            11,
+            24
+          ],
+          [
+            48.5,
+            11,
+            25
+          ],
+          [
+            46,
+            11,
+            26
+          ]
+        ],
+        [
+          [
+            47.5,
+            11,
+            23
+          ],
+          [
+            48,
+            11,
+            22
+          ],
+          [
+            45.5,
+            11,
+            23
+          ]
+        ],
+        [
+          [
+            46.5,
+            11,
+            23
+          ],
+          [
+            45,
+            11,
+            24
+          ],
+          [
+            38.5,
+            11,
+            23
+          ]
+        ],
+        [
+          [
+            49.5,
+            11,
+            23
+          ],
+          [
+            49.5,
+            11,
+            23
+          ],
+          [
+            50.5,
+            11,
+            23
+          ]
+        ]
+      ]
+    }
+  },
+  "notes": "24 quadros independentes do atlas de jogo. As posições adicionais da biblioteca de revisão ainda não são fontes oficiais de equipamento."
+}
