@@ -5,10 +5,35 @@
 (function(root){'use strict';
 const W=96,H=128,S=2,SW=W*S,SH=H*S,dirs=['down','up','left','right'],styles=['very_short','short','medium','spiky','long'],bodies=['male','female'];
 const palettes={black:[.48,.57,.65],brown:[1,1,1],blond:[1.65,2.0,2.25]},skin={original:[1,1,1],light:[1.10,1.19,1.28],warm:[.96,.91,.79],medium:[.81,.75,.68],brown:[.65,.57,.52],deep:[.47,.41,.39]};
+// Measured on the approved HQ cells in 96x128 logical coordinates.
+// Rows are directions, columns are idle, stride and ready. Both visible hands are registered.
+const sockets={
+ male:{down:[[26,77,67,77],[26,71,63,70],[20,56,69,62]],up:[[68,77,26,77],[67,59,27,75],[77,48,24,57]],left:[[51,76],[69,70,27,65],[19,52,49,60]],right:[[45,77],[24,76,69,65],[76,53,46,60]]},
+ female:{down:[[28,78,66,78],[27,72,63,69],[23,56,68,61]],up:[[67,78,29,78],[65,58,28,77],[75,49,26,56]],left:[[52,74],[70,70,26,64],[19,53,48,62]],right:[[45,75],[24,76,71,65],[74,53,45,61]]}
+};
 const loaded=new Map(),cache=new Map();let pending;
 const clamp=n=>Math.max(0,Math.min(255,Math.round(n)));
 function selected(look){return !!look&&(look.hairStyle==='bald'||styles.includes(look.hairStyle));}
 function poseIndex(action,frame,dir){frame=Math.max(0,Math.floor(Number(frame)||0));if(action==='walk')return {col:frame%2===0?0:1,flip:frame%4===3&&(dir==='down'||dir==='up')};if(action==='use'||action==='react')return {col:frame%3===0?0:2,flip:false};return {col:0,flip:false};}
+function handSocket(body,dir,action,frame,slot='main'){
+ const p=poseIndex(action,frame,dir),row=sockets[body]?.[dir]?.[p.col],i=slot==='main'?0:slot==='off'?2:-1;
+ if(!row||i<0||row.length<=i+1)return null;
+ return [p.flip?W-row[i]:row[i],row[i+1]];
+}
+function attachmentPlan(body,dir,action,frame,x,y,h,equipment){
+ const A=root.IlhamaAttachments;if(!A)return [];
+ const p=poseIndex(action,frame,dir),w=h*W/H,box={x:Math.round(x)-Math.round(w/2),y:Math.round(y)-Math.round(h*123/H),w:Math.round(w),h:Math.round(h)};
+ const gear=typeof equipment==='string'?{main:equipment}:equipment||{};
+ // Rotation is a visual animation parameter only; the item pivot stays on the actual hand.
+ const phase=Math.max(0,Math.floor(Number(frame)||0))%3;
+ const swing=action==='use'?[0,-.48,.64][phase]*(dir==='left'?-1:1):0;
+ return A.plan(body,dir,action,frame,x,y,h,gear,{
+ box,anchor:slot=>handSocket(body,dir,action,frame,slot),
+ angle:(id,slot)=>slot==='main'&&['axe','pickaxe','wood_sword'].includes(id)?swing:0,
+ flip:(id,slot,defaultFlip)=>p.flip?!defaultFlip:defaultFlip,
+ handRadius:4.2
+ });
+}
 function validAnchors(a){return Array.isArray(a)&&a.length===4&&a.every(row=>Array.isArray(row)&&row.length===3&&row.every(v=>Array.isArray(v)&&v.length===3&&v.every(Number.isFinite)&&v[0]>=0&&v[0]<W&&v[1]>=0&&v[1]<H&&v[2]>0));}
 function hairPlacement(anchors,di,col){const a=anchors[di][0],b=anchors[di][col],s=b[2]/a[2];return {scale:s,x:b[0]-a[0]*s,y:b[1]-a[1]*s};}
 function recolorSkin(p,tone){const v=skin[tone];if(!v||tone==='original')return p;for(let i=0;i<p.length;i+=4){const r=p[i],g=p[i+1],b=p[i+2];if(p[i+3]<32||r<118||r-g<34||g-b<12||(r-g)/Math.max(1,r)<.20)continue;const weight=Math.min(1,(r-118)/24,(r-g-34)/12+.3);for(let c=0;c<3;c++)p[i+c]=clamp(p[i+c]*(1+(v[c]-1)*weight));}return p;}
@@ -25,6 +50,6 @@ function tile(look,dir,col){const body=bodies.includes(look.body)?look.body:'mal
 }
 function draw(g,look,dir,action,frame,x,y,h,equipment,resolve){if(!loaded.has(look?.body||'male'))return false;const p=poseIndex(action,frame,dir),c=tile(look,dir,p.col);if(!c)return false;const w=h*W/H,base=()=>{g.save();g.imageSmoothingEnabled=false;g.translate(Math.round(x),Math.round(y));if(p.flip)g.scale(-1,1);g.drawImage(c,Math.round(-w/2),Math.round(-h*123/H),Math.round(w),Math.round(h));g.restore();return true;};
  // Tool gameplay remains available via the current attachment renderer.
- const A=root.IlhamaAttachments;if(A&&equipment&&typeof resolve==='function')return A.compose(g,A.plan(look.body||'male',dir,action,frame,x,y,h,equipment),resolve,base);return base();}
-const api={selected,poseIndex,hairPlacement,recolorSkin,recolorHair,validAnchors,load,draw,ready:b=>loaded.has(b),styles,dirs,sourceWidth:SW,sourceHeight:SH};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaNewCharacters=api;
+ const A=root.IlhamaAttachments;if(A&&equipment&&typeof resolve==='function')return A.compose(g,attachmentPlan(look.body||'male',dir,action,frame,x,y,h,equipment),resolve,base);return base();}
+const api={selected,poseIndex,handSocket,attachmentPlan,hairPlacement,recolorSkin,recolorHair,validAnchors,load,draw,ready:b=>loaded.has(b),styles,dirs,sourceWidth:SW,sourceHeight:SH};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaNewCharacters=api;
 })(typeof window==='undefined'?globalThis:window);
