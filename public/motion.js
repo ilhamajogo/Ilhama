@@ -62,7 +62,7 @@
  }
  function drawPlayer(renderer,ctx,player,local,dir,frame,x,y,w,h,pose=null,temporaryTool=undefined,options=null){
  const {appearance,equipment}=playerLook(player,local);if(temporaryTool!==undefined)equipment.main=temporaryTool;if(Number.isFinite(options?.rodAngle))equipment.rodAngle=options.rodAngle;
- return renderer.character(ctx,appearance,dir,frame,x,y,w,h,pose,equipment);
+ return renderer.character(ctx,(!appearance?.hairStyle||appearance.hairStyle==='original')?{...appearance,hairStyle:'short'}:appearance,dir,frame,x,y,w,h,pose,equipment);
  }
  return {clamp,joystickDirection,stepInterval,keyboardDirection,position,advance,advancePlayer,actionDirection,remainingEffect,playerPosition,followCamera,screen,tile,draw,playerLook,drawPlayer};
 })();if(typeof module==='object'&&module.exports)module.exports=P;else window.IlhamaMotion=P;})();

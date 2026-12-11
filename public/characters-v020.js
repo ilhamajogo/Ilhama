@@ -59,6 +59,7 @@ function idlePlan(action,frame,equipment){const dressed=slots.some(s=>equipment?
 function compositePlan(action,frame,equipment){const idle=idlePlan(action,frame,equipment);return {...idle,atomic:slots.some(s=>equipment?.[s]==='cloth_'+s)&&!Number.isFinite(equipment?.rodAngle)};}
 function idleDestination(footX,footY,height,breath=1){const s=height/128,sy=s*breath;return [Math.round(footX-IDLE_X*s),Math.round(footY-IDLE_Y*sy),Math.round(IDLE_SIZE*s),Math.round(IDLE_SIZE*sy)];}
 function drawEquipped(g,look,dir,action,frame,footX,footY,height,equipment,resolve){
+ const N=root.IlhamaNewCharacters;if(N?.selected(look)&&N.ready(look.body||'male'))return N.draw(g,look,dir,action,frame,footX,footY,height,equipment,resolve);
  const body=look?.body||'male';if(!readyBodies.has(body))return false;
  dir=dirs.includes(dir)?dir:'down';action=Object.hasOwn(counts,action)?action:'idle';frame=Math.max(0,Math.min(counts[action]-1,Math.floor(Number(frame)||0)));
  const plan=compositePlan(action,frame,equipment);

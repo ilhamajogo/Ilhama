@@ -6,7 +6,7 @@ boot?.stage('Preparando os dados do cenário…');
 if(!base||!window.IlhamaMapEditor||!window.IlhamaPortNPC||!window.IlhamaMotion||!window.IlhamaExploration||!window.IlhamaHD||!window.IlhamaCharacters)throw Error('Arquivos essenciais do editor não carregaram.');
 const M=window.IlhamaMapEditor.create(base,official),HD=window.IlhamaHD,C=window.IlhamaCharacters,P=window.IlhamaMotion,E=window.IlhamaExploration,canvas=$('scene'),g=canvas.getContext('2d'),radar=$('mini').getContext('2d'),tilt=.75,reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let cell=64;const q=new URLSearchParams(location.search),pick=(key,values,def)=>values.includes(q.get(key))?q.get(key):def;
-const look={body:pick('body',['male','female'],'male'),skin:pick('skin',['original','light','warm','medium','brown','deep'],'original'),hairColor:pick('hairColor',['original','black','brown','blond','red','gray'],'original'),hairStyle:pick('hairStyle',['original','bald','very_short','short','medium','spiky','long'],'original')};
+const look={body:pick('body',['male','female'],'male'),skin:pick('skin',['original','light','warm','medium','brown','deep'],'original'),hairColor:pick('hairColor',['original','black','brown','blond','red','gray'],'original'),hairStyle:pick('hairStyle',['bald','very_short','short','medium','spiky','long'],'short')};
 let pos={...M.spawn},m=P.advance(null,pos,0),camera=null,last=0,held=null,pointer=null,keys=new Set(),route=[],radarKey='',statusTimer=0;
 const seen=new Uint8Array(M.SECTOR*M.SECTOR),directions={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0],upLeft:[-1,-1],upRight:[1,-1],downLeft:[-1,1],downRight:[1,1]},keyDirs={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};
 let mapTiles=[],groundTiles=[],dockCells=[],stoneCells=[],mapRevision=-1,editing=false,editCamera=null,stroke=null,hover=null,view=9,selected=null,anglePreview=null,transformPreview=null,panMode=false,showGrid=true,showCollision=false,npcPicking=false;
@@ -141,7 +141,7 @@ function frame(now){requestAnimationFrame(frame);if(document.hidden||now-last<10
  const gp=M.globalPosition(editing?(hover&&M.valid(hover.x,hover.y)?hover:{x:Math.max(0,Math.min(M.SECTOR-1,Math.floor(camera.x+canvas.width/cell/2))),y:Math.max(0,Math.min(M.SECTOR-1,Math.floor(camera.y+canvas.height/(cell*tilt)/2)))}):pos);$('coords').textContent=!editing&&(v.walking||d||route.length)?'':('X: '+gp.x+' · Y: '+gp.y);
 }
 boot?.stage('Carregando pisos, objetos e personagens…');
-await Promise.all([HD.load(),C.load(),window.IlhamaNpcOriginals.load(),window.IlhamaMonument?.load()]);if(!HD.ready()||!C.ready(look.body)||!C.clothingReady(look.body))throw Error('Arte incompleta');
+await Promise.all([HD.load(),C.load(),window.IlhamaNpcOriginals.load(),window.IlhamaMonument?.load(),window.IlhamaNewCharacters.load()]);if(!HD.ready()||!C.ready(look.body)||!C.clothingReady(look.body))throw Error('Arte incompleta');
 boot?.stage('Finalizando a biblioteca visual…');if(editor)UI?.loaded();
 requestAnimationFrame(now=>{try{frame(now);$('loading').hidden=true;boot?.ready();}catch(e){boot?.fail(e);}});
 })().catch(e=>{console.error('Porto:',e);if(window.IlhamaPortBoot)window.IlhamaPortBoot.fail(e);else document.getElementById('loadText').textContent='Não foi possível carregar o cenário. Reabra esta página.';});
