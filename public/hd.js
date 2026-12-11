@@ -56,6 +56,13 @@ window.IlhamaHD=(function renderer(){
  // to remove transparent padding and increase its apparent size on the ground.
  function smallStones(g,x,y,cell,tilt,w=.56,h=.36){const im=pics.get('pebbles');if(!im)return false;const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;if(!iw||!ih)return false;const top=Math.floor(ih*.30),width=Math.round(cell*w),height=Math.round(cell*h),cx=x+cell/2,foot=y+cell*tilt-2;g.save();g.imageSmoothingEnabled=false;g.fillStyle='#18251a50';g.beginPath();g.ellipse(cx,foot-2,width*.43,height*.13,0,0,Math.PI*2);g.fill();g.filter='brightness(1.13) contrast(1.08) saturate(.82)';g.drawImage(im,0,top,iw,ih-top,Math.round(cx-width/2),Math.round(foot-height),width,height);g.restore();return true;}
  function sprite(g,id,x,y,cell,tilt,w=1,h=1){const im=pics.get(id);if(!im)return false;const width=cell*w,height=cell*h;g.drawImage(im,Math.round(x+cell/2-width/2),Math.round(y+cell*tilt-height),Math.round(width),Math.round(height));return true;}
+ // Keep the ship, rigging and hull; clip the painted sandy pedestal so the actual sea is visible.
+ let isolatedWreck=null;
+ function wreck(g,x,y,cell,tilt,w=3.45,h=2.5875){
+  const im=pics.get('shipwreck');if(!im)return false;
+  if(!isolatedWreck){const cv=document.createElement('canvas');cv.width=im.naturalWidth||im.width;cv.height=im.naturalHeight||im.height;const c=cv.getContext('2d');c.imageSmoothingEnabled=false;c.beginPath();const outline=[[0,0],[1,0],[1,.66],[.94,.72],[.82,.78],[.68,.84],[.55,.87],[.43,.88],[.32,.87],[.21,.81],[.12,.75],[0,.69]];outline.forEach(([px,py],i)=>i?c.lineTo(px*cv.width,py*cv.height):c.moveTo(px*cv.width,py*cv.height));c.closePath();c.clip();c.drawImage(im,0,0);isolatedWreck=cv;}
+  const dw=cell*w,dh=cell*h;g.save();g.imageSmoothingEnabled=dh<isolatedWreck.height;g.imageSmoothingQuality='high';g.drawImage(isolatedWreck,Math.round(x+cell/2-dw/2),Math.round(y+cell*tilt-dh),Math.round(dw),Math.round(dh));g.restore();return true;
+ }
  function sway(g,id,x,y,cell,tilt,w,h,now,wx,wy,windAngle){if(!now||windAngle===0)return sprite(g,id,x,y,cell,tilt,w,h);const im=pics.get(id);if(!im)return false;const amount=id.startsWith('tree')||id==='palm'?0.022:0.035,angle=Number.isFinite(windAngle)?windAngle:Math.sin(now/1100+wx*.7+wy*.47)*amount;g.save();g.translate(x+cell/2,y+cell*tilt);g.rotate(angle);g.drawImage(im,-cell*w/2,-cell*h,cell*w,cell*h);g.restore();return true;}
  const animalFrames=new Map();
  function cleanAnimal(im){const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);const p=g.getImageData(0,0,c.width,c.height),a=p.data,w=c.width,h=c.height;
@@ -84,5 +91,5 @@ window.IlhamaHD=(function renderer(){
  let neighbor=false;if(armZone||faceZone||neck){for(let yy=-2;yy<=2&&!neighbor;yy++)for(let xx=-2;xx<=2;xx++){if(x+xx<0||x+xx>=64||y+yy<0||y+yy>=96)continue;if(m[i+(yy*64+xx)*4]>128){neighbor=true;break;}}}
  const flesh=warm&&R-G>=Math.max(12,G*.19)&&R-B>=28&&R>52,skin=p.data[i+3]>30&&!linen&&!hairSeed&&((skinSeed&&warm&&(head||arms||neck))||((faceZone||armZone||neck)&&flesh&&neighbor)||(armZone&&flesh&&R>115&&R-G>30));
  const hair=hairSeed&&head&&!skin;if(y>70&&Math.max(R,G,B)-Math.min(R,G,B)<23&&R>125){p.data[i+3]=0;continue;}const target=skin?skinColors[look.skin]:hair?hairColors[look.hairColor]:null;if(!target)continue;const lum=.2126*p.data[i]+.7152*p.data[i+1]+.0722*p.data[i+2],ref=skin?153:85,k=Math.max(.22,Math.min(1.55,lum/ref));for(let c=0;c<3;c++)p.data[i+c]=Math.round(Math.min(255,target[c]*k));}tg.putImageData(p,0,0);tile=document.createElement('canvas');tile.width=64;tile.height=96;tile.getContext('2d').drawImage(temp,0,0);if(cache.size>=160)cache.clear();cache.set(k,tile);}g.drawImage(tile,Math.round(footX-width/2),Math.round(footY-height),width,height);return true;}
- return {load,ready:()=>loaded,terrain,decor,sprite,smallStones,wetSoil,sway,actor,itemIcon,character,defaults,tileId};
+ return {load,ready:()=>loaded,terrain,decor,sprite,wreck,smallStones,wetSoil,sway,actor,itemIcon,character,defaults,tileId};
 })();

@@ -79,12 +79,12 @@ function draw(g,HD,N,meta,world,player,id,time,reduced=false){
   g.fillStyle='rgba(14,25,37,.56)';g.fillRect(0,0,W,H);
   if(!reduced){g.strokeStyle='rgba(190,211,220,.35)';g.lineWidth=1;g.beginPath();for(let i=0;i<68;i++){const x=(i*97+t*290)%W,y=(i*53+t*420)%H;g.moveTo(x,y);g.lineTo(x-12,y+24);}g.stroke();if(Math.floor(t*10)%47===21){g.fillStyle='rgba(190,210,230,.12)';g.fillRect(0,0,W,H);}}
  }else{
-  const objects=[...(world?.trees||[]).filter(o=>!o.down).map(o=>({...o,sprite:'tree_medium'})),...(world?.resources||[]).filter(o=>o.visual&&!o.depleted).map(o=>({...o,sprite:o.visual})),{...meta.boat,sprite:'shipwreck',w:3.8,h:2.7},...(meta.departureBoat?[{...meta.departureBoat,sprite:'departure_ship',w:4.3,h:3.225}]:[])];
+  const objects=[...(world?.trees||[]).filter(o=>!o.down).map(o=>({...o,sprite:'tree_medium'})),...(world?.resources||[]).filter(o=>o.visual&&!o.depleted).map(o=>({...o,sprite:o.visual})),{...meta.boat,sprite:'shipwreck',w:3.45,h:2.5875},...(meta.departureBoat?[{...meta.departureBoat,sprite:'departure_ship',w:4.3,h:3.225}]:[])];
   if(id==='awakening'){objects.push({...meta.spawn,character:true});const n=meta.npc||{x:meta.spawn.x-2,y:meta.spawn.y};const f=reduced?1:Math.min(1,t/3);objects.push({x:n.x+(meta.spawn.x-1-n.x)*f,y:n.y+(meta.spawn.y-n.y)*f,npc:true,walking:f<1});}
   for(const o of objects.sort((a,b)=>a.y-b.y)){const [x,y]=pt(o);if(x<-200||x>W+200||y<-180||y>H+180)continue;
    if(o.character)drawAwakening(g,HD,player.appearance,x+cell/2,y+cell*tilt,cell,time,reduced);
    else if(o.npc)N?.draw(g,'veteran',x+cell/2,y+cell*tilt,cell*1.185,time,reduced,'right',o.walking);
-   else sprite(o.sprite,o,o.w||1.4,o.h||1.8);
+   else if(o.sprite==='shipwreck'&&HD.wreck)HD.wreck(g,x,y+cell*.24,cell,tilt,o.w,o.h);else sprite(o.sprite,o,o.w||1.4,o.h||1.8);
   }
  }
  const shade=g.createLinearGradient(0,0,0,H);shade.addColorStop(0,'rgba(5,15,20,.30)');shade.addColorStop(.52,'rgba(5,15,20,0)');shade.addColorStop(1,'rgba(5,15,20,.72)');g.fillStyle=shade;g.fillRect(0,0,W,H);if(id==='awakening'){const fade=awakeningFade(time,reduced);if(fade>0){g.fillStyle='rgba(0,0,0,'+fade+')';g.fillRect(0,0,W,H);}}return true;
