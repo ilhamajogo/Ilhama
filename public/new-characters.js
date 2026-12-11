@@ -6,7 +6,7 @@
 const W=96,H=128,S=2,SW=W*S,SH=H*S,dirs=['down','up','left','right'],styles=['very_short','short','medium','spiky','long'],bodies=['male','female'];
 const palettes={black:[.48,.57,.65],brown:[1,1,1],blond:[1.65,2.0,2.25]},skin={original:[1,1,1],light:[1.10,1.19,1.28],warm:[.96,.91,.79],medium:[.81,.75,.68],brown:[.65,.57,.52],deep:[.47,.41,.39]};
 // Measured on the approved HQ cells in 96x128 logical coordinates.
-// Rows are directions, columns are idle, stride and ready. Both visible hands are registered.
+// Rows are directions, columns are idle, stride and ready. Profile entries are mapped to anatomical hands by handSocket; hidden idle hands share the projected position but draw behind the body.
 const sockets={
  male:{down:[[26,77,67,77],[26,71,63,70],[20,56,69,62]],up:[[68,77,26,77],[67,59,27,75],[77,48,24,57]],left:[[51,76],[69,70,27,65],[19,52,49,60]],right:[[45,77],[24,76,69,65],[76,53,46,60]]},
  female:{down:[[28,78,66,78],[27,72,63,69],[23,56,68,61]],up:[[67,78,29,78],[65,58,28,77],[75,49,26,56]],left:[[52,74],[70,70,26,64],[19,53,48,62]],right:[[45,75],[24,76,71,65],[74,53,45,61]]}
@@ -20,9 +20,26 @@ const clamp=n=>Math.max(0,Math.min(255,Math.round(n)));
 function selected(look){return !!look&&(look.hairStyle==='bald'||styles.includes(look.hairStyle));}
 function poseIndex(action,frame,dir){frame=Math.max(0,Math.floor(Number(frame)||0));if(action==='walk')return {col:frame%2===0?0:1,flip:frame%4===3&&(dir==='down'||dir==='up')};if(action==='use'||action==='react')return {col:frame%3===0?0:2,flip:false};return {col:0,flip:false};}
 function handSocket(body,dir,action,frame,slot='main'){
- const p=poseIndex(action,frame,dir),row=sockets[body]?.[dir]?.[p.col],i=slot==='main'?0:slot==='off'?2:-1;
- if(!row||i<0||row.length<=i+1)return null;
+ const p=poseIndex(action,frame,dir),row=sockets[body]?.[dir]?.[p.col];
+ if(!row||!['main','off'].includes(slot))return null;
+ // main = anatomical right, off = anatomical left. In mirrored frontal
+ // strides the original left-hand pixels now depict the right hand.
+ let i=slot==='main'?0:2;
+ if(p.flip)i=2-i;
+ if(dir==='left'&&p.col===1)i=2-i;
+ if(dir==='right'&&p.col===2)i=2-i;
+ // In idle profile the far hand is occluded; project it at the same
+ // point as the near hand and draw its equipment behind the silhouette.
+ if((dir==='left'||dir==='right')&&row.length===2)i=0;
+ if(row.length<=i+1)return null;
  return [p.flip?W-row[i]:row[i],row[i+1]];
+}
+function handBehind(dir,slot){return dir==='up'||(dir==='left'&&slot==='main')||(dir==='right'&&slot==='off');}
+function axeCarryAngle(dir,action,frame){
+ if(!['idle','walk'].includes(action))return null;
+ const side=dir==='right'||dir==='up'?1:-1;
+ const sway=action==='walk'?([0,.09,0,-.09][Math.max(0,Math.floor(Number(frame)||0))%4]):0;
+ return side*(2.9+sway);
 }
 function attachmentPlan(body,dir,action,frame,x,y,h,equipment){
  const A=root.IlhamaAttachments;if(!A)return [];
@@ -33,7 +50,8 @@ function attachmentPlan(body,dir,action,frame,x,y,h,equipment){
  const swing=action==='use'?[0,-.48,.64][phase]*(dir==='left'?-1:1):0;
  return A.plan(body,dir,action,frame,x,y,h,gear,{
  box,anchor:slot=>handSocket(body,dir,action,frame,slot),
- angle:(id,slot)=>slot==='main'&&['axe','pickaxe','wood_sword'].includes(id)?swing:0,
+ angle:(id,slot)=>id==='axe'?(axeCarryAngle(dir,action,frame)??swing):slot==='main'&&['pickaxe','wood_sword'].includes(id)?swing:0,
+ behind:(id,slot)=>handBehind(dir,slot),
  flip:(id,slot,defaultFlip)=>p.flip?!defaultFlip:defaultFlip,
  handRadius:4.2
  });
@@ -55,5 +73,5 @@ function tile(look,dir,col,equipment){const body=bodies.includes(look.body)?look
 function draw(g,look,dir,action,frame,x,y,h,equipment,resolve){if(!loaded.has(look?.body||'male'))return false;const p=poseIndex(action,frame,dir),c=tile(look,dir,p.col,equipment);if(!c)return false;const w=h*W/H,base=()=>{g.save();g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.translate(Math.round(x),Math.round(y));if(p.flip)g.scale(-1,1);g.drawImage(c,Math.round(-w/2),Math.round(-h*123/H),Math.round(w),Math.round(h));g.restore();return true;};
  // Tool gameplay remains available via the current attachment renderer.
  const A=root.IlhamaAttachments;if(A&&equipment&&typeof resolve==='function')return A.compose(g,attachmentPlan(look.body||'male',dir,action,frame,x,y,h,equipment),resolve,base);return base();}
-const api={selected,itemIcon,layerPlan,poseIndex,handSocket,attachmentPlan,hairPlacement,recolorSkin,recolorHair,validAnchors,load,draw,ready:b=>loaded.has(b),styles,dirs,sourceWidth:SW,sourceHeight:SH};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaNewCharacters=api;
+const api={selected,itemIcon,layerPlan,poseIndex,handSocket,handBehind,axeCarryAngle,attachmentPlan,hairPlacement,recolorSkin,recolorHair,validAnchors,load,draw,ready:b=>loaded.has(b),styles,dirs,sourceWidth:SW,sourceHeight:SH};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaNewCharacters=api;
 })(typeof window==='undefined'?globalThis:window);
