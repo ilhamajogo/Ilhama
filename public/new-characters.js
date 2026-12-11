@@ -35,11 +35,26 @@ function handSocket(body,dir,action,frame,slot='main'){
  return [p.flip?W-row[i]:row[i],row[i+1]];
 }
 function handBehind(dir,slot){return dir==='up'||(dir==='left'&&slot==='main')||(dir==='right'&&slot==='off');}
-function axeCarryAngle(dir,action,frame){
- if(!['idle','walk'].includes(action))return null;
- const side=dir==='right'||dir==='up'?1:-1;
- const sway=action==='walk'?([0,.09,0,-.09][Math.max(0,Math.floor(Number(frame)||0))%4]):0;
- return side*(2.9+sway);
+// Collection transition keeps the existing modular artwork and planted foot baseline.
+function collectPose(action,frame,dir){
+ if(action!=='collect')return {scale:1,lean:0};
+ const amount=[.12,1,.45][Math.max(0,Math.floor(Number(frame)||0))%3];
+ return {scale:1-.34*amount,lean:(dir==='left'?1:dir==='right'?-1:0)*.19*amount};
+}
+// Local aperture correction, measured on the twelve lateral HQ cells.
+const sleevePatches={male:{left:[[107,101,12,5],[108,102,13,4],[109,104,19,4]],right:[[85,101,10,4],[70,103,15,5],[74,104,20,4]]},female:{left:[[104,101,8,3],[110,101,10,3],[105,105,12,3]],right:[[86,101,8,3],[75,103,10,4],[77,104,15,4]]}};
+function repairSleeve(data,body,dir,col){
+ const p=sleevePatches[body]?.[dir]?.[col];if(!p)return 0;
+ const [cx,cy,rx,ry]=p,src=new Uint8ClampedArray(data);let count=0;
+ for(let y=cy-ry;y<=cy+ry;y++)for(let x=cx-rx;x<=cx+rx;x++){
+ const distance=((x-cx)/rx)**2+((y-cy)/ry)**2;if(distance>=1)continue;
+ const i=(y*SW+x)*4;if(src[i+3]<128||src[i]>135)continue;
+ let sample=-1;for(let off=12;off>=6;off--){const k=((y-off)*SW+x)*4;if(src[k+3]>200&&src[k]>145){sample=k;break;}}
+ if(sample<0)continue;
+ const blend=Math.min(1,(1-distance)*3)*.90;
+ for(let c=0;c<3;c++)data[i+c]=clamp(src[i+c]*(1-blend)+src[sample+c]*.78*blend);
+ count++;
+ }return count;
 }
 function attachmentPlan(body,dir,action,frame,x,y,h,equipment){
  const A=root.IlhamaAttachments;if(!A)return [];
@@ -50,7 +65,7 @@ function attachmentPlan(body,dir,action,frame,x,y,h,equipment){
  const swing=action==='use'?[0,-.48,.64][phase]*(dir==='left'?-1:1):0;
  return A.plan(body,dir,action,frame,x,y,h,gear,{
  box,anchor:slot=>handSocket(body,dir,action,frame,slot),
- angle:(id,slot)=>id==='axe'?(axeCarryAngle(dir,action,frame)??swing):slot==='main'&&['pickaxe','wood_sword'].includes(id)?swing:0,
+ angle:(id,slot)=>slot==='main'&&['axe','pickaxe','wood_sword'].includes(id)?swing:0,
  behind:(id,slot)=>handBehind(dir,slot),
  flip:(id,slot,defaultFlip)=>p.flip?!defaultFlip:defaultFlip,
  handRadius:4.2
@@ -68,10 +83,10 @@ function tile(look,dir,col,equipment){const body=bodies.includes(look.body)?look
  const c=canvas(),g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingEnabled=false;g.drawImage(p.base,col*SW,di*SH,SW,SH,0,0,SW,SH);
  if(look.skin&&look.skin!=='original'){const im=g.getImageData(0,0,SW,SH);recolorSkin(im.data,look.skin);g.putImageData(im,0,0);}
  if(style>=0){const hc=canvas(),hg=hc.getContext('2d',{willReadFrequently:true});hg.imageSmoothingEnabled=false;hg.drawImage(p.hair,style*SW,di*SH,SW,SH,0,0,SW,SH);if(look.hairColor!=='brown'){const im=hg.getImageData(0,0,SW,SH);recolorHair(im.data,look.hairColor);hg.putImageData(im,0,0);}const a=hairPlacement(p.anchors,di,col);g.drawImage(hc,Math.round(S*a.x),Math.round(S*a.y),Math.round(SW*a.scale),Math.round(SH*a.scale));}
- const dressed=canvas(),dg=dressed.getContext('2d');dg.imageSmoothingEnabled=false;const layer=slot=>dg.drawImage(p.gear[slot],col*SW,di*SH,SW,SH,0,0,SW,SH);for(const slot of plan.behind)layer(slot);dg.drawImage(c,0,0);for(const slot of plan.front)layer(slot);if(cache.size>=96)cache.delete(cache.keys().next().value);cache.set(key,dressed);return dressed;
+ const dressed=canvas(),dg=dressed.getContext('2d');dg.imageSmoothingEnabled=false;const layer=slot=>{if(slot==='shirt'&&(dir==='left'||dir==='right')){const sc=canvas(),sg=sc.getContext('2d',{willReadFrequently:true});sg.drawImage(p.gear[slot],col*SW,di*SH,SW,SH,0,0,SW,SH);const pixels=sg.getImageData(0,0,SW,SH);repairSleeve(pixels.data,body,dir,col);sg.putImageData(pixels,0,0);dg.drawImage(sc,0,0);}else dg.drawImage(p.gear[slot],col*SW,di*SH,SW,SH,0,0,SW,SH);};for(const slot of plan.behind)layer(slot);dg.drawImage(c,0,0);for(const slot of plan.front)layer(slot);if(cache.size>=96)cache.delete(cache.keys().next().value);cache.set(key,dressed);return dressed;
 }
 function draw(g,look,dir,action,frame,x,y,h,equipment,resolve){if(!loaded.has(look?.body||'male'))return false;const p=poseIndex(action,frame,dir),c=tile(look,dir,p.col,equipment);if(!c)return false;const w=h*W/H,base=()=>{g.save();g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.translate(Math.round(x),Math.round(y));if(p.flip)g.scale(-1,1);g.drawImage(c,Math.round(-w/2),Math.round(-h*123/H),Math.round(w),Math.round(h));g.restore();return true;};
  // Tool gameplay remains available via the current attachment renderer.
- const A=root.IlhamaAttachments;if(A&&equipment&&typeof resolve==='function')return A.compose(g,attachmentPlan(look.body||'male',dir,action,frame,x,y,h,equipment),resolve,base);return base();}
-const api={selected,itemIcon,layerPlan,poseIndex,handSocket,handBehind,axeCarryAngle,attachmentPlan,hairPlacement,recolorSkin,recolorHair,validAnchors,load,draw,ready:b=>loaded.has(b),styles,dirs,sourceWidth:SW,sourceHeight:SH};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaNewCharacters=api;
+ const A=root.IlhamaAttachments,pose=collectPose(action,frame,dir);g.save();try{if(pose.scale!==1){g.translate(x,y);g.transform(1,0,pose.lean,pose.scale,0,0);g.translate(-x,-y);}if(A&&equipment&&typeof resolve==='function')return A.compose(g,attachmentPlan(look.body||'male',dir,action,frame,x,y,h,equipment),resolve,base);return base();}finally{g.restore();}}
+const api={selected,itemIcon,layerPlan,poseIndex,handSocket,handBehind,collectPose,repairSleeve,attachmentPlan,hairPlacement,recolorSkin,recolorHair,validAnchors,load,draw,ready:b=>loaded.has(b),styles,dirs,sourceWidth:SW,sourceHeight:SH};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaNewCharacters=api;
 })(typeof window==='undefined'?globalThis:window);
