@@ -6,7 +6,7 @@ const scenes=Object.freeze([
  {id:'wreck',title:'Uma ilha desconhecida',text:'Ao amanhecer, restavam apenas os destroços na costa de uma pequena ilha desconhecida.',ms:5500},
  {id:'awakening',title:'Um novo começo',text:'Você desperta na praia. Um náufrago veterano se aproxima: com sua ajuda, aprenda a sobreviver.',ms:10500}
 ]);
-const ending=Object.freeze([{id:'ending',title:'Capítulo I concluído',text:'Você aprendeu a sobreviver. O capitão liberou sua passagem para a Grande Ilhama. A travessia estará disponível quando o novo mapa for aberto.',ms:9000}]);
+const ending=Object.freeze([{id:'ending',title:'Capítulo I concluído',text:'Você aprendeu a sobreviver. O barqueiro liberou sua passagem para a Grande Ilhama. A travessia estará disponível quando o novo mapa for aberto.',ms:9000}]);
 function newSkills(){return {melee:0,aim:0,mining:0,gathering:0,smithing:0,building:0,taming:0,storyIntro:'pending'};}
 function pending(p){return p?.skills?.storyIntro==='pending'&&!p.skills?.tutorial?.started;}
 function acknowledge(p){if(p?.skills?.storyIntro!=='pending')return false;p.skills.storyIntro='seen';return true;}
@@ -123,7 +123,8 @@ function draw(g,HD,N,meta,world,player,id,time,reduced=false){
  const pt=o=>[(o.x-cam.x)*cell,(o.y-cam.y)*cell*tilt];
  g.fillStyle='#245c70';g.fillRect(0,0,W,H);HD.terrain(g,meta.tiles,cam,W/cell,cell,tilt,time,reduced,!!meta.islandRevision);
  const sprite=(key,o,w,h)=>{const [x,y]=pt(o);HD.sprite(g,key,x,y,cell,tilt,w,h);};
- const objects=[...(world?.trees||[]).filter(o=>!o.down).map(o=>({...o,sprite:'tree_medium'})),...(world?.resources||[]).filter(o=>o.visual&&!o.depleted).map(o=>({...o,sprite:o.visual})),...(meta.boat?[{...meta.boat,sprite:'shipwreck',w:3.45,h:2.5875}]:[]),...(meta.departureBoat?[{...meta.departureBoat,sprite:'departure_ship',w:4.3,h:3.225}]:[])];
+ const objects=[...(world?.trees||[]).filter(o=>!o.down).map(o=>({...o,sprite:'tree_medium'})),...(world?.resources||[]).filter(o=>o.visual&&!o.depleted).map(o=>({...o,sprite:o.visual})),...(meta.boat?[{...meta.boat,sprite:'shipwreck',w:3.45,h:2.5875}]:[]),...(meta.departureBoat?[{...meta.departureBoat,sprite:'story_ship',w:4.3,h:3.225}]:[])];
+ if(id==='ending'&&validPoint(meta.captain))objects.push({...meta.captain,npc:true,npcId:'captain',walking:false,dir:meta.captain.dir||'down'});
  if(id==='awakening'){
   const p=awakeningPose(time,reduced),s=spawn,n=validPoint(meta.npc)?meta.npc:(world?.npcs||[]).find(o=>o.id==='veteran'&&validPoint(o))||{x:s.x-2,y:s.y};
   const dx=n.x-s.x,dy=n.y-s.y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d;
@@ -134,7 +135,7 @@ function draw(g,HD,N,meta,world,player,id,time,reduced=false){
  }
  for(const o of objects.filter(validPoint).sort((a,b)=>a.y-b.y)){const [x,y]=pt(o);if(x<-200||x>W+200||y<-180||y>H+180)continue;
   if(o.character)drawAwakening(g,HD,player.appearance,x+cell/2,y+cell*tilt,cell,o.pose,o.dir);
-  else if(o.npc)N?.draw(g,'veteran',x+cell/2,y+cell*tilt,cell*1.185,time,reduced,o.dir,o.walking,HD,{near:!o.walking});
+  else if(o.npc)N?.draw(g,o.npcId||'veteran',x+cell/2,y+cell*tilt,cell*1.185,time,reduced,o.dir,o.walking,HD,{near:!o.walking});
   else if(o.sprite==='shipwreck'&&HD.wreck)HD.wreck(g,x,y+cell*.24,cell,tilt,o.w,o.h);else sprite(o.sprite,o,o.w||1.4,o.h||1.8);
  }
  if(id==='wreck'&&!reduced){const fade=1-smooth(time/1000);if(fade){g.fillStyle='rgba(6,17,24,'+fade+')';g.fillRect(0,0,W,H);}}

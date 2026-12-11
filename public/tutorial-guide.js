@@ -1,7 +1,7 @@
 (function(root){'use strict';
 const cloth=['cloth_head','cloth_shirt','cloth_pants','cloth_boots'],dirs=[[1,0],[-1,0],[0,1],[0,-1]],key=o=>o.x+','+o.y,dist=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y),neighbors=o=>dirs.map(([x,y])=>({x:o.x+x,y:o.y+y}));
 function plan(p,recipes={},w={}){const q=p?.tutorial;if(!q||q.complete)return null;const j=q.journal?.find(x=>['active','available','ready'].includes(x.status));if(!j)return null;const bag=p.bag||{},has=id=>bag[id]>0;
-const npc=id=>({kind:'npc',id,label:id==='captain'?'Converse com o capitão':'Converse com o veterano'});
+const npc=id=>({kind:'npc',id,label:id==='captain'?'Converse com o barqueiro':'Converse com o veterano'});
 const resource=(id,label)=>({kind:'resource',id,label});
 const gather=(need='wood')=>has('axe')?resource(need==='fiber'||need==='stick'?'fiber':'wood',need==='fiber'||need==='stick'?'Toque no coqueiro para obter fibras e gravetos':'Toque no coqueiro ou pinheiro'):craft('axe',true);
 function craft(id,recovery=false){const recipe=recipes[id];if(!recipe)return null;const missing=Object.entries(recipe.cost||{}).find(([k,n])=>!((bag[k]||0)>=n));if(missing){const [k]=missing;if(recovery&&!has('axe')&&Object.entries(recipe.cost||{}).some(([id,n])=>['stick','fiber','wood'].includes(id)&&(bag[id]||0)<n))return (bag.stone||0)<3?resource('stone','Recolha 3 pedras para repor o machado'):npc('veteran');if(k==='stone')return resource('stone','Recolha pedras pequenas');if(['stick','fiber','wood'].includes(k))return gather(k);return null;}return {kind:'craft',id,label:'Fabrique '+recipe.name};}

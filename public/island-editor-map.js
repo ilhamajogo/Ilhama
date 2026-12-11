@@ -6,8 +6,8 @@ const specs=Object.freeze({
  palm:{w:1.35,h:2.1,solid:true,label:'Coqueiro · fibra'},boulder:{w:1.15,h:.95,solid:true,label:'Rocha · mineração'},
  pebbles:{w:.56,h:.36,solid:false,label:'Pedras pequenas'},berry_bush:{w:1,h:.83,solid:true,label:'Arbusto de frutas'},soil_mound:{w:1.05,h:.45,solid:false,label:'Terra úmida · minhocas'},
  island_crab:{w:.7,h:.57,solid:false,label:'Caranguejo'},island_deer:{w:1.08,h:1.2,solid:false,label:'Cervo'},
- island_veteran:{w:.85,h:1.185,solid:true,label:'Náufrago veterano'},island_captain:{w:.85,h:1.185,solid:true,label:'Capitão'},
- island_wreck:{w:3.45,h:2.5875,solid:true,label:'Barco naufragado'},island_departure:{w:4.3,h:3.225,solid:true,label:'Barco do capitão'}
+ island_veteran:{w:.85,h:1.185,solid:true,label:'Náufrago veterano'},island_captain:{w:.85,h:1.185,solid:true,label:'Barqueiro'},
+ island_wreck:{w:3.45,h:2.5875,solid:true,label:'Barco naufragado'},island_departure:{w:4.3,h:3.225,solid:true,label:'Barco do barqueiro'}
 });
 const terrain=['forest','dirt','sand','water','rock'],valid=(x,y)=>Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&y>=0&&x<SECTOR&&y<SECTOR;
 const footprint=o=>o.id==='island_wreck'?[...[-1,0,1].map(dx=>({x:o.x+dx,y:o.y})),{x:o.x,y:o.y-1}]:o.id==='island_departure'?[...[-1,0,1].map(dx=>({x:o.x+dx,y:o.y})),{x:o.x,y:o.y+1}]:[o];
