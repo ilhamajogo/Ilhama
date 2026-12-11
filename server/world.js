@@ -35,8 +35,9 @@ const recipes={fishing_rod:{name:'Vara de pesca primitiva',cost:{stick:4,fiber:6
 for(const [id,d] of Object.entries(Clothing.catalog)){items[id]=d.name;recipes[id]={name:d.name,cost:d.cost,xp:d.xp,...(d.capacity?{capacity:d.capacity}:{})};}
 const key=(x,y)=>x+','+y;
 const dist=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
-function terrain(x,y){const d=((x-20)/9.5)**2+((y-22)/9.5)**2;if(d>1)return 'water';if(d>.64||y>=28)return 'sand';if(x<=14&&y<=21)return 'rock';return 'forest';}
-const tiles=Array.from({length:SIZE*SIZE},(_,i)=>terrain(i%SIZE,Math.floor(i/SIZE)));
+function defaultTerrain(x,y){const d=((x-20)/9.5)**2+((y-22)/9.5)**2;if(d>1)return 'water';if(d>.64||y>=28)return 'sand';if(x<=14&&y<=21)return 'rock';return 'forest';}
+const tiles=Array.from({length:SIZE*SIZE},(_,i)=>defaultTerrain(i%SIZE,Math.floor(i/SIZE)));
+function terrain(x,y){return valid(x,y)?tiles[y*SIZE+x]:'water';}
 function valid(x,y){return Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&y>=0&&x<SIZE&&y<SIZE;}
 function land(x,y){return valid(x,y)&&tiles[y*SIZE+x]!=='water'&&!boatAt(x,y)&&!departureBoatAt(x,y);}
 function rocky(x,y){return valid(x,y)&&tiles[y*SIZE+x]==='rock';}
@@ -212,4 +213,31 @@ if(dist(a,p)<=1){a.alert.next=now+(wolf?1100:1600);a.facing=facing(a,p);a.attack
 const duration=wolf?550:720;a.alert.next=now+duration;const opts=animalOptions(w,a,active).sort((u,v)=>dist(u,p)-dist(v,p));const next=opts[0];if(next&&dist(next,p)<dist(a,p))animalStep(w,a,next,now,'run',duration);
 }return events;}
 function migrateTutorialPosition(w,p){p.skills??={};if(p.skills.mapRevision!==MAP_REVISION){Object.assign(p,SPAWN);p.skills.mapRevision=MAP_REVISION;return true;}return false;}
-module.exports={loadIslandBuilding,treeHarvest,resourceHarvest,resourceTool,resourceSeconds,palmHarvest,rockHarvest,moveNpcs,npcView,npcDirection,DEPARTURE_BOAT,departureCells,departureBoatAt,npcAt,goldBalance,MAP_REVISION,migrateTutorialPosition,relocateNpc,populateNatural,departureStatus,tutorialView,tutorialAct,tutorialEvent,tutorialSteps,wearItem,FISH_RANGE,fishingReach,directionValid,stepTarget,canStep,moveDuration,movePlayer,PLACEMENT_RANGE,DROP_LIFETIME,editBuilding,destroyItem,dropItem,pickDrop,expireDrops,placeItem,placementError,actionView,animalView,FIRE_LIFETIME,activeFire,expireFires,startCooking,bait,equipBait,waterAt,fishingChance,xpNeeded,rocky,zone,habitat,treeSpecies,treeType,cutting,cuttingGain,cancelInteraction,wildlifeTick,equipped,equip,startInteraction,finishInteraction,boatCells,boatAt,moveAnimals,SIZE,SPAWN,BOAT,items,recipes,key,dist,tiles,valid,land,makeWorld,walkable,path,targetPath,interact,craft,consume};
+
+const IslandEditor=require('../public/island-editor-map');
+function islandEditorSnapshot(w){
+ const objects=[...w.trees.values()].map(t=>({x:t.x,y:t.y,id:t.id}));
+ for(const r of w.resources.values())objects.push({x:r.x,y:r.y,id:r.visual});
+ for(const a of w.animals.values())objects.push({...(a.home||{x:a.x,y:a.y}),id:a.species==='Caranguejo'?'island_crab':'island_deer'});
+ for(const [n,id] of [[w.npc,'island_veteran'],[w.captain,'island_captain'],[BOAT,'island_wreck'],[DEPARTURE_BOAT,'island_departure']])if(n)objects.push({x:n.x,y:n.y,id});
+ return {version:1,sector:IslandEditor.sector,tiles:[...tiles],dock:[],hiddenFence:[],objects:objects.map(o=>({...o,layer:0,z:0,ox:0,oy:0,flip:false,rotation:0}))};
+}
+function applyIslandEditor(w,snapshot){
+ const oldTrees=w.trees,oldResources=w.resources,oldAnimals=w.animals;
+ tiles.splice(0,tiles.length,...snapshot.tiles);
+ const one=id=>snapshot.objects.find(o=>o.id===id),point=o=>({x:o.x,y:o.y});
+ Object.assign(BOAT,point(one('island_wreck')));Object.assign(DEPARTURE_BOAT,point(one('island_departure')));
+ boatCells.splice(0,boatCells.length,...IslandEditor.footprint({...BOAT,id:'island_wreck'}));
+ departureCells.splice(0,departureCells.length,...IslandEditor.footprint({...DEPARTURE_BOAT,id:'island_departure'}));
+ const veteran=point(one('island_veteran')),captain=point(one('island_captain'));
+ w.npc={id:'veteran',name:'Náufrago veterano',...veteran,home:veteran};w.captain={id:'captain',name:'Capitão',...captain,home:captain};
+ w.trees=new Map();w.resources=new Map();w.animals=new Map();
+ const resourceIds=Object.fromEntries(Object.entries(naturalKinds).map(([id,s])=>[s.visual,id]));
+ for(const o of snapshot.objects){const k=key(o.x,o.y),p=point(o);
+  if(o.id==='tree_medium'||o.id==='tree_large'){const prior=oldTrees.get(k),spec=IslandEditor.specs[o.id];w.trees.set(k,{...p,id:o.id,w:spec.w,h:spec.h,species:'pine',ready:prior?.id===o.id?prior.ready:0});}
+  else if(resourceIds[o.id]){const item=resourceIds[o.id],prior=oldResources.get(k);w.resources.set(k,{...p,item,...naturalKinds[item],ready:prior?.item===item?prior.ready:0});}
+ }
+ for(const o of snapshot.objects.filter(o=>o.id==='island_crab'||o.id==='island_deer')){const p=point(o),species=o.id==='island_crab'?'Caranguejo':'Cervo',max=animalStats(species),id='animal-'+o.x+'-'+o.y,prior=[...oldAnimals.values()].find(a=>a.id===id&&a.species===species);const pos=prior&&walkable(w,prior.x,prior.y)&&!w.animals.has(key(prior.x,prior.y))&&!snapshot.objects.some(v=>v.id.startsWith('island_')&&['island_crab','island_deer'].includes(v.id)&&v.x===prior.x&&v.y===prior.y&&(v.x!==o.x||v.y!==o.y))?{x:prior.x,y:prior.y}:p;w.animals.set(key(pos.x,pos.y),{...(prior||{hp:max,max,ready:0,id,species,idleActivity:'resting'}),...pos,home:p,alert:null});}
+ w.islandSnapshot=snapshot;return w;
+}
+module.exports={islandEditorSnapshot,applyIslandEditor,loadIslandBuilding,treeHarvest,resourceHarvest,resourceTool,resourceSeconds,palmHarvest,rockHarvest,moveNpcs,npcView,npcDirection,DEPARTURE_BOAT,departureCells,departureBoatAt,npcAt,goldBalance,MAP_REVISION,migrateTutorialPosition,relocateNpc,populateNatural,departureStatus,tutorialView,tutorialAct,tutorialEvent,tutorialSteps,wearItem,FISH_RANGE,fishingReach,directionValid,stepTarget,canStep,moveDuration,movePlayer,PLACEMENT_RANGE,DROP_LIFETIME,editBuilding,destroyItem,dropItem,pickDrop,expireDrops,placeItem,placementError,actionView,animalView,FIRE_LIFETIME,activeFire,expireFires,startCooking,bait,equipBait,waterAt,fishingChance,xpNeeded,rocky,zone,habitat,treeSpecies,treeType,cutting,cuttingGain,cancelInteraction,wildlifeTick,equipped,equip,startInteraction,finishInteraction,boatCells,boatAt,moveAnimals,SIZE,SPAWN,BOAT,items,recipes,key,dist,tiles,valid,land,makeWorld,walkable,path,targetPath,interact,craft,consume};

@@ -121,7 +121,7 @@ function draw(g,HD,N,meta,world,player,id,time,reduced=false){
  const cam={x:center.x-W/(2*cell)+.5,y:center.y-H/(2*cell*tilt)+.5};
  if(id==='wreck')cam.y-=.65;
  const pt=o=>[(o.x-cam.x)*cell,(o.y-cam.y)*cell*tilt];
- g.fillStyle='#245c70';g.fillRect(0,0,W,H);HD.terrain(g,meta.tiles,cam,W/cell,cell,tilt,time,reduced);
+ g.fillStyle='#245c70';g.fillRect(0,0,W,H);HD.terrain(g,meta.tiles,cam,W/cell,cell,tilt,time,reduced,!!meta.islandRevision);
  const sprite=(key,o,w,h)=>{const [x,y]=pt(o);HD.sprite(g,key,x,y,cell,tilt,w,h);};
  const objects=[...(world?.trees||[]).filter(o=>!o.down).map(o=>({...o,sprite:'tree_medium'})),...(world?.resources||[]).filter(o=>o.visual&&!o.depleted).map(o=>({...o,sprite:o.visual})),...(meta.boat?[{...meta.boat,sprite:'shipwreck',w:3.45,h:2.5875}]:[]),...(meta.departureBoat?[{...meta.departureBoat,sprite:'departure_ship',w:4.3,h:3.225}]:[])];
  if(id==='awakening'){
