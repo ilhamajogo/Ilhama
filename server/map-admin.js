@@ -24,7 +24,7 @@ function install(app,express,options={}){
  res.clearCookie(LOGIN_COOKIE,loginCookieOptions);const old=sessionKey(req);if(old)sessions.delete(old);if(sessions.size>=128)sessions.delete(sessions.keys().next().value);
  const token=crypto.randomBytes(32).toString('hex');sessions.set(digest(token).toString('hex'),now+lifetime);res.cookie(COOKIE,token,{httpOnly:true,secure:true,sameSite:'strict',path:'/',maxAge:lifetime});res.redirect(303,ADMIN_PATH);});
  app.post('/Editmapadmin/logout',(req,res)=>{if(!sameOrigin(req))return res.sendStatus(403);const key=sessionKey(req);if(key)sessions.delete(key);noStore(res);res.clearCookie(COOKIE,{httpOnly:true,secure:true,sameSite:'strict',path:'/'});res.redirect(303,ADMIN_PATH);});
- app.get('/grande-ilhama.html',(_,res)=>{noStore(res);res.sendFile(path.join(__dirname,'../public/grande-ilhama.html'));});
+ app.get('/grande-ilhama.html',(req,res)=>{noStore(res);if(req.query.play==='1')return res.redirect(302,'/');res.sendFile(path.join(__dirname,'../public/grande-ilhama.html'));});
  const db=options.db,portBase=require('../public/grande-map'),editor=require('../public/grande-editor'),Island=require('../public/island-editor-map');
  const table='ilhama_map_revisions',sectors={porto:'06/23',naufragio:'naufragio'},publishing=new Set();
  const islandBase=options.islandBase;
