@@ -26,12 +26,12 @@ function mammalRest(g,im,id,dir){
  g.drawImage(right,box.x+7,84,Math.min(76,box.w-7),37,20,105,70,13);
  g.restore();
 }
-function build(id,dir,im,right,factory){const hit=canvas(factory),dead=canvas(factory),g=hit.getContext('2d');g.imageSmoothingEnabled=false;
+function build(id,dir,im,right,factory){const hit=canvas(factory),dead=canvas(factory),attack=canvas(factory),g=hit.getContext('2d');g.imageSmoothingEnabled=false;
  // Separate braced pose: torso drops and feet remain on the same baseline.
  g.drawImage(im,0,0,128,128,0,13,128,111);
  const d=dead.getContext('2d');d.imageSmoothingEnabled=false;
  if(id==='crab')crabRest(d,dir);else mammalRest(d,right||im,id,dir);
- return {hit,dead};}
+ const a=attack.getContext('2d');a.imageSmoothingEnabled=false;const dx=dir==='left'?-7:dir==='right'?7:0,dy=dir==='up'?-8:dir==='down'?5:0; a.drawImage(im,256,0,128,128,dx+2,dy+2,124,124);return {hit,dead,attack};}
 function draw(g,im,x,y,cell,tilt,size){const side=cell*size;g.drawImage(im,Math.round(x+cell/2-side/2),Math.round(y+cell*tilt-side*122/128),Math.round(side),Math.round(side));return true;}
 const api={directions,build,draw};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaFaunaPoses=api;
 })(typeof window==='undefined'?globalThis:window);
