@@ -267,3 +267,21 @@
 #hunger[data-condition=low]{accent-color:#d3a467}#hunger[data-condition=critical]{accent-color:#c97c65}#hunger[data-condition=low]::-webkit-progress-value{background:#d3a467}#hunger[data-condition=critical]::-webkit-progress-value{background:#c97c65}#hunger[data-condition=low]::-moz-progress-bar{background:#d3a467}#hunger[data-condition=critical]::-moz-progress-bar{background:#c97c65}
 
 #storyDialog{position:fixed;inset:0;margin:0;border:0;padding:0;width:100%;max-width:none;height:100%;max-height:none;background:#111b21;overflow:hidden;color:#f4e9d2;border-radius:0}#storyDialog::backdrop{background:#111b21}#storyCanvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:auto} .storyOverlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding: max(12px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));background:linear-gradient(180deg,#101b2399 0%,transparent 27%,transparent 48%,#101b23d9 100%)}.storyOverlay header{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#e5c78d;letter-spacing:.08em;font-weight:700}.storyNarrative{width:min(680px,100%);margin:0 auto;text-align:center;text-shadow:0 2px 5px #000}.storyNarrative h2{font-size:clamp(23px,4.8vw,38px);margin:6px 0;color:#f4dfaf}.storyNarrative p{font-size:clamp(14px,2.6vw,18px);line-height:1.45;margin:8px 0 13px}.storyNarrative small{color:#e5c78d}.storyNarrative progress{display:block;width:100%;height:4px;margin:0 0 10px;accent-color:#d7b674}.storyNarrative button{width:min(280px,100%);background:#263a32e8}#storySkip{background:#15232bd9;min-width:80px}.storyNarrative{animation:storyFade .45s ease-out}@keyframes storyFade{from{opacity:.2;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.storyNarrative{animation:none}}@media(max-height:450px){.storyNarrative h2{font-size:23px}.storyNarrative p{font-size:14px;margin:4px 0 7px}.storyNarrative button{min-height:36px;padding:6px}.storyOverlay{padding-top:8px;padding-bottom:9px}}
+
+/* Shared compact HUD, on every island. The minimap is a collapsed disclosure above Skills. */
+#leftHud #hudContent{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+#leftHud #miniMap{position:relative;inset:auto;flex:none;box-sizing:border-box;width:min(122px,38vw);height:auto;min-height:0;margin:0;padding:3px 5px;background:#192b20a6;border:1px solid #c3b18366;border-radius:7px;box-shadow:none;pointer-events:auto;overflow:hidden}
+#leftHud #miniMap[hidden]{display:none!important}
+#leftHud #miniMap.sideCollapsed{width:76px!important;height:auto;min-height:0;margin:0;padding:0 4px;border:1px solid #c3b18355;background:#1b2b20ad;box-shadow:none}
+#leftHud #miniMapToggle{position:static;display:flex;align-items:center;justify-content:space-between;gap:4px;width:100%;min-height:28px;padding:3px 4px;border:0;border-radius:0;background:transparent;color:#ebd9b0;font-size:11px;font-weight:600;text-shadow:0 1px 2px #102218}
+#leftHud #miniMapChevron{font-size:17px;line-height:1}
+#leftHud #miniMapContent{padding:1px 1px 3px}
+#leftHud #miniMapCanvas{display:block;width:100%;max-width:104px;opacity:.83;margin:auto}
+#rightHud{top:calc(var(--character-header-bottom,145px) + 7px);gap:0}
+#rightHud #questTracker{background:rgba(24,37,27,.43);border-color:#b5a36d55;box-shadow:none}
+#rightHud #questTrackerGo,#rightHud #questTrackerCancel{background:rgba(24,37,27,.16);border-color:#c6ab7555;text-shadow:0 1px 2px #112017,0 0 3px #112017}
+#rightHud #questTracker.questReady #questTrackerGo{background:rgba(43,67,34,.38);border-color:#a7d08b99}
+#rightHud #questTrackerTitle,#rightHud #questTrackerStatus,#rightHud #questTrackerHint,#rightHud #questTrackerDestination,#rightHud .questObjective,#rightHud #questTrackerMenu{text-shadow:0 1px 2px #142018,0 0 3px #142018}
+#rightHud #questTrackerBody{max-height:min(44dvh,260px);overflow-y:auto;overscroll-behavior:contain}
+#rightHud #questTracker.sideCollapsed{width:28px;background:none;border:0}
+@media(orientation:landscape) and (max-height:550px){#leftHud #miniMapCanvas{max-width:72px}#rightHud #questTrackerBody{max-height:34dvh}}

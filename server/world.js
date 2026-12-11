@@ -72,7 +72,7 @@ const legacyTutorialSteps=[
 {event:'wood',title:'Madeira da ilha',text:'Corte um pinheiro com o machado na bolsa para receber madeira, gravetos e fibra de uma só vez.',xp:20,gold:10},
 {event:'fish',title:'Aprenda a pescar',text:'Fabrique uma vara com 4 gravetos e 6 fibras, cave terra úmida para obter minhocas e pesque uma sardinha a até 5 SQMs da margem.',xp:30,gold:15},
 {event:'cook',title:'Prepare uma refeição',text:'Fabrique uma fogueira com 4 gravetos e 5 pedras, coloque-a em chão livre e asse uma sardinha ou carne.',xp:35,gold:20},
-{event:'captain',title:'Encontre o barqueiro',text:'Vá até a praia norte, do outro lado da ilha. O barqueiro espera junto à embarcação que levará você à Grande Ilhama.',xp:40,gold:25}];
+{event:'captain',title:'Encontre o barqueiro',text:'Vá até a praia norte, do outro lado da ilha. O barqueiro espera junto à embarcação que levará você à Grande Ilhama. Aceite esta missão e siga a seta amarela ou toque em Ir até o barqueiro para caminhar automaticamente.',xp:40,gold:25}];
 
 const objective=(event,label,total=1)=>({event,label,total});
 const tutorialSteps=[
