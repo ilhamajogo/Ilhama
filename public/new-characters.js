@@ -1,7 +1,7 @@
 /* Original bald player bodies and independent hair overlays, phase 1.
    Each source cell is 192x256, rendered in the original 96x128 logical space. Rows: down, up, left, right.
    Base columns: idle, stride, ready. Hair: very short, short, medium, spiky, long.
-   Legacy clothing has not been fitted to these bodies and must not be drawn on them. */
+   Equipment v1 is registered to these same HQ cells; never mix in legacy clothing. */
 (function(root){'use strict';
 const W=96,H=128,S=2,SW=W*S,SH=H*S,dirs=['down','up','left','right'],styles=['very_short','short','medium','spiky','long'],bodies=['male','female'];
 const palettes={black:[.48,.57,.65],brown:[1,1,1],blond:[1.65,2.0,2.25]},skin={original:[1,1,1],light:[1.10,1.19,1.28],warm:[.96,.91,.79],medium:[.81,.75,.68],brown:[.65,.57,.52],deep:[.47,.41,.39]};
@@ -11,7 +11,11 @@ const sockets={
  male:{down:[[26,77,67,77],[26,71,63,70],[20,56,69,62]],up:[[68,77,26,77],[67,59,27,75],[77,48,24,57]],left:[[51,76],[69,70,27,65],[19,52,49,60]],right:[[45,77],[24,76,69,65],[76,53,46,60]]},
  female:{down:[[28,78,66,78],[27,72,63,69],[23,56,68,61]],up:[[67,78,29,78],[65,58,28,77],[75,49,26,56]],left:[[52,74],[70,70,26,64],[19,53,48,62]],right:[[45,75],[24,76,71,65],[74,53,45,61]]}
 };
+const garmentSlots=["shirt","pants","boots","head","bag","bag_back"],gearIcons=["axe","fishing_rod","pickaxe","campfire","bandage","cloth_head","cloth_pants","cloth_shirt","cloth_boots","cloth_bag"];
+const gearRoot='/assets/gear-hq/';
 const loaded=new Map(),cache=new Map();let pending;
+function itemIcon(id){return gearIcons.includes(id)?gearRoot+'items/'+id+'.webp?v=1':null;}
+function layerPlan(equipment){const e=equipment||{},bag=e.back==='cloth_bag';return {behind:bag?['bag_back']:[],front:[...(e.pants==='cloth_pants'?['pants']:[]),...(e.shirt==='cloth_shirt'?['shirt']:[]),...(e.boots==='cloth_boots'?['boots']:[]),...(e.head==='cloth_head'?['head']:[]),...(bag?['bag']:[])],hideHair:e.head==='cloth_head'};}
 const clamp=n=>Math.max(0,Math.min(255,Math.round(n)));
 function selected(look){return !!look&&(look.hairStyle==='bald'||styles.includes(look.hairStyle));}
 function poseIndex(action,frame,dir){frame=Math.max(0,Math.floor(Number(frame)||0));if(action==='walk')return {col:frame%2===0?0:1,flip:frame%4===3&&(dir==='down'||dir==='up')};if(action==='use'||action==='react')return {col:frame%3===0?0:2,flip:false};return {col:0,flip:false};}
@@ -40,16 +44,16 @@ function recolorSkin(p,tone){const v=skin[tone];if(!v||tone==='original')return 
 function recolorHair(p,color){const v=palettes[color]||palettes.brown;for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;for(let c=0;c<3;c++)p[i+c]=clamp(p[i+c]*v[c]);}return p;}
 function decode(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('Sprite inválida'));im.src=src;});}
 function size(im,w,h){return (im.naturalWidth||im.width)===w&&(im.naturalHeight||im.height)===h;}
-function load(fetcher=fetch,decoder=decode){if(pending)return pending;pending=(async()=>{const r=await fetcher('/assets/characters-v3/hq/manifest.json?v=2');if(!r.ok)throw Error('Pacote de personagens indisponível');const pack=await r.json();const all=await Promise.all(bodies.map(async b=>{const p=pack[b];if(!p||!validAnchors(p.anchors)||typeof p.base!=='string'||typeof p.hair!=='string')throw Error('Âncoras inválidas '+b);const [base,hair]=await Promise.all([decoder(p.base),decoder(p.hair)]);if(!size(base,3*SW,4*SH)||!size(hair,5*SW,4*SH))throw Error('Dimensões inválidas '+b);return [b,{base,hair,anchors:p.anchors}];}));for(const [b,p] of all)loaded.set(b,p);return bodies.slice();})().catch(e=>{pending=null;throw e;});return pending;}
+function load(fetcher=fetch,decoder=decode){if(pending)return pending;pending=(async()=>{const r=await fetcher('/assets/characters-v3/hq/manifest.json?v=2');if(!r.ok)throw Error('Pacote de personagens indisponível');const pack=await r.json();const all=await Promise.all(bodies.map(async b=>{const p=pack[b];if(!p||!validAnchors(p.anchors)||typeof p.base!=='string'||typeof p.hair!=='string')throw Error('Âncoras inválidas '+b);const [base,hair,...layers]=await Promise.all([decoder(p.base),decoder(p.hair),...garmentSlots.map(slot=>decoder(gearRoot+b+'/'+slot+'.webp?v=1'))]);if(!size(base,3*SW,4*SH)||!size(hair,5*SW,4*SH))throw Error('Dimensões inválidas '+b);if(layers.some(im=>!size(im,3*SW,4*SH)))throw Error('Equipamento incompatível '+b);return [b,{base,hair,anchors:p.anchors,gear:Object.fromEntries(garmentSlots.map((slot,i)=>[slot,layers[i]]))}];}));for(const [b,p] of all)loaded.set(b,p);return bodies.slice();})().catch(e=>{pending=null;throw e;});return pending;}
 function canvas(){const c=document.createElement('canvas');c.width=SW;c.height=SH;return c;}
-function tile(look,dir,col){const body=bodies.includes(look.body)?look.body:'male',p=loaded.get(body),di=Math.max(0,dirs.indexOf(dir)),style=styles.indexOf(look.hairStyle),key=[body,di,col,look.skin,style,look.hairColor].join('|');if(!p)return null;if(cache.has(key))return cache.get(key);
+function tile(look,dir,col,equipment){const body=bodies.includes(look.body)?look.body:'male',p=loaded.get(body),di=Math.max(0,dirs.indexOf(dir)),plan=layerPlan(equipment),style=plan.hideHair?-1:styles.indexOf(look.hairStyle),key=[body,di,col,look.skin,style,look.hairColor,...plan.front].join('|');if(!p)return null;if(cache.has(key))return cache.get(key);
  const c=canvas(),g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingEnabled=false;g.drawImage(p.base,col*SW,di*SH,SW,SH,0,0,SW,SH);
  if(look.skin&&look.skin!=='original'){const im=g.getImageData(0,0,SW,SH);recolorSkin(im.data,look.skin);g.putImageData(im,0,0);}
  if(style>=0){const hc=canvas(),hg=hc.getContext('2d',{willReadFrequently:true});hg.imageSmoothingEnabled=false;hg.drawImage(p.hair,style*SW,di*SH,SW,SH,0,0,SW,SH);if(look.hairColor!=='brown'){const im=hg.getImageData(0,0,SW,SH);recolorHair(im.data,look.hairColor);hg.putImageData(im,0,0);}const a=hairPlacement(p.anchors,di,col);g.drawImage(hc,Math.round(S*a.x),Math.round(S*a.y),Math.round(SW*a.scale),Math.round(SH*a.scale));}
- if(cache.size>=96)cache.delete(cache.keys().next().value);cache.set(key,c);return c;
+ const dressed=canvas(),dg=dressed.getContext('2d');dg.imageSmoothingEnabled=false;const layer=slot=>dg.drawImage(p.gear[slot],col*SW,di*SH,SW,SH,0,0,SW,SH);for(const slot of plan.behind)layer(slot);dg.drawImage(c,0,0);for(const slot of plan.front)layer(slot);if(cache.size>=96)cache.delete(cache.keys().next().value);cache.set(key,dressed);return dressed;
 }
-function draw(g,look,dir,action,frame,x,y,h,equipment,resolve){if(!loaded.has(look?.body||'male'))return false;const p=poseIndex(action,frame,dir),c=tile(look,dir,p.col);if(!c)return false;const w=h*W/H,base=()=>{g.save();g.imageSmoothingEnabled=false;g.translate(Math.round(x),Math.round(y));if(p.flip)g.scale(-1,1);g.drawImage(c,Math.round(-w/2),Math.round(-h*123/H),Math.round(w),Math.round(h));g.restore();return true;};
+function draw(g,look,dir,action,frame,x,y,h,equipment,resolve){if(!loaded.has(look?.body||'male'))return false;const p=poseIndex(action,frame,dir),c=tile(look,dir,p.col,equipment);if(!c)return false;const w=h*W/H,base=()=>{g.save();g.imageSmoothingEnabled=false;g.translate(Math.round(x),Math.round(y));if(p.flip)g.scale(-1,1);g.drawImage(c,Math.round(-w/2),Math.round(-h*123/H),Math.round(w),Math.round(h));g.restore();return true;};
  // Tool gameplay remains available via the current attachment renderer.
  const A=root.IlhamaAttachments;if(A&&equipment&&typeof resolve==='function')return A.compose(g,attachmentPlan(look.body||'male',dir,action,frame,x,y,h,equipment),resolve,base);return base();}
-const api={selected,poseIndex,handSocket,attachmentPlan,hairPlacement,recolorSkin,recolorHair,validAnchors,load,draw,ready:b=>loaded.has(b),styles,dirs,sourceWidth:SW,sourceHeight:SH};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaNewCharacters=api;
+const api={selected,itemIcon,layerPlan,poseIndex,handSocket,attachmentPlan,hairPlacement,recolorSkin,recolorHair,validAnchors,load,draw,ready:b=>loaded.has(b),styles,dirs,sourceWidth:SW,sourceHeight:SH};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaNewCharacters=api;
 })(typeof window==='undefined'?globalThis:window);
