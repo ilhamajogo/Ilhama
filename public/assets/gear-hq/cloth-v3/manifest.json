@@ -1,0 +1,1478 @@
+{
+  "schema": 2,
+  "item": "cloth_head",
+  "name": "Capuz de Tecido",
+  "source": "/assets/characters-v3/hq/manifest.json?v=2",
+  "cell": [
+    192,
+    256
+  ],
+  "directions": [
+    "down",
+    "up",
+    "left",
+    "right"
+  ],
+  "columns": [
+    "idle",
+    "stride",
+    "ready"
+  ],
+  "bodies": {
+    "male": {
+      "file": "male-head.svg",
+      "anchors": [
+        [
+          [
+            47,
+            11,
+            24
+          ],
+          [
+            48,
+            11,
+            24
+          ],
+          [
+            45,
+            11,
+            26
+          ]
+        ],
+        [
+          [
+            48,
+            11,
+            24
+          ],
+          [
+            49,
+            11,
+            24
+          ],
+          [
+            46,
+            11,
+            24
+          ]
+        ],
+        [
+          [
+            46,
+            11,
+            24
+          ],
+          [
+            46,
+            11,
+            24
+          ],
+          [
+            40.5,
+            11,
+            25
+          ]
+        ],
+        [
+          [
+            48.5,
+            11,
+            23
+          ],
+          [
+            48.5,
+            11,
+            23
+          ],
+          [
+            52,
+            11,
+            24
+          ]
+        ]
+      ]
+    },
+    "female": {
+      "file": "female-head.svg",
+      "anchors": [
+        [
+          [
+            48,
+            11,
+            24
+          ],
+          [
+            48.5,
+            11,
+            25
+          ],
+          [
+            46,
+            11,
+            26
+          ]
+        ],
+        [
+          [
+            47.5,
+            11,
+            23
+          ],
+          [
+            48,
+            11,
+            22
+          ],
+          [
+            45.5,
+            11,
+            23
+          ]
+        ],
+        [
+          [
+            46.5,
+            11,
+            23
+          ],
+          [
+            45,
+            11,
+            24
+          ],
+          [
+            38.5,
+            11,
+            23
+          ]
+        ],
+        [
+          [
+            49.5,
+            11,
+            23
+          ],
+          [
+            49.5,
+            11,
+            23
+          ],
+          [
+            50.5,
+            11,
+            23
+          ]
+        ]
+      ]
+    }
+  },
+  "notes": "Arte raster aprovada, 24 quadros ativos posicionados individualmente; 136 referências calculadas. Despertar excluído. Aprovação visual em jogo pendente.",
+  "reference": {
+    "source": "/assets/characters-review/manifest.json?v=1",
+    "framesPerBody": 68,
+    "total": 136,
+    "excluded": [
+      "03_despertar_previa"
+    ],
+    "registration": "per-frame crown and hair alpha; generated in review renderer",
+    "groups": [
+      {
+        "body": "male",
+        "section": "01_base",
+        "width": 1536,
+        "height": 768,
+        "frames": {
+          "repouso_frente": {
+            "rect": [
+              0,
+              0,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "caminhada_frente": {
+            "rect": [
+              192,
+              0,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "acao_frente": {
+            "rect": [
+              384,
+              0,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "coleta_frente": {
+            "rect": [
+              576,
+              0,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "pesca_frente": {
+            "rect": [
+              768,
+              0,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "repouso_costas": {
+            "rect": [
+              960,
+              0,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "caminhada_costas": {
+            "rect": [
+              1152,
+              0,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "acao_costas": {
+            "rect": [
+              1344,
+              0,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "coleta_costas": {
+            "rect": [
+              0,
+              256,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "pesca_costas": {
+            "rect": [
+              192,
+              256,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "repouso_esquerda": {
+            "rect": [
+              384,
+              256,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "caminhada_esquerda": {
+            "rect": [
+              576,
+              256,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "acao_esquerda": {
+            "rect": [
+              768,
+              256,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "coleta_esquerda": {
+            "rect": [
+              960,
+              256,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "pesca_esquerda": {
+            "rect": [
+              1152,
+              256,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "repouso_direita": {
+            "rect": [
+              1344,
+              256,
+              192,
+              256
+            ],
+            "dir": "right"
+          },
+          "caminhada_direita": {
+            "rect": [
+              0,
+              512,
+              192,
+              256
+            ],
+            "dir": "right"
+          },
+          "acao_direita": {
+            "rect": [
+              192,
+              512,
+              192,
+              256
+            ],
+            "dir": "right"
+          },
+          "coleta_direita": {
+            "rect": [
+              384,
+              512,
+              192,
+              256
+            ],
+            "dir": "right"
+          },
+          "pesca_direita": {
+            "rect": [
+              576,
+              512,
+              192,
+              256
+            ],
+            "dir": "right"
+          }
+        }
+      },
+      {
+        "body": "female",
+        "section": "01_base",
+        "width": 1536,
+        "height": 768,
+        "frames": {
+          "repouso_frente": {
+            "rect": [
+              0,
+              0,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "caminhada_frente": {
+            "rect": [
+              192,
+              0,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "acao_frente": {
+            "rect": [
+              384,
+              0,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "coleta_frente": {
+            "rect": [
+              576,
+              0,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "pesca_frente": {
+            "rect": [
+              768,
+              0,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "repouso_costas": {
+            "rect": [
+              960,
+              0,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "caminhada_costas": {
+            "rect": [
+              1152,
+              0,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "acao_costas": {
+            "rect": [
+              1344,
+              0,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "coleta_costas": {
+            "rect": [
+              0,
+              256,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "pesca_costas": {
+            "rect": [
+              192,
+              256,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "repouso_esquerda": {
+            "rect": [
+              384,
+              256,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "caminhada_esquerda": {
+            "rect": [
+              576,
+              256,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "acao_esquerda": {
+            "rect": [
+              768,
+              256,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "coleta_esquerda": {
+            "rect": [
+              960,
+              256,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "pesca_esquerda": {
+            "rect": [
+              1152,
+              256,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "repouso_direita": {
+            "rect": [
+              1344,
+              256,
+              192,
+              256
+            ],
+            "dir": "right"
+          },
+          "caminhada_direita": {
+            "rect": [
+              0,
+              512,
+              192,
+              256
+            ],
+            "dir": "right"
+          },
+          "acao_direita": {
+            "rect": [
+              192,
+              512,
+              192,
+              256
+            ],
+            "dir": "right"
+          },
+          "coleta_direita": {
+            "rect": [
+              384,
+              512,
+              192,
+              256
+            ],
+            "dir": "right"
+          },
+          "pesca_direita": {
+            "rect": [
+              576,
+              512,
+              192,
+              256
+            ],
+            "dir": "right"
+          }
+        }
+      },
+      {
+        "body": "male",
+        "section": "02_caminhada_previa",
+        "width": 1536,
+        "height": 256,
+        "frames": {
+          "passo_1_frente": {
+            "rect": [
+              0,
+              0,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "passo_1_costas": {
+            "rect": [
+              192,
+              0,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "passo_1_esquerda": {
+            "rect": [
+              384,
+              0,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "passo_1_direita": {
+            "rect": [
+              576,
+              0,
+              192,
+              256
+            ],
+            "dir": "right"
+          },
+          "passo_2_frente": {
+            "rect": [
+              768,
+              0,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "passo_2_costas": {
+            "rect": [
+              960,
+              0,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "passo_2_esquerda": {
+            "rect": [
+              1152,
+              0,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "passo_2_direita": {
+            "rect": [
+              1344,
+              0,
+              192,
+              256
+            ],
+            "dir": "right"
+          }
+        }
+      },
+      {
+        "body": "female",
+        "section": "02_caminhada_previa",
+        "width": 1536,
+        "height": 256,
+        "frames": {
+          "passo_1_frente": {
+            "rect": [
+              0,
+              0,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "passo_1_costas": {
+            "rect": [
+              192,
+              0,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "passo_1_esquerda": {
+            "rect": [
+              384,
+              0,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "passo_1_direita": {
+            "rect": [
+              576,
+              0,
+              192,
+              256
+            ],
+            "dir": "right"
+          },
+          "passo_2_frente": {
+            "rect": [
+              768,
+              0,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "passo_2_costas": {
+            "rect": [
+              960,
+              0,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "passo_2_esquerda": {
+            "rect": [
+              1152,
+              0,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "passo_2_direita": {
+            "rect": [
+              1344,
+              0,
+              192,
+              256
+            ],
+            "dir": "right"
+          }
+        }
+      },
+      {
+        "body": "male",
+        "section": "04_combate_previa",
+        "width": 1536,
+        "height": 1280,
+        "frames": {
+          "pose_01_frente": {
+            "rect": [
+              0,
+              0,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "pose_01_costas": {
+            "rect": [
+              192,
+              0,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "pose_01_esquerda": {
+            "rect": [
+              384,
+              0,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "pose_01_direita": {
+            "rect": [
+              576,
+              0,
+              192,
+              256
+            ],
+            "dir": "right"
+          },
+          "pose_02_frente": {
+            "rect": [
+              768,
+              0,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "pose_02_costas": {
+            "rect": [
+              960,
+              0,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "pose_02_esquerda": {
+            "rect": [
+              1152,
+              0,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "pose_02_direita": {
+            "rect": [
+              1344,
+              0,
+              192,
+              256
+            ],
+            "dir": "right"
+          },
+          "pose_03_frente": {
+            "rect": [
+              0,
+              256,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "pose_03_costas": {
+            "rect": [
+              192,
+              256,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "pose_03_esquerda": {
+            "rect": [
+              384,
+              256,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "pose_03_direita": {
+            "rect": [
+              576,
+              256,
+              192,
+              256
+            ],
+            "dir": "right"
+          },
+          "pose_04_frente": {
+            "rect": [
+              768,
+              256,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "pose_04_costas": {
+            "rect": [
+              960,
+              256,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "pose_04_esquerda": {
+            "rect": [
+              1152,
+              256,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "pose_04_direita": {
+            "rect": [
+              1344,
+              256,
+              192,
+              256
+            ],
+            "dir": "right"
+          },
+          "pose_05_frente": {
+            "rect": [
+              0,
+              512,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "pose_05_costas": {
+            "rect": [
+              192,
+              512,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "pose_05_esquerda": {
+            "rect": [
+              384,
+              512,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "pose_05_direita": {
+            "rect": [
+              576,
+              512,
+              192,
+              256
+            ],
+            "dir": "right"
+          },
+          "pose_06_frente": {
+            "rect": [
+              768,
+              512,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "pose_06_costas": {
+            "rect": [
+              960,
+              512,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "pose_06_esquerda": {
+            "rect": [
+              1152,
+              512,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "pose_06_direita": {
+            "rect": [
+              1344,
+              512,
+              192,
+              256
+            ],
+            "dir": "right"
+          },
+          "pose_07_frente": {
+            "rect": [
+              0,
+              768,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "pose_07_costas": {
+            "rect": [
+              192,
+              768,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "pose_07_esquerda": {
+            "rect": [
+              384,
+              768,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "pose_07_direita": {
+            "rect": [
+              576,
+              768,
+              192,
+              256
+            ],
+            "dir": "right"
+          },
+          "pose_08_frente": {
+            "rect": [
+              768,
+              768,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "pose_08_costas": {
+            "rect": [
+              960,
+              768,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "pose_08_esquerda": {
+            "rect": [
+              1152,
+              768,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "pose_08_direita": {
+            "rect": [
+              1344,
+              768,
+              192,
+              256
+            ],
+            "dir": "right"
+          },
+          "pose_09_frente": {
+            "rect": [
+              0,
+              1024,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "pose_09_costas": {
+            "rect": [
+              192,
+              1024,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "pose_09_esquerda": {
+            "rect": [
+              384,
+              1024,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "pose_09_direita": {
+            "rect": [
+              576,
+              1024,
+              192,
+              256
+            ],
+            "dir": "right"
+          },
+          "pose_10_frente": {
+            "rect": [
+              768,
+              1024,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "pose_10_costas": {
+            "rect": [
+              960,
+              1024,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "pose_10_esquerda": {
+            "rect": [
+              1152,
+              1024,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "pose_10_direita": {
+            "rect": [
+              1344,
+              1024,
+              192,
+              256
+            ],
+            "dir": "right"
+          }
+        }
+      },
+      {
+        "body": "female",
+        "section": "04_combate_previa",
+        "width": 1536,
+        "height": 1280,
+        "frames": {
+          "pose_01_frente": {
+            "rect": [
+              0,
+              0,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "pose_01_costas": {
+            "rect": [
+              192,
+              0,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "pose_01_esquerda": {
+            "rect": [
+              384,
+              0,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "pose_01_direita": {
+            "rect": [
+              576,
+              0,
+              192,
+              256
+            ],
+            "dir": "right"
+          },
+          "pose_02_frente": {
+            "rect": [
+              768,
+              0,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "pose_02_costas": {
+            "rect": [
+              960,
+              0,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "pose_02_esquerda": {
+            "rect": [
+              1152,
+              0,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "pose_02_direita": {
+            "rect": [
+              1344,
+              0,
+              192,
+              256
+            ],
+            "dir": "right"
+          },
+          "pose_03_frente": {
+            "rect": [
+              0,
+              256,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "pose_03_costas": {
+            "rect": [
+              192,
+              256,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "pose_03_esquerda": {
+            "rect": [
+              384,
+              256,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "pose_03_direita": {
+            "rect": [
+              576,
+              256,
+              192,
+              256
+            ],
+            "dir": "right"
+          },
+          "pose_04_frente": {
+            "rect": [
+              768,
+              256,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "pose_04_costas": {
+            "rect": [
+              960,
+              256,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "pose_04_esquerda": {
+            "rect": [
+              1152,
+              256,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "pose_04_direita": {
+            "rect": [
+              1344,
+              256,
+              192,
+              256
+            ],
+            "dir": "right"
+          },
+          "pose_05_frente": {
+            "rect": [
+              0,
+              512,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "pose_05_costas": {
+            "rect": [
+              192,
+              512,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "pose_05_esquerda": {
+            "rect": [
+              384,
+              512,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "pose_05_direita": {
+            "rect": [
+              576,
+              512,
+              192,
+              256
+            ],
+            "dir": "right"
+          },
+          "pose_06_frente": {
+            "rect": [
+              768,
+              512,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "pose_06_costas": {
+            "rect": [
+              960,
+              512,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "pose_06_esquerda": {
+            "rect": [
+              1152,
+              512,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "pose_06_direita": {
+            "rect": [
+              1344,
+              512,
+              192,
+              256
+            ],
+            "dir": "right"
+          },
+          "pose_07_frente": {
+            "rect": [
+              0,
+              768,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "pose_07_costas": {
+            "rect": [
+              192,
+              768,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "pose_07_esquerda": {
+            "rect": [
+              384,
+              768,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "pose_07_direita": {
+            "rect": [
+              576,
+              768,
+              192,
+              256
+            ],
+            "dir": "right"
+          },
+          "pose_08_frente": {
+            "rect": [
+              768,
+              768,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "pose_08_costas": {
+            "rect": [
+              960,
+              768,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "pose_08_esquerda": {
+            "rect": [
+              1152,
+              768,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "pose_08_direita": {
+            "rect": [
+              1344,
+              768,
+              192,
+              256
+            ],
+            "dir": "right"
+          },
+          "pose_09_frente": {
+            "rect": [
+              0,
+              1024,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "pose_09_costas": {
+            "rect": [
+              192,
+              1024,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "pose_09_esquerda": {
+            "rect": [
+              384,
+              1024,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "pose_09_direita": {
+            "rect": [
+              576,
+              1024,
+              192,
+              256
+            ],
+            "dir": "right"
+          },
+          "pose_10_frente": {
+            "rect": [
+              768,
+              1024,
+              192,
+              256
+            ],
+            "dir": "down"
+          },
+          "pose_10_costas": {
+            "rect": [
+              960,
+              1024,
+              192,
+              256
+            ],
+            "dir": "up"
+          },
+          "pose_10_esquerda": {
+            "rect": [
+              1152,
+              1024,
+              192,
+              256
+            ],
+            "dir": "left"
+          },
+          "pose_10_direita": {
+            "rect": [
+              1344,
+              1024,
+              192,
+              256
+            ],
+            "dir": "right"
+          }
+        }
+      }
+    ]
+  },
+  "art": {
+    "file": "hood-8.webp",
+    "cell": [
+      56,
+      64
+    ],
+    "dimensions": [
+      224,
+      128
+    ],
+    "rows": [
+      "male",
+      "female"
+    ],
+    "columns": [
+      "down",
+      "up",
+      "left",
+      "right"
+    ],
+    "sha256": "620d661b99d24efe2a43157604fe71f92a6f19efd47aa44e95d24925fff8e959",
+    "gitBlob": "98d27b01ed579864a16190d118a1e447773e3d57",
+    "alpha": "Fundo e abertura recortados; sem componentes isolados",
+    "registration": "8 texturas direcionais originais, posicionadas nos 24 quadros ativos e 136 quadros de referência; não são 136 desenhos inéditos"
+  }
+}
