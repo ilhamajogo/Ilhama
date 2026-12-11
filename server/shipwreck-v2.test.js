@@ -1,0 +1,10 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const root=path.join(__dirname,'../public');
+const code=fs.readFileSync(path.join(root,'hd.js'),'utf8');
+function renderer(fail=false){const window={};class Image{set src(v){this.url=v;this.naturalWidth=1448;this.naturalHeight=1086;if(fail&&v.includes('shipwreck-v2.webp'))this.onerror();else this.onload();}};const ctx={window,Image,fetch:async()=>({ok:true,json:async()=>({'shipwreck':'old-wreck'})}),document:{createElement:()=>({getContext:()=>({beginPath(){},lineTo(){},moveTo(){},closePath(){},clip(){},drawImage(){}})})}};vm.runInNewContext(code,ctx);return window.IlhamaHD;}
+function painter(){const calls=[];return {calls,save(){},restore(){},drawImage(...args){calls.push(args);}};}
+test('approved wreck is a native transparent WebP, with exact original dimensions',()=>{const b=fs.readFileSync(path.join(root,'assets/boats/shipwreck-v2.webp'));assert.equal(b.toString('ascii',0,4),'RIFF');assert.equal(b.toString('ascii',8,12),'WEBP');assert.equal(b.toString('ascii',12,16),'VP8L');assert.equal(b[20],47);const bits=b.readUInt32LE(21);assert.equal((bits&16383)+1,1448);assert.equal(((bits>>>14)&16383)+1,1086);assert.equal((bits>>>28)&1,1);});
+test('new wreck renders directly without clipping and keeps the original world anchor',async()=>{const hd=renderer();await hd.load();const g=painter();assert.equal(hd.wreck(g,100,200,40,.75,3.45,2.5875),true);assert.match(g.calls[0][0].url,/shipwreck-v2/);assert.deepEqual(g.calls[0].slice(1),[51,127,138,104]);});
+test('captain ship remains independent and unchanged',async()=>{const hd=renderer();await hd.load();const g=painter();hd.sprite(g,'departure_ship',0,0,40,.75,4.3,3.225);assert.match(g.calls[0][0].url,/departure-ship-v1/);});
+test('failed new art load falls back to legacy wreck',async()=>{const hd=renderer(true);await hd.load();assert.equal(hd.wreck(painter(),100,200,40,.75),true);});
