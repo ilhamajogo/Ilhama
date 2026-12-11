@@ -141,7 +141,7 @@ function frame(now){requestAnimationFrame(frame);if(document.hidden||now-last<10
  const gp=M.globalPosition(editing?(hover&&M.valid(hover.x,hover.y)?hover:{x:Math.max(0,Math.min(M.SECTOR-1,Math.floor(camera.x+canvas.width/cell/2))),y:Math.max(0,Math.min(M.SECTOR-1,Math.floor(camera.y+canvas.height/(cell*tilt)/2)))}):pos);$('coords').textContent=!editing&&(v.walking||d||route.length)?'':('X: '+gp.x+' · Y: '+gp.y);
 }
 boot?.stage('Carregando pisos, objetos e personagens…');
-await Promise.all([HD.load(),C.load(),window.IlhamaNpcOriginals.load(),window.IlhamaMonument?.load()]);if(!HD.ready()||!C.ready(look.body))throw Error('Arte incompleta');
+await Promise.all([HD.load(),C.load(),window.IlhamaNpcOriginals.load(),window.IlhamaMonument?.load()]);if(!HD.ready()||!C.ready(look.body)||!C.clothingReady(look.body))throw Error('Arte incompleta');
 boot?.stage('Finalizando a biblioteca visual…');if(editor)UI?.loaded();
 requestAnimationFrame(now=>{try{frame(now);$('loading').hidden=true;boot?.ready();}catch(e){boot?.fail(e);}});
 })().catch(e=>{console.error('Porto:',e);if(window.IlhamaPortBoot)window.IlhamaPortBoot.fail(e);else document.getElementById('loadText').textContent='Não foi possível carregar o cenário. Reabra esta página.';});
