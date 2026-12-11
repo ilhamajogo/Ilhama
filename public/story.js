@@ -6,7 +6,7 @@ const scenes=Object.freeze([
  {id:'wreck',title:'Uma ilha desconhecida',text:'Ao amanhecer, restavam apenas os destroços na costa de uma pequena ilha desconhecida.',ms:5500},
  {id:'awakening',title:'Um novo começo',text:'Você desperta na praia. Um náufrago veterano se aproxima: com sua ajuda, aprenda a sobreviver.',ms:10500}
 ]);
-const ending=Object.freeze([{id:'ending',title:'Capítulo I concluído',text:'Você aprendeu a sobreviver. O barqueiro liberou sua passagem para a Grande Ilhama. A travessia estará disponível quando o novo mapa for aberto.',ms:9000}]);
+const ending=Object.freeze([{id:'ending',title:'Capítulo I concluído',text:'Você aprendeu a sobreviver. O barqueiro liberou sua passagem. Você embarca rumo à Grande Ilhama, onde começa uma nova jornada.',ms:9000}]);
 function newSkills(){return {melee:0,aim:0,mining:0,gathering:0,smithing:0,building:0,taming:0,storyIntro:'pending'};}
 function pending(p){return p?.skills?.storyIntro==='pending'&&!p.skills?.tutorial?.started;}
 function acknowledge(p){if(p?.skills?.storyIntro!=='pending')return false;p.skills.storyIntro='seen';return true;}
