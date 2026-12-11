@@ -1,6 +1,6 @@
 'use strict';
-const base=8;
-const tiers=Object.freeze({cloth_bag:10});
+const base=10;
+const tiers=Object.freeze({cloth_bag:20});
 function used(bag){return Object.values(bag||{}).filter(n=>Number.isInteger(n)&&n>0).length;}
 function capacity(p){return Object.hasOwn(tiers,p.gear?.back)?tiers[p.gear.back]:base;}
 function status(p){return {used:used(p.bag),capacity:capacity(p)};}

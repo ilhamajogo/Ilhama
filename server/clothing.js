@@ -1,6 +1,6 @@
 'use strict';
 const B=require('./bag-capacity');
-const catalog=Object.freeze({"cloth_head":{"slot":"head","name":"Capuz de tecido","cost":{"fiber":4},"xp":12},"cloth_shirt":{"slot":"shirt","name":"Camisa de tecido","cost":{"fiber":5},"xp":15},"cloth_pants":{"slot":"pants","name":"Calça de tecido","cost":{"fiber":6},"xp":18},"cloth_boots":{"slot":"boots","name":"Botas de tecido","cost":{"fiber":4},"xp":12},"cloth_bag":{"slot":"back","name":"Bolsa de tecido","cost":{"fiber":8},"xp":24,"capacity":10}});
+const catalog=Object.freeze({"cloth_head":{"slot":"head","name":"Capuz de tecido","cost":{"fiber":4},"xp":12},"cloth_shirt":{"slot":"shirt","name":"Camisa de tecido","cost":{"fiber":5},"xp":15},"cloth_pants":{"slot":"pants","name":"Calça de tecido","cost":{"fiber":6},"xp":18},"cloth_boots":{"slot":"boots","name":"Botas de tecido","cost":{"fiber":4},"xp":12},"cloth_bag":{"slot":"back","name":"Bolsa de tecido","cost":{"fiber":8},"xp":24,"capacity":B.tiers.cloth_bag}});
 const slots=Object.freeze(['head','shirt','pants','boots','back']);
 function readRows(rows){const gear={};for(const row of rows||[]){const d=Object.hasOwn(catalog,row.item_id)?catalog[row.item_id]:null;if(d&&row.slot_type==='equipment'&&row.quantity===1)gear[d.slot]=row.item_id;}return gear;}
 function snapshot(p){const out={};for(const slot of slots){const id=p.gear?.[slot];if(typeof id==='string'&&Object.hasOwn(catalog,id)&&catalog[id].slot===slot)out[slot]=id;}return out;}
