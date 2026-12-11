@@ -7,7 +7,7 @@ const terrainIds={forest:'grass_base',dirt:'dirt_rustic',sand:'sand_tropical',wa
 let active='Pisos',ready=false,slots=[],direction='s';const directions={n:'Norte',s:'Sul',e:'Leste',w:'Oeste'};
 const catalog=()=>root.IlhamaHarborCatalog||{};
 const searchText=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
-function thumbnail(cv,t,selected=null){const g=cv.getContext('2d');g.clearRect(0,0,80,64);g.imageSmoothingEnabled=false;const HD=root.IlhamaHD,A=root.IlhamaPortArt;
+function thumbnail(cv,t,selected=null){const g=root.IlhamaQuality.prepare(cv,80,64);g.clearRect(0,0,80,64);const HD=root.IlhamaHD,A=root.IlhamaPortArt;
  if(t==='dock'){A.deck(g,7,8,66,.72,{x:0,y:0},{});return;}
  if(t.startsWith('terrain:')){const id=t.slice(8);g.fillStyle=colors[id];g.fillRect(7,8,66,48);if(id==='cobble')A.stone(g,7,8,66,.72,{x:0,y:0});else HD.sprite(g,terrainIds[id],7,8,66,.72,1,.72);return;}
  if(t.startsWith('object:')){const id=t.slice(7),o={id,...root.IlhamaMapEditor.catalog[id]};if(!o.w)return;if(o.npc){const N=root.IlhamaPortNPC;if(root.IlhamaNpcOriginals?.ids.includes(id)){if(root.IlhamaNpcOriginals.draw(g,id,selected?.npcConfig?.dir||'down',{action:'idle',frame:0},40,59,55))return;}HD.character(g,N.look(id),selected?.npcConfig?.dir||'down',0,40,60,39,54,{action:'idle',frame:0},N.gear(id));return;}const c=Math.min(54/o.h,70/o.w),x=40-c/2,y=59-c*.75;

@@ -62,17 +62,17 @@ function drawAwakening(g,HD,look,cx,foot,cell,time,reduced){
  if(!p.rig||typeof document==='undefined'||!g.drawImage)return native();
  const art=wakeAssets(HD,look);if(!art)return native();
  const tg=art.tile.getContext('2d');tg.clearRect(0,0,160,128);tg.imageSmoothingEnabled=false;wakeRig(tg,art,p);
- const s=height/128;g.save();g.imageSmoothingEnabled=false;g.drawImage(art.tile,Math.round(cx-80*s),Math.round(foot-123*s),Math.round(160*s),Math.round(height));g.restore();return true;
+ const s=height/128;g.save();g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(art.tile,Math.round(cx-80*s),Math.round(foot-123*s),Math.round(160*s),Math.round(height));g.restore();return true;
 }
 
 function draw(g,HD,N,meta,world,player,id,time,reduced=false){
  if(!g||!HD?.ready()||!meta||!player)return false;
- const W=g.canvas.width,H=g.canvas.height,cell=64,tilt=.75,t=reduced?0:time/1000;
+ const Q=root.IlhamaQuality,W=Q?.width(g.canvas)??g.canvas.width,H=Q?.height(g.canvas)??g.canvas.height,cell=64,tilt=.75,t=reduced?0:time/1000;
  const center=id==='storm'?{x:20,y:48}:id==='ending'?meta.departureBoat:meta.spawn;
  const cam={x:center.x-W/(2*cell)+.5,y:center.y-H/(2*cell*tilt)+.5};
  if(id==='wreck')cam.y+=1.25;
  const pt=o=>[(o.x-cam.x)*cell,(o.y-cam.y)*cell*tilt];
- g.setTransform(1,0,0,1,0,0);g.fillStyle='#245c70';g.fillRect(0,0,W,H);HD.terrain(g,meta.tiles,cam,W/cell,cell,tilt,time,reduced);
+ if(Q)Q.begin(g);else g.setTransform(1,0,0,1,0,0);g.fillStyle='#245c70';g.fillRect(0,0,W,H);HD.terrain(g,meta.tiles,cam,W/cell,cell,tilt,time,reduced);
  const sprite=(key,o,w,h)=>{const [x,y]=pt(o);HD.sprite(g,key,x,y,cell,tilt,w,h);};
  if(id==='storm'){
   const x=W*.5,y=H*.59;g.save();g.translate(x,y);g.rotate(reduced?0:Math.sin(t*1.65)*.055);HD.sprite(g,'departure_ship',-cell/2,-cell*.75+Math.sin(t*2)*4,cell,tilt,5.4,4.05);g.restore();
