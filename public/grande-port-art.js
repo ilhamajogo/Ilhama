@@ -1,9 +1,20 @@
 /* Rustic modular surfaces, world-aligned and cached for mobile. */
 (function(root){'use strict';
+
+const hqImages=new Map();let hqMeta={},hqComplements={},hqPending=null;
+function hqAddress(entry){if(!entry||!Number.isInteger(entry.atlas)||!Array.isArray(entry.rect))return null;const row=Math.floor(entry.rect[1]/96),col=Math.floor(entry.rect[0]/96);if(row<0||row>8||col<0||col>3)return null;const half=row<5?0:1;return {key:entry.atlas+'-'+half,index:(row-(half?5:0))*4+col};}
+function rectValid(rect,size){return Array.isArray(rect)&&rect.length===4&&rect.every(Number.isInteger)&&rect[0]>=0&&rect[1]>=0&&rect[2]>0&&rect[3]>0&&rect[0]+rect[2]<=size[0]&&rect[1]+rect[3]<=size[1];}
+function imageReady(im){return !!(im?.complete&&im.naturalWidth&&im.naturalHeight);}
+function loadHQ(fetcher=root.fetch?.bind(root),decoder=null){if(hqPending)return hqPending;if(!fetcher)return Promise.resolve(false);const decode=decoder||((url)=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error(url));im.src=url;}));hqPending=(async()=>{const base='/assets/editor-hq/';const [a,b]=await Promise.all(['manifest.json','complements.json'].map(async f=>{const r=await fetcher(base+f+'?v=1');if(!r.ok)throw Error(f);return r.json();}));hqMeta=a;hqComplements=b;const jobs=[...Object.entries(a).map(([key,m])=>({key,name:'harbor-'+key,m})),...Object.entries(b).map(([key,m])=>({key,name:key,m}))];const results=await Promise.allSettled(jobs.map(async ({key,name,m})=>{const im=await decode(base+name+'.webp?v=1');if((im.naturalWidth||im.width)!==m.size[0]||(im.naturalHeight||im.height)!==m.size[1])throw Error('Dimensões '+name);hqImages.set(key,im);}));return results.every(r=>r.status==='fulfilled');})().catch(e=>{console.warn('Atlas HQ:',e.message);hqPending=null;return false;});return hqPending;}
+function harborSprite(id){const e=root.IlhamaHarborCatalog?.[id],a=hqAddress(e);if(!a)return null;const m=hqMeta[a.key],im=hqImages.get(a.key),r=m?.rects?.[a.index];if(imageReady(im)&&rectValid(r,m.size))return {im,rect:r,hq:true};const old=root.IlhamaHarborAtlases?.[e.atlas];return imageReady(old)?{im:old,rect:e.rect,hq:false}:null;}
+function namedSprite(id){for(const [key,m] of Object.entries(hqComplements)){const r=m.rects?.[id],im=hqImages.get(key);if(imageReady(im)&&rectValid(r,m.size))return {im,rect:r,hq:true};}return null;}
+function drawRegion(g,s,x,y,w,h){g.save();g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(s.im,...s.rect,Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)));g.restore();}
+function artStatus(){return {loaded:hqImages.size,total:Object.keys(hqMeta).length+Object.keys(hqComplements).length};}
+
 const cache=new Map(),rnd=(x,y,k=0)=>{const v=Math.sin(x*127.1+y*311.7+k*71.7)*43758.5453;return v-Math.floor(v);};
 const wood=['#916038','#a97744','#bc8c53','#a46e3e','#c2965b','#98683b'];
 const stones=['#a18c70','#b5a083','#c2ae90','#96846c','#baa68b','#aa977b'];
-function texture(type,x,y){const key=type+':'+x+':'+y;if(cache.has(key))return cache.get(key);const c=document.createElement('canvas');c.width=64;c.height=48;const g=c.getContext('2d');g.imageSmoothingEnabled=false;
+function texture(type,x,y){const key=type+':'+x+':'+y;if(cache.has(key))return cache.get(key);const c=document.createElement('canvas');const scale=type==='stone'?2:1;c.width=64*scale;c.height=48*scale;const g=c.getContext('2d');g.scale(scale,scale);g.imageSmoothingEnabled=false;
  if(type==='wood'){
  // Pixel clusters and hand-hewn plank variation, matching the original asset palette.
  const palette=['#a36b37','#b17a42','#936030','#bf8a4d','#a7733d','#b68449'];
@@ -25,7 +36,7 @@ function texture(type,x,y){const key=type+':'+x+':'+y;if(cache.has(key))return c
  yy+=h;
  }
  }
- else{g.fillStyle='#635341';g.fillRect(0,0,64,48);for(let j=0;j<6;j++){const row=y*6+j,yy=j*8;for(let i=0;i<8;i++){const step=11,phase=(row%2)*5,ix=Math.floor((x*64-phase)/step)+i,xx=ix*step+phase-x*64,r=rnd(ix,row);g.fillStyle=stones[Math.floor(r*stones.length)];g.beginPath();g.moveTo(xx+2,yy+1);g.lineTo(xx+8,yy+1);g.lineTo(xx+10,yy+3);g.lineTo(xx+9,yy+6);g.lineTo(xx+2,yy+7);g.lineTo(xx,yy+5);g.lineTo(xx,yy+3);g.closePath();g.fill();g.fillStyle='#e2cdb040';g.fillRect(xx+2,yy+1,6,1);g.fillStyle='#493e3344';g.fillRect(xx+2,yy+6,6,1);g.fillStyle='#f8e6c22b';g.fillRect(xx+3,yy+3,3,1);}}}
+ else{g.fillStyle='#635341';g.fillRect(0,0,64,48);for(let j=0;j<6;j++){const row=y*6+j,yy=j*8;for(let i=0;i<8;i++){const step=11,phase=(row%2)*5,ix=Math.floor((x*64-phase)/step)+i,xx=ix*step+phase-x*64,r=rnd(ix,row);g.fillStyle=stones[Math.floor(r*stones.length)];g.beginPath();g.moveTo(xx+2,yy+1);g.lineTo(xx+8,yy+1);g.lineTo(xx+10,yy+3);g.lineTo(xx+9,yy+6);g.lineTo(xx+2,yy+7);g.lineTo(xx,yy+5);g.lineTo(xx,yy+3);g.closePath();g.fill();g.fillStyle='#e2cdb040';g.fillRect(xx+2,yy+1,6,1);g.fillStyle='#493e3344';g.fillRect(xx+2,yy+6,6,1);g.fillStyle='#f8e6c22b';g.fillRect(xx+3,yy+3,3,1);for(let sy=2;sy<6;sy+=.5)for(let sx=2;sx<9;sx+=.5){const n=rnd(ix*31+sx*2,row*19+sy*2,19);if(n<.16||n>.87){g.fillStyle=n<.16?'#493a2822':'#f5e6ca27';g.fillRect(xx+sx,yy+sy,.5,.5);}}}}}
  if(cache.size>=300)cache.delete(cache.keys().next().value);cache.set(key,c);return c;}
 function tileBox(x,y,c,tilt){const l=Math.round(x),t=Math.round(y);return [l,t,Math.round(x+c)-l,Math.round(y+c*tilt)-t];}
 // Rounded visual contours derived from neighboring tiles. No map data is modified.
@@ -91,7 +102,7 @@ function deckSupport(g,x,y,cell,tilt,p,edge){const h=cell*tilt;
  if(p.x%2===0){const px=x+cell*.13,w=cell*.15;g.fillStyle='#59402a';g.fillRect(px,bottom+cell*.07,w,cell*.48);g.fillStyle='#a77a49';g.fillRect(px+2,bottom+cell*.07,w*.4,cell*.43);g.strokeStyle='#8fcecf77';g.lineWidth=1.5;g.beginPath();g.ellipse(px+w*.5,bottom+cell*.52,w*.9,cell*.06,0,0,Math.PI*2);g.stroke();}}
 }
 function deck(g,x,y,cell,tilt,p,edge={}){const h=cell*tilt,b=tileBox(x,y,cell,tilt);if(b[2]<=0||b[3]<=0)return;
- const source=root.IlhamaMerchantWood;if(source?.complete&&source.naturalWidth===192&&source.naturalHeight===144){const sx=((p.x%3)+3)%3*64,sy=((p.y%3)+3)%3*48;g.drawImage(source,sx,sy,64,48,...b);}else g.drawImage(texture('wood',p.x,p.y),...b);
+ const high=hqImages.get('wood-hq'),source=imageReady(high)?high:root.IlhamaMerchantWood;if(imageReady(source)&&source.naturalWidth%3===0&&source.naturalHeight%3===0){const tw=source.naturalWidth/3,th=source.naturalHeight/3,sx=((p.x%3)+3)%3*tw,sy=((p.y%3)+3)%3*th;drawRegion(g,{im:source,rect:[sx,sy,tw,th]},...b);}else g.drawImage(texture('wood',p.x,p.y),...b);
  for(const side of ['w','e'])if(edge[side]){const w=Math.max(1,Math.round(cell*.055)),xx=side==='w'?b[0]:b[0]+b[2]-w;g.fillStyle='#76502e';g.fillRect(xx,b[1],w,b[3]);g.fillStyle='#d8a36a';g.fillRect(xx,b[1],Math.max(1,w*.22),b[3]);}}
 function post(g,x,y,cell,tilt,p,edge){if(root.IlhamaFenceAtlas?.complete&&root.IlhamaFenceAtlas.naturalWidth){for(const side of ['n','s','w','e'])if(edge[side])rail(g,x,y,cell,tilt,side);return;}const h=cell*tilt;
  const pole=(px,py)=>{const w=cell*.13,ph=cell*.40;g.fillStyle='#3c2a1c55';g.beginPath();g.ellipse(px+3,py+2,w*.8,3,0,0,Math.PI*2);g.fill();
@@ -153,8 +164,8 @@ function prop(g,id,x,y,cell,tilt,now=0,reduced=false){
 // Sprites recortados da folha de arte original; sem redesenho por Canvas.
 // Render the approved original texture, not procedural lines. Each edge is composed from separate rope and post art.
 function fencePiece(g,id,x,y,w,h){
- const im=root.IlhamaFenceAtlas,r=root.IlhamaFenceRects?.[id];if(!r||!im?.complete||!im.naturalWidth)return false;
- g.drawImage(im,...r,Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)));return true;
+ const high=namedSprite(id);if(high){drawRegion(g,high,x,y,w,h);return true;}const im=root.IlhamaFenceAtlas,r=root.IlhamaFenceRects?.[id];if(!r||!im?.complete||!im.naturalWidth)return false;
+ drawRegion(g,{im,rect:r},x,y,w,h);return true;
 }
 function rail(g,x,y,c,tilt,side,seen=null){
  const h=c*tilt,vertical=side==='w'||side==='e',ax=side==='e'?x+c:x,ay=side==='s'?y+h:y;
@@ -176,15 +187,15 @@ function fenceObject(g,o,x,y,c,tilt){
 }
 function detailed(g,o,x,y,cell,tilt,now=0,reduced=false){
  const entry=root.IlhamaHarborCatalog?.[o.id];
- if(entry){const im=root.IlhamaHarborAtlases?.[entry.atlas];if(im?.complete&&im.naturalWidth){const w=Math.max(1,Math.round(o.w*cell)),h=Math.max(1,Math.round(o.h*cell));g.drawImage(im,...entry.rect,Math.round(x+cell/2-w/2),Math.round(y+cell*tilt-h),w,h);return true;}return false;}
+ if(entry&&entry.rect){const s=harborSprite(o.id);if(s){const w=o.w*cell,h=o.h*cell;drawRegion(g,s,x+cell/2-w/2,y+cell*tilt-h,w,h);return true;}return false;}
  if(fenceObject(g,o,x,y,cell,tilt))return true;
- const r=root.IlhamaPortSpriteRects?.[o.id];if(!r)return false;
- const im=root.IlhamaPortAtlases?.[r[0]];if(!im?.complete||!im.naturalWidth)return false;
+ const high=namedSprite(o.id),r=root.IlhamaPortSpriteRects?.[o.id];if(!high&&!r)return false;
+ const im=high?.im||root.IlhamaPortAtlases?.[r?.[0]];if(!imageReady(im))return false;
  const w=Math.max(1,Math.round(cell*o.w)),h=Math.max(1,Math.round(cell*o.h)),dx=Math.round(x+cell/2-w/2),dy=Math.round(y+cell*tilt-h);
  if(o.id==='port_lantern'||o.id==='port_beacon'){
   g.save();const lx=dx+w*(o.id==='port_lantern'?.18:.5),ly=dy+h*(o.id==='port_lantern'?.38:.28),rad=cell*.4,glow=g.createRadialGradient(lx,ly,1,lx,ly,rad);glow.addColorStop(0,'rgba(255,180,64,.18)');glow.addColorStop(1,'rgba(255,180,64,0)');g.fillStyle=glow;g.fillRect(lx-rad,ly-rad,rad*2,rad*2);g.restore();
  }
- g.drawImage(im,r[1],r[2],r[3],r[4],dx,dy,w,h);return true;
+ drawRegion(g,high||{im,rect:r.slice(1)},dx,dy,w,h);return true;
 }
 function finish(g,x,y,cell,tilt,p,kind){
  const h=cell*tilt,edge=kind==='wood'?p.join:p.border;if(!edge)return;
@@ -201,5 +212,5 @@ function finish(g,x,y,cell,tilt,p,kind){
  }
  };for(const side of ['n','s','w','e'])if(edge[side])strip(side);
 }
-const api={stone,deck,deckSupport,post,rail,prop,detailed,finish,tileBox,floorLayout};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaPortArt=api;
+const api={loadHQ,hqAddress,rectValid,harborSprite,namedSprite,drawRegion,artStatus,stone,deck,deckSupport,post,rail,prop,detailed,finish,tileBox,floorLayout};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaPortArt=api;
 })(typeof window==='undefined'?globalThis:window);
