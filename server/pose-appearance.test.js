@@ -5,3 +5,5 @@ test('head anchor ignores isolated transparent and opaque noise',()=>{const w=19
 test('appearance normalization preserves every selectable combination',()=>{for(const body of ['male','female'])for(const hairStyle of ['bald',...A.styles])for(const hairColor of A.colors)for(const skin of A.tones){const look={body,hairStyle,hairColor,skin};assert.deepEqual(A.normalize(look),look);}});
 
 test('only the official equipped cloth hood selects the head overlay',()=>{assert.equal(A.headItem({head:'cloth_head'}),'cloth_head');assert.equal(A.headItem({head:'unknown'}),null);assert.equal(A.headItem({}),null);});
+
+test('shirt uses only official item and target torso geometry',()=>{assert.equal(A.shirtItem({shirt:'cloth_shirt'}),'cloth_shirt');assert.equal(A.shirtItem({shirt:'unknown'}),null);const w=192,h=256,p=new Uint8ClampedArray(w*h*4);for(let y=24;y<70;y++)for(let x=70;x<122;x++)p[(y*w+x)*4+3]=255;for(let y=70;y<245;y++)for(let x=48;x<144;x++)p[(y*w+x)*4+3]=255;const f=A.shirtFit(p,w,h);assert.ok(f&&f.y>24&&f.y+f.height<190&&f.x>=0&&f.x+f.width<=w);assert.equal(A.shirtFit(new Uint8ClampedArray(w*h*4),w,h),null);});

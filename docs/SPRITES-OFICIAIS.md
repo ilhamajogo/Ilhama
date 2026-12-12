@@ -29,3 +29,7 @@ As 32 diagonais a pé e os 64 quadros corporais montados passam a utilizar a art
 ## Capuz nas poses adicionais
 
 A camada do capuz oficial é registrada na âncora de cabeça nas 32 diagonais a pé e 64 poses montadas, sem alterar as imagens originais. Quando a camada está pronta, oculta o cabelo. A pé, peças ainda não adaptadas conservam o compositor anterior. Montado, somente o capuz está implementado nesta etapa; camisa, calça, botas, bolsa e acessórios ainda precisam de adaptação. Encaixe visual em jogo pendente.
+
+## Camisa nas poses adicionais
+
+A camisa oficial reutiliza o atlas já ajustado, registrado à faixa de ombros e tronco em cada quadro e recortado pela transparência do corpo. A camada é independente do capuz e cabelo. As 32 diagonais a pé e 64 poses montadas têm suporte de composição; o encaixe é aproximado e depende de validação visual. Calça, botas e bolsa ainda pendentes; quando presentes, a pé é mantido o compositor anterior.

@@ -183,6 +183,11 @@
       "manifest": "public/assets/gear-hq/cloth-v3/manifest.json",
       "registeredPoses": 96,
       "status": "visual_validation_pending"
+    },
+    "shirtRegistration": {
+      "manifest": "public/assets/gear-hq/cloth-shirt-v1/manifest.json",
+      "registeredPoses": 96,
+      "status": "visual_validation_pending"
     }
   },
   "activeDependencies": [
