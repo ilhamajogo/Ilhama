@@ -1,0 +1,34 @@
+{
+  "id": "cloth_bag",
+  "version": 1,
+  "views": [
+    "back",
+    "profile",
+    "left-strap",
+    "right-strap"
+  ],
+  "cell": [
+    128,
+    160
+  ],
+  "bodies": [
+    "male",
+    "female"
+  ],
+  "activeFrames": 24,
+  "layers": [
+    "bag",
+    "bag_back"
+  ],
+  "method": "Approved illustration isolated into four raster views; independent placement from existing body-specific pose masks. Visual approval in game pending.",
+  "files": {
+    "bag-views.webp": {
+      "bytes": 62924,
+      "sha256": "14e0ff6a8798e14571244bb0d30f4cc561657778499d920255b6050d78d29537"
+    },
+    "bag-icon.webp": {
+      "bytes": 20020,
+      "sha256": "f4484411f16114ae374d0a86d9b872bbda82fc6ecd8938259c37beb22d4119da"
+    }
+  }
+}
