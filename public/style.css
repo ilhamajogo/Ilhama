@@ -285,3 +285,8 @@
 #rightHud #questTrackerBody{max-height:min(44dvh,260px);overflow-y:auto;overscroll-behavior:contain}
 #rightHud #questTracker.sideCollapsed{width:28px;background:none;border:0}
 @media(orientation:landscape) and (max-height:550px){#leftHud #miniMapCanvas{max-width:72px}#rightHud #questTrackerBody{max-height:34dvh}}
+
+/* Shared currency HUD, no redundant online badge. */
+.topCurrencies{display:flex;align-items:center;gap:9px;white-space:nowrap;max-width:100%}.topCoins{display:flex;align-items:center;gap:3px;color:#7de8ff;font-size:12px;font-variant-numeric:tabular-nums}.topCoins img{flex:none;filter:drop-shadow(0 0 3px #00bde999)}.topCoins #coinsShop{display:grid;place-items:center;flex:none;width:28px;height:28px;min-height:28px;padding:0;border:1px solid #4794aa;border-radius:6px;background:linear-gradient(#184a5b,#15323e);color:#b4f4ff;font-size:21px;line-height:1;box-shadow:none}.topCoins #coinsShop:active{background:#246076}.coinShopBalance{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #356e7b;border-radius:9px;background:#152c30}.coinShopBalance div{display:grid;gap:3px}.coinShopBalance strong{font-size:23px;color:#80eaff;font-variant-numeric:tabular-nums}.coinShopBalance img{filter:drop-shadow(0 0 5px #00bde966)}
+@media(orientation:landscape) and (max-height:550px){.characterHeader.worldHeader{grid-template-columns:minmax(235px,1.35fr) minmax(125px,.9fr) minmax(180px,1fr)}.characterTop{gap:4px}.topCurrencies{gap:5px}.topCoins,.topGold{font-size:11px}.topCoins img,.topGold svg{width:16px;height:16px}.topCoins #coinsShop{width:24px;height:26px;min-height:26px}}
+@media(max-width:360px) and (orientation:portrait){.topCurrencies{gap:5px}.topGold,.topCoins{font-size:11px}.topCoins #coinsShop{width:25px}}
