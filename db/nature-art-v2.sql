@@ -1,0 +1,1 @@
+alter table public.ilhama_art_assets drop constraint ilhama_art_assets_id_check, add constraint ilhama_art_assets_id_check check (id in ('crab-hq-v1','nature-v2-tree','nature-v2-palm','nature-v2-rock','nature-v2-stone'));
