@@ -2,7 +2,7 @@
    Body art stays unchanged. Hair is a separate canvas from the official HQ source. */
 (function(root){'use strict';
 const styles=['very_short','short','medium','spiky','long'],colors=['black','brown','blond'],tones=['original','light','warm','medium','brown','deep'],directions=['down','downLeft','left','upLeft','up','upRight','right','downRight'];
-const hairCache=new Map(),bodyCache=new Map(),hoodCache=new Map(),shirtCache=new Map(),pantsCache=new Map(),anchors=new Map();
+const hairCache=new Map(),bodyCache=new Map(),hoodCache=new Map(),shirtCache=new Map(),pantsCache=new Map(),bootsCache=new Map(),anchors=new Map();
 function median(a){a.sort((x,y)=>x-y);const i=Math.floor(a.length/2);return a.length%2?a[i]:(a[i-1]+a[i])/2;}
 function headAnchor(data,w,h){
  if(!data||data.length!==w*h*4)return null;
@@ -106,13 +106,45 @@ function pantsLayer(original,key,w,h,look,dir){
  g.globalCompositeOperation='destination-in';g.drawImage(original,0,0);g.globalCompositeOperation='source-over';
  return cached(pantsCache,k,c,64);
 }
+/* Locate visible feet by connected components in the lower body band.
+   Each component gets its own cuff height; absent legs remain absent. */
+function bootsFit(data,w,h,mounted=false){
+ if(!data||data.length!==w*h*4)return null;
+ const anchor=headAnchor(data,w,h);if(!anchor)return null;
+ const span=anchor.span;let last=-1;for(let y=h-1;y>anchor.top&&last<0;y--){let count=0;for(let x=0;x<w;x++)if(data[(y*w+x)*4+3]>=128)count++;if(count>=4)last=y;}
+ if(last<0)return null;
+ const height=last-anchor.top+1,band=Math.max(Math.round(span*1.20),Math.round(height*(mounted?.32:.26)));
+ const start=Math.max(anchor.top+Math.round(height*.58),last-band),seen=new Uint8Array(w*h),parts=[];
+ const allowed=i=>i>=start*w&&i<w*(last+1)&&data[i*4+3]>=128;
+ for(let i=start*w;i<w*(last+1);i++){if(seen[i]||!allowed(i))continue;const q=[i];seen[i]=1;let bottom=0,top=h;
+  for(let j=0;j<q.length;j++){const z=q[j],x=z%w,y=Math.floor(z/w);bottom=Math.max(bottom,y);top=Math.min(top,y);for(const k of [x>0?z-1:-1,x<w-1?z+1:-1,z-w,z+w])if(k>=0&&!seen[k]&&allowed(k)){seen[k]=1;q.push(k);}}
+  if(q.length>=Math.max(15,Math.round(span*span*.025))&&bottom>=last-band*.80)parts.push({q,top,bottom});
+ }
+ if(!parts.length)return null;
+ const keep=new Uint8Array(w*h),cuff=Math.max(8,Math.round(span*(mounted?.75:.88)));
+ for(const part of parts){const t=Math.max(part.top,part.bottom-cuff+1);for(const i of part.q)if(Math.floor(i/w)>=t)keep[i]=1;}
+ const rows=[];for(let y=start;y<=last;y++){const runs=[];for(let x=0;x<w;){if(!keep[y*w+x]){x++;continue;}const l=x;while(x<w&&keep[y*w+x])x++;runs.push([l,x-1]);}if(runs.length)rows.push({y,runs});}
+ return rows.length>=5?{w,h,top:rows[0].y,bottom:rows[rows.length-1].y,rows}:null;
+}
+function bootsItem(equipment){return equipment?.boots==='cloth_boots'?'cloth_boots':null;}
+function bootsLayer(original,key,w,h,look,dir){
+ const N=root.IlhamaNewCharacters;if(!N?.ready(look.body))return null;
+ const k=[key,look.body,dir].join('|');if(bootsCache.has(k))return bootsCache.get(k);
+ const c=canvas(w,h),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(original,0,0);
+ const fit=bootsFit(g.getImageData(0,0,w,h).data,w,h,key.startsWith('mount/'));if(!fit)return null;
+ g.clearRect(0,0,w,h);const frame=Number(key.split(/[-/]/).at(-1))||0;
+ if(!N.drawRegisteredBoots(g,look,sourceDirection(dir),frame,fit))return null;
+ g.globalCompositeOperation='destination-in';g.drawImage(original,0,0);g.globalCompositeOperation='source-over';
+ return cached(bootsCache,k,c,64);
+}
 function shirtItem(equipment){return equipment?.shirt==='cloth_shirt'?'cloth_shirt':null;}
 function headItem(equipment){return equipment?.head==='cloth_head'?'cloth_head':null;}
 function compose(original,key,w,h,appearance,dir,equipment){
  const look=normalize(appearance),body=skinLayer(original,key,w,h,look),wearsHood=!!headItem(equipment),hood=wearsHood?hoodLayer(original,key,w,h,look,dir):null,hair=hood?null:hairLayer(original,key,w,h,look,dir);
  const wearsShirt=!!shirtItem(equipment),shirt=wearsShirt?shirtLayer(original,key,w,h,look,dir):null;
  const wearsPants=!!pantsItem(equipment),pants=wearsPants?pantsLayer(original,key,w,h,look,dir):null;
- return {body,hair,hood,wearsHood,shirt,wearsShirt,pants,wearsPants,look};
+ const wearsBoots=!!bootsItem(equipment),boots=wearsBoots?bootsLayer(original,key,w,h,look,dir):null;
+ return {body,hair,hood,wearsHood,shirt,wearsShirt,pants,wearsPants,boots,wearsBoots,look};
 }
-const api={styles,colors,tones,directions,headAnchor,sourceDirection,normalize,headItem,shirtItem,shirtFit,pantsItem,pantsFit,compose};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaPoseAppearance=api;
+const api={styles,colors,tones,directions,headAnchor,sourceDirection,normalize,headItem,shirtItem,shirtFit,pantsItem,pantsFit,bootsItem,bootsFit,compose};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaPoseAppearance=api;
 })(typeof window==='undefined'?globalThis:window);

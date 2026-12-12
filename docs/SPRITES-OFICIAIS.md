@@ -37,3 +37,7 @@ A camisa oficial reutiliza o atlas já ajustado, registrado à faixa de ombros e
 ## Calça nas poses adicionais
 
 A calça oficial passa a ser composta independentemente nas 32 diagonais a pé e 64 poses montadas. A textura do atlas ativo é amostrada por faixa de cintura e por segmentos de perna visível, com recorte pela transparência do corpo; o encaixe é calculado e ainda depende de aprovação visual. Botas e bolsa permanecem sem alteração.
+
+## Botas nas poses adicionais
+
+As botas originais masculina e feminina passam a ter composição nas 32 diagonais a pé e 64 poses montadas. O ajuste mede os componentes visíveis dos pés, com alturas individuais de cano, recortando pela transparência do corpo. Encaixe aproximado, sujeito a conferência visual. A bolsa permanece sem alteração.

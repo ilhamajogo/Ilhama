@@ -34,5 +34,14 @@
       "bytes": 89262,
       "sha256": "c4b255c59fedaf39162d9ca992eefa12c8f3fe2962cad54003fc00c932cf3313"
     }
+  },
+  "additionalPoses": {
+    "sourceCommit": "589fc160455b5bbfaed5eb7571049fbc12ac2e52",
+    "registered": 96,
+    "footDiagonal": 32,
+    "mounted": 64,
+    "source": "original gender-specific fitted boots atlas, sampled over connected visible foot components with independent cuff heights",
+    "status": "registered_runtime_visual_validation_pending",
+    "scope": "Boots only. Approximate fit; no newly painted diagonal textures. Bag pending."
   }
 }
