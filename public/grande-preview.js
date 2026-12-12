@@ -80,7 +80,7 @@ if(editor){
  if($('editorFlip'))$('editorFlip').onclick=()=>{if(selected&&M.flipObject(selected))updateEditor();};
  if($('editorAngleReset'))$('editorAngleReset').onclick=()=>{if(selected)M.setRotation(selected,0);updateEditor();};
  if($('editorAngle')){$('editorAngle').oninput=()=>{if(!M.objectAt(selected))return;anglePreview=Number($('editorAngle').value);$('editorAngleValue').textContent=anglePreview+'°';};$('editorAngle').onchange=()=>{if(selected&&anglePreview!==null)M.setRotation(selected,anglePreview);updateEditor();};$('editorAngle').addEventListener('pointercancel',()=>updateEditor());}
- $('editorTool').onchange=()=>{npcPicking=false;panMode=false;$('editorPan').setAttribute('aria-pressed','false');if($('editorTool').value==='select-object')$('editorSize').value='1';updateEditor();};
+ $('editorTool').onchange=()=>{npcPicking=false;panMode=false;if($('editorTool').value.startsWith('object:'))$('editorSize').value='1';$('editorPan').setAttribute('aria-pressed','false');if($('editorTool').value==='select-object')$('editorSize').value='1';updateEditor();};
  const publishButton=$('editorPublish');publishButton.disabled=!officialReady;
  publicationNotice(recovered?'Rascunho recuperado · ainda não publicado.':recoveryOther?'Há uma cópia de outra versão. Consulte Arquivos antes de publicar.':officialReady?'Versão oficial: '+(officialRevision||'inicial'):'Mapa oficial indisponível. Publicação bloqueada.',!officialReady?'error':'info');
  window.addEventListener('beforeunload',e=>{if(publishBusy){e.preventDefault();e.returnValue='';}});
