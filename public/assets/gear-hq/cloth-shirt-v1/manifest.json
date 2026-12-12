@@ -24,12 +24,13 @@
   "method": "New raster texture mapped to preexisting fitted alpha only, old RGB discarded. Visual approval pending. No change to helmet or NPC outfits.",
   "sha256": "cd97247db38c785e6e62575f9a1d0c8587c54c69185d169fa394c43d68c10562",
   "additionalPoses": {
-    "sourceCommit": "72b3797b944d1f1fb2a7d388cd6f20724016c687",
+    "sourceCommit": "9e1428bb0e315139433b689e82305e929f2afffa",
     "registered": 96,
     "footDiagonal": 32,
     "mounted": 64,
-    "source": "original fitted shirt atlas, projected on measured shoulder and torso bounds, clipped to body alpha",
-    "status": "registered_runtime_visual_validation_pending",
-    "scope": "Shirt slot only; other unadapted items retain existing foot composite. Approximate fitting, not independently painted diagonal or rider texture."
+    "source": "Official shirt-8.webp source, independent sleeve and torso polygons registered to per-frame measured head anchors.",
+    "status": "geometry_reviewed_runtime_visual_validation_pending",
+    "scope": "88 revised poses; 8 frontal mounted poses retain prior fallback pending correction of source alpha. No other garment changes.",
+    "revision": 2
   }
 }

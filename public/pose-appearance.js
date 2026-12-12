@@ -62,7 +62,7 @@ function shirtLayer(original,key,w,h,look,dir){
  const fit=shirtFit(g.getImageData(0,0,w,h).data,w,h);if(!fit)return null;
  g.clearRect(0,0,w,h);g.imageSmoothingEnabled=false;
  const frame=Number(key.split(/[-/]/).at(-1))||0;
- if(!N.drawRegisteredShirt(g,look,sourceDirection(dir),frame,fit))return null;
+ if(!N.drawRegisteredShirtV2(g,look,key,original,w,h)&&!N.drawRegisteredShirt(g,look,sourceDirection(dir),frame,fit))return null;
  g.globalCompositeOperation='destination-in';g.drawImage(original,0,0);g.globalCompositeOperation='source-over';
  return cached(shirtCache,k,c,64);
 }

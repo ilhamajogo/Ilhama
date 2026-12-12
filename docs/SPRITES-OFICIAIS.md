@@ -45,3 +45,7 @@ As botas originais masculina e feminina passam a ter composição nas 32 diagona
 ## Bolsa nas poses adicionais
 
 A bolsa usa os atlas oficiais de alças e volume, registrados nas medidas do tronco das 32 diagonais a pé e 64 poses montadas. Nas laterais desenha atrás do corpo; nas costas desenha sobre o tronco; de frente conserva o recorte das alças. As cinco peças do conjunto de tecido podem ser combinadas no compositor adicional, sem alterações aos bitmaps originais. O encaixe visual e a oclusão na montaria requerem conferência em jogo; ferramentas e outros equipamentos ainda não têm camadas adicionais.
+
+## Revisão de encaixe da camisa — v2
+
+Após os 13 prints do jogo, a projeção retangular única foi substituída por torso e mangas independentes, usando as medidas dos 96 quadros e a textura original de 36×36 por vista. A geometria foi revisada sobre os corpos locais. Oito quadros frontais montados permanecem com o compositor anterior devido à falha de alpha encontrada na fonte; a correção desses corpos é separada. Os 88 quadros restantes têm a nova composição; não houve desenho independente à mão de novas texturas nem teste visual renderizado em sessão de jogo. Calça, botas, bolsa e capuz não foram alterados.
