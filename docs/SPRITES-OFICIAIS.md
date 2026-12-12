@@ -17,3 +17,7 @@ Removidas as pranchas independentes de caminhada, despertar e combate experiment
 ## Regra de desenvolvimento
 
 Novas artes devem ser desenvolvidas fora da pasta publicada até aprovação. Após aprovação, registrar fonte, poses e versão, mantendo apenas dependências de produção. Nunca substituir um conjunto aprovado sem validar masculino, feminino, direções, movimento, NPCs e equipamentos aplicáveis.
+
+## Diagonais a pé aprovadas
+
+32 sprites corporais aprovadas e transferidas sem alteração de pixels para `characters-v3/diagonal`. Carregamento automático. Cabelos existentes são reaproveitados com encaixe aproximado; roupas e ferramentas mantêm o compositor anterior até a aprovação de camadas diagonais. Montaria permanece visual local, acessível por Montar cavalo/Desmontar; sem importação de atlas manual.

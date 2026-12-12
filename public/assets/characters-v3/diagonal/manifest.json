@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "status": "preview_not_approved",
+  "status": "approved_original",
   "width": 192,
   "height": 256,
   "bodies": [
@@ -14,7 +14,7 @@
     "downRight"
   ],
   "framesPerDirection": 4,
-  "scope": "Local opt-in on-foot body-only test; hair and equipped layers are not drawn in diagonal preview; existing cardinal and mounted artwork remain unchanged.",
+  "scope": "Automatic on-foot diagonals when equipment is compatible. Original hair overlays are reused with approximate diagonal registration. Equipped characters retain their existing composite until diagonal garments are approved. Mounted art is separate.",
   "frames": [
     {
       "name": "male-downLeft-0.webp",
@@ -176,5 +176,10 @@
       "bytes": 27456,
       "sha": "4b8b1817a8556e6291fc4f56222c2740dcf773d8"
     }
-  ]
+  ],
+  "approval": {
+    "date": "2026-12-12",
+    "sourceCommit": "6caeb69366196410faee1484cbfbd04eed5ed56f",
+    "scope": "32 approved body frames only"
+  }
 }

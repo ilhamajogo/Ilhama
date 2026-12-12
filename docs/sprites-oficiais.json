@@ -167,7 +167,12 @@
         "path": "public/assets/gear-hq/male/shirt.webp",
         "sha": "072881a9fba50fbac7fdaef65d2899ad384036df"
       }
-    ]
+    ],
+    "diagonals": {
+      "manifest": "public/assets/characters-v3/diagonal/manifest.json",
+      "sourceCommit": "6caeb69366196410faee1484cbfbd04eed5ed56f",
+      "frames": 32
+    }
   },
   "activeDependencies": [
     "public/assets/characters-v3/collection/",

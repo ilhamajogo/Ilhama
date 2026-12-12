@@ -121,11 +121,13 @@
     "date": "2026-12-12",
     "approvedBy": "owner",
     "sourceCommit": "76324f43e380d1f892b28ddbc92b7e849d27effa",
-    "renderModule": "public/mounted-test.js",
-    "renderBlob": "181df9182c67e5002da6b3f64c04516568cb2fe7",
+    "renderModule": "public/mount-visual.js",
     "refinement": "refinement-v3.json",
     "refinementBlob": "5f686c8cd8ac67f81e687f16065376b765228293",
-    "scope": "Approved horse and mounted base bodies; excludes mounted hair, skin recolor and equipment."
+    "scope": "Approved horse and mounted base bodies; excludes mounted hair, skin recolor and equipment.",
+    "originalRenderModule": "public/mounted-test.js",
+    "originalRenderBlob": "181df9182c67e5002da6b3f64c04516568cb2fe7",
+    "renderChanges": "Production command and removal of manual atlas fallback; occlusion contours unchanged."
   },
   "gitBlobs": {
     "female/down-0.png": "46096e364abceb1c984f173fecd9243ca3d0e0c4",
