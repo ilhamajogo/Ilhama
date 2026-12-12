@@ -224,6 +224,23 @@ function drawRegisteredPants(g,look,dir,frame,fit,slot='pants'){
  if(!painted)return false;g.putImageData(im,0,0);return true;
 }
 function drawRegisteredBoots(g,look,dir,frame,fit){return drawRegisteredPants(g,look,dir,frame,fit,'boots');}
+/* Keep bag artwork and transparent strap openings from the original fitted atlas.
+   Register the whole cell relative to the source shirt bounding box so side bags
+   may extend beyond the silhouette while straps remain aligned with the torso. */
+const registeredBagAnchors=new Map();
+function drawRegisteredBag(g,look,dir,frame,fit,layer){
+ const body=look.body==='female'?'female':'male',p=loaded.get(body),di=dirs.indexOf(dir),col=frame===0?0:1;
+ if(!p||di<0||!['bag','bag_back'].includes(layer)||!p.gear[layer]||!p.gear.shirt||!fit)return false;
+ const expected=(dir==='left'||dir==='right')?'bag_back':'bag';if(layer!==expected)return true;
+ const key=body+'/'+di+'/'+col;let src=registeredBagAnchors.get(key);
+ if(!src){const c=canvas(),ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(p.gear.shirt,col*SW,di*SH,SW,SH,0,0,SW,SH);const data=ctx.getImageData(0,0,SW,SH).data;let l=SW,r=-1,t=SH,b=-1;
+  for(let y=0;y<SH;y++)for(let x=0;x<SW;x++)if(data[(y*SW+x)*4+3]>64){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);}
+  if(r<=l||b<=t)return false;src={l,t,w:r-l+1,h:b-t+1};registeredBagAnchors.set(key,src);
+ }
+ const sx=Math.max(.45,Math.min(1.6,fit.width/src.w)),sy=Math.max(.45,Math.min(1.6,fit.height/src.h));
+ const x=Math.round(fit.x-src.l*sx),y=Math.round(fit.y-src.t*sy);
+ g.drawImage(p.gear[layer],col*SW,di*SH,SW,SH,x,y,Math.round(SW*sx),Math.round(SH*sy));return true;
+}
 function drawRegisteredHood(g,look,dir,cx,top,span){
  const p=loaded.get(look.body==='female'?'female':'male'),di=dirs.indexOf(dir);if(!p||di<0||!p.gear.head||!Number.isFinite(span)||span<12)return false;
  const [ax,ay,aw]=p.anchors[di][0],s=Math.max(.65,Math.min(1.35,span/(aw*S)));
@@ -233,5 +250,5 @@ function drawRegisteredHair(g,look,dir,cx,top,span){const p=loaded.get(look.body
 function draw(g,look,dir,action,frame,x,y,h,equipment,resolve){if(!loaded.has(look?.body||'male'))return false;const R=root.IlhamaCollectionAtlas;if(action==='collect'&&!equipment?.visualSet&&R?.collectionReady(look,equipment)){if(Math.floor(Number(frame)||0)%3===1&&R.drawCollection(g,look,dir,x,y,h))return true;action='idle';frame=0;}const p=poseIndex(action,frame,dir),c=tile(look,dir,p.col,equipment);if(!c)return false;const w=h*W/H,base=()=>{g.save();g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.translate(Math.round(x),Math.round(y));if(p.flip)g.scale(-1,1);g.drawImage(c,Math.round(-w/2),Math.round(-h*123/H),Math.round(w),Math.round(h));g.restore();return true;};
  // Tool gameplay remains available via the current attachment renderer.
  const A=root.IlhamaAttachments,pose=collectPose(action,frame,dir);g.save();try{if(pose.scale!==1){g.translate(x,y);g.transform(1,0,pose.lean,pose.scale,0,0);g.translate(-x,-y);}if(A&&equipment&&typeof resolve==='function'){const items=attachmentPlan(look.body||'male',dir,action,frame,x,y,h,equipment),skin=visualWeapon(equipment);if(skin)for(const item of items)if(item.id===equipment.main)item.asset='@visualWeapon';return A.compose(g,items,id=>id==='@visualWeapon'?skin:resolve(id),base);}return base();}finally{g.restore();}}
-const api={drawRegisteredHair,drawRegisteredHood,drawRegisteredShirt,drawRegisteredPants,drawRegisteredBoots,visualRevision:()=>visualVersion,fitBagPixels,fitBootsPixels,fitPantsPixels,fitShirtPixels,selected,itemIcon,layerPlan,poseIndex,handSocket,handBehind,collectPose,repairSleeve,attachmentPlan,hairPlacement,recolorSkin,recolorHair,validAnchors,load,draw,ready:b=>loaded.has(b),styles,dirs,sourceWidth:SW,sourceHeight:SH};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaNewCharacters=api;
+const api={drawRegisteredHair,drawRegisteredHood,drawRegisteredShirt,drawRegisteredPants,drawRegisteredBoots,drawRegisteredBag,visualRevision:()=>visualVersion,fitBagPixels,fitBootsPixels,fitPantsPixels,fitShirtPixels,selected,itemIcon,layerPlan,poseIndex,handSocket,handBehind,collectPose,repairSleeve,attachmentPlan,hairPlacement,recolorSkin,recolorHair,validAnchors,load,draw,ready:b=>loaded.has(b),styles,dirs,sourceWidth:SW,sourceHeight:SH};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaNewCharacters=api;
 })(typeof window==='undefined'?globalThis:window);

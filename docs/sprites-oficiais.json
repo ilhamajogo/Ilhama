@@ -198,6 +198,11 @@
       "manifest": "public/assets/gear-hq/cloth-boots-v1/manifest.json",
       "registeredPoses": 96,
       "status": "visual_validation_pending"
+    },
+    "bagRegistration": {
+      "manifest": "public/assets/gear-hq/cloth-bag-v1/manifest.json",
+      "registeredPoses": 96,
+      "status": "visual_validation_pending"
     }
   },
   "activeDependencies": [

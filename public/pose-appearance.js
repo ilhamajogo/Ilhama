@@ -2,7 +2,7 @@
    Body art stays unchanged. Hair is a separate canvas from the official HQ source. */
 (function(root){'use strict';
 const styles=['very_short','short','medium','spiky','long'],colors=['black','brown','blond'],tones=['original','light','warm','medium','brown','deep'],directions=['down','downLeft','left','upLeft','up','upRight','right','downRight'];
-const hairCache=new Map(),bodyCache=new Map(),hoodCache=new Map(),shirtCache=new Map(),pantsCache=new Map(),bootsCache=new Map(),anchors=new Map();
+const hairCache=new Map(),bodyCache=new Map(),hoodCache=new Map(),shirtCache=new Map(),pantsCache=new Map(),bootsCache=new Map(),bagCache=new Map(),anchors=new Map();
 function median(a){a.sort((x,y)=>x-y);const i=Math.floor(a.length/2);return a.length%2?a[i]:(a[i-1]+a[i])/2;}
 function headAnchor(data,w,h){
  if(!data||data.length!==w*h*4)return null;
@@ -137,6 +137,24 @@ function bootsLayer(original,key,w,h,look,dir){
  g.globalCompositeOperation='destination-in';g.drawImage(original,0,0);g.globalCompositeOperation='source-over';
  return cached(bootsCache,k,c,64);
 }
+/* Select the original front straps, rear body, or profile silhouette.
+   Side bags draw behind the rider; rear bags draw in front of the torso. */
+function bagPlan(dir){
+ const source=sourceDirection(dir);return {source,layer:source==='left'||source==='right'?'bag_back':'bag'};
+}
+function bagItem(equipment){return equipment?.back==='cloth_bag'?'cloth_bag':null;}
+function bagLayer(original,key,w,h,look,dir){
+ const N=root.IlhamaNewCharacters;if(!N?.ready(look.body))return null;
+ const plan=bagPlan(dir),k=[key,look.body,dir].join('|');if(bagCache.has(k))return bagCache.get(k);
+ const c=canvas(w,h),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(original,0,0);
+ const fit=shirtFit(g.getImageData(0,0,w,h).data,w,h);if(!fit)return null;
+ g.clearRect(0,0,w,h);g.imageSmoothingEnabled=false;
+ const frame=Number(key.split(/[-/]/).at(-1))||0;
+ if(!N.drawRegisteredBag(g,look,plan.source,frame,fit,plan.layer))return null;
+ // Front straps must stay on the body; profile/rear bag volume can project out.
+ if(plan.source==='down'){g.globalCompositeOperation='destination-in';g.drawImage(original,0,0);g.globalCompositeOperation='source-over';}
+ return cached(bagCache,k,{front:plan.layer==='bag'?c:null,behind:plan.layer==='bag_back'?c:null},64);
+}
 function shirtItem(equipment){return equipment?.shirt==='cloth_shirt'?'cloth_shirt':null;}
 function headItem(equipment){return equipment?.head==='cloth_head'?'cloth_head':null;}
 function compose(original,key,w,h,appearance,dir,equipment){
@@ -144,7 +162,8 @@ function compose(original,key,w,h,appearance,dir,equipment){
  const wearsShirt=!!shirtItem(equipment),shirt=wearsShirt?shirtLayer(original,key,w,h,look,dir):null;
  const wearsPants=!!pantsItem(equipment),pants=wearsPants?pantsLayer(original,key,w,h,look,dir):null;
  const wearsBoots=!!bootsItem(equipment),boots=wearsBoots?bootsLayer(original,key,w,h,look,dir):null;
- return {body,hair,hood,wearsHood,shirt,wearsShirt,pants,wearsPants,boots,wearsBoots,look};
+ const wearsBag=!!bagItem(equipment),bag=wearsBag?bagLayer(original,key,w,h,look,dir):null;
+ return {body,hair,hood,wearsHood,shirt,wearsShirt,pants,wearsPants,boots,wearsBoots,bag,wearsBag,look};
 }
-const api={styles,colors,tones,directions,headAnchor,sourceDirection,normalize,headItem,shirtItem,shirtFit,pantsItem,pantsFit,bootsItem,bootsFit,compose};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaPoseAppearance=api;
+const api={styles,colors,tones,directions,headAnchor,sourceDirection,normalize,headItem,shirtItem,shirtFit,pantsItem,pantsFit,bootsItem,bootsFit,bagItem,bagPlan,compose};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaPoseAppearance=api;
 })(typeof window==='undefined'?globalThis:window);

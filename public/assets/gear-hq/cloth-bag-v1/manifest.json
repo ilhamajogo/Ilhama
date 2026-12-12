@@ -30,5 +30,14 @@
       "bytes": 20020,
       "sha256": "f4484411f16114ae374d0a86d9b872bbda82fc6ecd8938259c37beb22d4119da"
     }
+  },
+  "additionalPoses": {
+    "sourceCommit": "cc01f823196a9d8f68f866690c5c6650e6f67ea7",
+    "registered": 96,
+    "footDiagonal": 32,
+    "mounted": 64,
+    "source": "existing fitted bag and bag_back atlas, registered to measured torso bounds; original front straps and back/profile silhouettes",
+    "status": "registered_runtime_visual_validation_pending",
+    "scope": "Bag only; approximate projection from original cardinal views; no newly painted textures."
   }
 }

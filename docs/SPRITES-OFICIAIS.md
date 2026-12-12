@@ -41,3 +41,7 @@ A calça oficial passa a ser composta independentemente nas 32 diagonais a pé e
 ## Botas nas poses adicionais
 
 As botas originais masculina e feminina passam a ter composição nas 32 diagonais a pé e 64 poses montadas. O ajuste mede os componentes visíveis dos pés, com alturas individuais de cano, recortando pela transparência do corpo. Encaixe aproximado, sujeito a conferência visual. A bolsa permanece sem alteração.
+
+## Bolsa nas poses adicionais
+
+A bolsa usa os atlas oficiais de alças e volume, registrados nas medidas do tronco das 32 diagonais a pé e 64 poses montadas. Nas laterais desenha atrás do corpo; nas costas desenha sobre o tronco; de frente conserva o recorte das alças. As cinco peças do conjunto de tecido podem ser combinadas no compositor adicional, sem alterações aos bitmaps originais. O encaixe visual e a oclusão na montaria requerem conferência em jogo; ferramentas e outros equipamentos ainda não têm camadas adicionais.
