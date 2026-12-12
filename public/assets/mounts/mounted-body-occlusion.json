@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "status": "artwork_pending",
+  "purpose": "Regras de visibilidade do corpo original montado, antes da adaptação dos equipamentos.",
+  "directions": {
+    "down": {
+      "visibleLegs": 2,
+      "farLeg": "visible_side",
+      "torso": "front"
+    },
+    "downLeft": {
+      "visibleLegs": 1,
+      "farLeg": "partial_if_unoccluded",
+      "torso": "front_left"
+    },
+    "left": {
+      "visibleLegs": 1,
+      "farLeg": "hidden",
+      "torso": "left"
+    },
+    "upLeft": {
+      "visibleLegs": 1,
+      "farLeg": "partial_if_unoccluded",
+      "torso": "back_left"
+    },
+    "up": {
+      "visibleLegs": 2,
+      "farLeg": "visible_side",
+      "torso": "back"
+    },
+    "upRight": {
+      "visibleLegs": 1,
+      "farLeg": "partial_if_unoccluded",
+      "torso": "back_right"
+    },
+    "right": {
+      "visibleLegs": 1,
+      "farLeg": "hidden",
+      "torso": "right"
+    },
+    "downRight": {
+      "visibleLegs": 1,
+      "farLeg": "partial_if_unoccluded",
+      "torso": "front_right"
+    }
+  },
+  "layers": [
+    "far_leg_if_visible",
+    "horse_body",
+    "rider_torso_and_near_leg",
+    "direction_specific_foreground_occluders"
+  ],
+  "rules": [
+    "In pure profile draw only the near leg in the visible rider sprite; do not duplicate or mirror it onto the far flank.",
+    "In north/south views place legs on opposite sides of the horse; the horse may occlude central pelvis and parts of legs.",
+    "Diagonal views may reveal a small part of the far leg only where perspective permits.",
+    "Rider torso faces the same direction as the horse. Preserve original HQ face, palette and proportions.",
+    "Each direction and animation frame requires saddle, stirrup and rein anchors measured against the actual art; no guessed coordinates in this specification.",
+    "Build and visually approve bare base poses before mounted clothing overlays. Do not modify standing or walking atlases."
+  ]
+}
