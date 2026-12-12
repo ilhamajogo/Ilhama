@@ -21,3 +21,7 @@ Novas artes devem ser desenvolvidas fora da pasta publicada até aprovação. Ap
 ## Diagonais a pé aprovadas
 
 32 sprites corporais aprovadas e transferidas sem alteração de pixels para `characters-v3/diagonal`. Carregamento automático. Cabelos existentes são reaproveitados com encaixe aproximado; roupas e ferramentas mantêm o compositor anterior até a aprovação de camadas diagonais. Montaria permanece visual local, acessível por Montar cavalo/Desmontar; sem importação de atlas manual.
+
+## Cabelo e pele nas novas poses
+
+As 32 diagonais a pé e os 64 quadros corporais montados passam a utilizar a arte original de cabelo em camadas independentes registradas na cabeça de cada quadro. Cinco estilos, três cores da criação e seis tons de pele; o cavalo e os corpos originais permanecem inalterados. O encaixe diagonal reutiliza a vista cardinal mais próxima, não novos desenhos de cabelo em perspectiva. Equipamentos diagonais/montados continuam pendentes.

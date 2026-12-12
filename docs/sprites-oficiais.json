@@ -172,6 +172,12 @@
       "manifest": "public/assets/characters-v3/diagonal/manifest.json",
       "sourceCommit": "6caeb69366196410faee1484cbfbd04eed5ed56f",
       "frames": 32
+    },
+    "poseAppearance": {
+      "manifest": "public/assets/characters-v3/pose-appearance.json",
+      "sourceCommit": "380ee5b057bca93cbde688cc577dd3b2a4128e66",
+      "registeredPoses": 96,
+      "sourceHair": "public/assets/characters-v3/hq/manifest.json"
     }
   },
   "activeDependencies": [

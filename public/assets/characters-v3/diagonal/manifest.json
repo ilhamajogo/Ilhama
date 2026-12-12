@@ -14,7 +14,7 @@
     "downRight"
   ],
   "framesPerDirection": 4,
-  "scope": "Automatic on-foot diagonals when equipment is compatible. Original hair overlays are reused with approximate diagonal registration. Equipped characters retain their existing composite until diagonal garments are approved. Mounted art is separate.",
+  "scope": "Automatic on-foot diagonals with registered original hair and skin tones when equipment is compatible. Equipped characters retain their existing composite until diagonal garments are approved.",
   "frames": [
     {
       "name": "male-downLeft-0.webp",
@@ -181,5 +181,6 @@
     "date": "2026-12-12",
     "sourceCommit": "6caeb69366196410faee1484cbfbd04eed5ed56f",
     "scope": "32 approved body frames only"
-  }
+  },
+  "appearance": "/assets/characters-v3/pose-appearance.json"
 }

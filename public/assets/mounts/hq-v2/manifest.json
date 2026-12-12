@@ -124,7 +124,7 @@
     "renderModule": "public/mount-visual.js",
     "refinement": "refinement-v3.json",
     "refinementBlob": "5f686c8cd8ac67f81e687f16065376b765228293",
-    "scope": "Approved horse and mounted base bodies; excludes mounted hair, skin recolor and equipment.",
+    "scope": "Approved horse and mounted base bodies; registered hair and skin customization added separately; mounted equipment pending.",
     "originalRenderModule": "public/mounted-test.js",
     "originalRenderBlob": "181df9182c67e5002da6b3f64c04516568cb2fe7",
     "renderChanges": "Production command and removal of manual atlas fallback; occlusion contours unchanged."
@@ -226,5 +226,6 @@
     "male/upRight-1.png": "f32fbd60419a1f0e310148f02f491c16e2203642",
     "male/upRight-2.png": "3073a6039800c765d65a389b0683b5c4ad8cd8ef",
     "male/upRight-3.png": "0ae077fe3d69747ec32d0b1c12ae88d468800a4d"
-  }
+  },
+  "appearance": "/assets/characters-v3/pose-appearance.json"
 }

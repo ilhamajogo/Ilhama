@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "status": "production_registration",
+  "date": "2026-12-12",
+  "source": "/assets/characters-v3/hq/manifest.json?v=2",
+  "sourceCommit": "380ee5b057bca93cbde688cc577dd3b2a4128e66",
+  "styles": [
+    "very_short",
+    "short",
+    "medium",
+    "spiky",
+    "long"
+  ],
+  "hairColors": [
+    "black",
+    "brown",
+    "blond"
+  ],
+  "skinTones": [
+    "original",
+    "light",
+    "warm",
+    "medium",
+    "brown",
+    "deep"
+  ],
+  "bodies": [
+    "male",
+    "female"
+  ],
+  "poses": {
+    "footDiagonal": {
+      "frames": 32,
+      "cell": [
+        192,
+        256
+      ],
+      "directions": [
+        "downLeft",
+        "upLeft",
+        "upRight",
+        "downRight"
+      ]
+    },
+    "mounted": {
+      "frames": 64,
+      "cell": [
+        256,
+        320
+      ],
+      "directions": [
+        "down",
+        "downLeft",
+        "left",
+        "upLeft",
+        "up",
+        "upRight",
+        "right",
+        "downRight"
+      ]
+    }
+  },
+  "hairRegistration": "Separate layers generated on demand from the official cardinal hair textures, using measured alpha head anchors per exact displayed body pose. Three-quarter directions use closest source view. No new hand-painted diagonal hair textures.",
+  "skinRegistration": "Existing official palette and RGB skin selection applied only to separate body layer, before hair. Horse untouched.",
+  "limitations": "Equipment diagonal and mounted layers not included; existing equipped on-foot compositor fallback stays intact. Visual fit requires verification in game."
+}
