@@ -233,12 +233,7 @@ function applyIslandEditor(w,snapshot){snapshot=IslandEditor.current(snapshot);
  departureCells.splice(0,departureCells.length,...IslandEditor.footprint({...DEPARTURE_BOAT,id:'island_departure'}));
  const veteran=point(one('island_veteran')),captain=point(one('island_captain'));
  w.npc={id:'veteran',name:'Náufrago veterano',...veteran,home:veteran};w.captain={id:'captain',name:'Barqueiro',...captain,home:captain};
- w.trees=new Map();w.resources=new Map();w.animals=new Map();
- const resourceIds=Object.fromEntries(Object.entries(naturalKinds).map(([id,s])=>[s.visual,id]));
- for(const o of snapshot.objects){const k=key(o.x,o.y),p=point(o);
-  if(o.id==='tree_medium'||o.id==='tree_large'){const prior=oldTrees.get(k),spec=IslandEditor.specs[o.id];w.trees.set(k,{...p,id:o.id,w:spec.w,h:spec.h,species:'pine',ready:prior?.id===o.id?prior.ready:0});}
-  else if(resourceIds[o.id]){const item=resourceIds[o.id],prior=oldResources.get(k);w.resources.set(k,{...p,item,...naturalKinds[item],ready:prior?.item===item?prior.ready:0});}
- }
+ Object.assign(w,mapNaturalResources(snapshot.objects,{trees:oldTrees,resources:oldResources}));w.animals=new Map();
  for(const o of snapshot.objects.filter(o=>o.id==='island_crab')){const p=point(o),species=o.id==='island_crab'?'Caranguejo':'Cervo',max=animalStats(species),id='animal-'+o.x+'-'+o.y,prior=[...oldAnimals.values()].find(a=>a.id===id&&a.species===species);const pos=prior&&walkable(w,prior.x,prior.y)&&!w.animals.has(key(prior.x,prior.y))&&!snapshot.objects.some(v=>v.id.startsWith('island_')&&['island_crab','island_deer'].includes(v.id)&&v.x===prior.x&&v.y===prior.y&&(v.x!==o.x||v.y!==o.y))?{x:prior.x,y:prior.y}:p;w.animals.set(key(pos.x,pos.y),{...(prior||{hp:max,max,ready:0,id,species,idleActivity:'resting'}),...pos,max,hp:prior?Math.min(max,prior.hp===prior.max?max:prior.hp):max,home:p,alert:null});}
  w.islandSnapshot=snapshot;return w;
 }
