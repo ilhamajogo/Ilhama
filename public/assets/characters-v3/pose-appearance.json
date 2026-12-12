@@ -62,5 +62,5 @@
   },
   "hairRegistration": "Separate layers generated on demand from the official cardinal hair textures, using measured alpha head anchors per exact displayed body pose. Three-quarter directions use closest source view. No new hand-painted diagonal hair textures.",
   "skinRegistration": "Existing official palette and RGB skin selection applied only to separate body layer, before hair. Horse untouched.",
-  "limitations": "Equipment diagonal and mounted layers not included; existing equipped on-foot compositor fallback stays intact. Visual fit requires verification in game."
+  "limitations": "Body and hair only; visual fit requires verification in game."
 }

@@ -14,7 +14,7 @@
     "downRight"
   ],
   "framesPerDirection": 4,
-  "scope": "Automatic on-foot diagonals with registered original hair and skin tones when equipment is compatible. Equipped characters retain their existing composite until diagonal garments are approved.",
+  "scope": "Automatic on-foot diagonals, original base and hair only.",
   "frames": [
     {
       "name": "male-downLeft-0.webp",

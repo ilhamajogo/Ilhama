@@ -26,148 +26,6 @@
       }
     ],
     "mountedManifest": "public/assets/mounts/hq-v2/manifest.json",
-    "clothing": [
-      {
-        "path": "public/assets/gear-hq/cloth-bag-v1/bag-icon.webp",
-        "sha": "d7d4cd08c49e2b4742b7c526fc74624a8d365748"
-      },
-      {
-        "path": "public/assets/gear-hq/cloth-bag-v1/bag-views.webp",
-        "sha": "7a2ad42a4b571986a9e3054f0b7eafcc5ffd4ead"
-      },
-      {
-        "path": "public/assets/gear-hq/cloth-boots-v1/boots-icon.webp",
-        "sha": "8ce3024c7e3b828762872cfdfc33a04461b716bf"
-      },
-      {
-        "path": "public/assets/gear-hq/cloth-boots-v1/female-boots.webp",
-        "sha": "d2211d8097adf6ac99863ff9433ca6f4da978cc2"
-      },
-      {
-        "path": "public/assets/gear-hq/cloth-boots-v1/male-boots.webp",
-        "sha": "e03811af6199e7096268cb050217f7e18c340bf0"
-      },
-      {
-        "path": "public/assets/gear-hq/cloth-pants-v1/pants-icon.webp",
-        "sha": "83acc19514fb60f299197cab3118c6d42f6f07e0"
-      },
-      {
-        "path": "public/assets/gear-hq/cloth-pants-v1/pants-texture.webp",
-        "sha": "95cb56f989aab616cba9925655ae6c9a38e83081"
-      },
-      {
-        "path": "public/assets/gear-hq/cloth-shirt-v1/camisa-icon.svg",
-        "sha": "cb7db5fcc1db19e791d854ff383681a0cac38912"
-      },
-      {
-        "path": "public/assets/gear-hq/cloth-shirt-v1/shirt-8.webp",
-        "sha": "e675bd2430367191357e6f893f7ed0305b914722"
-      },
-      {
-        "path": "public/assets/gear-hq/cloth-v3/capuz-icon.svg",
-        "sha": "3082fa470f6c5db0f3632beabb4ea5080d62ce19"
-      },
-      {
-        "path": "public/assets/gear-hq/cloth-v3/female-head.svg",
-        "sha": "cfee7f90f9b9ac5681d5cc9863263941a46036b3"
-      },
-      {
-        "path": "public/assets/gear-hq/cloth-v3/hood-8.webp",
-        "sha": "98d27b01ed579864a16190d118a1e447773e3d57"
-      },
-      {
-        "path": "public/assets/gear-hq/cloth-v3/male-head.svg",
-        "sha": "3595dd9bbc83c219248884bb651d19297d8d0f17"
-      },
-      {
-        "path": "public/assets/gear-hq/female/bag.webp",
-        "sha": "43980498d9c13b4de9d3faeb39043381f1e28124"
-      },
-      {
-        "path": "public/assets/gear-hq/female/bag_back.webp",
-        "sha": "aca5a746b40cf92fcbcc47e01660f2afb62a4c9f"
-      },
-      {
-        "path": "public/assets/gear-hq/female/boots.webp",
-        "sha": "5aa7fdd021c007bc4f930cfee597d56441d76238"
-      },
-      {
-        "path": "public/assets/gear-hq/female/pants.webp",
-        "sha": "c693e52bd46cad5f1b27f4ace8e64a3230124c5d"
-      },
-      {
-        "path": "public/assets/gear-hq/female/shirt.webp",
-        "sha": "2fa519e9ed320e2245dd37f5b3a9167ae3862c4b"
-      },
-      {
-        "path": "public/assets/gear-hq/items/axe.webp",
-        "sha": "ee1e5f93985e1761b316ccd0942d1596bf5361e2"
-      },
-      {
-        "path": "public/assets/gear-hq/items/axe_held.webp",
-        "sha": "326787251aa07734c86dd25cff6721a70f80fd4f"
-      },
-      {
-        "path": "public/assets/gear-hq/items/bandage.webp",
-        "sha": "4e677684a1872694a0ea65374f6d43f9fdb2ac9a"
-      },
-      {
-        "path": "public/assets/gear-hq/items/campfire.webp",
-        "sha": "abab8a3e0c8eadbb0829453ce66ef491870c4db6"
-      },
-      {
-        "path": "public/assets/gear-hq/items/cloth_bag.webp",
-        "sha": "0fa31085b0c605be310be6367f44d96c9221dac6"
-      },
-      {
-        "path": "public/assets/gear-hq/items/cloth_boots.webp",
-        "sha": "6ed1a0d44cab537462c5cdf561cc33e5be404609"
-      },
-      {
-        "path": "public/assets/gear-hq/items/cloth_pants.webp",
-        "sha": "44a53f24d28c240f380da2b40c253ec69355b327"
-      },
-      {
-        "path": "public/assets/gear-hq/items/cloth_shirt.webp",
-        "sha": "9c53a7aaf28c01ac9bd7a8d90b723dcf1cc2d11a"
-      },
-      {
-        "path": "public/assets/gear-hq/items/fishing_rod.webp",
-        "sha": "08f775f2040047c8aa980aa58e65be255a406769"
-      },
-      {
-        "path": "public/assets/gear-hq/items/fishing_rod_held.webp",
-        "sha": "f24a69ca939717a02e0c82bfeb2935b49490aff4"
-      },
-      {
-        "path": "public/assets/gear-hq/items/pickaxe.webp",
-        "sha": "f9196454deb7db9ac4d2ed72cd138a2f890ba0ec"
-      },
-      {
-        "path": "public/assets/gear-hq/items/pickaxe_held.webp",
-        "sha": "7cca0e07eba3fc11a62c8573aad2697b5349232e"
-      },
-      {
-        "path": "public/assets/gear-hq/male/bag.webp",
-        "sha": "2e204e6bde09472d12d0fad8b63e47470167a430"
-      },
-      {
-        "path": "public/assets/gear-hq/male/bag_back.webp",
-        "sha": "611e08b394bb693b4c31afbd27c5b5a4906d83a8"
-      },
-      {
-        "path": "public/assets/gear-hq/male/boots.webp",
-        "sha": "833faf352df8968e1cad4da4e8e38de7bd0a9b79"
-      },
-      {
-        "path": "public/assets/gear-hq/male/pants.webp",
-        "sha": "53a2b70ce48737eed3c69249e1919b1e429416ff"
-      },
-      {
-        "path": "public/assets/gear-hq/male/shirt.webp",
-        "sha": "072881a9fba50fbac7fdaef65d2899ad384036df"
-      }
-    ],
     "diagonals": {
       "manifest": "public/assets/characters-v3/diagonal/manifest.json",
       "sourceCommit": "6caeb69366196410faee1484cbfbd04eed5ed56f",
@@ -178,39 +36,13 @@
       "sourceCommit": "380ee5b057bca93cbde688cc577dd3b2a4128e66",
       "registeredPoses": 96,
       "sourceHair": "public/assets/characters-v3/hq/manifest.json"
-    },
-    "hoodRegistration": {
-      "manifest": "public/assets/gear-hq/cloth-v3/manifest.json",
-      "registeredPoses": 96,
-      "status": "visual_validation_pending"
-    },
-    "shirtRegistration": {
-      "manifest": "public/assets/gear-hq/cloth-shirt-v1/manifest.json",
-      "registeredPoses": 96,
-      "status": "visual_validation_pending"
-    },
-    "pantsRegistration": {
-      "manifest": "public/assets/gear-hq/cloth-pants-v1/manifest.json",
-      "registeredPoses": 96,
-      "status": "visual_validation_pending"
-    },
-    "bootsRegistration": {
-      "manifest": "public/assets/gear-hq/cloth-boots-v1/manifest.json",
-      "registeredPoses": 96,
-      "status": "visual_validation_pending"
-    },
-    "bagRegistration": {
-      "manifest": "public/assets/gear-hq/cloth-bag-v1/manifest.json",
-      "registeredPoses": 96,
-      "status": "visual_validation_pending"
     }
   },
   "activeDependencies": [
     "public/assets/characters-v3/collection/",
     "public/assets/characters-v020/",
-    "public/assets/clothing-v5/",
     "public/assets/packs/",
     "public/assets/npcs/"
   ],
-  "policy": "Do not remove active dependencies or replace approved source pixels without a new visual approval. Legacy packs still load at startup and support NPCs, original hair and fallback paths. The collection WebP files retain other cells internally; only the four collection poses per body are registered. No Git history rewrite."
+  "policy": "Current tree retains base bodies, hair, mounts, collection and world assets. No equipment artwork is approved or active. No history rewrite."
 }

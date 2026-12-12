@@ -14,7 +14,7 @@ Diretrizes aprovadas pelo responsável pelo projeto em 11/12/2026. Aplicar a tod
 - Definir e aprovar as poses do corpo antes de produzir as camadas correspondentes. Registrar encaixes consistentes para cabeça, mãos, pés e demais peças.
 
 ## 3. Roupas e equipamentos
-- Usar exatamente o desenho, cores e detalhes das roupas existentes como referência para as novas poses.
+- Criar o novo padrão de roupas do zero, com aprovação isolada de cada peça; não reaproveitar as artes de equipamentos descartadas.
 - Criar cada peça separadamente, sem corpo nem pele incorporados: capuz, camisa, calça, botas, mochila e futuros equipamentos.
 - Desenhar a peça na postura correspondente do personagem, com encaixe correto. Não achatar ou esticar sprites antigos para simular novas poses.
 - Preservar o alinhamento do quadro inteiro, a ordem das camadas e os pontos de encaixe. Conferir cada peça isolada e em composição com o corpo original.
