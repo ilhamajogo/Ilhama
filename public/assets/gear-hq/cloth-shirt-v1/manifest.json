@@ -1,0 +1,26 @@
+{
+  "item": "cloth_shirt",
+  "version": 1,
+  "source": "shirt-8.webp",
+  "dimensions": [
+    144,
+    72
+  ],
+  "cells": [
+    36,
+    36
+  ],
+  "bodies": [
+    "male",
+    "female"
+  ],
+  "directions": [
+    "down",
+    "up",
+    "right",
+    "left"
+  ],
+  "activeFrames": 24,
+  "method": "New raster texture mapped to preexisting fitted alpha only, old RGB discarded. Visual approval pending. No change to helmet or NPC outfits.",
+  "sha256": "cd97247db38c785e6e62575f9a1d0c8587c54c69185d169fa394c43d68c10562"
+}
