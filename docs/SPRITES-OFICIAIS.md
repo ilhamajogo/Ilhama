@@ -1,0 +1,19 @@
+# Sprites oficiais — Ilhama
+
+Auditoria de 12/12/2026. A base montada v3 foi aprovada pelo responsável no jogo. As 96 imagens originais (32 cavalo, 32 masculino, 32 feminino) permanecem inalteradas; o encaixe aprovado inclui as máscaras de oclusão do renderizador. O manifesto da montaria registra a versão e os hashes. Cabelo, pele e equipamentos montados ainda não fazem parte desta aprovação.
+
+## Conjuntos ativos
+
+- `characters-v3/hq`: corpos masculino/feminino, cinco estilos de cabelo e âncoras do conjunto principal.
+- `characters-v3/collection`: quatro poses de coleta por corpo, usadas pelo renderizador em personagem sem equipamentos incompatíveis. Os dois arquivos originais são mantidos por enquanto, com registro restrito às poses usadas; outras células ainda existem nos próprios bitmaps.
+- `gear-hq`: peças oficiais, texturas de encaixe, camadas e ícones. Não eliminar os arquivos-base exigidos pelos compositores.
+- `characters-v020`, `clothing-v5`, `packs`: dependências reais de carregamento, NPCs, animações e compatibilidade; não são descartáveis sem migração e testes.
+- `mounts/hq-v2`: 96 quadros oficiais de montaria e refinamento v3.
+
+## Limpeza
+
+Removidas as pranchas independentes de caminhada, despertar e combate experimentais, a antiga cópia JSON do atlas HQ e as páginas públicas de revisão/laboratório que não compõem o jogo. O capuz conserva as texturas e os 24 quadros ativos, sem os registros de prévias. Os testes de prévias foram substituídos por verificações dos conjuntos ativos. A limpeza abrange a árvore atual, não o histórico Git.
+
+## Regra de desenvolvimento
+
+Novas artes devem ser desenvolvidas fora da pasta publicada até aprovação. Após aprovação, registrar fonte, poses e versão, mantendo apenas dependências de produção. Nunca substituir um conjunto aprovado sem validar masculino, feminino, direções, movimento, NPCs e equipamentos aplicáveis.

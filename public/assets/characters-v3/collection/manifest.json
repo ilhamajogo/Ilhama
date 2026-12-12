@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "styles": [
+    "very_short",
+    "short",
+    "medium",
+    "spiky",
+    "long"
+  ],
+  "colors": {
+    "castanho": [
+      1,
+      1,
+      1
+    ],
+    "preto": [
+      0.48,
+      0.57,
+      0.65
+    ],
+    "loiro": [
+      1.65,
+      2,
+      2.25
+    ]
+  },
+  "groups": [
+    {
+      "section": "01_base",
+      "body": "male",
+      "cell": [
+        192,
+        256
+      ],
+      "width": 1536,
+      "height": 768,
+      "file": "male.webp",
+      "status": "active_collection",
+      "frames": {
+        "coleta_frente": [
+          576,
+          0,
+          192,
+          256
+        ],
+        "coleta_costas": [
+          0,
+          256,
+          192,
+          256
+        ],
+        "coleta_esquerda": [
+          960,
+          256,
+          192,
+          256
+        ],
+        "coleta_direita": [
+          384,
+          512,
+          192,
+          256
+        ]
+      }
+    },
+    {
+      "section": "01_base",
+      "body": "female",
+      "cell": [
+        192,
+        256
+      ],
+      "width": 1536,
+      "height": 768,
+      "file": "female.webp",
+      "status": "active_collection",
+      "frames": {
+        "coleta_frente": [
+          576,
+          0,
+          192,
+          256
+        ],
+        "coleta_costas": [
+          0,
+          256,
+          192,
+          256
+        ],
+        "coleta_esquerda": [
+          960,
+          256,
+          192,
+          256
+        ],
+        "coleta_direita": [
+          384,
+          512,
+          192,
+          256
+        ]
+      }
+    }
+  ]
+}
