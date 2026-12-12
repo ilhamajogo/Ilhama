@@ -100,5 +100,14 @@
       "bytes": 16672,
       "sha256": "94ec98c000b593d0139e0badea155b7986658809b1aeb7adcc29f16a3c071423"
     }
+  },
+  "additionalPoses": {
+    "sourceCommit": "f49c36ac9a3a1ac3dc496a8fa23e5f2eebd6cd44",
+    "registered": 96,
+    "footDiagonal": 32,
+    "mounted": 64,
+    "source": "existing official fitted pants atlas; sample colors by measured connected lower-body runs, constrained to target body alpha",
+    "status": "registered_runtime_visual_validation_pending",
+    "scope": "Pants only. Approximate fit; no new painted textures. Boots and bag pending."
   }
 }

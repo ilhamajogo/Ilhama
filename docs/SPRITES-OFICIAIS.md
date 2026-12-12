@@ -33,3 +33,7 @@ A camada do capuz oficial é registrada na âncora de cabeça nas 32 diagonais a
 ## Camisa nas poses adicionais
 
 A camisa oficial reutiliza o atlas já ajustado, registrado à faixa de ombros e tronco em cada quadro e recortado pela transparência do corpo. A camada é independente do capuz e cabelo. As 32 diagonais a pé e 64 poses montadas têm suporte de composição; o encaixe é aproximado e depende de validação visual. Calça, botas e bolsa ainda pendentes; quando presentes, a pé é mantido o compositor anterior.
+
+## Calça nas poses adicionais
+
+A calça oficial passa a ser composta independentemente nas 32 diagonais a pé e 64 poses montadas. A textura do atlas ativo é amostrada por faixa de cintura e por segmentos de perna visível, com recorte pela transparência do corpo; o encaixe é calculado e ainda depende de aprovação visual. Botas e bolsa permanecem sem alteração.
