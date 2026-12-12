@@ -191,5 +191,14 @@
     "gitBlob": "98d27b01ed579864a16190d118a1e447773e3d57",
     "alpha": "Fundo e abertura recortados; sem componentes isolados",
     "registration": "8 texturas direcionais originais, posicionadas nos 24 quadros ativos."
+  },
+  "additionalPoses": {
+    "sourceCommit": "ee5ba2668ace0de79c7eb56f2e13caf8ac6c7a9e",
+    "registered": 96,
+    "footDiagonal": 32,
+    "mounted": 64,
+    "source": "existing official head SVG atlas, measured target anchor per pose",
+    "status": "registered_runtime_visual_validation_pending",
+    "scope": "Head slot only; equipped foot characters with other unadapted items retain old composite; mount other equipment remains pending."
   }
 }

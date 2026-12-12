@@ -25,3 +25,7 @@ Novas artes devem ser desenvolvidas fora da pasta publicada até aprovação. Ap
 ## Cabelo e pele nas novas poses
 
 As 32 diagonais a pé e os 64 quadros corporais montados passam a utilizar a arte original de cabelo em camadas independentes registradas na cabeça de cada quadro. Cinco estilos, três cores da criação e seis tons de pele; o cavalo e os corpos originais permanecem inalterados. O encaixe diagonal reutiliza a vista cardinal mais próxima, não novos desenhos de cabelo em perspectiva. Equipamentos diagonais/montados continuam pendentes.
+
+## Capuz nas poses adicionais
+
+A camada do capuz oficial é registrada na âncora de cabeça nas 32 diagonais a pé e 64 poses montadas, sem alterar as imagens originais. Quando a camada está pronta, oculta o cabelo. A pé, peças ainda não adaptadas conservam o compositor anterior. Montado, somente o capuz está implementado nesta etapa; camisa, calça, botas, bolsa e acessórios ainda precisam de adaptação. Encaixe visual em jogo pendente.

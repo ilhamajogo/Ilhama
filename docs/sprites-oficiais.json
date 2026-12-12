@@ -178,6 +178,11 @@
       "sourceCommit": "380ee5b057bca93cbde688cc577dd3b2a4128e66",
       "registeredPoses": 96,
       "sourceHair": "public/assets/characters-v3/hq/manifest.json"
+    },
+    "hoodRegistration": {
+      "manifest": "public/assets/gear-hq/cloth-v3/manifest.json",
+      "registeredPoses": 96,
+      "status": "visual_validation_pending"
     }
   },
   "activeDependencies": [

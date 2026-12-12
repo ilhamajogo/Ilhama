@@ -2,7 +2,7 @@
    Body art stays unchanged. Hair is a separate canvas from the official HQ source. */
 (function(root){'use strict';
 const styles=['very_short','short','medium','spiky','long'],colors=['black','brown','blond'],tones=['original','light','warm','medium','brown','deep'],directions=['down','downLeft','left','upLeft','up','upRight','right','downRight'];
-const hairCache=new Map(),bodyCache=new Map(),anchors=new Map();
+const hairCache=new Map(),bodyCache=new Map(),hoodCache=new Map(),anchors=new Map();
 function median(a){a.sort((x,y)=>x-y);const i=Math.floor(a.length/2);return a.length%2?a[i]:(a[i-1]+a[i])/2;}
 function headAnchor(data,w,h){
  if(!data||data.length!==w*h*4)return null;
@@ -22,19 +22,28 @@ function skinLayer(original,key,w,h,look){
  const k=key+'|'+look.skin;if(bodyCache.has(k))return bodyCache.get(k);
  const N=root.IlhamaNewCharacters;if(!N)return original;const c=canvas(w,h),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(original,0,0);const a=g.getImageData(0,0,w,h);N.recolorSkin(a.data,look.skin);g.putImageData(a,0,0);return cached(bodyCache,k,c,48);
 }
+function anchorFor(original,key,w,h){let anchor=anchors.get(key);if(!anchor){const c=canvas(w,h),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(original,0,0);anchor=headAnchor(g.getImageData(0,0,w,h).data,w,h);if(anchor)anchors.set(key,anchor);}return anchor;}
+function hoodLayer(original,key,w,h,look,dir){
+ const N=root.IlhamaNewCharacters;if(!N?.ready(look.body))return null;
+ const k=[key,look.body,dir].join('|');if(hoodCache.has(k))return hoodCache.get(k);
+ const anchor=anchorFor(original,key,w,h);if(!anchor)return null;const c=canvas(w,h),g=c.getContext('2d');g.imageSmoothingEnabled=false;
+ const source=sourceDirection(dir),shift=dir==='upLeft'?-anchor.span*.055:dir==='upRight'?anchor.span*.055:0;
+ if(!N.drawRegisteredHood(g,look,source,anchor.cx+shift,anchor.top,anchor.span))return null;return cached(hoodCache,k,c,64);
+}
 function hairLayer(original,key,w,h,look,dir){
  if(look.hairStyle==='bald')return null;
  const N=root.IlhamaNewCharacters;if(!N?.ready(look.body))return null;
  const k=[key,look.body,look.hairStyle,look.hairColor,dir].join('|');if(hairCache.has(k))return hairCache.get(k);
- let anchor=anchors.get(key);if(!anchor){const c=canvas(w,h),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(original,0,0);anchor=headAnchor(g.getImageData(0,0,w,h).data,w,h);if(!anchor)return null;anchors.set(key,anchor);}
+ const anchor=anchorFor(original,key,w,h);if(!anchor)return null;
  const c=canvas(w,h),g=c.getContext('2d');g.imageSmoothingEnabled=false;
  const source=sourceDirection(dir),shift=dir==='upLeft'?-anchor.span*.055:dir==='upRight'?anchor.span*.055:0;
  if(!N.drawRegisteredHair(g,look,source,anchor.cx+shift,anchor.top,anchor.span))return null;
  return cached(hairCache,k,c,64);
 }
-function compose(original,key,w,h,appearance,dir){
- const look=normalize(appearance),body=skinLayer(original,key,w,h,look),hair=hairLayer(original,key,w,h,look,dir);
- return {body,hair,look};
+function headItem(equipment){return equipment?.head==='cloth_head'?'cloth_head':null;}
+function compose(original,key,w,h,appearance,dir,equipment){
+ const look=normalize(appearance),body=skinLayer(original,key,w,h,look),wearsHood=!!headItem(equipment),hood=wearsHood?hoodLayer(original,key,w,h,look,dir):null,hair=hood?null:hairLayer(original,key,w,h,look,dir);
+ return {body,hair,hood,wearsHood,look};
 }
-const api={styles,colors,tones,directions,headAnchor,sourceDirection,normalize,compose};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaPoseAppearance=api;
+const api={styles,colors,tones,directions,headAnchor,sourceDirection,normalize,headItem,compose};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaPoseAppearance=api;
 })(typeof window==='undefined'?globalThis:window);
