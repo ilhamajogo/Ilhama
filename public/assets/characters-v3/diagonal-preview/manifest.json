@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "status": "preview_not_approved",
+  "width": 192,
+  "height": 256,
+  "bodies": [
+    "male",
+    "female"
+  ],
+  "directions": [
+    "downLeft",
+    "upLeft",
+    "upRight",
+    "downRight"
+  ],
+  "framesPerDirection": 4,
+  "scope": "Local opt-in on-foot body-only test; hair and equipped layers are not drawn in diagonal preview; existing cardinal and mounted artwork remain unchanged.",
+  "frames": [
+    {
+      "name": "male-downLeft-0.webp",
+      "bytes": 30504,
+      "sha": "4224bb4a8fea1082a78725b42bb27e46938553ca"
+    },
+    {
+      "name": "male-downLeft-1.webp",
+      "bytes": 27868,
+      "sha": "2588105951623fdb7fd52bdb1b11539dd0c14999"
+    },
+    {
+      "name": "male-downLeft-2.webp",
+      "bytes": 26702,
+      "sha": "64d61146fd19c65b950e25a4e99c963d0acd6014"
+    },
+    {
+      "name": "male-downLeft-3.webp",
+      "bytes": 29080,
+      "sha": "b266f9ac8dbff3c3740bca6f695d26b157d23cb0"
+    },
+    {
+      "name": "male-downRight-0.webp",
+      "bytes": 29882,
+      "sha": "80bff237b91ce980d7226c64290266f12948f873"
+    },
+    {
+      "name": "male-downRight-1.webp",
+      "bytes": 27858,
+      "sha": "de146d7857e1753ad1148a2f1665ff11089a3f20"
+    },
+    {
+      "name": "male-downRight-2.webp",
+      "bytes": 28132,
+      "sha": "b79534bcd3362bbd1591721ecbc01555626be392"
+    },
+    {
+      "name": "male-downRight-3.webp",
+      "bytes": 29430,
+      "sha": "042cc6a1d7d8cfc20f73ce9a2e53360a3221d4b2"
+    },
+    {
+      "name": "male-upLeft-0.webp",
+      "bytes": 27652,
+      "sha": "aae6db2734348f447d2fd528dc8d3291ea54ba3e"
+    },
+    {
+      "name": "male-upLeft-1.webp",
+      "bytes": 26138,
+      "sha": "e499269e9d5f3bc093e43974e86c2315d0824ab8"
+    },
+    {
+      "name": "male-upLeft-2.webp",
+      "bytes": 26320,
+      "sha": "329cca370ca9655289e6c7c4efdb489e44f662d6"
+    },
+    {
+      "name": "male-upLeft-3.webp",
+      "bytes": 26936,
+      "sha": "aebbf96467eb269101a202a43ee8b5433c24a571"
+    },
+    {
+      "name": "male-upRight-0.webp",
+      "bytes": 29100,
+      "sha": "a361a11397a917a54d0f44494737445c8bb1be05"
+    },
+    {
+      "name": "male-upRight-1.webp",
+      "bytes": 26182,
+      "sha": "eedaddd249bc089177d0de1f95c9e54852f576f5"
+    },
+    {
+      "name": "male-upRight-2.webp",
+      "bytes": 27296,
+      "sha": "633061aa1fae3c82733b84a568a0e844b761fd48"
+    },
+    {
+      "name": "male-upRight-3.webp",
+      "bytes": 28152,
+      "sha": "379decff22735f7ab7064a930a506078981c6270"
+    },
+    {
+      "name": "female-downLeft-0.webp",
+      "bytes": 25650,
+      "sha": "fff70a4b5bda41543cba2af53aa29e763089b2cf"
+    },
+    {
+      "name": "female-downLeft-1.webp",
+      "bytes": 25428,
+      "sha": "f6c8e561b682e63e6ae01200d7b657125f4c5de0"
+    },
+    {
+      "name": "female-downLeft-2.webp",
+      "bytes": 27986,
+      "sha": "feaad2b2a0fb6c6483dcc3478a705ad39247d114"
+    },
+    {
+      "name": "female-downLeft-3.webp",
+      "bytes": 27242,
+      "sha": "50012b105c52930a9b9e00e5b5fad039541c329e"
+    },
+    {
+      "name": "female-downRight-0.webp",
+      "bytes": 27038,
+      "sha": "751713685c877ca9f202892ccb2ef3476f22114d"
+    },
+    {
+      "name": "female-downRight-1.webp",
+      "bytes": 24976,
+      "sha": "0d0a22031986ddc8cbbc52bbd46b59e2c3f8562c"
+    },
+    {
+      "name": "female-downRight-2.webp",
+      "bytes": 26126,
+      "sha": "617fb1e71d58626ce4fc5dcbb5aea3f595fd3bbb"
+    },
+    {
+      "name": "female-downRight-3.webp",
+      "bytes": 28886,
+      "sha": "88d1d3dc0a0333162bea143dc0ef99023c85fecb"
+    },
+    {
+      "name": "female-upLeft-0.webp",
+      "bytes": 25588,
+      "sha": "412de12ef57364a58da7fe90b0716afbbe689447"
+    },
+    {
+      "name": "female-upLeft-1.webp",
+      "bytes": 24546,
+      "sha": "7e2e101278f2635296ea31d3d9aea86d20f73c8f"
+    },
+    {
+      "name": "female-upLeft-2.webp",
+      "bytes": 26366,
+      "sha": "d28fce5699a3832f98bc2d9b9461b85b5569c3d1"
+    },
+    {
+      "name": "female-upLeft-3.webp",
+      "bytes": 24774,
+      "sha": "a861fa7c08ce6b5e2f049653efcf497220d18e3c"
+    },
+    {
+      "name": "female-upRight-0.webp",
+      "bytes": 26796,
+      "sha": "5eefc2928b75dc5723a2ae9dd20f5bb01321c205"
+    },
+    {
+      "name": "female-upRight-1.webp",
+      "bytes": 24788,
+      "sha": "d6e3a2956350a2bfd29b0027721068b43869ac0a"
+    },
+    {
+      "name": "female-upRight-2.webp",
+      "bytes": 26354,
+      "sha": "40e5ae214b9a8a35679e495cf5a45a1cc8a0882a"
+    },
+    {
+      "name": "female-upRight-3.webp",
+      "bytes": 27456,
+      "sha": "4b8b1817a8556e6291fc4f56222c2740dcf773d8"
+    }
+  ]
+}
