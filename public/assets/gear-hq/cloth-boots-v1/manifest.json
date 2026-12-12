@@ -1,0 +1,38 @@
+{
+  "id": "cloth_boots",
+  "version": 1,
+  "cell": [
+    96,
+    80
+  ],
+  "dimensions": [
+    288,
+    320
+  ],
+  "bodies": [
+    "male",
+    "female"
+  ],
+  "directions": [
+    "down",
+    "up",
+    "left",
+    "right"
+  ],
+  "activeFrames": 24,
+  "method": "Separate approved male/female texture atlas, fitted to native foot geometry. Old RGB never used; old alpha retained as geometric template. Visual approval pending.",
+  "files": {
+    "male-boots.webp": {
+      "bytes": 89922,
+      "sha256": "5863f9949b045ea2e6b873b1624cdd50f1e31108f57f52bd414f3b338bd0511c"
+    },
+    "boots-icon.webp": {
+      "bytes": 10094,
+      "sha256": "dcfeaf1975b6a5622567236c72a8362fe09ae00e472425f348f6c292bea4366a"
+    },
+    "female-boots.webp": {
+      "bytes": 89262,
+      "sha256": "c4b255c59fedaf39162d9ca992eefa12c8f3fe2962cad54003fc00c932cf3313"
+    }
+  }
+}
