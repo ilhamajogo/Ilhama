@@ -111,7 +111,7 @@ async function main(){
  }
  if(count!==216)throw Error('Esperados 216 quadros; recebidos '+count);
  console.info('HumanoM aprovado: '+count+' quadros gerados, feminino e cavalo preservados.');
- const rodFile=path.join(root,'Ilhama_Vara_Pesca_8_Direcoes.png');
+ const rodFile=path.join(root,'sprites','itens','Ilhama_Vara_Pesca_8_Direcoes.png');
  if(fs.existsSync(rodFile)){
   const metadata=await sharp(rodFile).metadata();
   if(metadata.width===2048&&metadata.height===2048&&metadata.hasAlpha){
