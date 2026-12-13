@@ -1,0 +1,16 @@
+{
+  "version": 3,
+  "method": "alpha contours on source rider frames; horse unchanged",
+  "directionsAdjusted": [
+    "up",
+    "downLeft",
+    "upRight",
+    "downRight"
+  ],
+  "framesPerDirection": 4,
+  "bodies": [
+    "male",
+    "female"
+  ],
+  "notes": "Other four directions preserved. Mounted name anchored above head. No mounted equipment or skin changes."
+}
