@@ -24,7 +24,7 @@ function readPack(file){
   if(data.length!==x.size)throw Error('Tamanho invalido '+name);return data;
  }
  const manifest=JSON.parse(entry('manifest.json')),records=new Map(manifest.quadros.map(x=>[x.arquivo,x])),assets=new Map();
- const allowed={parado:16,caminhada:64};
+ const allowed={parado:16,caminhada:64,pescaria:44,coleta_agachamento:32,ataques:48,uso_ferramentas:48,reacao_dano:16};
  const totals={};
  for(const record of manifest.quadros){
   if(!Object.hasOwn(allowed,record.sessao))continue;
@@ -40,7 +40,7 @@ function readPack(file){
  return assets;
 }
 function install(app,file=path.join(__dirname,'../Ilhama_Biblioteca_Completa_GitHub.zip')){
- let assets;try{assets=readPack(file);console.info('Sprites oficiais: '+assets.size+' poses verificadas (parado 16, caminhada 64)');}catch(e){console.warn('Sprites novas indisponiveis; mantendo atlas anterior:',e.message);return false;}
+ let assets;try{assets=readPack(file);console.info('Sprites oficiais: '+assets.size+' poses verificadas (parado 16, caminhada 64, pescaria 44, coleta 32, ataques 48, ferramentas 48, reacao 16)');}catch(e){console.warn('Sprites novas indisponiveis; mantendo atlas anterior:',e.message);return false;}
  app.get('/assets/humanos-base/v1/:body/:session/:dir/:frame.webp',(req,res)=>{
   const data=assets.get(req.params.body+'/'+req.params.session+'/'+req.params.dir+'/'+req.params.frame+'.webp');if(!data)return res.sendStatus(404);
   res.type('image/webp').set('Cache-Control','public, max-age=86400').send(data);
