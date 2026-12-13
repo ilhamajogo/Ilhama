@@ -12,17 +12,48 @@ function frame(body,dir,reference,session='parado',index=0){const key=keyFor(bod
  try{let m=metrics.get(mk);if(!m){const src=bounds(idle,512,640),dst=bounds(reference,W,H);if(!src||!dst)return null;m={s:(dst.b-dst.t+1)/(src.b-src.t+1),base:dst.b+1};metrics.set(mk,m);}const src=bounds(im,512,640);if(!src)return null;const c=canvas(),g=c.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(im,W/2-256*m.s,m.base-(src.b+1)*m.s,512*m.s,640*m.s);normalized.set(key,c);if(session!=='parado')images.delete(key);return c;}catch(e){return null;}
 }
 function draw(g,look,dir,reference,x,y,h,session='parado',index=0){try{const body=look?.body==='female'?'female':'male',im=frame(body,dir,reference,session,index),A=root.IlhamaPoseAppearance;if(!im||!A)return false;const layers=A.compose(im,'pack-m-approved-v1/'+keyFor(body,dir,session,index),W,H,look,dir);if(body==='female'&&layers.look.hairStyle!=='bald'&&!layers.hair)return false;const w=h*W/H;g.save();try{g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';const dx=Math.round(x-w/2),dy=Math.round(y-h*123/128),dw=Math.round(w),dh=Math.round(h);g.drawImage(layers.body,dx,dy,dw,dh);if(layers.hair)g.drawImage(layers.hair,dx,dy,dw,dh);}finally{g.restore();}return true;}catch(e){return false;}}
+
+// Fixed waiting poses: measured grip relative to the visible body bounds,
+// using the actual fishing frame rather than the unrelated idle hand socket.
+// Values are offsets from horizontal body center and height above its feet,
+// on the 165px-high calibration previews.
+const fishingGrips={
+ male:{down:[8,75],downRight:[34,68],right:[31,81],upRight:[32,87],up:[29,90],upLeft:[-26,92],left:[-28,88],downLeft:[-31,77]},
+ female:{down:[-10,86],downRight:[35,73],right:[13,79],upRight:[37,90],up:[26,86],upLeft:[-35,90],left:[-14,80],downLeft:[-36,72]}
+};
+function fishingFrame(body,dir){return body==='male'?2:dir==='down'?0:1;}
+const fishingBounds=new Map();
+function fishingHand(player,local,dir,x,y,h){
+ if(!player||!directions[dir])return null;
+ const look=(local&&local.id===player.id?local:player).appearance||{},body=look.body==='female'?'female':'male',i=fishingFrame(body,dir),session='pescaria',key=keyFor(body,dir,session,i);
+ request(body,dir,session,i);
+ const cardinal=dir.startsWith('up')?'up':dir.startsWith('down')?'down':dir;
+ const ref=root.IlhamaDiagonalBody?.reference?.(body,dir)||root.IlhamaNewCharacters?.idleReference?.(look,cardinal);
+ const im=frame(body,dir,ref,session,i);
+ if(!im)return null;
+ try{
+  const A=root.IlhamaPoseAppearance;if(!A)return null;
+  const layers=A.compose(im,'pack-m-approved-v1/'+key,W,H,look,dir);
+  if(body==='female'&&layers.look.hairStyle!=='bald'&&!layers.hair)return null;
+  let b=fishingBounds.get(key);if(!b){b=bounds(im,W,H);if(!b)return null;fishingBounds.set(key,b);}
+  const [ox,oy]=fishingGrips[body][dir],height=b.b-b.t+1;
+  const px=(b.l+b.r+1)/2+ox*height/165,py=b.b+1-oy*height/165;
+  const w=h*W/H,dx=Math.round(x-w/2),dy=Math.round(y-h*123/128);
+  return {x:dx+px*Math.round(w)/W,y:dy+py*Math.round(h)/H};
+ }catch(e){return null;}
+}
+
 function drawActivity(g,player,local,dir,kind,elapsed,duration,x,y,h){
  if(!directions[dir]||!player)return false;
  const source=local&&local.id===player.id?local:player,look=source.appearance||{},body=look.body==='female'?'female':'male',session=({fish:'pescaria',collect:'coleta_agachamento',cook:'coleta_agachamento',attack:'ataques',chop:'uso_ferramentas',react:'reacao_dano'})[kind];
  if(!session)return false;
  const count=body==='female'&&session==='pescaria'&&dir==='down'?1:activities[session],t=Math.max(0,Number(elapsed)||0);
- for(let i=0;i<count;i++)request(body,dir,session,i);
+ if(session==='pescaria')request(body,dir,session,fishingFrame(body,dir));else for(let i=0;i<count;i++)request(body,dir,session,i);
  // Wait for all frames of this direction to avoid switching art mid-cycle.
- if(!Array.from({length:count},(_,i)=>keyFor(body,dir,session,i)).every(k=>images.has(k)||normalized.has(k)))return false;
+ if(!(session==='pescaria'?[keyFor(body,dir,session,fishingFrame(body,dir))]:Array.from({length:count},(_,i)=>keyFor(body,dir,session,i))).every(k=>images.has(k)||normalized.has(k)))return false;
  let i=0;
  if(session==='coleta_agachamento')i=kind==='cook'?Math.floor(t/350)%2:Math.min(2,Math.floor(t/Math.max(1,duration||840)*3))===1?1:0;
- else if(session==='pescaria')i=Math.floor(t/300)%count;
+ else if(session==='pescaria')i=fishingFrame(body,dir);
  else if(count>1)i=Math.floor(t/150)%count;
  const cardinal=dir.startsWith('up')?'up':dir.startsWith('down')?'down':dir;
  const reference=root.IlhamaDiagonalBody?.reference?.(body,dir)||root.IlhamaNewCharacters?.idleReference?.(look,cardinal);
@@ -31,5 +62,5 @@ function drawActivity(g,player,local,dir,kind,elapsed,duration,x,y,h){
 const reactions=new Map();
 function react(id,now){if(!id)return;for(const [key,until] of reactions)if(until<=now)reactions.delete(key);reactions.set(id,now+420);}
 function reacting(id,now){return (reactions.get(id)||0)>now;}
-root.IlhamaIdleV1={draw,frame,drawActivity,react,reacting,resetReactions:()=>reactions.clear(),ready:()=>images.size+normalized.size};load();
+root.IlhamaIdleV1={draw,frame,drawActivity,fishingHand,react,reacting,resetReactions:()=>reactions.clear(),ready:()=>images.size+normalized.size};load();
 })(typeof window==='undefined'?globalThis:window);
