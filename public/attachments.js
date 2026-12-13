@@ -24,6 +24,49 @@ function plan(body,dir,action,frame,footX,footY,height,equipment,override=null){
 function paint(g,item,im){if(!im)return false;g.save();try{g.translate(item.x,item.y);if(item.angle)g.rotate(item.angle);if(item.flip)g.scale(-1,1);g.drawImage(im,-item.gx,-item.gy,item.w,item.h);}finally{g.restore();}return true;}
 function compose(g,items,resolve,drawBody){for(const item of items)if(item.behind)paint(g,item,resolve(item.asset));const drawn=drawBody();if(!drawn)return false;for(const item of items)if(!item.behind&&paint(g,item,resolve(item.asset))){g.save();try{g.beginPath();g.ellipse(item.x,item.y,item.rx,item.ry,0,0,Math.PI*2);g.clip();drawBody();}finally{g.restore();}}return true;}
 function rodAngle(dx,dy){const n=Math.hypot(dx,dy)||1;return Math.atan2(dy/n*.32-.72,dx/n*.9)-Math.atan2(-86,75);}
-function rodTip(item){if(!item||item.id!=='fishing_rod')return null;let x=(106/128*item.w-item.gx)*(item.flip?-1:1),y=8/128*item.h-item.gy;const angle=item.angle||0;return {x:item.x+x*Math.cos(angle)-y*Math.sin(angle),y:item.y+x*Math.sin(angle)+y*Math.cos(angle)};}
-const api={register,anchor,layout,plan,paint,compose,restAngle,rodAngle,rodTip};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaAttachments=api;
+function rodTip(item){if(!item||item.id!=='fishing_rod')return null;if(item.rodSprite){const x=(item.tip[0]-item.grip[0])*item.scale,y=(item.tip[1]-item.grip[1])*item.scale,a=item.angle;return {x:item.x+x*Math.cos(a)-y*Math.sin(a),y:item.y+x*Math.sin(a)+y*Math.cos(a)};}let x=(106/128*item.w-item.gx)*(item.flip?-1:1),y=8/128*item.h-item.gy;const angle=item.angle||0;return {x:item.x+x*Math.cos(angle)-y*Math.sin(angle),y:item.y+x*Math.sin(angle)+y*Math.cos(angle)};}
+
+// Independent rod atlas. Original sheet coordinates, measured grip and tip per direction.
+// Row-major direction order: S, SE, E, NE, N, NW, W, SW.
+const rodDirections=['down','downRight','right','upRight','up','upLeft','left','downLeft'];
+const rodCells=[
+ [[219,504,85,391],[24,305],[27,8]],
+ [[630,501,288,358],[56,269],[278,9]],
+ [[1102,615,363,205],[44,158],[352,15]],
+ [[1651,564,270,330],[215,257],[8,8]],
+ [[227,1148,75,401],[34,74],[11,393]],
+ [[609,1166,302,290],[253,236],[6,9]],
+ [[1103,1253,352,158],[314,133],[9,12]],
+ [[1634,1161,289,323],[240,266],[6,9]]
+];
+let rodSheet=null;
+function loadRodSheet(){
+ if(!root.Image)return;
+ const im=new root.Image();
+ im.onload=()=>{if(im.naturalWidth===2048&&im.naturalHeight===2048)rodSheet=im;};
+ im.onerror=()=>{rodSheet=null;};
+ im.src='/assets/fishing-rod-v2/sheet.png?v=1';
+}
+function fishingRodReady(){return !!rodSheet;}
+function fishingRodIcon(){return rodSheet?'/assets/fishing-rod-v2/icon.png?v=1':null;}
+// Preserve the existing grip position and projected reach. Rotate the actual
+// grip-to-tip vector, not the sprite rectangle; the line and rod share one transform.
+function directionalRod(item,dir){
+ if(!item||item.id!=='fishing_rod')return null;
+ const i=rodDirections.indexOf(dir);if(i<0)return null;
+ const [crop,grip,tip]=rodCells[i],vx=tip[0]-grip[0],vy=tip[1]-grip[1];
+ const oldX=(106/128*item.w-item.gx)*(item.flip?-1:1),oldY=8/128*item.h-item.gy;
+ const scale=Math.hypot(oldX,oldY)/Math.hypot(vx,vy);
+ if(!Number.isFinite(scale)||scale<=0)return null;
+ const angle=(item.angle||0)+Math.atan2(oldY,oldX)-Math.atan2(vy,vx);
+ return {...item,rodSprite:true,crop,tip,grip,scale,angle,flip:false,behind:dir.startsWith('up')};
+}
+function paintFishingRod(g,item){
+ if(!rodSheet||!item?.rodSprite)return false;
+ const [sx,sy,sw,sh]=item.crop,[gx,gy]=item.grip,k=item.scale;
+ g.save();try{g.translate(item.x,item.y);g.rotate(item.angle);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(rodSheet,sx,sy,sw,sh,-gx*k,-gy*k,sw*k,sh*k);}finally{g.restore();}
+ return true;
+}
+
+const api={directionalRod,paintFishingRod,fishingRodReady,fishingRodIcon,register,anchor,layout,plan,paint,compose,restAngle,rodAngle,rodTip};if(typeof module==='object'&&module.exports)module.exports=api;else {root.IlhamaAttachments=api;loadRodSheet();}
 })(typeof window==='undefined'?globalThis:window);

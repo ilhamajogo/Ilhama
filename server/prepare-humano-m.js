@@ -111,5 +111,16 @@ async function main(){
  }
  if(count!==216)throw Error('Esperados 216 quadros; recebidos '+count);
  console.info('HumanoM aprovado: '+count+' quadros gerados, feminino e cavalo preservados.');
+ const rodFile=path.join(root,'Ilhama_Vara_Pesca_8_Direcoes.png');
+ if(fs.existsSync(rodFile)){
+  const metadata=await sharp(rodFile).metadata();
+  if(metadata.width===2048&&metadata.height===2048&&metadata.hasAlpha){
+   const folder=path.join(root,'public/assets/fishing-rod-v2');fs.mkdirSync(folder,{recursive:true});
+   fs.copyFileSync(rodFile,path.join(folder,'sheet.png'));
+   await sharp(rodFile).extract({left:1102,top:615,width:363,height:205}).resize(120,120,{fit:'contain',background:{r:0,g:0,b:0,alpha:0}}).png().toFile(path.join(folder,'icon.png'));
+   console.info('Vara de pesca v2: oito direcoes, folha original e icone disponiveis.');
+  }else console.warn('Vara de pesca v2: formato invalido; arte anterior preservada.');
+ }
+
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});
