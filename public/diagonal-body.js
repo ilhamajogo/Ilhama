@@ -11,7 +11,7 @@ function sprite(k,look,dir){const original=frames.get(k),A=root.IlhamaPoseAppear
 function draw(g,player,local,dir,walking,elapsed,x,y,h){
  const source=local&&player.id===local.id?local:player;
  if(!ready||!dirs.includes(dir)||root.IlhamaMount?.active(player.id)||!compatible(source))return false;
- try{const look=source.appearance||{},body=look.body==='female'?'female':'male',im=sprite(frameKey(body,dir,frameIndex(walking,elapsed)),look,dir,source.gear);if(!im)return false;const w=h*W/H;g.save();try{g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';const dx=Math.round(x-w/2),dy=Math.round(y-h*123/128),dw=Math.round(w),dh=Math.round(h);g.drawImage(im.body,dx,dy,dw,dh);if(im.hair)g.drawImage(im.hair,dx,dy,dw,dh);}finally{g.restore();}return true;}catch(e){console.warn('Diagonal body',e);return false;}
+ try{const look=source.appearance||{},body=look.body==='female'?'female':'male';if(!walking&&root.IlhamaIdleV1?.draw(g,look,dir,frames.get(frameKey(body,dir,0)),x,y,h))return true;const im=sprite(frameKey(body,dir,frameIndex(walking,elapsed)),look,dir,source.gear);if(!im)return false;const w=h*W/H;g.save();try{g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';const dx=Math.round(x-w/2),dy=Math.round(y-h*123/128),dw=Math.round(w),dh=Math.round(h);g.drawImage(im.body,dx,dy,dw,dh);if(im.hair)g.drawImage(im.hair,dx,dy,dw,dh);}finally{g.restore();}return true;}catch(e){console.warn('Diagonal body',e);return false;}
 }
 const api={load,compatible,draw,frameIndex,frameKey,dirs,bodies,ready:()=>ready,status:()=>error};if(typeof module==='object'&&module.exports)module.exports=api;else {root.IlhamaDiagonalBody=api;void load().catch(e=>console.warn('Diagonais indisponíveis',e));}
 })(typeof window==='undefined'?globalThis:window);
