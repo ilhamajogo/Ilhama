@@ -24,17 +24,25 @@ function readPack(file){
   if(data.length!==x.size)throw Error('Tamanho invalido '+name);return data;
  }
  const manifest=JSON.parse(entry('manifest.json')),records=new Map(manifest.quadros.map(x=>[x.arquivo,x])),assets=new Map();
- for(const body of bodies)for(const dir of directions){
-  const relative=body+'/parado/'+dir+'/00.webp',name='base_para_integracao/'+relative,record=records.get(name),data=entry(name);
-  if(record?.status!=='base_para_integracao'||record.dimensoes?.join('x')!=='512x640'||crypto.createHash('sha256').update(data).digest('hex')!==record.sha256_arquivo||data.toString('ascii',0,4)!=='RIFF'||data.toString('ascii',8,12)!=='WEBP')throw Error('Sprite invalida '+relative);
-  assets.set(relative,data);
+ const allowed={parado:16,caminhada:64};
+ const totals={};
+ for(const record of manifest.quadros){
+  if(!Object.hasOwn(allowed,record.sessao))continue;
+  if(!bodies.includes(record.personagem)||!directions.includes(record.direcao)||!Number.isInteger(record.quadro)||record.quadro<0||record.quadro>3||!['base_para_integracao','conferir_antes_de_ativar'].includes(record.status))throw Error('Registro de sprite invalido');
+  const relative=record.personagem+'/'+record.sessao+'/'+record.direcao+'/'+String(record.quadro).padStart(2,'0')+'.webp',name=record.status+'/'+relative;
+  if(record.arquivo!==name||assets.has(relative))throw Error('Caminho de sprite invalido '+relative);
+  const data=entry(name);
+  if(record.dimensoes?.join('x')!=='512x640'||crypto.createHash('sha256').update(data).digest('hex')!==record.sha256_arquivo||data.toString('ascii',0,4)!=='RIFF'||data.toString('ascii',8,12)!=='WEBP')throw Error('Sprite invalida '+relative);
+  assets.set(relative,data);totals[record.sessao]=(totals[record.sessao]||0)+1;
  }
+ for(const [session,count] of Object.entries(allowed))if(totals[session]!==count)throw Error('Sessao incompleta '+session);
+
  return assets;
 }
 function install(app,file=path.join(__dirname,'../Ilhama_Biblioteca_Completa_GitHub.zip')){
- let assets;try{assets=readPack(file);console.info('Sprites oficiais: '+assets.size+' poses paradas verificadas');}catch(e){console.warn('Sprites novas indisponiveis; mantendo atlas anterior:',e.message);return false;}
- app.get('/assets/humanos-base/v1/:body/parado/:dir/00.webp',(req,res)=>{
-  const data=assets.get(req.params.body+'/parado/'+req.params.dir+'/00.webp');if(!data)return res.sendStatus(404);
+ let assets;try{assets=readPack(file);console.info('Sprites oficiais: '+assets.size+' poses verificadas (parado 16, caminhada 64)');}catch(e){console.warn('Sprites novas indisponiveis; mantendo atlas anterior:',e.message);return false;}
+ app.get('/assets/humanos-base/v1/:body/:session/:dir/:frame.webp',(req,res)=>{
+  const data=assets.get(req.params.body+'/'+req.params.session+'/'+req.params.dir+'/'+req.params.frame+'.webp');if(!data)return res.sendStatus(404);
   res.type('image/webp').set('Cache-Control','public, max-age=86400').send(data);
  });return true;
 }
