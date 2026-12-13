@@ -7,7 +7,7 @@ const sessions={parado:1,caminhada:4},activities={pescaria:3,coleta_agachamento:
 const pending=new Set(),failed=new Set();
 function request(body,dir,session,index){const key=keyFor(body,dir,session,index);if(images.has(key)||normalized.has(key)||pending.has(key)||failed.has(key))return;pending.add(key);const im=new root.Image();im.onload=()=>{pending.delete(key);if(im.naturalWidth===512&&im.naturalHeight===640)images.set(key,im);else failed.add(key);};im.onerror=()=>{pending.delete(key);failed.add(key);};im.src=(body==='male'?'/assets/humanos-corrigidos/humanoM/':'/assets/humanos-base/v1/humanoF/')+session+'/'+directions[dir]+'/'+String(index).padStart(2,'0')+'.webp';}
 function keyFor(body,dir,session,frame){return body+'/'+dir+'/'+session+'/'+frame;}
-function load(){if(!root.Image)return;const jobs=[];for(const [session,count] of Object.entries(sessions))for(const body of ['male','female'])for(const [dir,d] of Object.entries(directions))for(let f=0;f<count;f++)jobs.push({body,dir,d,session,f});let i=0;function next(){if(i>=jobs.length)return;const {body,dir,d,session,f}=jobs[i++],im=new root.Image();im.onload=()=>{if(im.naturalWidth===512&&im.naturalHeight===640)images.set(keyFor(body,dir,session,f),im);next();};im.onerror=next;im.src=(body==='male'?'/assets/humanos-corrigidos/humanoM/':'/assets/humanos-base/v1/humanoF/')+session+'/'+d+'/'+String(f).padStart(2,'0')+'.webp';}for(let j=0;j<6;j++)next();}
+function load(){if(!root.Image)return;const jobs=[];for(const [session,count] of Object.entries(sessions))for(const body of ['male','female'])for(const [dir,d] of Object.entries(directions))for(let f=0;f<count;f++)jobs.push({body,dir,d,session,f});let i=0;function next(){if(i>=jobs.length)return;const {body,dir,d,session,f}=jobs[i++],im=new root.Image();im.onload=()=>{if(im.naturalWidth===512&&im.naturalHeight===640)images.set(keyFor(body,dir,session,f),im);next();};im.onerror=next;im.src=(body==='male'?'/assets/humanos-corrigidos/humanoM/':'/assets/humanos-base/v1/humanoF/')+session+'/'+d+'/'+String(f).padStart(2,'0')+'.webp';}for(let j=0;j<6;j++)next();for(const body of ['male','female'])for(const dir of Object.keys(directions))request(body,dir,'pescaria',fishingFrame(body,dir));}
 function frame(body,dir,reference,session='parado',index=0){const key=keyFor(body,dir,session,index),im=images.get(key),idle=images.get(keyFor(body,dir,'parado',0)),mk=body+'/'+dir;if(normalized.has(key))return normalized.get(key);if(!im||!reference||!idle)return null;
  try{let m=metrics.get(mk);if(!m){const src=bounds(idle,512,640),dst=bounds(reference,W,H);if(!src||!dst)return null;m={s:(dst.b-dst.t+1)/(src.b-src.t+1),base:dst.b+1};metrics.set(mk,m);}const src=bounds(im,512,640);if(!src)return null;const c=canvas(),g=c.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(im,W/2-256*m.s,m.base-(src.b+1)*m.s,512*m.s,640*m.s);normalized.set(key,c);if(session!=='parado')images.delete(key);return c;}catch(e){return null;}
 }
@@ -18,7 +18,7 @@ function draw(g,look,dir,reference,x,y,h,session='parado',index=0){try{const bod
 // Values are offsets from horizontal body center and height above its feet,
 // on the 165px-high calibration previews.
 const fishingGrips={
- male:{down:[8,75],downRight:[34,68],right:[31,81],upRight:[32,87],up:[29,90],upLeft:[-26,92],left:[-28,88],downLeft:[-31,77]},
+ male:{down:[12,70],downRight:[34,71],right:[29,83],upRight:[31,86],up:[26,92],upLeft:[-27,92],left:[-29,86],downLeft:[-32,77]},
  female:{down:[-10,86],downRight:[35,73],right:[13,79],upRight:[37,90],up:[26,86],upLeft:[-35,90],left:[-14,80],downLeft:[-36,72]}
 };
 function fishingFrame(body,dir){return body==='male'?2:dir==='down'?0:1;}
@@ -26,7 +26,7 @@ const fishingBounds=new Map();
 function fishingHand(player,local,dir,x,y,h){
  if(!player||!directions[dir])return null;
  const look=(local&&local.id===player.id?local:player).appearance||{},body=look.body==='female'?'female':'male',i=fishingFrame(body,dir),session='pescaria',key=keyFor(body,dir,session,i);
- request(body,dir,session,i);
+ request(body,dir,'parado',0);request(body,dir,session,i);
  const cardinal=dir.startsWith('up')?'up':dir.startsWith('down')?'down':dir;
  const ref=root.IlhamaDiagonalBody?.reference?.(body,dir)||root.IlhamaNewCharacters?.idleReference?.(look,cardinal);
  const im=frame(body,dir,ref,session,i);
@@ -43,6 +43,36 @@ function fishingHand(player,local,dir,x,y,h){
  }catch(e){return null;}
 }
 
+// A single deterministic composition owns the fishing body, hand, rod and line.
+// No time-driven arm pose, damage pose, or walking socket is used during fishing.
+const fishAim={down:1.03,downRight:.12,right:-.28,upRight:-.78,up:-Math.PI/2,upLeft:-2.36,left:-2.86,downLeft:Math.PI-.12};
+function drawFishing(g,player,local,dir,x,y,h,bx,by,now,reduced){
+ const A=root.IlhamaAttachments;
+ if(!A?.fishingRodReady?.()||!player||!directions[dir])return false;
+ const look=(local&&local.id===player.id?local:player).appearance||{},body=look.body==='female'?'female':'male',i=fishingFrame(body,dir),key=keyFor(body,dir,'pescaria',i);
+ const hand=fishingHand(player,local,dir,x,y,h);if(!hand)return false;
+ const cardinal=dir.startsWith('up')?'up':dir.startsWith('down')?'down':dir;
+ const ref=root.IlhamaDiagonalBody?.reference?.(body,dir)||root.IlhamaNewCharacters?.idleReference?.(look,cardinal);
+ const im=frame(body,dir,ref,'pescaria',i);if(!im)return false;
+ const old=A.plan(body,cardinal,'idle',0,x,y,h,{main:'fishing_rod',rodAngle:fishAim[dir]-Math.atan2(-86,75)})[0];
+ if(!old)return false;
+ const rod=A.directionalRod({...old,x:hand.x,y:hand.y},dir),tip=A.rodTip(rod);if(!rod||!tip)return false;
+ // Line and float stay behind the body. Only the float moves.
+ g.save();try{
+  g.strokeStyle='#d2d9cbcc';g.lineWidth=.85;g.beginPath();g.moveTo(tip.x,tip.y);g.quadraticCurveTo(tip.x+(bx-tip.x)*.55,(tip.y+by)/2+Math.min(9,Math.hypot(bx-tip.x,by-tip.y)*.08),bx,by);g.stroke();
+  const wave=reduced?0:(now%1300)/1300;g.strokeStyle='rgba(208,239,232,'+(.4*(1-wave))+')';g.beginPath();g.ellipse(bx,by,3+wave*7,1.5+wave*3,0,0,Math.PI*2);g.stroke();
+  g.fillStyle='#6d513b';g.fillRect(bx-2,by-1,4,3);g.fillStyle='#f0dfac';g.fillRect(bx-1,by-3,2,3);g.fillStyle='#bd5947';g.fillRect(bx-1,by-4,2,2);
+  const paintBody=()=>draw(g,look,dir,ref,x,y,h,'pescaria',i);
+  if(rod.behind)A.paintFishingRod(g,rod);
+  if(!paintBody())return false;
+  if(!rod.behind){
+   A.paintFishingRod(g,rod);
+   // Repaint just the gripping fingers over the handle, not the entire arm.
+   g.save();try{g.beginPath();g.ellipse(hand.x,hand.y,h*.029,h*.027,0,0,Math.PI*2);g.clip();paintBody();}finally{g.restore();}
+  }
+  return true;
+ }finally{g.restore();}
+}
 function drawActivity(g,player,local,dir,kind,elapsed,duration,x,y,h){
  if(!directions[dir]||!player)return false;
  const source=local&&local.id===player.id?local:player,look=source.appearance||{},body=look.body==='female'?'female':'male',session=({fish:'pescaria',collect:'coleta_agachamento',cook:'coleta_agachamento',attack:'ataques',chop:'uso_ferramentas',react:'reacao_dano'})[kind];
@@ -62,5 +92,5 @@ function drawActivity(g,player,local,dir,kind,elapsed,duration,x,y,h){
 const reactions=new Map();
 function react(id,now){if(!id)return;for(const [key,until] of reactions)if(until<=now)reactions.delete(key);reactions.set(id,now+420);}
 function reacting(id,now){return (reactions.get(id)||0)>now;}
-root.IlhamaIdleV1={draw,frame,drawActivity,fishingHand,react,reacting,resetReactions:()=>reactions.clear(),ready:()=>images.size+normalized.size};load();
+root.IlhamaIdleV1={draw,frame,drawActivity,drawFishing,fishingHand,react,reacting,resetReactions:()=>reactions.clear(),ready:()=>images.size+normalized.size};load();
 })(typeof window==='undefined'?globalThis:window);
