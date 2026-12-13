@@ -111,5 +111,14 @@ async function main(){
  }
  if(count!==216)throw Error('Esperados 216 quadros; recebidos '+count);
  console.info('HumanoM aprovado: '+count+' quadros gerados, feminino e cavalo preservados.');
+ const fishing=path.join(root,'Ilhama_Pescaria_Com_Vara.png');
+ if(fs.existsSync(fishing)){
+  const m=await sharp(fishing).metadata();
+  if(m.width===1152&&m.height===2400&&m.hasAlpha){
+   fs.copyFileSync(fishing,path.join(root,'public/assets/Ilhama_Pescaria_Com_Vara.png'));
+   console.info('Pescaria HumanoM integrada: 24 quadros com vara, linha e boia.');
+  }else console.warn('Pescaria experimental: folha invalida; mantendo animacao anterior.');
+ }
+
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});
