@@ -1,0 +1,115 @@
+'use strict';
+// Build the approved HumanoM sheet pack. Do not alter the female or horse assets.
+const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),crypto=require('node:crypto'),sharp=require('sharp');
+const root=path.resolve(__dirname,'..'),out=path.join(root,'public/assets/humanos-corrigidos/humanoM');
+const dirs=['S','SE','L','NE','N','NO','O','SO'];
+const mountDirs=['down','downRight','right','upRight','up','upLeft','left','downLeft'];
+const spec=[
+ ['01_Parado.png','parado',4,2,1,387],
+ ['02_Caminhada.png','caminhada',4,8,4,380],
+ ['03_Respiracao.png','respiracao',6,8,6,387],
+ ['04_Pescaria.png','pescaria',3,8,3,367],
+ ['05_Coleta_e_agachamento.png','coleta_agachamento',4,4,2,298],
+ ['06_Ataques.png','ataques',3,8,3,360],
+ ['07_Uso_de_ferramentas.png','uso_ferramentas',3,8,3,350],
+ ['08_Reacao_ao_dano.png','reacao_dano',4,2,1,355],
+ ['09_Montaria_parada.png','montaria_parada',4,2,1,0],
+ ['10_Montaria_em_movimento.png','montaria_movimento',3,8,3,0]
+];
+function zipEntries(file){
+ const z=fs.readFileSync(file);
+ const hash=crypto.createHash('sha1').update('blob '+z.length+'\0').update(z).digest('hex');
+ if(hash!=='034cbeb634cffa199ea29793cad5fde7af9276d8')throw Error('ZIP HumanoM diferente do pacote aprovado');
+ let end=-1;for(let i=z.length-22;i>=Math.max(0,z.length-65557);i--)if(z.readUInt32LE(i)===0x06054b50&&i+22+z.readUInt16LE(i+20)===z.length){end=i;break;}
+ if(end<0)throw Error('ZIP invalido');
+ const count=z.readUInt16LE(end+10),map=new Map();let p=z.readUInt32LE(end+16);
+ for(let i=0;i<count;i++){
+  if(z.readUInt32LE(p)!==0x02014b50)throw Error('Diretorio ZIP invalido');
+  const n=z.readUInt16LE(p+28),e=z.readUInt16LE(p+30),c=z.readUInt16LE(p+32),name=z.toString('utf8',p+46,p+46+n),method=z.readUInt16LE(p+10),packed=z.readUInt32LE(p+20),size=z.readUInt32LE(p+24),o=z.readUInt32LE(p+42);
+  if(size>8*1024*1024||![0,8].includes(method)||z.readUInt32LE(o)!==0x04034b50)throw Error('Entrada ZIP invalida');
+  const start=o+30+z.readUInt16LE(o+26)+z.readUInt16LE(o+28),b=z.subarray(start,start+packed),data=method===0?b:zlib.inflateRawSync(b,{maxOutputLength:8*1024*1024});
+  if(data.length!==size||map.has(name))throw Error('Entrada ZIP incompleta');map.set(name,data);p+=46+n+e+c;
+ }
+ if(map.size!==10)throw Error('Esperadas dez folhas');return map;
+}
+function morph(a,w,h,dilate){
+ const b=new Uint8Array(a.length);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  let v=dilate?0:1;
+  for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const xx=x+dx,yy=y+dy,t=xx>=0&&xx<w&&yy>=0&&yy<h?a[yy*w+xx]:0;v=dilate?(v|t):(v&t);}
+  b[y*w+x]=v;
+ }return b;
+}
+function biggest(a,w,h){
+ const seen=new Uint8Array(a.length),q=new Int32Array(a.length);let best=[];
+ for(let s=0;s<a.length;s++){if(!a[s]||seen[s])continue;let i=0,n=1;q[0]=s;seen[s]=1;
+  while(i<n){const p=q[i++],x=p%w,y=Math.floor(p/w);for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const xx=x+dx,yy=y+dy;if(xx<0||xx>=w||yy<0||yy>=h)continue;const t=yy*w+xx;if(a[t]&&!seen[t]){seen[t]=1;q[n++]=t;}}}
+  if(n>best.length)best=Array.from(q.subarray(0,n));
+ }
+ const mask=new Uint8Array(a.length);for(const p of best)mask[p]=1;return mask;
+}
+function fill(mask,w,h){
+ const seen=new Uint8Array(mask.length),q=new Int32Array(mask.length);let n=0,i=0;
+ function push(p){if(!mask[p]&&!seen[p]){seen[p]=1;q[n++]=p;}}
+ for(let x=0;x<w;x++){push(x);push((h-1)*w+x);}for(let y=0;y<h;y++){push(y*w);push(y*w+w-1);}
+ while(i<n){const p=q[i++],x=p%w,y=Math.floor(p/w);if(x)push(p-1);if(x+1<w)push(p+1);if(y)push(p-w);if(y+1<h)push(p+w);}
+ return Uint8Array.from(seen,v=>1-v);
+}
+function bounds(data,w,h){let l=w,t=h,r=-1,b=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(data[(y*w+x)*4+3]>128){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);}if(r<l)throw Error('Sprite vazia');return {left:l,top:t,width:r-l+1,height:b-t+1};}
+function isolate(data,w,h,opaque){
+ let a=new Uint8Array(w*h);
+ for(let i=0;i<a.length;i++){const j=i*4,r=data[j],g=data[j+1];a[i]=opaque?(r<62||(r>190&&r-g>45)?1:0):(data[j+3]>128?1:0);}
+ if(opaque)a=morph(morph(a,w,h,true),w,h,false);
+ a=biggest(a,w,h);if(opaque)a=fill(a,w,h);else a=morph(a,w,h,true);
+ for(let i=0;i<a.length;i++){const j=i*4;if(!a[i])data[j+3]=0;else if(opaque)data[j+3]=255;}
+ const box=bounds(data,w,h);if(box.height<h*.40||box.width<w*.12||box.width>w*.96||box.height>h)throw Error('Recorte suspeito '+JSON.stringify(box));
+ return box;
+}
+function median(a){a=[...a].sort((x,y)=>x-y);return a[Math.floor(a.length/2)];}
+async function crop(data,w,h,c,r,cols,rows,opaque,flip){
+ const x=Math.round(c*w/cols),y=Math.round(r*h/rows),cw=Math.round((c+1)*w/cols)-x,ch=Math.round((r+1)*h/rows)-y;
+ const b=Buffer.alloc(cw*ch*4);for(let j=0;j<ch;j++)data.copy(b,j*cw*4,((y+j)*w+x)*4,((y+j)*w+x+cw)*4);
+ const box=isolate(b,cw,ch,opaque);
+ let p=sharp(b,{raw:{width:cw,height:ch,channels:4}}).extract(box);
+ const png=await p.png().toBuffer();return {png,w:box.width,h:box.height,flip};
+}
+async function place(f,scale,W,H,cx,foot,target,webp){
+ const width=Math.max(1,Math.round(f.w*scale)),height=Math.max(1,Math.round(f.h*scale));
+ const left=Math.round(cx-width/2),top=Math.round(foot-height);
+ if(left<0||top<0||left+width>W||top+height>H)throw Error('Quadro fora do canvas '+target);
+ let p=sharp(f.png).resize(width,height,{fit:'fill',kernel:'lanczos3'});if(f.flip)p=p.flop();
+ const tile=await p.png().toBuffer();fs.mkdirSync(path.dirname(target),{recursive:true});
+ const canvas=sharp({create:{width:W,height:H,channels:4,background:{r:0,g:0,b:0,alpha:0}}}).composite([{input:tile,left,top}]);
+ if(webp)await canvas.webp({lossless:true}).toFile(target);else await canvas.png().toFile(target);
+}
+async function main(){
+ const zip=zipEntries(path.join(root,'Ilhama_HumanoM_Corrigido.zip'));let count=0;
+ for(const [name,session,cols,rows,frames,desired] of spec){
+  const raw=zip.get(name);if(!raw)throw Error('Folha ausente '+name);
+  const meta=await sharp(raw).metadata(),opaque=!meta.hasAlpha;
+  const {data,info:{width:w,height:h}}=await sharp(raw).ensureAlpha().raw().toBuffer({resolveWithObject:true});
+  const group=[];
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+   const i=r*cols+c,d=Math.floor(i/frames),f=i%frames;
+   const flip=session==='pescaria'&&d===5;
+   group.push({d,f,...await crop(data,w,h,c,r,cols,rows,opaque,flip)});
+  }
+  if(group.length!==8*frames)throw Error('Quadros incompletos '+session);
+  const scale=desired?desired/median(group.map(f=>f.h)):0;
+  for(const f of group){
+   if(session.startsWith('montaria')){
+    const direction=mountDirs[f.d],index=session==='montaria_parada'?0:f.f+1,ref=path.join(root,'public/assets/mounts/hq-v2/male',direction+'-'+index+'.png');
+    const {data:refData,info:ri}=await sharp(ref).ensureAlpha().raw().toBuffer({resolveWithObject:true}),b=bounds(refData,ri.width,ri.height);
+    const s=Math.min(b.height/f.h,(b.width+12)/f.w, (ri.width-4)/f.w);
+    await place(f,s,ri.width,ri.height,b.left+b.width/2,b.top+b.height,path.join(out,'mount',direction+'-'+index+'.png'),false);
+   }else{
+    const s=Math.min(scale,500/f.w,530/f.h);
+    await place(f,s,512,640,256,561,path.join(out,session,dirs[f.d],String(f.f).padStart(2,'0')+'.webp'),true);
+   }count++;
+  }
+  console.info('HumanoM '+session+': '+group.length+' quadros');
+ }
+ if(count!==216)throw Error('Esperados 216 quadros; recebidos '+count);
+ console.info('HumanoM aprovado: '+count+' quadros gerados, feminino e cavalo preservados.');
+}
+main().catch(e=>{console.error(e);process.exitCode=1;});

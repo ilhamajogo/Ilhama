@@ -18,7 +18,8 @@ function riderFrame(bank,row,frame){
  const im=ctx.getImageData(0,0,W,H),a=im.data;let x0=W,y0=H,x1=0,y1=0;
  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(a[(y*W+x)*4+3]){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x+1);y1=Math.max(y1,y+1);}
  if(x1<=x0||y1<=y0)throw Error('Quadro do cavaleiro vazio.');
- const w=x1-x0,h=y1-y0,dir=dirs[row],curve=contours[bank===16?'female':'male'][dir];
+ if(bank===8){const result={image:frames[k],top:y0};corrected.set(k,result);return result;}
+ const w=x1-x0,h=y1-y0,dir=dirs[row],curve=contours.female[dir];
  let changed=false;
  if(curve){for(let y=y0;y<y1;y++){const t=(y-y0+.5)/h;if(t<curve[0][0])continue;let j=1;while(j<curve.length-1&&t>curve[j][0])j++;const [t0,b0]=curve[j-1],[t1,b1]=curve[j],b=b0+(b1-b0)*clamp01((t-t0)/(t1-t0));for(let x=x0;x<x1;x++){const i=(y*W+x)*4+3;const d=(x-x0+.5-b*w)*(dir==='downRight'?-1:1);a[i]=Math.round(a[i]*clamp01(d+.5));}}ctx.putImageData(im,0,0);changed=true;}
  if(dir==='up'){const out=ctx.createImageData(W,H),mid=Math.floor((x0+x1)/2);for(let y=0;y<H-3;y++){const shift=Math.round(4*clamp01(((y-y0)/h-.62)/.24));for(let x=0;x<W;x++){const dx=x+(x<mid?-shift:shift);if(dx<0||dx>=W)continue;const src=(y*W+x)*4,dst=((y+3)*W+dx)*4;out.data.set(a.subarray(src,src+4),dst);}}ctx.putImageData(out,0,0);y0+=3;changed=true;}
@@ -34,7 +35,7 @@ function active(id){return !!id&&owner===id;}
 function reset(){owner=null;lastDirection='down';lastNameY=null;updateButton();}
 function toggle(id){if(!id||(!ready()&&!active(id)))return false;owner=owner===id?null:id;lastDirection='down';lastNameY=null;updateButton();return !!owner;}
 function warn(message){root.dispatchEvent(new CustomEvent('ilhama-mount-error',{detail:message}));}
-async function individual(){const result=new Array(96),jobs=[];for(const bank of banks)for(const dir of dirs)for(let f=0;f<4;f++)jobs.push(BASE+bank+'/'+dir+'-'+f+'.png?v=2');let cursor=0,failed=null;async function worker(){while(!failed&&cursor<jobs.length){const i=cursor++;try{const response=await fetch(jobs[i]);if(!response.ok)throw Error('Sprite ausente: '+jobs[i]);const im=await createImageBitmap(await response.blob());if(im.width!==W||im.height!==H){im.close();throw Error('Dimensões inválidas: '+jobs[i]);}result[i]=im;loaded++;updateButton();}catch(e){failed=e;}}}
+async function individual(){const result=new Array(96),jobs=[];for(const bank of banks)for(const dir of dirs)for(let f=0;f<4;f++)jobs.push(bank==='male'?'/assets/humanos-corrigidos/humanoM/mount/'+dir+'-'+f+'.png?v=1':BASE+bank+'/'+dir+'-'+f+'.png?v=2');let cursor=0,failed=null;async function worker(){while(!failed&&cursor<jobs.length){const i=cursor++;try{const response=await fetch(jobs[i]);if(!response.ok)throw Error('Sprite ausente: '+jobs[i]);const im=await createImageBitmap(await response.blob());if(im.width!==W||im.height!==H){im.close();throw Error('Dimensões inválidas: '+jobs[i]);}result[i]=im;loaded++;updateButton();}catch(e){failed=e;}}}
 await Promise.all(Array.from({length:8},worker));if(failed||loaded!==96){for(const im of result)if(im)im.close();throw failed||Error('Sprites incompletas.');}frames=result;corrected.clear();}
 function draw(g,player,local,dir,diagonal,walking,now,x,y,h){if(!active(local?.id)||player.id!==local.id||!ready())return false;
 try{const direction=dirs.includes(diagonal)?diagonal:dirs.includes(dir)?dir:null;if(walking&&direction)lastDirection=direction;else if(!dirs.includes(lastDirection))lastDirection=direction||'down';const idx=dirs.indexOf(walking?lastDirection:(direction&&dirs.includes(diagonal)?direction:lastDirection));const row=idx<0?0:idx,frame=walking?1+Math.floor(now/160)%3:0,body=(local.appearance||player.appearance)?.body==='female'?16:8;
