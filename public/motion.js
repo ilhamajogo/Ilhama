@@ -2,6 +2,9 @@
 (function(){const P=(function presentation(){
  const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
  function joystickDirection(dx,dy,dead=0){if(!Number.isFinite(dx)||!Number.isFinite(dy)||Math.hypot(dx,dy)<=dead)return null;const sectors=['right','downRight','down','downLeft','left','upLeft','up','upRight'];return sectors[(Math.round(Math.atan2(dy,dx)/(Math.PI/4))+8)%8];}
+ // Touch sectors favour the four diagonals slightly, while preserving exact
+ // cardinal commands. Normalized coordinates also support non-square HUDs.
+ function touchDirection(dx,dy,width,height){if(!(width>0&&height>0))return null;const x=dx/(width/2),y=dy/(height/2);if(Math.hypot(x,y)<.25)return null;const ax=Math.abs(x),ay=Math.abs(y),threshold=Math.tan(Math.PI*17/180);if(ax>0&&ay>0&&Math.min(ax,ay)/Math.max(ax,ay)>=threshold)return (y<0?'up':'down')+(x<0?'Left':'Right');return ax>ay?(x<0?'left':'right'):(y<0?'up':'down');}
  function stepInterval(dir){return /^(up|down)(Left|Right)$/.test(dir||'')?425:300;}
  function keyboardDirection(dirs){const a=new Set(dirs);return joystickDirection(Number(a.has('right'))-Number(a.has('left')),Number(a.has('down'))-Number(a.has('up')));}
  function position(m,now){const f=clamp((now-m.start)/(m.duration||260),0,1);return {x:m.from.x+(m.to.x-m.from.x)*f,y:m.from.y+(m.to.y-m.from.y)*f,dir:m.dir,walking:f<1&&(m.from.x!==m.to.x||m.from.y!==m.to.y)};}
@@ -65,5 +68,5 @@
  return renderer.character(ctx,(!appearance?.hairStyle||appearance.hairStyle==='original')?{...appearance,hairStyle:'short'}:appearance,dir,frame,x,y,w,h,pose,equipment);
  }
  function resourceTarget(px,py,camera,cell,tilt,world,hit){const ground=tile(px,py,camera,cell,tilt);const exact=(world.loot||[]).some(o=>o.hasLoot&&o.x===ground.x&&o.y===ground.y)||(world.drops||[]).some(o=>o.x===ground.x&&o.y===ground.y)||(world.animals||[]).some(o=>o.x===ground.x&&o.y===ground.y)||(world.npcs||[]).some(o=>o.x===ground.x&&o.y===ground.y)||(world.buildings||[]).some(o=>o.x===ground.x&&o.y===ground.y);if(exact)return ground;const trees=(world.trees||[]).filter(o=>!o.down).map(o=>({...o,sprite:o.id})),resources=(world.resources||[]).filter(o=>!o.depleted).map(o=>({...o,sprite:o.visual}));const all=[...resources,...trees];if(all.some(o=>o.x===ground.x&&o.y===ground.y))return ground;for(const o of all.sort((a,b)=>b.y-a.y)){if(!o.sprite||!Number.isFinite(o.w)||!Number.isFinite(o.h)||o.w<=0||o.h<=0)continue;const [x,y0]=screen(o.x+(o.ox||0),o.y+(o.oy||0),camera,cell,tilt),y=y0-(o.z||0)*cell,cx=x+cell/2,cy=y+cell*tilt-cell*o.h/2,angle=-(o.rotation||0)*Math.PI/180,dx=px-cx,dy=py-cy,u=.5+(dx*Math.cos(angle)-dy*Math.sin(angle))*(o.flip?-1:1)/(cell*o.w),v=.5+(dx*Math.sin(angle)+dy*Math.cos(angle))/(cell*o.h);if(u>=0&&u<1&&v>=0&&v<1&&hit(o.sprite,u,v))return {x:o.x,y:o.y};}return ground;}
- return {resourceTarget,clamp,joystickDirection,stepInterval,keyboardDirection,position,advance,advancePlayer,actionDirection,remainingEffect,playerPosition,followCamera,screen,tile,draw,playerLook,drawPlayer};
+ return {resourceTarget,clamp,joystickDirection,touchDirection,stepInterval,keyboardDirection,position,advance,advancePlayer,actionDirection,remainingEffect,playerPosition,followCamera,screen,tile,draw,playerLook,drawPlayer};
 })();if(typeof module==='object'&&module.exports)module.exports=P;else window.IlhamaMotion=P;})();
