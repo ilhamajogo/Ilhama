@@ -17,15 +17,22 @@ function posePlan(body,dir,session,index){
  const bladeDir=strike?dir:swordDir;
  return {main:{anchor:pair[0],dir:bladeDir,grip:swordGrip[bladeDir],angle:strike?0:relaxedAngle[swordDir],behind:[5,6,7].includes(d)},off:{anchor:pair[1],dir:shieldDir,grip:shieldGrip[shieldDir],angle:0,behind:[1,2,3].includes(d)}};
 }
+// Grip centers measured on the original eight unmodified bow crops.
+// Asset direction names are retained; the visual arc is oriented outward from the hand.
+const bowGrip={up:[.50,.53],upRight:[.27,.49],right:[.14,.47],downRight:[.73,.50],down:[.50,.50],downLeft:[.27,.48],left:[.81,.50],upLeft:[.74,.50]};
+const bowView={down:'right',downRight:'downRight',right:'left',upRight:'upLeft',up:'left',upLeft:'upRight',left:'right',downLeft:'downLeft'};
+function bowPosePlan(body,dir,session,index){
+ const p=posePlan(body,dir,session,index),view=bowView[dir];if(!p||!view)return null;
+ return {anchor:p.main.anchor,dir:view,grip:bowGrip[view],angle:0,behind:p.main.behind};
+}
 function layer(g,{id,dir,x,y,h,grip,angle=0}){const image=images.get(id+'/'+dir);if(!image)return false;const iw=image.naturalWidth,ih=image.naturalHeight;if(!(iw&&ih))return false;const k=h*(id==='wood_sword'?.35:id==='wood_shield'?.24:.40)/Math.max(iw,ih),[gx,gy]=grip||[.5,.52];
  g.save();try{g.translate(x,y);g.rotate(angle);g.drawImage(image,-gx*iw*k,-gy*ih*k,iw*k,ih*k);}finally{g.restore()}return true;}
 function compose(g,opt,paint){const {id,off,body,dir,session,index,im,dx,dy,dw,dh}=opt;if(!['wood_sword','wood_bow'].includes(id)&&off!=='wood_shield')return paint();const b=bounds(im);if(!b)return paint();
  const pos=r=>({x:dx+(b.l+b.w*r[0])*dw/im.width,y:dy+(b.t+b.h*r[1])*dh/im.height});
- // Bow is unchanged in this sword/shield calibration.
- if(id==='wood_bow'){const anchor=root.IlhamaStoneTools?.handRatio(body,dir,session,index)||root.IlhamaStoneTools?.handRatio(body,dir,'parado',0)||[.5,.6],draw=()=>layer(g,{id,dir,...pos(anchor),h:dh});if(dir.startsWith('up'))draw();const ok=paint();if(!dir.startsWith('up'))draw();return ok;}
  const plan=posePlan(body,dir,session,index);if(!plan)return paint();const layers=[];
  if(id==='wood_sword')layers.push({id,...plan.main,...pos(plan.main.anchor)});
- if(off==='wood_shield')layers.push({id:off,...plan.off,...pos(plan.off.anchor)});
+ if(id==='wood_bow'){const bow=bowPosePlan(body,dir,session,index);if(bow)layers.push({id,...bow,...pos(bow.anchor)});}
+ if(off==='wood_shield'&&id!=='wood_bow')layers.push({id:off,...plan.off,...pos(plan.off.anchor)});
  const draw=item=>layer(g,{...item,h:dh});
  for(const item of layers)if(item.behind)draw(item);
  const ok=paint();
@@ -36,5 +43,5 @@ function compose(g,opt,paint){const {id,off,body,dir,session,index,im,dx,dy,dw,d
  return ok;
 }
 function flight(g,sx,sy,tx,ty,progress,cell){const im=images.get('wood_arrow/right');if(!im||progress<.35||progress>=1)return false;const t=Math.min(1,(progress-.35)/.65),x=sx+(tx-sx)*t,y=sy+(ty-sy)*t-Math.sin(Math.PI*t)*cell*.14,angle=Math.atan2(ty-sy,tx-sx),w=cell*.29,h=w*im.naturalHeight/im.naturalWidth;g.save();try{g.translate(x,y);g.rotate(angle);g.drawImage(im,-w/2,-h/2,w,h);}finally{g.restore()}return true;}
-const api={compose,flight,posePlan};if(typeof module==='object'&&module.exports)module.exports=api;else{root.IlhamaWoodGear=api;load();}
+const api={compose,flight,posePlan,bowPosePlan};if(typeof module==='object'&&module.exports)module.exports=api;else{root.IlhamaWoodGear=api;load();}
 })(typeof window==='undefined'?globalThis:window);
