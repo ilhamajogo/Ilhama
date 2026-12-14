@@ -1,7 +1,7 @@
 import hashlib, io, json, pathlib, subprocess, zipfile
 root = pathlib.Path('.')
-archive = subprocess.check_output(['git','show','4503eb30b68033878b20d6ecd21c52209066b321:Ilhama_Biblioteca_Completa_GitHub.zip'])
-assert hashlib.sha1(b'blob '+str(len(archive)).encode()+b'\0'+archive).hexdigest() == '633980dd57708a661eef9f44b7e0b1bab073cba3'
+archive = subprocess.check_output(['git','show','d0f0cc3a31fcabd67583a53afc50e4f60c29c7ca:Ilhama_Biblioteca_Completa_GitHub.zip'])
+assert hashlib.sha1(b'blob '+str(len(archive)).encode()+b'\0'+archive).hexdigest() == '89f5d32cd1912c8b96b6bd7eba21fa54bbfa8c4f'
 hashes = {"SE":"6b48822419159ec36964b9343a9218532515d15171ab40e740a2b4c7cbf93e66","L":"f926e43b487f756f350e1dd7de644ea4031df4c1631baf58f30e1fc3b77e3988","NE":"560445e52d3285f28d146493adfce8d0288e6bfb223e99a833bd385e45145f2b","NO":"c9aaabaa8fd92a19c0c56ea56db69107f269d7dcd82df7bdbed8d84a8b5b5295","O":"e68a4d0624afc2819097eec6cfeca1b9fab564cf09f6d31deaf02abf72fda0b3","SO":"f582facc176553da4a1e3a0fc46e7f555e9446104f8a30be9a65dea3a9240b8e"}
 with zipfile.ZipFile(io.BytesIO(archive)) as z:
     for direction, digest in hashes.items():

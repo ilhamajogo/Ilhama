@@ -1,4 +1,4 @@
-name: Fix neutral stance from verified directional matrix
+name: Fix neutral stance from original verified matrix
 on:
   push:
     branches: [main]
