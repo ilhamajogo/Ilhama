@@ -19,7 +19,7 @@ jobs:
         run: |
           set -euo pipefail
           cat > /tmp/ilhama-remove-breathing.py <<'PY'
-          import pathlib, subprocess, zipfile, json, csv, io, collections, hashlib, re, unicodedata
+          import pathlib, subprocess, zipfile, json, csv, io, collections, hashlib, re, unicodedata, copy
           root=pathlib.Path('.')
           def norm(s):
               return unicodedata.normalize('NFKD',str(s)).encode('ascii','ignore').decode().lower()
@@ -66,7 +66,7 @@ jobs:
                               wr.writeheader();wr.writerows(rows);data=st.getvalue().encode('utf-8-sig')
                           elif n=='LEIA-ME.txt':
                               data=data+b'\nAtualizacao: quadros de respiracao masculina removidos. As contagens atuais constam no manifesto; demais sprites preservadas.\n'
-                          out.writestr(e,data)
+                          out.writestr(copy.copy(e),data)
                   with zipfile.ZipFile(tmp) as z:
                       assert z.testzip() is None
                       assert not any(n in z.namelist() for n in remove)
