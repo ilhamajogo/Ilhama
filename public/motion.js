@@ -24,7 +24,7 @@
  function actionDirection(dx,dy,fallback='down'){if(Math.abs(dx)<.001&&Math.abs(dy)<.001)return fallback||'down';return Math.abs(dx)>Math.abs(dy)?dx<0?'left':'right':dy<0?'up':'down';}
  function remainingEffect(ms,receivedAt,now){return Math.max(0,(Number(ms)||0)-Math.max(0,now-receivedAt));}
  function followCamera(camera,goal,elapsed=16.67,warp=false){if(!camera||warp)return {...goal};const f=1-Math.exp(-clamp(elapsed,0,80)/70);return {x:camera.x+(goal.x-camera.x)*f,y:camera.y+(goal.y-camera.y)*f};}
- function playerPosition(m,now){const v=position(m,now);return {...v,walkElapsed:Math.max(0,now-(m.walkSince??m.start))};}
+ function playerPosition(m,now){const v=position(m,now);return {...v,walkElapsed:v.walking?Math.max(0,now-(m.walkSince??m.start)):0};}
  function screen(x,y,camera,cell,tilt){return [(x-camera.x)*cell,(y-camera.y)*cell*tilt];}
  function tile(x,y,camera,cell,tilt){return {x:Math.floor(x/cell+camera.x),y:Math.floor(y/(cell*tilt)+camera.y)};}
  function draw(g,x,y,cell,dir,phase,other){return !!window.IlhamaHD?.character(g,{body:'male',skin:'original',hairStyle:'bald'},dir,phase,x+cell/2,y+cell,cell*.79,cell*1.185);}

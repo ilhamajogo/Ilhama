@@ -123,8 +123,20 @@ function drawActivity(g,player,local,dir,kind,elapsed,duration,x,y,h){
  const reference=null;
  return draw(g,look,dir,reference,x,y,h,session,i);
 }
+// Locomotion owns both walking and rest in all directions. Never cache the last stride as rest.
+function locomotionPose(dir,walking,elapsed=0){
+ const direction=directions[dir]?dir:'down';
+ return walking===true?{dir:direction,session:'caminhada',index:Math.floor(Math.max(0,Number(elapsed)||0)/115)%4}:{dir:direction,session:'parado',index:0};
+}
+function drawLocomotion(g,player,local,dir,walking,elapsed,x,y,h){
+ if(!player)return false;
+ const look=(local&&local.id===player.id?local:player).appearance||{};
+ const p=locomotionPose(dir,walking,elapsed);
+ return draw(g,look,p.dir,null,x,y,h,p.session,p.index)||
+  (p.session==='caminhada'&&draw(g,look,p.dir,null,x,y,h,'parado',0));
+}
 const reactions=new Map();
 function react(id,now){if(!id)return;for(const [key,until] of reactions)if(until<=now)reactions.delete(key);reactions.set(id,now+420);}
 function reacting(id,now){return (reactions.get(id)||0)>now;}
-root.IlhamaIdleV1={load,readyBody,draw,frame,drawActivity,drawFishing,fishingHand,react,reacting,resetReactions:()=>reactions.clear(),ready:()=>images.size+normalized.size};
+root.IlhamaIdleV1={load,readyBody,draw,frame,locomotionPose,drawLocomotion,drawActivity,drawFishing,fishingHand,react,reacting,resetReactions:()=>reactions.clear(),ready:()=>images.size+normalized.size};
 })(typeof window==='undefined'?globalThis:window);
