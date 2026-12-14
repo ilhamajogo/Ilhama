@@ -19,7 +19,7 @@ const spec=[
 function zipEntries(file){
  const z=fs.readFileSync(file);
  const hash=crypto.createHash('sha1').update('blob '+z.length+'\0').update(z).digest('hex');
- if(hash!=='034cbeb634cffa199ea29793cad5fde7af9276d8')throw Error('ZIP HumanoM diferente do pacote aprovado');
+ if(hash!=='079941602d6eb9acead3f1b4305a37bbc98f2f27')throw Error('ZIP HumanoM diferente do pacote aprovado');
  let end=-1;for(let i=z.length-22;i>=Math.max(0,z.length-65557);i--)if(z.readUInt32LE(i)===0x06054b50&&i+22+z.readUInt16LE(i+20)===z.length){end=i;break;}
  if(end<0)throw Error('ZIP invalido');
  const count=z.readUInt16LE(end+10),map=new Map();let p=z.readUInt32LE(end+16);
@@ -30,7 +30,7 @@ function zipEntries(file){
   const start=o+30+z.readUInt16LE(o+26)+z.readUInt16LE(o+28),b=z.subarray(start,start+packed),data=method===0?b:zlib.inflateRawSync(b,{maxOutputLength:8*1024*1024});
   if(data.length!==size||map.has(name))throw Error('Entrada ZIP incompleta');map.set(name,data);p+=46+n+e+c;
  }
- if(map.size!==10)throw Error('Esperadas dez folhas');return map;
+ if(map.size!==9)throw Error('Esperadas nove folhas');return map;
 }
 function morph(a,w,h,dilate){
  const b=new Uint8Array(a.length);
