@@ -45,7 +45,7 @@ function frame(body,dir,reference,session='parado',index=0){
   normalized.set(key,c);images.delete(key);return c;
  }catch(e){return null;}
 }
-function draw(g,look,dir,reference,x,y,h,session='parado',index=0){try{const body=look?.body==='female'?'female':'male',im=frame(body,dir,reference,session,index),A=root.IlhamaPoseAppearance;if(!im||!A)return false;const layers=A.compose(im,'pack-approved-mf-v4/'+keyFor(body,dir,session,index),W,H,look,dir);const w=h*W/H;g.save();try{g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';const dx=Math.round(x-w/2),dy=Math.round(y-h*123/128),dw=Math.round(w),dh=Math.round(h);g.drawImage(layers.body,dx,dy,dw,dh);if(layers.hair)g.drawImage(layers.hair,dx,dy,dw,dh);}finally{g.restore();}return true;}catch(e){return false;}}
+function draw(g,look,dir,reference,x,y,h,session='parado',index=0,tool=null){try{const body=look?.body==='female'?'female':'male',im=frame(body,dir,reference,session,index),A=root.IlhamaPoseAppearance;if(!im||!A)return false;const layers=A.compose(im,'pack-approved-mf-v4/'+keyFor(body,dir,session,index),W,H,look,dir);const w=h*W/H;g.save();try{g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';const dx=Math.round(x-w/2),dy=Math.round(y-h*123/128),dw=Math.round(w),dh=Math.round(h);const paint=()=>{g.drawImage(layers.body,dx,dy,dw,dh);if(layers.hair)g.drawImage(layers.hair,dx,dy,dw,dh);return true;};if(root.IlhamaStoneTools&&['axe','pickaxe'].includes(tool))root.IlhamaStoneTools.compose(g,{id:tool,body,dir,session,index,im,dx,dy,dw,dh},paint);else paint();}finally{g.restore();}return true;}catch(e){return false;}}
 
 // Fixed waiting poses: measured grip relative to the visible body bounds,
 // using the actual fishing frame rather than the unrelated idle hand socket.
@@ -107,7 +107,7 @@ function drawFishing(g,player,local,dir,x,y,h,bx,by,now,reduced){
   return true;
  }finally{g.restore();}
 }
-function drawActivity(g,player,local,dir,kind,elapsed,duration,x,y,h){
+function drawActivity(g,player,local,dir,kind,elapsed,duration,x,y,h,tool=null){
  if(!directions[dir]||!player)return false;
  const source=local&&local.id===player.id?local:player,look=source.appearance||{},body=look.body==='female'?'female':'male',session=({fish:'pescaria',collect:'coleta_agachamento',cook:'coleta_agachamento',attack:'ataques',chop:'uso_ferramentas',react:'reacao_dano'})[kind];
  if(!session)return false;
@@ -121,7 +121,7 @@ function drawActivity(g,player,local,dir,kind,elapsed,duration,x,y,h){
  else if(count>1)i=Math.floor(t/150)%count;
  const cardinal=dir.startsWith('up')?'up':dir.startsWith('down')?'down':dir;
  const reference=null;
- return draw(g,look,dir,reference,x,y,h,session,i);
+ return draw(g,look,dir,reference,x,y,h,session,i,kind==='chop'?(tool||source.equipped):null);
 }
 // Locomotion owns both walking and rest in all directions. Never cache the last stride as rest.
 function locomotionPose(dir,walking,elapsed=0){
@@ -130,10 +130,10 @@ function locomotionPose(dir,walking,elapsed=0){
 }
 function drawLocomotion(g,player,local,dir,walking,elapsed,x,y,h){
  if(!player)return false;
- const look=(local&&local.id===player.id?local:player).appearance||{};
+ const source=local&&local.id===player.id?local:player,look=source.appearance||{};
  const p=locomotionPose(dir,walking,elapsed);
- return draw(g,look,p.dir,null,x,y,h,p.session,p.index)||
-  (p.session==='caminhada'&&draw(g,look,p.dir,null,x,y,h,'parado',0));
+ return draw(g,look,p.dir,null,x,y,h,p.session,p.index,source.equipped)||
+  (p.session==='caminhada'&&draw(g,look,p.dir,null,x,y,h,'parado',0,source.equipped));
 }
 const reactions=new Map();
 function react(id,now){if(!id)return;for(const [key,until] of reactions)if(until<=now)reactions.delete(key);reactions.set(id,now+420);}

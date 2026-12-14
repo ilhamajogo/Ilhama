@@ -9,7 +9,7 @@
   "scripts": {
     "start": "node server/index.js",
     "test": "node --test",
-    "postinstall": "node server/prepare-humano-m.js && node --test server/approved-body-audit.test.js server/male-idle-walk.test.js"
+    "postinstall": "node server/prepare-humano-m.js && node --test server/approved-body-audit.test.js server/male-idle-walk.test.js server/stone-tools.test.js"
   },
   "dependencies": {
     "express": "5.2.1",
