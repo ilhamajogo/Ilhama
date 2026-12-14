@@ -1,4 +1,4 @@
-/* Ilhama: approved male walking sheet is the idle matrix (frame 0 in all eight directions). Female unchanged. */
+/* Both official humanoids use separate approved resting sheets, never walking frame zero. */
 (function(root){'use strict';
 const directions={down:'S',downRight:'SE',right:'L',upRight:'NE',up:'N',upLeft:'NO',left:'O',downLeft:'SO'},images=new Map(),normalized=new Map(),metrics=new Map(),W=192,H=256;
 function canvas(){const c=root.document.createElement('canvas');c.width=W;c.height=H;return c;}
@@ -7,7 +7,7 @@ const sessions={parado:1,caminhada:4},activities={pescaria:3,coleta_agachamento:
 const pending=new Map(),failed=new Set();let loading=null;
 function request(body,dir,session,index){
  if(!directions[dir])return Promise.resolve(false);
- if(body==='male'&&session==='parado'){session='caminhada';index=0;}
+ if(session==='parado')index=0;
  const key=keyFor(body,dir,session,index);
  if(images.has(key)||normalized.has(key))return Promise.resolve(true);
  if(pending.has(key))return pending.get(key);
@@ -16,16 +16,16 @@ function request(body,dir,session,index){
  const im=new root.Image();
  im.onload=()=>{pending.delete(key);if(im.naturalWidth===512&&im.naturalHeight===640){images.set(key,im);done(true)}else{failed.add(key);done(false)}};
  im.onerror=()=>{pending.delete(key);failed.add(key);done(false)};
- im.src='/assets/humanos-corrigidos/'+(body==='male'?'humanoM':'humanoF')+'/'+session+'/'+directions[dir]+'/'+String(index).padStart(2,'0')+'.webp?v=approved3';
+ im.src='/assets/humanos-corrigidos/'+(body==='male'?'humanoM':'humanoF')+'/'+session+'/'+directions[dir]+'/'+String(index).padStart(2,'0')+'.webp?v=approved5';
  return promise;
 }
-function keyFor(body,dir,session,frame){if(body==='male'&&session==='parado'){session='caminhada';frame=0;}return body+'/'+dir+'/'+session+'/'+frame;}
+function keyFor(body,dir,session,frame){if(session==='parado')frame=0;return body+'/'+dir+'/'+session+'/'+frame;}
 function readyBody(body){return Object.keys(directions).every(dir=>{const k=keyFor(body,dir,'parado',0);return images.has(k)||normalized.has(k)})}
 function load(){
  if(loading)return loading;
  if(!root.Image)return Promise.resolve([]);
  const jobs=[];for(const body of ['male','female'])for(const dir of Object.keys(directions))jobs.push([body,dir,'parado',0]);
- for(const body of ['male','female'])for(const dir of Object.keys(directions))for(let i=body==='male'?1:0;i<4;i++)jobs.push([body,dir,'caminhada',i]);
+ for(const body of ['male','female'])for(const dir of Object.keys(directions))for(let i=0;i<4;i++)jobs.push([body,dir,'caminhada',i]);
  let i=0;async function worker(){while(i<jobs.length){const args=jobs[i++];if(!await request(...args))throw Error('Sprite oficial indisponível: '+args.join('/'));}}
  loading=Promise.all(Array.from({length:8},worker)).then(()=>{
   const actions=[];for(const body of ['male','female'])for(const dir of Object.keys(directions))for(const [session,count] of Object.entries(activities))for(let k=0;k<count;k++)actions.push([body,dir,session,k]);
@@ -45,7 +45,7 @@ function frame(body,dir,reference,session='parado',index=0){
   normalized.set(key,c);images.delete(key);return c;
  }catch(e){return null;}
 }
-function draw(g,look,dir,reference,x,y,h,session='parado',index=0){try{const body=look?.body==='female'?'female':'male',im=frame(body,dir,reference,session,index),A=root.IlhamaPoseAppearance;if(!im||!A)return false;const layers=A.compose(im,'pack-approved-mf-v2/'+keyFor(body,dir,session,index),W,H,look,dir);const w=h*W/H;g.save();try{g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';const dx=Math.round(x-w/2),dy=Math.round(y-h*123/128),dw=Math.round(w),dh=Math.round(h);g.drawImage(layers.body,dx,dy,dw,dh);if(layers.hair)g.drawImage(layers.hair,dx,dy,dw,dh);}finally{g.restore();}return true;}catch(e){return false;}}
+function draw(g,look,dir,reference,x,y,h,session='parado',index=0){try{const body=look?.body==='female'?'female':'male',im=frame(body,dir,reference,session,index),A=root.IlhamaPoseAppearance;if(!im||!A)return false;const layers=A.compose(im,'pack-approved-mf-v4/'+keyFor(body,dir,session,index),W,H,look,dir);const w=h*W/H;g.save();try{g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';const dx=Math.round(x-w/2),dy=Math.round(y-h*123/128),dw=Math.round(w),dh=Math.round(h);g.drawImage(layers.body,dx,dy,dw,dh);if(layers.hair)g.drawImage(layers.hair,dx,dy,dw,dh);}finally{g.restore();}return true;}catch(e){return false;}}
 
 // Fixed waiting poses: measured grip relative to the visible body bounds,
 // using the actual fishing frame rather than the unrelated idle hand socket.
@@ -67,7 +67,7 @@ function fishingHand(player,local,dir,x,y,h){
  if(!im)return null;
  try{
   const A=root.IlhamaPoseAppearance;if(!A)return null;
-  const layers=A.compose(im,'pack-approved-mf-v2/'+key,W,H,look,dir);
+  const layers=A.compose(im,'pack-approved-mf-v4/'+key,W,H,look,dir);
   
   let b=fishingBounds.get(key);if(!b){b=bounds(im,W,H);if(!b)return null;fishingBounds.set(key,b);}
   const [ox,oy]=fishingGrips[body][dir],height=b.b-b.t+1;

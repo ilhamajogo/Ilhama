@@ -7,7 +7,7 @@ const mountDirs=['down','downRight','right','upRight','up','upLeft','left','down
 // Saddle anchors measured from the previous canvas; no obsolete rider PNGs required.
 const mountAnchors={"down":{"left":91,"top":57,"width":75,"height":140},"downRight":{"left":78,"top":78,"width":62,"height":140},"right":{"left":86,"top":81,"width":53,"height":142},"upRight":{"left":83,"top":72,"width":68,"height":140},"up":{"left":80,"top":52,"width":97,"height":140},"upLeft":{"left":100,"top":72,"width":68,"height":140},"left":{"left":116,"top":78,"width":56,"height":142},"downLeft":{"left":106,"top":68,"width":69,"height":144}};
 const spec=[
- // Standing on foot uses the walking matrix, except neutral diagonal poses.
+ // Walking is unchanged; resting poses use the newly approved separate sheet.
  ['02_Caminhada.png','caminhada',4,8,4,380],
  ['04_Pescaria.png','pescaria',3,8,3,367],
  ['05_Coleta_e_agachamento.png','coleta_agachamento',4,4,2,298],
@@ -148,6 +148,19 @@ async function main(){
  }
  if(count!==136)throw Error('Esperados 136 quadros ativos; recebidos '+count);
  console.info('HumanoM aprovado: '+count+' quadros; ferramentas transparentes atualizadas.');
+ const restPath="sprites/itens/file_0000000048f4820e964b6d08849f2b0d.png",rest=fs.readFileSync(path.join(root,restPath));
+ if(crypto.createHash('sha1').update('blob '+rest.length+'\0').update(rest).digest('hex')!=="ecc535fc1ab0ff15b4a815577a5c72906c58e09e")throw Error('Folha parada HumanoM diferente da aprovada');
+ const rm=await sharp(rest).metadata();
+ if(rm.width!==1774||rm.height!==887||!rm.hasAlpha)throw Error('Formato da nova matriz parada masculina invalido');
+ const {data:rd,info:{width:rw,height:rh}}=await sharp(rest).ensureAlpha().raw().toBuffer({resolveWithObject:true});
+ const neutral=[];
+ for(let r=0;r<2;r++)for(let col=0;col<4;col++)neutral.push(await crop(rd,rw,rh,col,r,4,2,false,false));
+ const restScale=380/median(neutral.map(f=>f.h));
+ for(const [i,f] of neutral.entries())await place(f,Math.min(restScale,500/f.w,530/f.h),512,640,256,561,path.join(out,'parado',dirs[i],'00.webp'),true);
+ count+=neutral.length;
+ if(count!==144)throw Error('Esperados 144 quadros masculinos incluindo repouso');
+ fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify({approved:true,frames:count,directions:dirs,sessions:{...Object.fromEntries(spec.map(x=>[x[1],x[4]])),parado:1},restSource:restPath,restGitBlob:"ecc535fc1ab0ff15b4a815577a5c72906c58e09e",cell:[512,640],mountedCell:[256,320]},null,2)+'\n');
+ console.info('HumanoM parado: 8 quadros da nova folha aprovada; total 144; caminhada intacta.');
  await buildFemale(approved);
  // Read-only Studio reference; never changes official game sprites.
  const studioDir=path.join(root,'public/assets/studio-articulacoes');
