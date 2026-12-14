@@ -30,7 +30,7 @@
  function draw(g,x,y,cell,dir,phase,other){return !!window.IlhamaHD?.character(g,{body:'male',skin:'original',hairStyle:'bald'},dir,phase,x+cell/2,y+cell,cell*.79,cell*1.185);}
  function playerLook(player,local){
  const source=local&&player.id===local.id?local:player;
- return {appearance:source.appearance,equipment:{...(source.gear||{}),main:source.equipped||null,...(source.visuals?.set?{visualSet:source.visuals.set}:{}),...(source.visuals?.weapon?{visualWeapon:source.visuals.weapon}:{})}};
+ return {appearance:source.appearance,equipment:{...(source.gear||{}),main:source.equipped||null,ammo:source.ammo||null,...(source.visuals?.set?{visualSet:source.visuals.set}:{}),...(source.visuals?.weapon?{visualWeapon:source.visuals.weapon}:{})}};
  }
  function drawPlayer(renderer,ctx,player,local,dir,frame,x,y,w,h,pose=null,temporaryTool=undefined,options=null){
  const {appearance,equipment}=playerLook(player,local);if(temporaryTool!==undefined){equipment.main=temporaryTool;if(equipment.visualWeapon)equipment.visualWeapon=null;}if(Number.isFinite(options?.rodAngle))equipment.rodAngle=options.rodAngle;

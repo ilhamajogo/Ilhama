@@ -164,6 +164,7 @@ async function main(){
  await buildFemale(approved);
  await require('./prepare-stone-tools').prepareStoneTools({root,zipEntries,sharp,fs,path});
  await require('./prepare-wood-gear').prepare({root,zipEntries,sharp,fs,path});
+ await require('./prepare-quiver').prepare({root,sharp,fs,path});
  // Read-only Studio reference; never changes official game sprites.
  const studioDir=path.join(root,'public/assets/studio-articulacoes');
  fs.mkdirSync(studioDir,{recursive:true});

@@ -45,7 +45,7 @@ function frame(body,dir,reference,session='parado',index=0){
   normalized.set(key,c);images.delete(key);return c;
  }catch(e){return null;}
 }
-function draw(g,look,dir,reference,x,y,h,session='parado',index=0,tool=null,off=null){try{const body=look?.body==='female'?'female':'male',im=frame(body,dir,reference,session,index),A=root.IlhamaPoseAppearance;if(!im||!A)return false;const layers=A.compose(im,'pack-approved-mf-v4/'+keyFor(body,dir,session,index),W,H,look,dir);const w=h*W/H;g.save();try{g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';const dx=Math.round(x-w/2),dy=Math.round(y-h*123/128),dw=Math.round(w),dh=Math.round(h);const paint=()=>{g.drawImage(layers.body,dx,dy,dw,dh);if(layers.hair)g.drawImage(layers.hair,dx,dy,dw,dh);return true;};const opt={id:tool,off,body,dir,session,index,im,dx,dy,dw,dh,paintBody:paint};const withTool=()=>root.IlhamaStoneTools&&['axe','pickaxe'].includes(tool)?root.IlhamaStoneTools.compose(g,opt,paint):paint();if(root.IlhamaWoodGear)root.IlhamaWoodGear.compose(g,opt,withTool);else withTool();}finally{g.restore();}return true;}catch(e){return false;}}
+function draw(g,look,dir,reference,x,y,h,session='parado',index=0,tool=null,off=null,ammo=null){try{const body=look?.body==='female'?'female':'male',im=frame(body,dir,reference,session,index),A=root.IlhamaPoseAppearance;if(!im||!A)return false;const layers=A.compose(im,'pack-approved-mf-v4/'+keyFor(body,dir,session,index),W,H,look,dir);const w=h*W/H;g.save();try{g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';const dx=Math.round(x-w/2),dy=Math.round(y-h*123/128),dw=Math.round(w),dh=Math.round(h);const paint=()=>{g.drawImage(layers.body,dx,dy,dw,dh);if(layers.hair)g.drawImage(layers.hair,dx,dy,dw,dh);return true;};const withQuiver=()=>root.IlhamaQuiver?root.IlhamaQuiver.compose(g,{ammo,body,dir,session,index,im,dx,dy,dw,dh},paint):paint();const opt={id:tool,off,body,dir,session,index,im,dx,dy,dw,dh,paintBody:paint};const withTool=()=>root.IlhamaStoneTools&&['axe','pickaxe'].includes(tool)?root.IlhamaStoneTools.compose(g,opt,withQuiver):withQuiver();if(root.IlhamaWoodGear)root.IlhamaWoodGear.compose(g,opt,withTool);else withTool();}finally{g.restore();}return true;}catch(e){return false;}}
 
 // Fixed waiting poses: measured grip relative to the visible body bounds,
 // using the actual fishing frame rather than the unrelated idle hand socket.
@@ -96,7 +96,7 @@ function drawFishing(g,player,local,dir,x,y,h,bx,by,now,reduced){
   g.strokeStyle='#d2d9cbcc';g.lineWidth=.85;g.beginPath();g.moveTo(tip.x,tip.y);g.quadraticCurveTo(tip.x+(bx-tip.x)*.55,(tip.y+by)/2+Math.min(9,Math.hypot(bx-tip.x,by-tip.y)*.08),bx,by);g.stroke();
   const wave=reduced?0:(now%1300)/1300;g.strokeStyle='rgba(208,239,232,'+(.4*(1-wave))+')';g.beginPath();g.ellipse(bx,by,3+wave*7,1.5+wave*3,0,0,Math.PI*2);g.stroke();
   g.fillStyle='#6d513b';g.fillRect(bx-2,by-1,4,3);g.fillStyle='#f0dfac';g.fillRect(bx-1,by-3,2,3);g.fillStyle='#bd5947';g.fillRect(bx-1,by-4,2,2);
-  const paintBody=()=>draw(g,look,dir,ref,x,y,h,'pescaria',i);
+  const paintBody=()=>draw(g,look,dir,ref,x,y,h,'pescaria',i,null,null,(local&&local.id===player.id?local:player).ammo);
   if(rod.behind)A.paintFishingRod(g,rod);
   if(!paintBody())return false;
   if(!rod.behind){
@@ -121,7 +121,7 @@ function drawActivity(g,player,local,dir,kind,elapsed,duration,x,y,h,tool=null){
  else if(count>1)i=Math.floor(t/150)%count;
  const cardinal=dir.startsWith('up')?'up':dir.startsWith('down')?'down':dir;
  const reference=null;
- return draw(g,look,dir,reference,x,y,h,session,i,['chop','attack'].includes(kind)?(tool||source.equipped):null,kind==='attack'?source.gear?.off:null);
+ return draw(g,look,dir,reference,x,y,h,session,i,['chop','attack'].includes(kind)?(tool||source.equipped):null,kind==='attack'?source.gear?.off:null,source.ammo);
 }
 // Locomotion owns both walking and rest in all directions. Never cache the last stride as rest.
 function locomotionPose(dir,walking,elapsed=0){
@@ -132,8 +132,8 @@ function drawLocomotion(g,player,local,dir,walking,elapsed,x,y,h){
  if(!player)return false;
  const source=local&&local.id===player.id?local:player,look=source.appearance||{};
  const p=locomotionPose(dir,walking,elapsed);
- return draw(g,look,p.dir,null,x,y,h,p.session,p.index,source.equipped,source.gear?.off)||
-  (p.session==='caminhada'&&draw(g,look,p.dir,null,x,y,h,'parado',0,source.equipped,source.gear?.off));
+ return draw(g,look,p.dir,null,x,y,h,p.session,p.index,source.equipped,source.gear?.off,source.ammo)||
+  (p.session==='caminhada'&&draw(g,look,p.dir,null,x,y,h,'parado',0,source.equipped,source.gear?.off,source.ammo));
 }
 const reactions=new Map();
 function react(id,now){if(!id)return;for(const [key,until] of reactions)if(until<=now)reactions.delete(key);reactions.set(id,now+420);}
