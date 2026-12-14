@@ -14,7 +14,9 @@ const sockets={
 const gearIcons=['campfire','bandage'];
 const loaded=new Map(),cache=new Map();let pending;
 const visualImages=new Map();let visualVersion=0;
-function itemIcon(id){return gearIcons.includes(id)?'/assets/item-icons/'+id+'.webp?v=1':null;}
+let approvedStoneTools=false;
+if(root.Image&&root.fetch)root.fetch('/assets/stone-tools-v1/manifest.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(m=>{if(m?.approved===true&&m.gitBlob==='a32815df9a1325206678510b9a04f6fc9a4fd548'&&m.items?.includes('axe')&&m.items?.includes('pickaxe')){approvedStoneTools=true;visualVersion++;}}).catch(()=>{});
+function itemIcon(id){if(approvedStoneTools&&['axe','pickaxe'].includes(id))return '/assets/stone-tools-v1/'+id+'/icon.png?v=1';return gearIcons.includes(id)?'/assets/item-icons/'+id+'.webp?v=1':null;}
 const clamp=n=>Math.max(0,Math.min(255,Math.round(n)));
 function selected(look){return !!look&&(look.hairStyle==='bald'||styles.includes(look.hairStyle));}
 function poseIndex(action,frame,dir){frame=Math.max(0,Math.floor(Number(frame)||0));if(action==='walk')return {col:frame%2===0?0:1,flip:frame%4===3&&(dir==='down'||dir==='up')};if(action==='use'||action==='react')return {col:frame%3===0?0:2,flip:false};return {col:0,flip:false};}

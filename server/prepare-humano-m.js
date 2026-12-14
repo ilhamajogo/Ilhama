@@ -162,6 +162,7 @@ async function main(){
  fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify({approved:true,frames:count,directions:dirs,sessions:{...Object.fromEntries(spec.map(x=>[x[1],x[4]])),parado:1},restSource:restPath,restGitBlob:"ecc535fc1ab0ff15b4a815577a5c72906c58e09e",cell:[512,640],mountedCell:[256,320]},null,2)+'\n');
  console.info('HumanoM parado: 8 quadros da nova folha aprovada; total 144; caminhada intacta.');
  await buildFemale(approved);
+ await require('./prepare-stone-tools').prepareStoneTools({root,zipEntries,sharp,fs,path});
  // Read-only Studio reference; never changes official game sprites.
  const studioDir=path.join(root,'public/assets/studio-articulacoes');
  fs.mkdirSync(studioDir,{recursive:true});
