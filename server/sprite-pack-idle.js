@@ -1,7 +1,7 @@
 'use strict';
 // Serve only the selected idle sprites from the versioned ZIP. No archive paths are written to disk.
 const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),crypto=require('node:crypto');
-const directions=['S','SE','L','NE','N','NO','O','SO'], bodies=['humanoM','humanoF'];
+const directions=['S','SE','L','NE','N','NO','O','SO'], bodies=['humanoF'];
 function readPack(file){
  const zip=fs.readFileSync(file);
  if(zip.length>32*1024*1024)throw Error('Pacote excede limite');
