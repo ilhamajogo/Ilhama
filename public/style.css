@@ -307,3 +307,12 @@
 /* Eight visible touch directions, including diagonal feedback. */
 #joystick .diag{opacity:.72;font-size:11px}
 #joystick[data-direction="up"] .top,#joystick[data-direction="down"] .bottom,#joystick[data-direction="left"] .left,#joystick[data-direction="right"] .right,#joystick[data-direction="upLeft"] .nw,#joystick[data-direction="upRight"] .ne,#joystick[data-direction="downLeft"] .sw,#joystick[data-direction="downRight"] .se{opacity:1;color:#fff4ce;text-shadow:0 0 5px #ffe4a0}
+
+/* Ready-to-deliver quest: a small green pulsing circle, not a flashing card. */
+@keyframes questDeliveryPulse{0%,100%{box-shadow:0 0 0 0 rgba(112,225,113,.42)}55%{box-shadow:0 0 0 4px rgba(112,225,113,.10)}}
+#questTracker.questReady #questTrackerStatus::before,.questCard[data-status="ready"] .questCardHead small::before,#questTracker.questReady #questTrackerMenu::after,#questTracker.questReady.sideCollapsed #questTrackerToggle::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#80e581;border:1px solid #bbf6a8;box-sizing:border-box;margin-right:5px;vertical-align:middle;animation:questDeliveryPulse 1.8s ease-in-out infinite;pointer-events:none}
+#questTracker.questReady #questTrackerMenu::after{margin-right:0;margin-left:6px}
+#questTracker.questReady #questTrackerToggle{position:relative}
+#questTracker.questReady.sideCollapsed #questTrackerToggle::after{position:absolute;right:1px;top:1px;margin:0;width:7px;height:7px}
+.questCard[data-status="ready"]{border-color:#8bcf7b}.questCard[data-status="ready"] .questCardHead small{color:#bce29f}
+@media(prefers-reduced-motion:reduce){#questTracker.questReady #questTrackerStatus::before,.questCard[data-status="ready"] .questCardHead small::before,#questTracker.questReady #questTrackerMenu::after,#questTracker.questReady.sideCollapsed #questTrackerToggle::after{animation:none}}
