@@ -21,7 +21,7 @@
     "poseAppearance": {
       "manifest": "public/assets/characters-v3/pose-appearance.json",
       "sourceCommit": "380ee5b057bca93cbde688cc577dd3b2a4128e66",
-      "registeredPoses": 280,
+      "registeredPoses": 288,
       "sourceHair": "public/assets/characters-v3/hq/manifest.json"
     },
     "malePack": {
@@ -29,12 +29,24 @@
       "gitBlob": "2d365f6f07915d45a79fb610b4ef1a0cb6b1e133",
       "sheets": 7,
       "frames": 136,
-      "diagonalRest": "existing neutral diagonal frame 0",
       "mount": "8 fixed rider poses; independent animated horse",
       "toolsOverride": {
         "path": "sprites/itens/Ilhama_Sprites_Feminina_Aprovadas_mais_Masculino_Ferramentas_Transparente.zip",
         "entry": "Uso_de_Ferramentas_Masculino_Transparente_Aprovado.png",
         "gitBlob": "067dcd14c1998e81060be7e916ae88ef1344418a"
+      },
+      "generatedFrames": 144,
+      "idle": {
+        "frames": 8,
+        "source": "S/N from current approved walk frame 00; six neutral views selectively recovered from prior neutral matrix; no legacy atlases",
+        "hashes": {
+          "SE": "6b48822419159ec36964b9343a9218532515d15171ab40e740a2b4c7cbf93e66",
+          "L": "f926e43b487f756f350e1dd7de644ea4031df4c1631baf58f30e1fc3b77e3988",
+          "NE": "560445e52d3285f28d146493adfce8d0288e6bfb223e99a833bd385e45145f2b",
+          "NO": "c9aaabaa8fd92a19c0c56ea56db69107f269d7dcd82df7bdbed8d84a8b5b5295",
+          "O": "e68a4d0624afc2819097eec6cfeca1b9fab564cf09f6d31deaf02abf72fda0b3",
+          "SO": "f582facc176553da4a1e3a0fc46e7f555e9446104f8a30be9a65dea3a9240b8e"
+        }
       }
     },
     "femalePack": {
