@@ -34,8 +34,16 @@
     "poseAppearance": {
       "manifest": "public/assets/characters-v3/pose-appearance.json",
       "sourceCommit": "380ee5b057bca93cbde688cc577dd3b2a4128e66",
-      "registeredPoses": 96,
+      "registeredPoses": 72,
       "sourceHair": "public/assets/characters-v3/hq/manifest.json"
+    },
+    "malePack": {
+      "path": "Ilhama_HumanoM_Corrigido.zip",
+      "gitBlob": "2d365f6f07915d45a79fb610b4ef1a0cb6b1e133",
+      "sheets": 7,
+      "frames": 136,
+      "diagonalRest": "existing neutral diagonal frame 0",
+      "mount": "8 fixed rider poses; independent animated horse"
     }
   },
   "activeDependencies": [

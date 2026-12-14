@@ -4,21 +4,22 @@ const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),
 const root=path.resolve(__dirname,'..'),out=path.join(root,'public/assets/humanos-corrigidos/humanoM');
 const dirs=['S','SE','L','NE','N','NO','O','SO'];
 const mountDirs=['down','downRight','right','upRight','up','upLeft','left','downLeft'];
+// Saddle anchors measured from the previous canvas; no obsolete rider PNGs required.
+const mountAnchors={"down":{"left":91,"top":57,"width":75,"height":140},"downRight":{"left":78,"top":78,"width":62,"height":140},"right":{"left":86,"top":81,"width":53,"height":142},"upRight":{"left":83,"top":72,"width":68,"height":140},"up":{"left":80,"top":52,"width":97,"height":140},"upLeft":{"left":100,"top":72,"width":68,"height":140},"left":{"left":116,"top":78,"width":56,"height":142},"downLeft":{"left":106,"top":68,"width":69,"height":144}};
 const spec=[
- // 01_Parado.png is retained in the approved source ZIP only; idle uses caminhada/00.webp.
+ // Standing on foot uses the walking matrix, except neutral diagonal poses.
  ['02_Caminhada.png','caminhada',4,8,4,380],
  ['04_Pescaria.png','pescaria',3,8,3,367],
  ['05_Coleta_e_agachamento.png','coleta_agachamento',4,4,2,298],
  ['06_Ataques.png','ataques',3,8,3,360],
  ['07_Uso_de_ferramentas.png','uso_ferramentas',3,8,3,350],
  ['08_Reacao_ao_dano.png','reacao_dano',4,2,1,355],
- ['09_Montaria_parada.png','montaria_parada',4,2,1,0],
- ['10_Montaria_em_movimento.png','montaria_movimento',3,8,3,0]
+ ['09_Montaria_parada.png','montaria_parada',4,2,1,0]
 ];
 function zipEntries(file){
  const z=fs.readFileSync(file);
  const hash=crypto.createHash('sha1').update('blob '+z.length+'\0').update(z).digest('hex');
- if(hash!=='161b7b79fb020cd83259c3a311e821b8c411bdff')throw Error('ZIP HumanoM diferente do pacote aprovado');
+ if(hash!=='2d365f6f07915d45a79fb610b4ef1a0cb6b1e133')throw Error('ZIP HumanoM diferente do pacote aprovado');
  let end=-1;for(let i=z.length-22;i>=Math.max(0,z.length-65557);i--)if(z.readUInt32LE(i)===0x06054b50&&i+22+z.readUInt16LE(i+20)===z.length){end=i;break;}
  if(end<0)throw Error('ZIP invalido');
  const count=z.readUInt16LE(end+10),map=new Map();let p=z.readUInt32LE(end+16);
@@ -29,7 +30,7 @@ function zipEntries(file){
   const start=o+30+z.readUInt16LE(o+26)+z.readUInt16LE(o+28),b=z.subarray(start,start+packed),data=method===0?b:zlib.inflateRawSync(b,{maxOutputLength:8*1024*1024});
   if(data.length!==size||map.has(name))throw Error('Entrada ZIP incompleta');map.set(name,data);p+=46+n+e+c;
  }
- if(map.size!==8)throw Error('Esperadas 8 folhas');return map;
+ if(map.size!==7)throw Error('Esperadas 7 folhas');return map;
 }
 function morph(a,w,h,dilate){
  const b=new Uint8Array(a.length);
@@ -83,6 +84,7 @@ async function place(f,scale,W,H,cx,foot,target,webp){
 }
 async function main(){
  fs.rmSync(path.join(out,'respiracao'),{recursive:true,force:true});
+ fs.rmSync(path.join(out,'mount'),{recursive:true,force:true});
  const zip=zipEntries(path.join(root,'Ilhama_HumanoM_Corrigido.zip'));let count=0;
  for(const [name,session,cols,rows,frames,desired] of spec){
   const raw=zip.get(name);if(!raw)throw Error('Folha ausente '+name);
@@ -98,8 +100,7 @@ async function main(){
   const scale=desired?desired/median(group.map(f=>f.h)):0;
   for(const f of group){
    if(session.startsWith('montaria')){
-    const direction=mountDirs[f.d],index=session==='montaria_parada'?0:f.f+1,ref=path.join(root,'public/assets/mounts/hq-v2/male',direction+'-'+index+'.png');
-    const {data:refData,info:ri}=await sharp(ref).ensureAlpha().raw().toBuffer({resolveWithObject:true}),b=bounds(refData,ri.width,ri.height);
+    const direction=mountDirs[f.d],index=0,ri={width:256,height:320},b=mountAnchors[direction];
     const s=Math.min(b.height/f.h,(b.width+12)/f.w, (ri.width-4)/f.w);
     await place(f,s,ri.width,ri.height,b.left+b.width/2,b.top+b.height,path.join(out,'mount',direction+'-'+index+'.png'),false);
    }else{
@@ -109,7 +110,7 @@ async function main(){
   }
   console.info('HumanoM '+session+': '+group.length+' quadros');
  }
- if(count!==160)throw Error('Esperados 160 quadros ativos; recebidos '+count);
+ if(count!==136)throw Error('Esperados 136 quadros ativos; recebidos '+count);
  console.info('HumanoM aprovado: '+count+' quadros gerados, feminino e cavalo preservados.');
  const rodFile=path.join(root,'sprites','itens','Ilhama_Vara_Pesca_8_Direcoes.png');
  if(fs.existsSync(rodFile)){

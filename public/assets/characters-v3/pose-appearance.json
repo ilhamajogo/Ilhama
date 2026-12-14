@@ -43,7 +43,7 @@
       ]
     },
     "mounted": {
-      "frames": 64,
+      "frames": 40,
       "cell": [
         256,
         320
@@ -57,7 +57,11 @@
         "upRight",
         "right",
         "downRight"
-      ]
+      ],
+      "framesPerBody": {
+        "male": 8,
+        "female": 32
+      }
     }
   },
   "hairRegistration": "Separate layers generated on demand from the official cardinal hair textures, using measured alpha head anchors per exact displayed body pose. Three-quarter directions use closest source view. No new hand-painted diagonal hair textures.",
