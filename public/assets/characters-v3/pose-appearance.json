@@ -2,7 +2,7 @@
   "schema": 1,
   "status": "production_registration",
   "date": "2026-12-12",
-  "source": "/assets/characters-v3/hq/manifest.json?v=2",
+  "source": "/assets/characters-v3/hq/manifest.json?v=3",
   "sourceCommit": "380ee5b057bca93cbde688cc577dd3b2a4128e66",
   "styles": [
     "very_short",
@@ -29,19 +29,6 @@
     "female"
   ],
   "poses": {
-    "footDiagonal": {
-      "frames": 32,
-      "cell": [
-        192,
-        256
-      ],
-      "directions": [
-        "downLeft",
-        "upLeft",
-        "upRight",
-        "downRight"
-      ]
-    },
     "mounted": {
       "frames": 16,
       "cell": [
@@ -74,6 +61,12 @@
         256,
         320
       ]
+    },
+    "approvedBodies": {
+      "male": 136,
+      "female": 144,
+      "source": "/assets/humanos-corrigidos/",
+      "policy": "Only approved pack frames; no legacy atlas."
     }
   },
   "hairRegistration": "Separate layers generated on demand from the official cardinal hair textures, using measured alpha head anchors per exact displayed body pose. Three-quarter directions use closest source view. No new hand-painted diagonal hair textures.",

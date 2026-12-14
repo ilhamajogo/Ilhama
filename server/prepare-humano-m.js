@@ -115,8 +115,7 @@ async function buildFemale(pack){
  console.info('HumanoF aprovado: 144 quadros; matriz parada, montaria fixa, cavalo preservado.');
 }
 async function main(){
- fs.rmSync(path.join(out,'respiracao'),{recursive:true,force:true});
- fs.rmSync(path.join(out,'mount'),{recursive:true,force:true});
+ fs.rmSync(out,{recursive:true,force:true});
  const zip=zipEntries(path.join(root,'Ilhama_HumanoM_Corrigido.zip'));
  const approved=zipEntries(path.join(root,"sprites/itens/Ilhama_Sprites_Feminina_Aprovadas_mais_Masculino_Ferramentas_Transparente.zip"),"067dcd14c1998e81060be7e916ae88ef1344418a",10);
  const toolName='Uso_de_Ferramentas_Masculino_Transparente_Aprovado.png';
