@@ -163,6 +163,7 @@ async function main(){
  console.info('HumanoM parado: 8 quadros da nova folha aprovada; total 144; caminhada intacta.');
  await buildFemale(approved);
  await require('./prepare-stone-tools').prepareStoneTools({root,zipEntries,sharp,fs,path});
+ await require('./prepare-wood-gear').prepare({root,zipEntries,sharp,fs,path});
  // Read-only Studio reference; never changes official game sprites.
  const studioDir=path.join(root,'public/assets/studio-articulacoes');
  fs.mkdirSync(studioDir,{recursive:true});
