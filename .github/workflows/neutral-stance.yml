@@ -1,0 +1,30 @@
+name: Fix neutral stance from verified directional matrix
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/neutral-stance.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Recover only verified neutral poses and apply render correction
+        run: |
+          python3 .github/scripts/neutral-stance.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: node --test server/male-idle-walk.test.js server/approved-body-audit.test.js
+      - name: Commit only selected neutral sprites and tested corrections
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sprites/repouso-masculino server/prepare-humano-m.js public/idle-v1.js server/approved-body-audit.test.js server/male-idle-walk.test.js public/index.html public/grande-ilhama.html public/game.js docs/sprites-oficiais.json public/assets/characters-v3/pose-appearance.json docs/SPRITES-OFICIAIS.md
+          git rm .github/scripts/neutral-stance.py .github/workflows/neutral-stance.yml
+          git commit -m "Use neutral resting poses in all eight directions without changing walking sprites"
+          git push origin HEAD:main
