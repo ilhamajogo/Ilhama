@@ -13,6 +13,8 @@ function load(){if(loading)return loading;if(!root.fetch||!root.Image)return Pro
 }
 function handRatio(body,dir,session,index){const d=dirs.indexOf(dir),n=({parado:1,caminhada:4,uso_ferramentas:3})[session];return d>=0&&n?anchors[body]?.[session]?.[d*n+Math.max(0,Math.min(n-1,index))]:null;}
 function bounds(im){let b=bodyBounds.get(im);if(b)return b;const w=im.width,h=im.height,g=im.getContext('2d',{willReadFrequently:true}),a=g.getImageData(0,0,w,h).data;let l=w,t=h,r=-1,bot=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(a[(y*w+x)*4+3]>128){l=Math.min(l,x);t=Math.min(t,y);r=Math.max(r,x);bot=Math.max(bot,y);}if(r<l)return null;b={l,t,w:r-l+1,h:bot-t+1};bodyBounds.set(im,b);return b;}
+// Reflect the artwork across its handle axis in the western view, preserving the exact grip and reach.
+function bladeFace(id,dir){return id==='axe'&&dir==='left'?-1:1;}
 function compose(g,{id,body,dir,session,index,im,dx,dy,dw,dh},drawBody){
  const frame=manifest?.frames?.[id]?.[dir],image=images.get(id+'/'+dir),a=handRatio(body,dir,session,index);
  if(!frame||!image||!a)return drawBody();const b=bounds(im);if(!b)return drawBody();
@@ -21,10 +23,9 @@ function compose(g,{id,body,dir,session,index,im,dx,dy,dw,dh},drawBody){
  if(reach<1)return drawBody();
  const k=dh*(id==='axe'?.25:.29)/reach,side=dir.includes('Left')||dir==='left'?-1:1;
  const aim=session==='uso_ferramentas'?(index===1?-Math.PI/2+(side*.22):Math.atan2(.42,side*.9)):Math.PI/2-side*.20;
- const angle=aim-Math.atan2(vy,vx);
- const paint=()=>{g.save();try{g.translate(x,y);g.rotate(angle);g.drawImage(image,-frame.grip[0]*k,-frame.grip[1]*k,frame.width*k,frame.height*k);}finally{g.restore()}};
+ const paint=()=>{g.save();try{g.translate(x,y);g.rotate(aim);g.scale(1,bladeFace(id,dir));g.rotate(-Math.atan2(vy,vx));g.drawImage(image,-frame.grip[0]*k,-frame.grip[1]*k,frame.width*k,frame.height*k);}finally{g.restore()}};
  const behind=dir.startsWith('up')&&session!=='uso_ferramentas';if(behind)paint();const ok=drawBody();if(!behind){paint();g.save();try{g.beginPath();g.ellipse(x,y,dh*.023,dh*.027,0,0,Math.PI*2);g.clip();drawBody();}finally{g.restore()}}return ok;
 }
-const api={load,icon,handRatio,compose,ready:()=>!!manifest};
+const api={load,icon,handRatio,bladeFace,compose,ready:()=>!!manifest};
 if(typeof module==='object'&&module.exports)module.exports=api;else{root.IlhamaStoneTools=api;load();}
 })(typeof window==='undefined'?globalThis:window);
