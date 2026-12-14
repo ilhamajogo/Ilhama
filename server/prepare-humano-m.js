@@ -112,6 +112,11 @@ async function main(){
  }
  if(count!==136)throw Error('Esperados 136 quadros ativos; recebidos '+count);
  console.info('HumanoM aprovado: '+count+' quadros gerados, feminino e cavalo preservados.');
+ // Read-only Studio reference; never changes official game sprites.
+ const studioDir=path.join(root,'public/assets/studio-articulacoes');
+ fs.mkdirSync(studioDir,{recursive:true});
+ const fishing=zip.get('04_Pescaria.png'),fm=await sharp(fishing).metadata();
+ if(fm.width===768&&fm.height===2048)await sharp(fishing).extract({left:256,top:512,width:256,height:256}).png().toFile(path.join(studioDir,'referencia-pescaria-L-01.png'));
  const rodFile=path.join(root,'sprites','itens','Ilhama_Vara_Pesca_8_Direcoes.png');
  if(fs.existsSync(rodFile)){
   const metadata=await sharp(rodFile).metadata();
