@@ -6,7 +6,6 @@ const dirs=['S','SE','L','NE','N','NO','O','SO'];
 const mountDirs=['down','downRight','right','upRight','up','upLeft','left','downLeft'];
 const spec=[
  ['02_Caminhada.png','caminhada',4,8,4,380],
- ['03_Respiracao.png','respiracao',6,8,6,387],
  ['04_Pescaria.png','pescaria',3,8,3,367],
  ['05_Coleta_e_agachamento.png','coleta_agachamento',4,4,2,298],
  ['06_Ataques.png','ataques',3,8,3,360],
@@ -18,7 +17,7 @@ const spec=[
 function zipEntries(file){
  const z=fs.readFileSync(file);
  const hash=crypto.createHash('sha1').update('blob '+z.length+'\0').update(z).digest('hex');
- if(hash!=='079941602d6eb9acead3f1b4305a37bbc98f2f27')throw Error('ZIP HumanoM diferente do pacote aprovado');
+ if(hash!=='161b7b79fb020cd83259c3a311e821b8c411bdff')throw Error('ZIP HumanoM diferente do pacote aprovado');
  let end=-1;for(let i=z.length-22;i>=Math.max(0,z.length-65557);i--)if(z.readUInt32LE(i)===0x06054b50&&i+22+z.readUInt16LE(i+20)===z.length){end=i;break;}
  if(end<0)throw Error('ZIP invalido');
  const count=z.readUInt16LE(end+10),map=new Map();let p=z.readUInt32LE(end+16);
@@ -29,7 +28,7 @@ function zipEntries(file){
   const start=o+30+z.readUInt16LE(o+26)+z.readUInt16LE(o+28),b=z.subarray(start,start+packed),data=method===0?b:zlib.inflateRawSync(b,{maxOutputLength:8*1024*1024});
   if(data.length!==size||map.has(name))throw Error('Entrada ZIP incompleta');map.set(name,data);p+=46+n+e+c;
  }
- if(map.size!==9)throw Error('Esperadas nove folhas');return map;
+ if(map.size!==8)throw Error('Esperadas 8 folhas');return map;
 }
 function morph(a,w,h,dilate){
  const b=new Uint8Array(a.length);
@@ -82,6 +81,7 @@ async function place(f,scale,W,H,cx,foot,target,webp){
  if(webp)await canvas.webp({lossless:true}).toFile(target);else await canvas.png().toFile(target);
 }
 async function main(){
+ fs.rmSync(path.join(out,'respiracao'),{recursive:true,force:true});
  const zip=zipEntries(path.join(root,'Ilhama_HumanoM_Corrigido.zip'));let count=0;
  for(const [name,session,cols,rows,frames,desired] of spec){
   const raw=zip.get(name);if(!raw)throw Error('Folha ausente '+name);
@@ -108,7 +108,7 @@ async function main(){
   }
   console.info('HumanoM '+session+': '+group.length+' quadros');
  }
- if(count!==208)throw Error('Esperados 208 quadros; recebidos '+count);
+ if(count!==160)throw Error('Esperados 160 quadros; recebidos '+count);
  console.info('HumanoM aprovado: '+count+' quadros gerados, feminino e cavalo preservados.');
  const rodFile=path.join(root,'sprites','itens','Ilhama_Vara_Pesca_8_Direcoes.png');
  if(fs.existsSync(rodFile)){
