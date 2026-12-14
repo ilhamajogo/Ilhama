@@ -24,11 +24,25 @@ function toggle(id){if(!id||(!ready()&&!active(id)))return false;owner=owner===i
 function warn(message){root.dispatchEvent(new CustomEvent('ilhama-mount-error',{detail:message}));}
 async function individual(){const result=new Array(96),jobs=[];for(let bank=0;bank<banks.length;bank++)for(let row=0;row<dirs.length;row++)for(let f=0;f<(bank===0?4:1);f++){const dir=dirs[row];jobs.push({i:(bank*8+row)*4+f,url:bank===0?BASE+'horse/'+dir+'-'+f+'.png?v=2':'/assets/humanos-corrigidos/'+(bank===1?'humanoM':'humanoF')+'/mount/'+dir+'-0.png?v=4'});}let cursor=0,failed=null;async function worker(){while(!failed&&cursor<jobs.length){const job=jobs[cursor++];try{const response=await fetch(job.url);if(!response.ok)throw Error('Sprite ausente: '+job.url);const im=await createImageBitmap(await response.blob());if(im.width!==W||im.height!==H){im.close();throw Error('Dimensões inválidas: '+job.url);}result[job.i]=im;loaded++;updateButton();}catch(e){failed=e;}}}
 await Promise.all(Array.from({length:8},worker));if(failed||loaded!==jobs.length){for(const im of result)if(im)im.close();throw failed||Error('Sprites incompletas.');}frames=result;corrected.clear();}
-function draw(g,player,local,dir,diagonal,walking,now,x,y,h){if(!active(local?.id)||player.id!==local.id||!ready())return false;
+// The four original south horse frames share this head/mane silhouette.
+ // Draw only the front head region after the rider; do not cover the rider's legs
+ // with the saddle or redraw any original sprite pixels.
+ const southHead=[[106,89],[151,89],[151,115],[157,132],[151,151],[146,171],[139,187],[132,191],[122,191],[113,181],[108,159],[101,135],[105,116]];
+ function drawHorseForeground(g,horse,row,left,top,scale){
+  if(row!==0)return false;
+  g.save();try{
+   g.translate(left,top);g.scale(scale,scale);
+   g.beginPath();g.moveTo(...southHead[0]);for(const p of southHead.slice(1))g.lineTo(...p);g.closePath();g.clip();
+   g.drawImage(horse,0,0,W,H);
+  }finally{g.restore();}
+  return true;
+ }
+ function draw(g,player,local,dir,diagonal,walking,now,x,y,h){if(!active(local?.id)||player.id!==local.id||!ready())return false;
 try{const direction=dirs.includes(diagonal)?diagonal:dirs.includes(dir)?dir:null;if(walking&&direction)lastDirection=direction;else if(!dirs.includes(lastDirection))lastDirection=direction||'down';const idx=dirs.indexOf(walking?lastDirection:(direction&&dirs.includes(diagonal)?direction:lastDirection));const row=idx<0?0:idx,frame=walking?1+Math.floor(now/160)%3:0,body=(local.appearance||player.appearance)?.body==='female'?16:8;
-const scale=h*1.30/232,left=x-W*scale/2,top=y-296*scale;g.save();try{g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(frames[row*4+frame],left,top,W*scale,H*scale);const riderIndex=0,rider=riderFrame(body,row,riderIndex),look=local.appearance||player.appearance||{},A=root.IlhamaPoseAppearance,layers=A?.compose(rider.image,'mount/'+body+'/'+row+'/'+riderIndex,W,H,look,dirs[row],local.gear||player.gear);g.drawImage(layers?.body||rider.image,left,top,W*scale,H*scale);if(layers?.hair)g.drawImage(layers.hair,left,top,W*scale,H*scale);lastNameY=top+(rider.top-(layers?.hair?9:0))*scale-6;}finally{g.restore();}return true;
+const scale=h*1.30/232,left=x-W*scale/2,top=y-296*scale;g.save();try{g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';const horse=frames[row*4+frame];g.drawImage(horse,left,top,W*scale,H*scale);const riderIndex=0,rider=riderFrame(body,row,riderIndex),look=local.appearance||player.appearance||{},A=root.IlhamaPoseAppearance,layers=A?.compose(rider.image,'mount/'+body+'/'+row+'/'+riderIndex,W,H,look,dirs[row],local.gear||player.gear);g.drawImage(layers?.body||rider.image,left,top,W*scale,H*scale);if(layers?.hair)g.drawImage(layers.hair,left,top,W*scale,H*scale);drawHorseForeground(g,horse,row,left,top,scale);lastNameY=top+(rider.top-(layers?.hair?9:0))*scale-6;}finally{g.restore();}return true;
 }catch(e){reset();lastError='Erro visual da montaria: '+(e?.message||'falha desconhecida');warn(lastError);return false;}}
 async function autoLoad(){if(loading||ready())return;loading=true;loaded=0;lastError='';updateButton();try{await individual();}catch(e){lastError='Não foi possível carregar a montaria. Atualize a página.';console.warn(lastError,e);}finally{loading=false;updateButton();}}
+if(typeof module==='object'&&module.exports){module.exports={drawHorseForeground};return;}
 root.IlhamaMount={active,toggle,reset,draw,updateButton,ready,status,nameY};
 void autoLoad();
-})(window);
+})(typeof window==='undefined'?globalThis:window);
