@@ -1,5 +1,5 @@
 'use strict';
-// Build the approved HumanoM sheet pack. Do not alter the female or horse assets.
+// Build both approved humanoid packs. Original horse artwork stays unchanged.
 const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),crypto=require('node:crypto'),sharp=require('sharp');
 const root=path.resolve(__dirname,'..'),out=path.join(root,'public/assets/humanos-corrigidos/humanoM');
 const dirs=['S','SE','L','NE','N','NO','O','SO'];
@@ -16,10 +16,10 @@ const spec=[
  ['08_Reacao_ao_dano.png','reacao_dano',4,2,1,355],
  ['09_Montaria_parada.png','montaria_parada',4,2,1,0]
 ];
-function zipEntries(file){
+function zipEntries(file,expected='2d365f6f07915d45a79fb610b4ef1a0cb6b1e133',entryCount=7){
  const z=fs.readFileSync(file);
  const hash=crypto.createHash('sha1').update('blob '+z.length+'\0').update(z).digest('hex');
- if(hash!=='2d365f6f07915d45a79fb610b4ef1a0cb6b1e133')throw Error('ZIP HumanoM diferente do pacote aprovado');
+ if(hash!==expected)throw Error('ZIP diferente do pacote aprovado: '+file);
  let end=-1;for(let i=z.length-22;i>=Math.max(0,z.length-65557);i--)if(z.readUInt32LE(i)===0x06054b50&&i+22+z.readUInt16LE(i+20)===z.length){end=i;break;}
  if(end<0)throw Error('ZIP invalido');
  const count=z.readUInt16LE(end+10),map=new Map();let p=z.readUInt32LE(end+16);
@@ -30,7 +30,7 @@ function zipEntries(file){
   const start=o+30+z.readUInt16LE(o+26)+z.readUInt16LE(o+28),b=z.subarray(start,start+packed),data=method===0?b:zlib.inflateRawSync(b,{maxOutputLength:8*1024*1024});
   if(data.length!==size||map.has(name))throw Error('Entrada ZIP incompleta');map.set(name,data);p+=46+n+e+c;
  }
- if(map.size!==7)throw Error('Esperadas 7 folhas');return map;
+ if(map.size!==entryCount)throw Error('Numero de entradas ZIP inesperado: '+map.size);return map;
 }
 function morph(a,w,h,dilate){
  const b=new Uint8Array(a.length);
@@ -82,10 +82,47 @@ async function place(f,scale,W,H,cx,foot,target,webp){
  const canvas=sharp({create:{width:W,height:H,channels:4,background:{r:0,g:0,b:0,alpha:0}}}).composite([{input:tile,left,top}]);
  if(webp)await canvas.webp({lossless:true}).toFile(target);else await canvas.png().toFile(target);
 }
+const femaleSpec=[["01_Matriz_Feminina_Parada_8_Direcoes.png","parado",4,2,1,380],["02_Caminhada_Feminina_Aprovada.png","caminhada",4,8,4,380],["03_Pescaria_Feminina_Aprovada.png","pescaria",3,8,3,367],["04_Coleta_e_Agachamento_Feminina_Aprovada.png","coleta_agachamento",4,4,2,298],["05_Ataques_Feminina_Aprovada.png","ataques",3,8,3,360],["06_Uso_de_Ferramentas_Feminina_Aprovada.png","uso_ferramentas",3,8,3,350],["07_Reacao_ao_Dano_Feminina_Aprovada.png","reacao_dano",4,2,1,355],["08_Montaria_Parada_Feminina_Aprovada.png","montaria_parada",4,2,1,0]];
+async function buildFemale(pack){
+ const dest=path.join(root,'public/assets/humanos-corrigidos/humanoF');
+ fs.rmSync(dest,{recursive:true,force:true});
+ let count=0;
+ for(const [name,session,cols,rows,frames,desired] of femaleSpec){
+  const raw=pack.get(name);if(!raw)throw Error('Folha feminina ausente '+name);
+  const meta=await sharp(raw).metadata();if(!meta.hasAlpha)throw Error('Folha feminina sem alpha '+name);
+  const {data,info:{width:w,height:h}}=await sharp(raw).ensureAlpha().raw().toBuffer({resolveWithObject:true});
+  const group=[];
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+   const i=r*cols+c,d=Math.floor(i/frames),f=i%frames;
+   group.push({d,f,...await crop(data,w,h,c,r,cols,rows,false,session==='pescaria'&&d===5)});
+  }
+  if(group.length!==8*frames)throw Error('Quadros femininos incompletos '+session);
+  const scale=desired?desired/median(group.map(f=>f.h)):0;
+  for(const f of group){
+   if(session==='montaria_parada'){
+    const direction=mountDirs[f.d],b=mountAnchors[direction],s=Math.min(b.height/f.h,(b.width+12)/f.w,252/f.w);
+    await place(f,s,256,320,b.left+b.width/2,b.top+b.height,path.join(dest,'mount',direction+'-0.png'),false);
+   }else{
+    const s=Math.min(scale,500/f.w,530/f.h);
+    await place(f,s,512,640,256,561,path.join(dest,session,dirs[f.d],String(f.f).padStart(2,'0')+'.webp'),true);
+   }
+   count++;
+  }
+  console.info('HumanoF '+session+': '+group.length+' quadros');
+ }
+ if(count!==144)throw Error('Esperados 144 quadros femininos; recebidos '+count);
+ fs.writeFileSync(path.join(dest,'manifest.json'),JSON.stringify({approved:true,source:"sprites/itens/Ilhama_Sprites_Feminina_Aprovadas_mais_Masculino_Ferramentas_Transparente.zip",gitBlob:"067dcd14c1998e81060be7e916ae88ef1344418a",frames:count,directions:dirs,sessions:Object.fromEntries(femaleSpec.map(x=>[x[1],x[4]])),cell:[512,640],mountedCell:[256,320]},null,2)+'\n');
+ console.info('HumanoF aprovado: 144 quadros; matriz parada, montaria fixa, cavalo preservado.');
+}
 async function main(){
  fs.rmSync(path.join(out,'respiracao'),{recursive:true,force:true});
  fs.rmSync(path.join(out,'mount'),{recursive:true,force:true});
- const zip=zipEntries(path.join(root,'Ilhama_HumanoM_Corrigido.zip'));let count=0;
+ const zip=zipEntries(path.join(root,'Ilhama_HumanoM_Corrigido.zip'));
+ const approved=zipEntries(path.join(root,"sprites/itens/Ilhama_Sprites_Feminina_Aprovadas_mais_Masculino_Ferramentas_Transparente.zip"),"067dcd14c1998e81060be7e916ae88ef1344418a",10);
+ const toolName='Uso_de_Ferramentas_Masculino_Transparente_Aprovado.png';
+ if(!approved.has(toolName))throw Error('Folha masculina transparente ausente');
+ zip.set('07_Uso_de_ferramentas.png',approved.get(toolName));
+ let count=0;
  for(const [name,session,cols,rows,frames,desired] of spec){
   const raw=zip.get(name);if(!raw)throw Error('Folha ausente '+name);
   const meta=await sharp(raw).metadata(),opaque=!meta.hasAlpha;
@@ -111,7 +148,8 @@ async function main(){
   console.info('HumanoM '+session+': '+group.length+' quadros');
  }
  if(count!==136)throw Error('Esperados 136 quadros ativos; recebidos '+count);
- console.info('HumanoM aprovado: '+count+' quadros gerados, feminino e cavalo preservados.');
+ console.info('HumanoM aprovado: '+count+' quadros; ferramentas transparentes atualizadas.');
+ await buildFemale(approved);
  // Read-only Studio reference; never changes official game sprites.
  const studioDir=path.join(root,'public/assets/studio-articulacoes');
  fs.mkdirSync(studioDir,{recursive:true});

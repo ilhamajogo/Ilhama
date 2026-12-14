@@ -34,7 +34,7 @@
     "poseAppearance": {
       "manifest": "public/assets/characters-v3/pose-appearance.json",
       "sourceCommit": "380ee5b057bca93cbde688cc577dd3b2a4128e66",
-      "registeredPoses": 72,
+      "registeredPoses": 48,
       "sourceHair": "public/assets/characters-v3/hq/manifest.json"
     },
     "malePack": {
@@ -43,7 +43,20 @@
       "sheets": 7,
       "frames": 136,
       "diagonalRest": "existing neutral diagonal frame 0",
-      "mount": "8 fixed rider poses; independent animated horse"
+      "mount": "8 fixed rider poses; independent animated horse",
+      "toolsOverride": {
+        "path": "sprites/itens/Ilhama_Sprites_Feminina_Aprovadas_mais_Masculino_Ferramentas_Transparente.zip",
+        "entry": "Uso_de_Ferramentas_Masculino_Transparente_Aprovado.png",
+        "gitBlob": "067dcd14c1998e81060be7e916ae88ef1344418a"
+      }
+    },
+    "femalePack": {
+      "path": "sprites/itens/Ilhama_Sprites_Feminina_Aprovadas_mais_Masculino_Ferramentas_Transparente.zip",
+      "gitBlob": "067dcd14c1998e81060be7e916ae88ef1344418a",
+      "sheets": 8,
+      "frames": 144,
+      "idle": "approved separate neutral matrix, eight directions",
+      "mount": "eight fixed rider poses"
     }
   },
   "activeDependencies": [
