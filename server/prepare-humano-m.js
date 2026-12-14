@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'public/assets/humano
 const dirs=['S','SE','L','NE','N','NO','O','SO'];
 const mountDirs=['down','downRight','right','upRight','up','upLeft','left','downLeft'];
 const spec=[
- ['01_Parado.png','parado',4,2,1,387],
+ // 01_Parado.png is retained in the approved source ZIP only; idle uses caminhada/00.webp.
  ['02_Caminhada.png','caminhada',4,8,4,380],
  ['03_Respiracao.png','respiracao',6,8,6,387],
  ['04_Pescaria.png','pescaria',3,8,3,367],
@@ -109,7 +109,7 @@ async function main(){
   }
   console.info('HumanoM '+session+': '+group.length+' quadros');
  }
- if(count!==216)throw Error('Esperados 216 quadros; recebidos '+count);
+ if(count!==208)throw Error('Esperados 208 quadros ativos; recebidos '+count);
  console.info('HumanoM aprovado: '+count+' quadros gerados, feminino e cavalo preservados.');
  const rodFile=path.join(root,'sprites','itens','Ilhama_Vara_Pesca_8_Direcoes.png');
  if(fs.existsSync(rodFile)){
