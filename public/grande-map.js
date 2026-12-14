@@ -1,7 +1,7 @@
 /* Grande Ilhama: mapa global em setores. Primeiro setor exclusivamente de cenário. */
 (function(root){'use strict';
 const SECTOR=40,GRID=32,WORLD_SIZE=SECTOR*GRID;
-const REGIONS=Object.freeze({porto:{name:'Porto de Entrada',sx:6,sy:23},vila:{name:'Vila Inicial',sx:7,sy:19},floresta:{name:'Floresta Central',sx:7,sy:11},campos:{name:'Campos do Lago',sx:15,sy:15},cordilheira:{name:'Cordilheira de Ilhama',sx:14,sy:4},mata:{name:'Mata Selvagem',sx:24,sy:7},costa:{name:'Costa Longa',sx:26,sy:19}});
+const REGIONS=Object.freeze({naufragio:{name:'Ilha dos Náufragos',sx:5,sy:25},porto:{name:'Porto de Entrada',sx:6,sy:23},vila:{name:'Vila Inicial',sx:7,sy:19},floresta:{name:'Floresta Central',sx:7,sy:11},campos:{name:'Campos do Lago',sx:15,sy:15},cordilheira:{name:'Cordilheira de Ilhama',sx:14,sy:4},mata:{name:'Mata Selvagem',sx:24,sy:7},costa:{name:'Costa Longa',sx:26,sy:19}});
 const port=REGIONS.porto,origin={x:port.sx*SECTOR,y:port.sy*SECTOR},spawn={x:18,y:30},ship={x:15,y:34,id:'port_merchant_south',w:5,h:5*762/480,solid:true};
 const valid=(x,y)=>Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&y>=0&&x<SECTOR&&y<SECTOR;
 // Porto v4: compact maritime arrival.
