@@ -14,7 +14,7 @@ const sockets={
 const gearIcons=['campfire','bandage'];
 const loaded=new Map(),cache=new Map();let pending;
 const visualImages=new Map();let visualVersion=0;
-function itemIcon(id){if(['wood_sword','wood_shield','wood_bow','wood_arrow'].includes(id))return '/assets/wood-gear-v1/'+id+'/icon.png?v=1';if(['axe','pickaxe'].includes(id))return '/assets/stone-tools-v1/'+id+'/icon.png?v=2';return gearIcons.includes(id)?'/assets/item-icons/'+id+'.webp?v=1':null;}
+function itemIcon(id){if(['wood_sword','wood_shield','wood_bow','wood_arrow'].includes(id))return '/assets/wood-gear-v1/'+id+'/icon.png?v='+(['wood_bow','wood_arrow'].includes(id)?2:1);if(['axe','pickaxe'].includes(id))return '/assets/stone-tools-v1/'+id+'/icon.png?v=2';return gearIcons.includes(id)?'/assets/item-icons/'+id+'.webp?v=1':null;}
 const clamp=n=>Math.max(0,Math.min(255,Math.round(n)));
 function selected(look){return !!look&&(look.hairStyle==='bald'||styles.includes(look.hairStyle));}
 function poseIndex(action,frame,dir){frame=Math.max(0,Math.floor(Number(frame)||0));if(action==='walk')return {col:frame%2===0?0:1,flip:frame%4===3&&(dir==='down'||dir==='up')};if(action==='use'||action==='react')return {col:frame%3===0?0:2,flip:false};return {col:0,flip:false};}
