@@ -14,8 +14,9 @@ function posePlan(body,dir,session,index){
  const n=count[session]||1,s=count[session]?session:'parado',i=Math.max(0,Math.min(n-1,Math.floor(Number(index)||0))),pair=handAnchors[body]?.[s]?.[d*n+i];if(!pair)return null;
  const swordDir=dirs[(d+6)%8],shieldDir=dirs[(d+2)%8],strike=s==='ataques'&&i===1;
  // Keep the relaxed sword lateral to the right hand; use the approved facing frame during the strike.
- const bladeDir=strike?dir:swordDir;
- return {main:{anchor:pair[0],dir:bladeDir,grip:swordGrip[bladeDir],angle:strike?0:relaxedAngle[swordDir],behind:[5,6,7].includes(d)},off:{anchor:pair[1],dir:shieldDir,grip:shieldGrip[shieldDir],angle:0,behind:[1,2,3].includes(d)}};
+ const northCarry=dir==='up'&&(s==='parado'||s==='caminhada');
+ const bladeDir=northCarry?'upRight':strike?dir:swordDir;
+ return {main:{anchor:pair[0],dir:bladeDir,grip:swordGrip[bladeDir],angle:northCarry||strike?0:relaxedAngle[swordDir],behind:[5,6,7].includes(d)},off:{anchor:pair[1],dir:shieldDir,grip:shieldGrip[shieldDir],angle:0,behind:[1,2,3].includes(d)}};
 }
 // Grip centers measured on the original eight unmodified bow crops.
 // Asset direction names are retained; the visual arc is oriented outward from the hand.
