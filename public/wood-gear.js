@@ -21,9 +21,12 @@ function posePlan(body,dir,session,index){
 // Asset direction names are retained; the visual arc is oriented outward from the hand.
 const bowGrip={up:[.50,.53],upRight:[.27,.49],right:[.14,.47],downRight:[.73,.50],down:[.50,.50],downLeft:[.27,.48],left:[.81,.50],upLeft:[.74,.50]};
 const bowView={down:'right',downRight:'downRight',right:'left',upRight:'upLeft',up:'left',upLeft:'upRight',left:'right',downLeft:'downLeft'};
+// Cosmetic carry pose: rotate the original image around its central wooden handle.
+const bowCarryAngle={down:-.95,downRight:.85,right:1.05,upRight:.85,up:1.05,upLeft:-.85,left:-1.05,downLeft:-.85};
 function bowPosePlan(body,dir,session,index){
  const p=posePlan(body,dir,session,index),view=bowView[dir];if(!p||!view)return null;
- return {anchor:p.main.anchor,dir:view,grip:bowGrip[view],angle:0,behind:p.main.behind};
+ const resting=session==='parado'||session==='caminhada';
+ return {anchor:p.main.anchor,dir:view,grip:bowGrip[view],angle:resting?bowCarryAngle[dir]:0,behind:p.main.behind};
 }
 function layer(g,{id,dir,x,y,h,grip,angle=0}){const image=images.get(id+'/'+dir);if(!image)return false;const iw=image.naturalWidth,ih=image.naturalHeight;if(!(iw&&ih))return false;const k=h*(id==='wood_sword'?.35:id==='wood_shield'?.24:.40)/Math.max(iw,ih),[gx,gy]=grip||[.5,.52];
  g.save();try{g.translate(x,y);g.rotate(angle);g.drawImage(image,-gx*iw*k,-gy*ih*k,iw*k,ih*k);}finally{g.restore()}return true;}
