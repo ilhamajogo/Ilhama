@@ -7,7 +7,7 @@ const mountDirs=['down','downRight','right','upRight','up','upLeft','left','down
 // Saddle anchors measured from the previous canvas; no obsolete rider PNGs required.
 const mountAnchors={"down":{"left":91,"top":57,"width":75,"height":140},"downRight":{"left":78,"top":78,"width":62,"height":140},"right":{"left":86,"top":81,"width":53,"height":142},"upRight":{"left":83,"top":72,"width":68,"height":140},"up":{"left":80,"top":52,"width":97,"height":140},"upLeft":{"left":100,"top":72,"width":68,"height":140},"left":{"left":116,"top":78,"width":56,"height":142},"downLeft":{"left":106,"top":68,"width":69,"height":144}};
 const spec=[
- // Walking remains unchanged; neutral stance is built separately below.
+ // Standing on foot uses the walking matrix, except neutral diagonal poses.
  ['02_Caminhada.png','caminhada',4,8,4,380],
  ['04_Pescaria.png','pescaria',3,8,3,367],
  ['05_Coleta_e_agachamento.png','coleta_agachamento',4,4,2,298],
@@ -148,18 +148,6 @@ async function main(){
  }
  if(count!==136)throw Error('Esperados 136 quadros ativos; recebidos '+count);
  console.info('HumanoM aprovado: '+count+' quadros; ferramentas transparentes atualizadas.');
- const restHashes={"SE":"6b48822419159ec36964b9343a9218532515d15171ab40e740a2b4c7cbf93e66","L":"f926e43b487f756f350e1dd7de644ea4031df4c1631baf58f30e1fc3b77e3988","NE":"560445e52d3285f28d146493adfce8d0288e6bfb223e99a833bd385e45145f2b","NO":"c9aaabaa8fd92a19c0c56ea56db69107f269d7dcd82df7bdbed8d84a8b5b5295","O":"e68a4d0624afc2819097eec6cfeca1b9fab564cf09f6d31deaf02abf72fda0b3","SO":"f582facc176553da4a1e3a0fc46e7f555e9446104f8a30be9a65dea3a9240b8e"};
- for(const dir of dirs){
-  const target=path.join(out,'parado',dir,'00.webp');fs.mkdirSync(path.dirname(target),{recursive:true});
-  if(dir==='S'||dir==='N'){fs.copyFileSync(path.join(out,'caminhada',dir,'00.webp'),target);continue;}
-  const raw=fs.readFileSync(path.join(root,'sprites','repouso-masculino',dir+'.webp'));
-  if(crypto.createHash('sha256').update(raw).digest('hex')!==restHashes[dir])throw Error('Repouso masculino divergente '+dir);
-  const {data,info:{width:w,height:h}}=await sharp(raw).ensureAlpha().raw().toBuffer({resolveWithObject:true});
-  if(w!==512||h!==640)throw Error('Dimensoes repouso '+dir);
-  const box=bounds(data,w,h),png=await sharp(data,{raw:{width:w,height:h,channels:4}}).extract(box).png().toBuffer();
-  await place({png,w:box.width,h:box.height,flip:false},380/box.height,512,640,256,561,target,true);
- }
- console.info('HumanoM repouso: oito direcoes neutras separadas; caminhada original preservada.');
  await buildFemale(approved);
  // Read-only Studio reference; never changes official game sprites.
  const studioDir=path.join(root,'public/assets/studio-articulacoes');

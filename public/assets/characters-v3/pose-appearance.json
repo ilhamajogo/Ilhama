@@ -63,7 +63,7 @@
       ]
     },
     "approvedBodies": {
-      "male": 144,
+      "male": 136,
       "female": 144,
       "source": "/assets/humanos-corrigidos/",
       "policy": "Only approved pack frames; no legacy atlas."
