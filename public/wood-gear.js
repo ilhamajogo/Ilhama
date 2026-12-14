@@ -24,7 +24,15 @@ const bowGrip={up:[.50,.53],upRight:[.27,.49],right:[.14,.47],downRight:[.73,.50
 const bowView={down:'right',downRight:'downRight',right:'left',upRight:'upLeft',up:'left',upLeft:'upRight',left:'right',downLeft:'downLeft'};
 // Cosmetic carry pose: rotate the original image around its central wooden handle.
 const bowCarryAngle={down:-.95,downRight:.85,right:1.05,upRight:.85,up:1.05,upLeft:-.85,left:-1.05,downLeft:-.85};
+// Visual registration for the 32 approved bow-only body poses.
+const bowActionHands={"male":[[0.89,0.64],[0.88,0.6],[0.87,0.62],[0.91,0.4],[0.88,0.61],[0.89,0.6],[0.88,0.45],[0.91,0.39],[0.88,0.6],[0.9,0.49],[0.88,0.36],[0.91,0.36],[0.88,0.62],[0.88,0.4],[0.91,0.31],[0.91,0.29],[0.89,0.62],[0.89,0.42],[0.89,0.35],[0.91,0.35],[0.15,0.63],[0.14,0.39],[0.13,0.37],[0.1,0.37],[0.23,0.62],[0.14,0.46],[0.13,0.4],[0.12,0.39],[0.13,0.57],[0.16,0.45],[0.15,0.37],[0.11,0.38]],"female":[[0.9,0.63],[0.88,0.61],[0.88,0.61],[0.91,0.4],[0.88,0.62],[0.88,0.58],[0.9,0.44],[0.91,0.4],[0.87,0.62],[0.88,0.48],[0.9,0.36],[0.91,0.36],[0.89,0.62],[0.89,0.42],[0.92,0.31],[0.92,0.28],[0.89,0.62],[0.87,0.42],[0.89,0.36],[0.9,0.35],[0.15,0.63],[0.13,0.4],[0.12,0.4],[0.11,0.38],[0.24,0.62],[0.13,0.46],[0.12,0.4],[0.12,0.39],[0.13,0.57],[0.17,0.45],[0.15,0.4],[0.1,0.38]]};
 function bowPosePlan(body,dir,session,index){
+ if(session==='ataque_arco'){
+  const d=dirs.indexOf(dir),i=Math.min(3,Math.max(0,Math.floor(Number(index)||0))),anchor=d>=0?bowActionHands[body]?.[d*4+i]:null;
+  if(!anchor)return null;
+  const view=d<5?'left':'right';
+  return {anchor,dir:view,grip:bowGrip[view],angle:i===0?bowCarryAngle[dir]:0,behind:false};
+ }
  const p=posePlan(body,dir,session,index),view=bowView[dir];if(!p||!view)return null;
  const resting=session==='parado'||session==='caminhada';
  return {anchor:p.main.anchor,dir:view,grip:bowGrip[view],angle:resting?bowCarryAngle[dir]:0,behind:p.main.behind};

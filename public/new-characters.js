@@ -67,11 +67,12 @@ function canvas(){const c=document.createElement('canvas');c.width=SW;c.height=S
 function drawRegisteredHair(g,look,dir,cx,top,span){const p=loaded.get(look.body==='female'?'female':'male'),di=dirs.indexOf(dir),style=styles.indexOf(look.hairStyle);if(!p||di<0||style<0||!Number.isFinite(span)||span<12)return false;const hc=canvas(),hg=hc.getContext('2d',{willReadFrequently:true});hg.drawImage(p.hair,style*SW,di*SH,SW,SH,0,0,SW,SH);if(look.hairColor!=='brown'){const a=hg.getImageData(0,0,SW,SH);recolorHair(a.data,look.hairColor);hg.putImageData(a,0,0);}const [ax,ay,aw]=p.anchors[di][0],s=Math.max(.65,Math.min(1.35,span/(aw*S)));g.drawImage(hc,Math.round(cx-ax*S*s),Math.round(top-ay*S*s),Math.round(SW*s),Math.round(SH*s));return true;}
 function draw(g,look,dir,action,frame,x,y,h,equipment,resolve){
  const pack=root.IlhamaIdleV1;if(!pack)return false;
- const session=({idle:'parado',walk:'caminhada',collect:'coleta_agachamento',use:'uso_ferramentas',attack:'ataques',react:'reacao_dano',fish:'pescaria'})[action]||'parado';
- const counts={parado:1,caminhada:4,coleta_agachamento:2,uso_ferramentas:3,ataques:3,reacao_dano:1,pescaria:3};
+ const tool=typeof equipment==='string'?equipment:equipment?.main;
+ const session=action==='attack'&&tool==='wood_bow'?'ataque_arco':({idle:'parado',walk:'caminhada',collect:'coleta_agachamento',use:'uso_ferramentas',attack:'ataques',react:'reacao_dano',fish:'pescaria'})[action]||'parado';
+ const counts={parado:1,caminhada:4,coleta_agachamento:2,uso_ferramentas:3,ataques:3,ataque_arco:4,reacao_dano:1,pescaria:3};
  const direction=['down','downRight','right','upRight','up','upLeft','left','downLeft'].includes(dir)?dir:'down';
  const i=session==='pescaria'?2:Math.max(0,Math.floor(Number(frame)||0))%counts[session];
- const tool=typeof equipment==='string'?equipment:equipment?.main;return pack.draw(g,look,direction,null,x,y,h,session,i,tool,equipment?.off,equipment?.ammo)||pack.draw(g,look,direction,null,x,y,h,'parado',0,tool,equipment?.off,equipment?.ammo);
+ return pack.draw(g,look,direction,null,x,y,h,session,i,tool,equipment?.off,equipment?.ammo)||pack.draw(g,look,direction,null,x,y,h,'parado',0,tool,equipment?.off,equipment?.ammo);
 }
 const api={idleReference:(look,dir)=>root.IlhamaIdleV1?.frame(look?.body==='female'?'female':'male',dir,null,'parado',0),drawRegisteredHair,visualRevision:()=>visualVersion+(root.IlhamaIdleV1?.ready()||0)+(root.IlhamaQuiver?.ready()||0),selected,itemIcon,poseIndex,handSocket,handBehind,collectPose,attachmentPlan,hairPlacement,recolorSkin,recolorHair,validAnchors,load,draw,ready:b=>loaded.has(b),styles,dirs,sourceWidth:SW,sourceHeight:SH};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaNewCharacters=api;
 })(typeof window==='undefined'?globalThis:window);
