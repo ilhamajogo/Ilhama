@@ -70,7 +70,6 @@
         ]
       ]
     ],
-    "base": "/assets/characters-v3/hq/male-base.webp?v=2",
     "hair": "/assets/characters-v3/hq/male-hair.webp?v=2"
   },
   "female": {
@@ -144,7 +143,6 @@
         ]
       ]
     ],
-    "base": "/assets/characters-v3/hq/female-base.webp?v=2",
     "hair": "/assets/characters-v3/hq/female-hair.webp?v=2"
   }
 }
