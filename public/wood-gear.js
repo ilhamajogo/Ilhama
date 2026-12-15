@@ -35,6 +35,10 @@ function bowPosePlan(body,dir,session,index){
  }
  const p=posePlan(body,dir,session,index),view=bowView[dir];if(!p||!view)return null;
  const resting=session==='parado'||session==='caminhada';
+ // South-facing carry uses the original outward-facing crop, held beside the
+ // anatomical right hip. Keep its long axis nearly vertical, lower the grip
+ // slightly and let the approved body occlude the inner edge.
+ if(resting&&dir==='down')return {anchor:[Math.max(0,p.main.anchor[0]-.035),Math.min(1,p.main.anchor[1]+.025)],dir:'left',grip:bowGrip.left,angle:.12,behind:true};
  return {anchor:p.main.anchor,dir:view,grip:bowGrip[view],angle:resting?bowCarryAngle[dir]:0,behind:p.main.behind};
 }
 function layer(g,{id,dir,x,y,h,grip,angle=0}){const image=images.get(id+'/'+dir);if(!image)return false;const iw=image.naturalWidth,ih=image.naturalHeight;if(!(iw&&ih))return false;const k=h*(id==='wood_sword'?.35:id==='wood_shield'?.24:.40)/Math.max(iw,ih),[gx,gy]=grip||[.5,.52];
