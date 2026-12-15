@@ -16,7 +16,19 @@ function safeGrid(t,points,w,h){const step=12;for(let y=0;y<h-step;y+=step)for(l
 // Intensity only changes the local correction. The uniform alignment is always
 // calculated from the original; no previous preview is ever resampled.
 function intensityValue(value){const n=Number(value);return Number.isFinite(n)?clamp(n,0,100):50;}
-function localCandidates(ref,src,b){const t=b.transform,w=ref.width,h=ref.height,limit=Math.min(w*.08,h*.08,b.ref.h*.085),points=anchorPoints(w,h);for(const f of [.12,.25,.38,.51,.64,.77,.90]){const a=band(ref,b.ref,f),q=band(src,b.src,f);if(!a||!q)continue;const x=q.x*t.s+t.dx-a.x,y=q.y*t.s+t.dy-a.y,len=Math.hypot(x,y),k=len>limit?limit/len:1;points.push({x:a.x,y:a.y,dx:x*k,dy:y*k});}return points;}
+// Estimate corresponding silhouette sections, not semantic human joints.
+// Separate visible runs preserve gaps between limbs; ambiguous sections use
+// no correspondence instead of joining a hidden limb to the wrong one.
+function section(im,b,f){const y=Math.round(b.t+(b.h-1)*f),runs=[];let start=-1;for(let x=b.l;x<=b.r+1;x++){const on=x<=b.r&&alpha(im,x,y);if(on&&start<0)start=x;if(!on&&start>=0){if(x-start>=Math.max(2,Math.round(b.w*.012)))runs.push({l:start,r:x-1});start=-1;}}const merged=[];for(const r of runs){const prev=merged.at(-1);if(prev&&r.l-prev.r<=Math.max(2,b.w*.012))prev.r=r.r;else merged.push({...r});}return {y,runs:merged};}
+function localCandidates(ref,src,b){const t=b.transform,w=ref.width,h=ref.height,limit=Math.min(w*.095,h*.095,b.ref.h*.12),points=anchorPoints(w,h);const rows=[.08,.17,.29,.43,.57,.73,.9,.975];const choices=[];
+function add(x,y,u,v,priority){const dx=u*t.s+t.dx-x,dy=v*t.s+t.dy-y,len=Math.hypot(dx,dy),k=len>limit?limit/len:1;choices.push({x,y,dx:dx*k,dy:dy*k,priority});}
+for(const [j,f] of rows.entries()){const a=section(ref,b.ref,f),q=section(src,b.src,f);if(!a.runs.length||a.runs.length!==q.runs.length||a.runs.length>3)continue;
+for(let k=0;k<a.runs.length;k++){const r=a.runs[k],s=q.runs[k];const rw=r.r-r.l+1,sw=s.r-s.l+1;if(rw/sw>2.5||sw/rw>2.5)continue;const rc=(r.l+r.r)/2,sc=(s.l+s.r)/2;if(Math.abs(sc*t.s+t.dx-rc)>b.ref.h*.20)continue;add(r.l,a.y,s.l,q.y,2);if(r.r-r.l>=3)add(r.r,a.y,s.r,q.y,2);if(a.runs.length>1||j===0||j===1)add(rc,a.y,sc,q.y,1);}}
+ // Two-dimensional edge points follow visible region widths as well as shifts.
+ // Keep 24 interior points plus 8 fixed perimeter anchors for save validation.
+const selected=[];for(const p of choices){if(selected.length>=24)break;if(selected.some(q=>Math.hypot(p.x-q.x,p.y-q.y)<Math.max(2,w*.012)))continue;selected.push(p);}
+return [...points,...selected.map(({x,y,dx,dy})=>({x,y,dx,dy}))];}
+function correctionVectors(points,t,w,h){return points.filter(p=>p.x>0&&p.x<w-1&&p.y>0&&p.y<h-1).map(p=>({target:[p.x,p.y],source:inverse(p.x,p.y,t,points)}));}
 function scaledPoints(points,ratio){return points.map(p=>({...p,dx:p.dx*ratio,dy:p.dy*ratio}));}
 function safePreview(src,w,h,t,points){if(!safePoints(points,t,w,h))return false;const before=bounds(src);let after;try{after=bounds(render(src,w,h,t,points));}catch{return false;}return after.n>=before.n*.45&&after.n<=before.n*2.2&&after.l>0&&after.t>0&&after.r<w-1&&after.b<h-1;}
 function autoPlan(ref,src,intensity=50){const requested=intensityValue(intensity),b=basePlan(ref,src),t=b.transform;const basic={...b,points:[],local:false,requested,applied:0,safetyLimited:!!b.limited,reason:requested===0?'base-only':'no-gain'};if(requested===0)return basic;const full=localCandidates(ref,src,b);let limited=false;for(const fraction of [1,.75,.5,.25]){const applied=requested*fraction,points=scaledPoints(full,applied/100),score=overlap(ref,src,t,points,3);if(score<=b.score+.002)continue;if(!safePreview(src,ref.width,ref.height,t,points)){limited=true;continue;}return {...b,points,score,local:true,requested,applied,safetyLimited:limited||!!b.limited||fraction<1,reason:fraction<1?'reduced':'applied'};}return {...basic,safetyLimited:limited||!!b.limited,reason:limited?'safety':'no-gain'};}
@@ -25,5 +37,5 @@ function sample(src,x,y,out,i,nearest){const w=src.width,h=src.height,d=src.data
 function render(src,w,h,t,points=[],nearest=false){const out=new Uint8ClampedArray(w*h*4);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const [u,v]=inverse(x,y,t,points);sample(src,u,v,out,(y*w+x)*4,nearest);}return {data:out,width:w,height:h};}
 function sequence(){return Object.keys(sessions).flatMap(s=>Object.keys(directions).flatMap(d=>Array.from({length:sessions[s]},(_,i)=>({s,d,i}))));}
 function nextFrame(current,delta){const all=sequence(),at=all.findIndex(x=>x.s===current.s&&x.d===current.d&&x.i===current.i);return all[((at<0?0:at)+delta+all.length)%all.length];}
-const api={intensityValue,localCandidates,scaledPoints,safePreview,sequence,nextFrame,sessions,directions,url,bounds,band,inverse,overlap,basePlan,autoPlan,manualPoints,safePoints,render};if(typeof module==='object'&&module.exports)module.exports=api;else root.SpriteAlign=api;
+const api={section,correctionVectors,intensityValue,localCandidates,scaledPoints,safePreview,sequence,nextFrame,sessions,directions,url,bounds,band,inverse,overlap,basePlan,autoPlan,manualPoints,safePoints,render};if(typeof module==='object'&&module.exports)module.exports=api;else root.SpriteAlign=api;
 })(typeof window==='undefined'?globalThis:window);
