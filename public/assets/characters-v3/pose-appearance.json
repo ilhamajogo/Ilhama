@@ -69,7 +69,13 @@
       "policy": "Only approved pack frames; no legacy atlas."
     }
   },
-  "hairRegistration": "Separate layers generated on demand from the official cardinal hair textures, using measured alpha head anchors per exact displayed body pose. Three-quarter directions use closest source view. No new hand-painted diagonal hair textures.",
+  "hairRegistration": "Independent hair on every displayed body pose; four original cardinal views and four distinct reversible diagonal projections; scale follows the exact measured head (including mounted poses).",
   "skinRegistration": "Existing official palette and RGB skin selection applied only to separate body layer, before hair. Horse untouched.",
-  "limitations": "Body and hair only; visual fit requires verification in game."
+  "limitations": "Diagonal projections are not new hand-painted views; automated alpha audit detects missing or suspicious anchors, and visual fit still needs approval.",
+  "audit": "server/hair-registration.test.js",
+  "runtimeFrames": {
+    "onFoot": 336,
+    "mounted": 16,
+    "total": 352
+  }
 }
