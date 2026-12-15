@@ -83,13 +83,15 @@ async function place(f,scale,W,H,cx,foot,target,webp){
  if(webp)await canvas.webp({lossless:true}).toFile(target);else await canvas.png().toFile(target);
 }
 const femaleSpec=[["01_Matriz_Feminina_Parada_8_Direcoes.png","parado",4,2,1,380],["02_Caminhada_Feminina_Aprovada.png","caminhada",4,8,4,380],["03_Pescaria_Feminina_Aprovada.png","pescaria",3,8,3,367],["04_Coleta_e_Agachamento_Feminina_Aprovada.png","coleta_agachamento",4,4,2,298],["05_Ataques_Feminina_Aprovada.png","ataques",3,8,3,360],["06_Uso_de_Ferramentas_Feminina_Aprovada.png","uso_ferramentas",3,8,3,350],["07_Reacao_ao_Dano_Feminina_Aprovada.png","reacao_dano",4,2,1,355],["08_Montaria_Parada_Feminina_Aprovada.png","montaria_parada",4,2,1,0]];
+const femaleRestSource='sprites/itens/0c5bf1b0-f8b4-11f1-ba8e-23a1f70dd96b.png',femaleRestGitBlob='1c3d6776dd4980c3be2603ebbe1a1dc0dcd9f544';
 async function buildFemale(pack){
  const dest=path.join(root,'public/assets/humanos-corrigidos/humanoF');
  fs.rmSync(dest,{recursive:true,force:true});
  let count=0;
  for(const [name,session,cols,rows,frames,desired] of femaleSpec){
-  const raw=pack.get(name);if(!raw)throw Error('Folha feminina ausente '+name);
-  const meta=await sharp(raw).metadata();if(!meta.hasAlpha)throw Error('Folha feminina sem alpha '+name);
+  const raw=session==='parado'?fs.readFileSync(path.join(root,femaleRestSource)):pack.get(name);if(!raw)throw Error('Folha feminina ausente '+name);
+  if(session==='parado'&&crypto.createHash('sha1').update('blob '+raw.length).update(Buffer.from([0])).update(raw).digest('hex')!==femaleRestGitBlob)throw Error('Folha parada feminina diferente da aprovada');
+  const meta=await sharp(raw).metadata();if(!meta.hasAlpha)throw Error('Folha feminina sem alpha '+name);if(session==='parado'&&(meta.width!==1774||meta.height!==887))throw Error('Dimensao inesperada da nova folha parada feminina');
   const {data,info:{width:w,height:h}}=await sharp(raw).ensureAlpha().raw().toBuffer({resolveWithObject:true});
   const group=[];
   for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
@@ -111,7 +113,7 @@ async function buildFemale(pack){
   console.info('HumanoF '+session+': '+group.length+' quadros');
  }
  if(count!==144)throw Error('Esperados 144 quadros femininos; recebidos '+count);
- fs.writeFileSync(path.join(dest,'manifest.json'),JSON.stringify({approved:true,source:"sprites/itens/Ilhama_Sprites_Feminina_Aprovadas_mais_Masculino_Ferramentas_Transparente.zip",gitBlob:"067dcd14c1998e81060be7e916ae88ef1344418a",frames:count,directions:dirs,sessions:Object.fromEntries(femaleSpec.map(x=>[x[1],x[4]])),cell:[512,640],mountedCell:[256,320]},null,2)+'\n');
+ fs.writeFileSync(path.join(dest,'manifest.json'),JSON.stringify({approved:true,source:"sprites/itens/Ilhama_Sprites_Feminina_Aprovadas_mais_Masculino_Ferramentas_Transparente.zip",gitBlob:"067dcd14c1998e81060be7e916ae88ef1344418a",restSource:femaleRestSource,restGitBlob:femaleRestGitBlob,frames:count,directions:dirs,sessions:Object.fromEntries(femaleSpec.map(x=>[x[1],x[4]])),cell:[512,640],mountedCell:[256,320]},null,2)+'\n');
  console.info('HumanoF aprovado: 144 quadros; matriz parada, montaria fixa, cavalo preservado.');
 }
 async function main(){
