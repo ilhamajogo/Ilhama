@@ -14,11 +14,11 @@ function create(snapshot=null,revision=0,previous=null){
   const from=position(p);
   if(!t||!Number.isInteger(t.x)||!Number.isInteger(t.y)||!map.canStep(from,t))return {error:'Caminho bloqueado.',position:from};
   if(now<(p.portNextMove||0))return {error:'Aguarde o passo.',position:from};
-  const moveMs=from.x!==t.x&&from.y!==t.y?425:300;p.portNextMove=now+moveMs;p.portMoveMs=moveMs;
+  const moveMs=G.moveDuration(from,t),prior=p.portNextMove||0;p.portNextMove=(prior>0&&now-prior<=45?prior:now)+moveMs;p.portMoveMs=moveMs;
   p.skills.portTravel={location:'porto',x:t.x,y:t.y};return {ok:true,position:{x:t.x,y:t.y},moveMs};
  }
  function atPosition(p,fn){const x=p.x,y=p.y;Object.assign(p,position(p));try{return fn();}finally{p.x=x;p.y=y;}}
- function respawn(p){cancel(p);atPosition(p,()=>Lifecycle.respawn(world,p,map.spawn));p.skills.portTravel={location:'porto',...map.spawn};p.portNextMove=0;p.portMoveMs=300;return p;}
+ function respawn(p){cancel(p);atPosition(p,()=>Lifecycle.respawn(world,p,map.spawn));p.skills.portTravel={location:'porto',...map.spawn};p.portNextMove=0;p.portMoveMs=450;return p;}
  function status(p,now=Date.now()){return atPosition(p,()=>Focus.status(world,p,now));}
  function cancel(p){p.portRoute=[];p.portIntent=null;Focus.stop(p);return G.cancelInteraction(world,p);}
  function select(p,t,now=Date.now()){if(!map.valid(t?.x,t?.y)||p.hp<=0)return {error:'Alvo inválido.'};cancel(p);return atPosition(p,()=>{const k=G.key(t.x,t.y),node=world.trees.get(k)||world.resources.get(k);if(node||world.animals.has(k)||Loot.at(world,t.x,t.y,now,t.lootId)||world.drops.has(k)||G.activeFire(world,t,now)||water(t.x,t.y)){if(node&&node.ready>now)return {error:'Recurso ainda em recuperação.'};if(!Focus.select(world,p,t,now))return {error:'Aproxime-se do recurso.'};const warning=Focus.selectionWarning(world,p,now);if(warning){Focus.stopApproach(p);return {error:warning};}const selected=Focus.status(world,p,now).selected;if(!selected?.inRange&&!p.approach)return {error:selected?.kind==='water'?'Não há margem acessível para este ponto de pesca.':'Não há caminho até o alvo.'};return {selected:true};}p.portRoute=map.path(position(p),t);return {walking:true};});}

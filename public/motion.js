@@ -5,12 +5,12 @@
  // Touch sectors favour the four diagonals slightly, while preserving exact
  // cardinal commands. Normalized coordinates also support non-square HUDs.
  function touchDirection(dx,dy,width,height){if(!(width>0&&height>0))return null;const x=dx/(width/2),y=dy/(height/2);if(Math.hypot(x,y)<.25)return null;const ax=Math.abs(x),ay=Math.abs(y),threshold=Math.tan(Math.PI*17/180);if(ax>0&&ay>0&&Math.min(ax,ay)/Math.max(ax,ay)>=threshold)return (y<0?'up':'down')+(x<0?'Left':'Right');return ax>ay?(x<0?'left':'right'):(y<0?'up':'down');}
- function stepInterval(dir){return /^(up|down)(Left|Right)$/.test(dir||'')?425:300;}
+ function stepInterval(dir){return /^(up|down)(Left|Right)$/.test(dir||'')?636:450;}
  function keyboardDirection(dirs){const a=new Set(dirs);return joystickDirection(Number(a.has('right'))-Number(a.has('left')),Number(a.has('down'))-Number(a.has('up')));}
  function position(m,now){const f=clamp((now-m.start)/(m.duration||260),0,1);return {x:m.from.x+(m.to.x-m.from.x)*f,y:m.from.y+(m.to.y-m.from.y)*f,dir:m.dir,walking:f<1&&(m.from.x!==m.to.x||m.from.y!==m.to.y)};}
  function advance(m,p,now,duration=260){if(m&&m.to.x===p.x&&m.to.y===p.y)return m;const to={x:p.x,y:p.y};let from=m?position(m,now):to;const dx=m?p.x-m.to.x:0,dy=m?p.y-m.to.y:0;const dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):dy?(dy>0?'down':'up'):(m?.dir||'down');if(m&&(Math.abs(dx)>1||Math.abs(dy)>1))from=to;return {from,to,dir,diagonal:Math.abs(dx)===1&&Math.abs(dy)===1?joystickDirection(dx,dy):null,start:now,duration};}
  function advancePlayer(m,p,now){
- const to={x:p.x,y:p.y},stepMs=clamp(p.moveMs||300,260,450);
+ const to={x:p.x,y:p.y},stepMs=clamp(p.moveMs||450,260,750);
  if(!m)return {...advance(null,p,now,stepMs),walkSince:now,warp:false};
  if(m.to.x===to.x&&m.to.y===to.y)return m;
  const dx=to.x-m.to.x,dy=to.y-m.to.y,dir=Math.abs(dx)>Math.abs(dy)?dx>0?'right':'left':dy?dy>0?'down':'up':m.dir;
@@ -18,12 +18,12 @@
  const warp=Math.abs(dx)>1||Math.abs(dy)>1;
  if(warp)return {from:to,to,dir,diagonal:null,start:now,duration:stepMs,walkSince:now,warp:true};
  const from=position(m,now),remaining=Math.max(0,m.start+m.duration-now);
- const duration=stepMs+32-Math.min(70,remaining);
- return {from:{x:from.x,y:from.y},to,dir,diagonal:dx&&dy?joystickDirection(dx,dy):null,start:now,duration,walkSince:now-m.start<=m.duration+70?(m.walkSince??m.start):now,warp:false};
+ const duration=stepMs+48-Math.min(48,remaining);
+ return {from:{x:from.x,y:from.y},to,dir,diagonal:dx&&dy?joystickDirection(dx,dy):null,start:now,duration,walkSince:now-m.start<=m.duration+110?(m.walkSince??m.start):now,warp:false};
  }
  function actionDirection(dx,dy,fallback='down'){if(Math.abs(dx)<.001&&Math.abs(dy)<.001)return fallback||'down';return Math.abs(dx)>Math.abs(dy)?dx<0?'left':'right':dy<0?'up':'down';}
  function remainingEffect(ms,receivedAt,now){return Math.max(0,(Number(ms)||0)-Math.max(0,now-receivedAt));}
- function followCamera(camera,goal,elapsed=16.67,warp=false){if(!camera||warp)return {...goal};const f=1-Math.exp(-clamp(elapsed,0,80)/70);return {x:camera.x+(goal.x-camera.x)*f,y:camera.y+(goal.y-camera.y)*f};}
+ function followCamera(camera,goal,elapsed=16.67,warp=false){if(!camera||warp)return {...goal};const f=1-Math.exp(-clamp(elapsed,0,100)/90);return {x:camera.x+(goal.x-camera.x)*f,y:camera.y+(goal.y-camera.y)*f};}
  function playerPosition(m,now){const v=position(m,now);return {...v,walkElapsed:v.walking?Math.max(0,now-(m.walkSince??m.start)):0};}
  function screen(x,y,camera,cell,tilt){return [(x-camera.x)*cell,(y-camera.y)*cell*tilt];}
  function tile(x,y,camera,cell,tilt){return {x:Math.floor(x/cell+camera.x),y:Math.floor(y/(cell*tilt)+camera.y)};}
