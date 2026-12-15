@@ -363,3 +363,16 @@
 #attackQuick[aria-pressed=true] span{font-size:clamp(8px,2.2vw,10px);max-width:100%;line-height:1.1;text-align:center}
 .quickConfigRow{grid-template-columns:20px minmax(0,1fr) 27px 27px 27px}.quickConfigRow .quickChoose{display:flex;align-items:center;gap:4px;text-align:left;overflow:hidden;font-size:11px;min-height:38px}.quickChoose .itemIcon{width:26px;height:26px;flex:none;object-fit:contain}
 #spellConfig{width:min(90vw,340px);background:#1d3025;color:#f0dfb9;border:1px solid #bfa36e;border-radius:10px;padding:14px}#spellConfig p{font-size:13px}
+
+/* Nearby creature list, independent of the combat wheel. */
+#rightHud:has(#nearbyCreatures:not([hidden])){bottom:calc(max(8px,env(safe-area-inset-bottom)) + clamp(115px,33vw,154px) + 46px);overflow-y:auto;overscroll-behavior:contain;gap:5px;scrollbar-width:thin;pointer-events:auto}
+#rightHud:has(#nearbyCreatures:not([hidden])) #questTracker{flex-shrink:0}
+#nearbyCreatures{flex:none;width:100%;min-width:0;box-sizing:border-box;padding:4px;border:1px solid #b5a36d66;border-radius:7px;background:rgba(24,37,27,.48);pointer-events:auto;color:#f0e2ba;text-shadow:0 1px 2px #142018}
+#nearbyCreatures[hidden],#focusControls[data-animal=true]{display:none!important}
+.nearbyCreaturesHead{font-size:10px;font-weight:600;padding:2px 3px 4px}
+#nearbyCreatureList{display:grid;gap:3px;max-height:126px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#nearbyCreatureList .nearbyCreature{width:100%;min-width:0;min-height:30px;display:grid;gap:3px;padding:4px;border:1px solid #b5a36d55;border-radius:5px;background:rgba(24,37,27,.40);color:#f0e2ba;text-align:left;touch-action:manipulation}
+#nearbyCreatureList .nearbyCreature[aria-pressed=true]{border-color:#e9c57c;background:rgba(90,75,38,.70);box-shadow:inset 0 0 0 1px #e9c57c55}
+.nearbyCreatureLine{display:flex;justify-content:space-between;align-items:center;gap:3px;font-size:10px;line-height:1.1}.nearbyCreatureLine>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nearbyCreatureLine small{font-size:9px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nearbyCreature progress{display:block;width:100%;height:5px;border:0;border-radius:4px;background:#17251d;accent-color:#b85549;overflow:hidden}.nearbyCreature progress::-webkit-progress-bar{background:#17251d}.nearbyCreature progress::-webkit-progress-value{background:#b85549}.nearbyCreature progress::-moz-progress-bar{background:#b85549}
+@media(orientation:landscape) and (max-height:550px){#rightHud:has(#nearbyCreatures:not([hidden])){bottom:calc(max(8px,env(safe-area-inset-bottom)) + 169px)}#rightHud:has(#nearbyCreatures:not([hidden])) #questTrackerBody{max-height:65px}}
