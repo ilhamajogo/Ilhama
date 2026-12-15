@@ -408,3 +408,6 @@
 #quickSlots .quickSlotCell>button:first-child{width:100%}
 #quickSlots .quickEdit{position:absolute;top:0;right:0;z-index:2;width:15px;height:15px;min-height:0;font-size:12px;line-height:1;background:#536449;border-radius:0 4px 0 4px}
 @media(orientation:landscape) and (max-height:550px){#leftHud.hud{max-height:calc(100dvh - var(--character-header-bottom,70px) - 160px)}#leftHud #questTrackerBody{max-height:65px}}
+
+#leftHud.hud{touch-action:pan-y}#attackQuick[data-context=true]:disabled{opacity:.62}#quickSlots .quickEdit{touch-action:manipulation}#rightHud[aria-label]{gap:5px}
+@media(max-width:450px){.topGearRow>.topGearSlot{flex:1 0 0;min-width:27px;max-width:40px}#vipShopQuick{min-width:32px}}
