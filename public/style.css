@@ -316,3 +316,42 @@
 #questTracker.questReady.sideCollapsed #questTrackerToggle::after{position:absolute;right:1px;top:1px;margin:0;width:7px;height:7px}
 .questCard[data-status="ready"]{border-color:#8bcf7b}.questCard[data-status="ready"] .questCardHead small{color:#bce29f}
 @media(prefers-reduced-motion:reduce){#questTracker.questReady #questTrackerStatus::before,.questCard[data-status="ready"] .questCardHead small::before,#questTracker.questReady #questTrackerMenu::after,#questTracker.questReady.sideCollapsed #questTrackerToggle::after{animation:none}}
+
+/* Compact touch HUD: keep the map center clear, no full-width bottom navigation. */
+#topMenu #bottomMenu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0;border:0;box-shadow:none;background:none;gap:4px;grid-column:1/-1}
+#topMenu #bottomMenu button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:48px;border:1px solid #a78f5e66;background:#28372d;color:#f1dfb8;padding:4px;font-size:11px;text-align:center}
+#topMenu #bottomMenu img{width:24px;height:24px}
+#topMenu{max-height:calc(100dvh - var(--character-header-bottom,145px) - 16px);overflow:auto;z-index:30}
+#socialDock{bottom:max(5px,env(safe-area-inset-bottom));left:max(5px,env(safe-area-inset-left));right:auto;width:min(47vw,360px);--dock-height:0px}
+#gameChat{width:100%;box-sizing:border-box;margin:0;border-bottom:1px solid #8e8058;border-radius:7px}
+#chatMessages{height:clamp(55px,15dvh,125px);padding:4px;font-size:11px}
+#chatTabs button{font-size:9px;min-width:0;white-space:nowrap;padding:3px 1px}
+#chatForm{min-width:0;display:flex}#chatInput{min-width:0;flex:1;font-size:11px}#chatSend{padding:3px;font-size:10px;min-width:0}
+#quickSlots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,.85fr);gap:2px;pointer-events:auto;margin-bottom:4px;padding:3px;background:#17291fca;border:1px solid #ab9463aa;border-radius:7px}
+#quickSlots button{position:relative;display:grid;place-items:center;min-width:0;min-height:25px;height:clamp(25px,4.7vw,39px);padding:0;background:linear-gradient(#344535db,#1b2b22e8);color:#efdbaf;border:1px solid #a58c59;border-radius:5px;font-size:17px}
+#quickSlots .itemIcon{width:85%;height:85%;object-fit:contain}
+#quickSlots .quickCount{position:absolute;bottom:0;right:1px;font-size:9px;line-height:1;color:white;text-shadow:0 1px 2px #000;background:#142018a8;border-radius:2px;padding:1px}
+#combatDock{position:absolute;right:max(7px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));width:clamp(122px,36vw,174px);z-index:9;pointer-events:none}
+#combatWheel{position:relative;height:clamp(115px,33vw,154px);width:100%}
+#combatWheel button,#mountDock button{pointer-events:auto;touch-action:manipulation}
+#attackQuick{position:absolute;right:2%;bottom:1%;width:53%;aspect-ratio:1;min-height:0;padding:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:3px double #e0bd7a;border-radius:50%;background:radial-gradient(circle at 38% 32%,#ca7530,#983a22 63%,#441e16);box-shadow:0 2px 6px #0009,inset 0 0 0 3px #3c3127;color:#fff0c6;font-size:clamp(10px,2.8vw,13px);font-weight:700;text-transform:uppercase}
+#attackQuick svg{width:52%;height:52%}#attackQuick[aria-pressed=true]{border-color:#ffed91;box-shadow:0 0 9px #ffae42,inset 0 0 0 3px #5a3223}
+#combatWheel .spellSlot{position:absolute;display:grid;place-items:center;width:23%;aspect-ratio:1;min-height:0;padding:0;border:2px solid #bd9c60;border-radius:50%;background:radial-gradient(circle,#354738e8,#172b21ee);color:#e8d5a4;font-size:17px;box-shadow:0 2px 4px #0007}
+#combatWheel [data-spell-slot="0"]{left:2%;bottom:5%}#combatWheel [data-spell-slot="1"]{left:0;bottom:32%}#combatWheel [data-spell-slot="2"]{left:12%;bottom:57%}#combatWheel [data-spell-slot="3"]{left:36%;bottom:74%}#combatWheel [data-spell-slot="4"]{left:64%;bottom:75%}
+#mountDock{display:flex;justify-content:flex-end;gap:4px;margin-top:5px}
+#mountDock button{min-height:30px;padding:3px 7px;border:1px solid #b49760;border-radius:6px;background:#1e3025e8;font-size:11px;color:#f2d9a6}
+#mountSettings{font-size:17px!important}#mountQuick[aria-pressed=true]{background:#52633b}
+.touchControls{bottom:calc(max(5px,env(safe-area-inset-bottom)) + 80px);pointer-events:none;z-index:7}
+#joystick{pointer-events:auto}
+.rightControls{position:absolute;right:0;bottom:75px;pointer-events:none}
+#focusControls{width:min(43vw,155px);font-size:10px;padding:4px}
+#focusControls[data-animal=true] #focusModes,#focusControls[data-animal=true]>.focusModes:last-child{display:none}
+#worldScreen:has(.chatExpanded) .touchControls{bottom:calc(max(5px,env(safe-area-inset-bottom)) + 80px);visibility:visible}
+#worldScreen:has(.chatExpanded) #joystick{visibility:hidden}
+#quickConfig,#mountConfig{width:min(92vw,390px);max-height:80dvh;overflow:auto;background:#1d3025;color:#f0dfb9;border:1px solid #bfa36e;border-radius:10px;padding:12px}
+#quickConfigRows{display:grid;gap:5px;margin:10px 0}
+.quickConfigRow{display:grid;grid-template-columns:23px minmax(0,1fr) 30px 30px;gap:3px;align-items:center}
+.quickConfigRow select{min-width:0;width:100%;font-size:12px;background:#26392c;color:#f0dfb9;border:1px solid #a98d59;padding:5px;border-radius:4px}
+.quickConfigRow button{padding:3px;min-height:30px;font-size:12px}
+#ownedMounts button{width:100%;margin:8px 0}
+@media(orientation:landscape) and (max-height:550px){#combatDock{width:137px}#combatWheel{height:123px}#socialDock{width:min(43vw,340px)}#quickSlots button{height:30px}#chatMessages{height:45px}#focusControls{max-width:130px}.rightControls{bottom:65px}}
