@@ -411,3 +411,46 @@
 
 #leftHud.hud{touch-action:pan-y}#attackQuick[data-context=true]:disabled{opacity:.62}#quickSlots .quickEdit{touch-action:manipulation}#rightHud[aria-label]{gap:5px}
 @media(max-width:450px){.topGearRow>.topGearSlot{flex:1 0 0;min-width:27px;max-width:40px}#vipShopQuick{min-width:32px}}
+
+/* Compact HUD revision: navigation on the footer, details on demand. */
+:root{--main-nav-height:calc(50px + env(safe-area-inset-bottom,0px))}
+.characterHeader.worldHeader{gap:3px;padding-bottom:4px}
+.characterHeader .topVitals{grid-template-columns:minmax(0,1fr)}
+.characterHeader .topVital.food{display:none!important}
+.topIdentity{cursor:pointer;gap:1px}
+#topPortraitButton{width:38px;height:44px}
+#topPortrait{width:36px;height:44px}
+.topGearRow{gap:3px;justify-content:flex-start}
+.characterHeader .topGearRow>.topGearSlot{flex:0 0 25px;min-width:25px;max-width:25px;height:24px;min-height:24px;padding:1px;background:transparent;border-color:#93845a30;border-radius:3px}
+.characterHeader .topGearRow>.topGearSlot.equipped{background:#35473855;border-color:#bc9e6255}
+.topGearSlot svg,.topGearSlot .itemIcon{width:20px;height:20px}
+#leftHud #hudSkills{display:none!important}
+#leftHud #questTracker.sideCollapsed{width:100%}
+#bottomMenu,.menuFooter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;pointer-events:auto;background:linear-gradient(#304032,#17241c);border-top:1px solid #a28a60;padding:2px max(5px,env(safe-area-inset-right,0px)) calc(3px + env(safe-area-inset-bottom,0px)) max(5px,env(safe-area-inset-left,0px));box-sizing:border-box}
+#bottomMenu{position:absolute;left:0;right:0;bottom:0;z-index:12;height:var(--main-nav-height)}
+#bottomMenu button,.menuFooter button{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;min-height:0;padding:1px;border:0;background:none;color:#f0dfba;font-size:10px}
+#bottomMenu img,#bottomMenu svg,.menuFooter img,.menuFooter svg{width:25px;height:25px;object-fit:contain;color:#d4bd89}
+#bottomMenu button[aria-current=page],.menuFooter button[aria-current=page]{background:#53634466;color:#f8d38e}
+#socialBadge{font-size:9px;color:#f7d08d}
+#socialDock{bottom:calc(var(--main-nav-height) + 5px)}
+#combatDock{bottom:calc(var(--main-nav-height) + 8px)}
+.touchControls,#worldScreen:has(.chatExpanded) .touchControls{bottom:calc(var(--main-nav-height) + 80px)}
+#rightHud:has(#nearbyCreatures:not([hidden])){bottom:calc(var(--main-nav-height) + clamp(115px,33vw,154px) + 54px)}
+#leftHud.hud{max-height:calc(100dvh - var(--character-header-bottom,145px) - var(--main-nav-height) - 175px)}
+#combatWheel [data-spell-slot="0"]{left:2%;bottom:29%}
+#combatWheel [data-spell-slot="1"]{left:7%;bottom:58%}
+#combatWheel [data-spell-slot="2"]{left:33%;bottom:77%}
+#combatWheel #spellSwap{left:66%;bottom:77%}
+#combatWheel .spellSlot{width:23%}
+#gameMenu.sideMenu{position:fixed;inset:0 0 0 auto;margin:0;width:min(88vw,460px);max-width:none;height:100dvh;max-height:none;border-radius:0;border-width:0 0 0 1px;box-sizing:border-box;background:#19291f;padding:12px 10px calc(var(--main-nav-height) + 15px);overflow-y:auto}
+#gameMenu .menuFooter{position:sticky;bottom:0;margin:12px -8px -8px;z-index:4;min-height:49px}
+#gameMenu.sideMenu .menuFooter{position:fixed;bottom:0;left:auto;right:0;width:min(88vw,460px);margin:0;height:var(--main-nav-height)}
+#gameMenu.sideMenu::backdrop{background:#08120c99}
+#gameMenu .moreGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#gameMenu .moreGrid button{display:flex;align-items:center;justify-content:flex-start;gap:8px;text-align:left;min-height:52px;padding:7px;font-size:12px;background:#2b3b2e;border:1px solid #a38b5c88;border-radius:5px;color:#e8d8ae}
+.menuTileIcon{display:grid;place-items:center;width:24px;flex:none;font-size:23px;color:#cfb47d}
+.menuTileIcon svg,.menuTileIcon img{width:24px;height:24px}
+#gameMenu [data-panel=map] #miniMap{position:static;inset:auto;width:100%;height:auto;background:#17291f;border:1px solid #a08c5b;box-sizing:border-box;padding:8px}
+#gameMenu [data-panel=map] #miniMapCanvas{display:block;width:min(100%,280px);height:auto;margin:auto}
+.profileSummary{display:grid;gap:8px}.profileSummary>small{color:#cdbb8b}.profileSummary label{display:block}.profileSummary label>b{float:right}.profileSummary progress{width:100%;display:block;height:7px}.profileSummary #summarySkills{display:grid;grid-template-columns:1fr;gap:4px}.profileSummary #summarySkills>div{display:flex;justify-content:space-between;gap:6px;font-size:12px;border-bottom:1px solid #857b5133;padding:3px}.profileSummary #summaryCapacity{font-size:12px}
+@media(orientation:landscape) and (max-height:550px){:root{--main-nav-height:calc(38px + env(safe-area-inset-bottom,0px))}#bottomMenu button,.menuFooter button{flex-direction:row;gap:5px}#bottomMenu img,#bottomMenu svg,.menuFooter img,.menuFooter svg{width:21px;height:21px}#rightHud:has(#nearbyCreatures:not([hidden])){bottom:calc(var(--main-nav-height) + 169px)}#leftHud.hud{max-height:calc(100dvh - var(--character-header-bottom,70px) - var(--main-nav-height) - 120px)}.characterHeader .topGearRow>.topGearSlot{flex-basis:20px;min-width:20px;max-width:20px;height:23px;min-height:23px}}
