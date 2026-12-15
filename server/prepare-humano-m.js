@@ -179,6 +179,7 @@ async function main(){
  console.info('HumanoM parado: 8 quadros da nova folha aprovada; total 144; caminhada intacta.');
  await buildFemale(approved);
  await require('./prepare-bow-poses').prepare({root,zipEntries,sharp,fs,path,place});
+ await require('./normalize-female-size').normalize({root,sharp,fs,path});
  await require('./prepare-stone-tools').prepareStoneTools({root,zipEntries,sharp,fs,path});
  await require('./prepare-wood-gear').prepare({root,zipEntries,sharp,fs,path});
  await require('./prepare-quiver').prepare({root,sharp,fs,path});

@@ -89,15 +89,16 @@ function validatePoseTopV3(a,w,h){if(a?.type!=='top-pose-v3')throw Error('Compos
 function skinPixel(im,x,y){if(x<0||x>=im.width||y<0||y>=im.height)return false;const j=(y*im.width+x)*4,r=im.data[j],g=im.data[j+1],b=im.data[j+2];return im.data[j+3]>128&&r>105&&r-g>30&&r-b>45&&g-b>12;}
 function overlayPoseTopV3(matrix,donor,value,s,d,i){const w=matrix.width,h=matrix.height,a=validatePoseTopV3(value,w,h),top=topAssetImage(a.asset),g=torsoGeometry(matrix,s,d),key=[s,d,i].join('/'),poly=w===512&&h===640?ARM_POLYGONS[key]:null,other=a.occlusion&&complexPose(s)&&!poly?torsoGeometry(donor,s,d):null,out=new Uint8ClampedArray(matrix.data),left=Math.round(a.x-a.w/2),upper=Math.round(a.y-a.h/2);let count=0,clipped=0,masked=0,autoMasked=0,total=0;const candidates=[];for(let y=0;y<a.h;y++)for(let x=0;x<a.w;x++){const u=Math.min(top.width-1,Math.floor(x*top.width/a.w)),v=Math.min(top.height-1,Math.floor(y*top.height/a.h)),j=(v*top.width+u)*4;if(top.data[j+3]<128)continue;total++;const xx=left+x,yy=upper+y;if(a.erase.some(p=>(xx-p[0])**2+(yy-p[1])**2<=p[2]**2)){masked++;continue;}if(xx<0||xx>=w||yy<0||yy>=h){clipped++;continue;}let block=false;if(a.occlusion&&poly)block=polygonContains(xx,yy,poly);else if(other&&g.confidence&&other.confidence&&y>a.h*.36){const sy=Math.round(other.neck+(yy-g.neck)*(other.waist-other.neck)/Math.max(1,g.waist-g.neck)),sx=Math.round(other.x+(xx-g.x)*other.headW/g.headW);block=skinPixel(donor,sx,sy)&&skinPixel(donor,sx-2,sy)&&skinPixel(donor,sx+2,sy)&&skinPixel(matrix,xx,yy);}if(block)autoMasked++;candidates.push({xx,yy,j,block});}const unreliable=!poly&&autoMasked>candidates.length*.35;for(const p of candidates){if(p.block&&!unreliable){masked++;continue;}const k=(p.yy*w+p.xx)*4;for(let ch=0;ch<3;ch++)out[k+ch]=top.data[p.j+ch];out[k+3]=255;count++;}return {width:w,height:h,data:out,count,clipped,masked,protectedPixels:0,total,maskFound:a.occlusion&&(!!poly||!!other&&!unreliable),maskUncertain:a.occlusion&&(unreliable||!!other&&!g.confidence)};}
 function posePublishIssue(o){return !o||!o.total?'Prévia inválida.':'';}
-const FEMALE_IDLE_REVISION='female-idle-1c3d6776dd49';
-const FEMALE_WALK_REVISION='female-walk-0fefe39af44c';
-const FEMALE_FISH_REVISION='female-fish-5d2a1b023978';
-const FEMALE_ATTACK_REVISION='female-attack-a78fc84639b7';
-const FEMALE_BOW_REVISION='female-bow-5633a590dab7';
-const FEMALE_TOOLS_REVISION='female-tools-b1201c568f8b';
-const FEMALE_DAMAGE_REVISION='female-damage-bdb1f9209024';
-const FEMALE_MOUNT_REVISION='female-mount-03fcb7c45c33';
-function femaleBaseRevision(session){return session==='parado'?FEMALE_IDLE_REVISION:session==='caminhada'?FEMALE_WALK_REVISION:session==='pescaria'?FEMALE_FISH_REVISION:session==='ataques'?FEMALE_ATTACK_REVISION:session==='ataque_arco'?FEMALE_BOW_REVISION:session==='uso_ferramentas'?FEMALE_TOOLS_REVISION:session==='reacao_dano'?FEMALE_DAMAGE_REVISION:session==='mount'?FEMALE_MOUNT_REVISION:null;}
+const FEMALE_IDLE_REVISION='female-idle-1c3d6776dd49-size1';
+const FEMALE_WALK_REVISION='female-walk-0fefe39af44c-size1';
+const FEMALE_FISH_REVISION='female-fish-5d2a1b023978-size1';
+const FEMALE_ATTACK_REVISION='female-attack-a78fc84639b7-size1';
+const FEMALE_BOW_REVISION='female-bow-5633a590dab7-size1';
+const FEMALE_TOOLS_REVISION='female-tools-b1201c568f8b-size1';
+const FEMALE_DAMAGE_REVISION='female-damage-bdb1f9209024-size1';
+const FEMALE_MOUNT_REVISION='female-mount-03fcb7c45c33-size1';
+const FEMALE_COLLECT_REVISION='female-collect-9ff0af6a2928-size1';
+function femaleBaseRevision(session){return session==='parado'?FEMALE_IDLE_REVISION:session==='caminhada'?FEMALE_WALK_REVISION:session==='pescaria'?FEMALE_FISH_REVISION:session==='coleta_agachamento'?FEMALE_COLLECT_REVISION:session==='ataques'?FEMALE_ATTACK_REVISION:session==='ataque_arco'?FEMALE_BOW_REVISION:session==='uso_ferramentas'?FEMALE_TOOLS_REVISION:session==='reacao_dano'?FEMALE_DAMAGE_REVISION:session==='mount'?FEMALE_MOUNT_REVISION:null;}
 // Size-only registration. The masculine reference is immutable; no local warps.
 function sizeMatch(ref,src){
  if(ref.width!==src.width||ref.height!==src.height)throw Error('Dimensões de canvas diferentes.');
@@ -110,5 +111,5 @@ function sizeMatch(ref,src){
  if(Math.abs(q.h-a.h)>2||q.l<=0||q.t<=0||q.r>=ref.width-1||q.b>=ref.height-1)throw Error('Correção não coube no canvas.');
  return {plan,out,ref:a,src:b,result:q};
 }
-const api={sizeMatch,FEMALE_IDLE_REVISION,FEMALE_WALK_REVISION,FEMALE_FISH_REVISION,FEMALE_ATTACK_REVISION,FEMALE_BOW_REVISION,FEMALE_TOOLS_REVISION,FEMALE_DAMAGE_REVISION,FEMALE_MOUNT_REVISION,femaleBaseRevision,ORIGINAL_TOP_SHEET,originalTopFit,OFFICIAL_TOP_ATLAS,cleanTopCrop,torsoGeometry,defaultPoseTopV3,validatePoseTopV3,overlayPoseTopV3,posePublishIssue,poseTopIndex,topAssetData,topAssetImage,garmentMask,poseGeometry,defaultPoseTop,validatePoseTop,overlayPoseTop,TOP_ASSET,topSupported,defaultTop,validateTop,overlayTop,polygonContains,polygonCenter,validateComposition,compose,protectionMask,protectedGuides,poseOverlap,MAX_POINTS,AUTO_POINTS,LOCAL_POINTS,MANUAL_POINTS,matrixGuides,combinePoints,section,correctionVectors,intensityValue,localCandidates,scaledPoints,safePreview,sequence,nextFrame,sessions,directions,url,bounds,band,inverse,overlap,basePlan,autoPlan,manualPoints,safePoints,render};if(typeof module==='object'&&module.exports)module.exports=api;else root.SpriteAlign=api;
+const api={sizeMatch,FEMALE_IDLE_REVISION,FEMALE_WALK_REVISION,FEMALE_FISH_REVISION,FEMALE_COLLECT_REVISION,FEMALE_ATTACK_REVISION,FEMALE_BOW_REVISION,FEMALE_TOOLS_REVISION,FEMALE_DAMAGE_REVISION,FEMALE_MOUNT_REVISION,femaleBaseRevision,ORIGINAL_TOP_SHEET,originalTopFit,OFFICIAL_TOP_ATLAS,cleanTopCrop,torsoGeometry,defaultPoseTopV3,validatePoseTopV3,overlayPoseTopV3,posePublishIssue,poseTopIndex,topAssetData,topAssetImage,garmentMask,poseGeometry,defaultPoseTop,validatePoseTop,overlayPoseTop,TOP_ASSET,topSupported,defaultTop,validateTop,overlayTop,polygonContains,polygonCenter,validateComposition,compose,protectionMask,protectedGuides,poseOverlap,MAX_POINTS,AUTO_POINTS,LOCAL_POINTS,MANUAL_POINTS,matrixGuides,combinePoints,section,correctionVectors,intensityValue,localCandidates,scaledPoints,safePreview,sequence,nextFrame,sessions,directions,url,bounds,band,inverse,overlap,basePlan,autoPlan,manualPoints,safePoints,render};if(typeof module==='object'&&module.exports)module.exports=api;else root.SpriteAlign=api;
 })(typeof window==='undefined'?globalThis:window);

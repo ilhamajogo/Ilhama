@@ -6,9 +6,9 @@ test('both bodies load only approved paths; both bodies use the separate approve
  for(const [dir,code] of Object.entries({down:'S',downRight:'SE',right:'L',upRight:'NE',up:'N',upLeft:'NO',left:'O',downLeft:'SO'})){
  const first='/assets/humanos-corrigidos/humanoM/caminhada/'+code+'/00.webp?v=approved5';
  assert.equal(urls.filter(x=>x===first).length,1);
- assert.ok(urls.includes('/assets/humanos-corrigidos/humanoF/parado/'+code+'/00.webp?v=female-idle-1c3d6776dd49'));
+ assert.ok(urls.includes('/assets/humanos-corrigidos/humanoF/parado/'+code+'/00.webp?v=female-idle-1c3d6776dd49-size1'));
  assert.ok(urls.includes('/assets/humanos-corrigidos/humanoM/parado/'+code+'/00.webp?v=approved5'));assert.ok(api.frame('male',dir,null,'parado',0));assert.notEqual(api.frame('male',dir,null,'parado',0),api.frame('male',dir,null,'caminhada',0));assert.equal(api.frame('male',dir,null,'parado',3),api.frame('male',dir,null,'parado',0));
- for(let i=0;i<4;i++)assert.ok(urls.includes('/assets/humanos-corrigidos/humanoF/caminhada/'+code+'/'+String(i).padStart(2,'0')+'.webp?v=female-walk-0fefe39af44c'));assert.ok(api.frame('female',dir,null,'parado',0));assert.ok(api.frame('female',dir,null,'caminhada',1));
+ for(let i=0;i<4;i++)assert.ok(urls.includes('/assets/humanos-corrigidos/humanoF/caminhada/'+code+'/'+String(i).padStart(2,'0')+'.webp?v=female-walk-0fefe39af44c-size1'));assert.ok(api.frame('female',dir,null,'parado',0));assert.ok(api.frame('female',dir,null,'caminhada',1));
  }
  assert.ok(urls.every(x=>x.startsWith('/assets/humanos-corrigidos/')));assert.equal(urls.filter(x=>x.includes('humanoM/parado/')).length,8);
 });
