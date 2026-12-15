@@ -98,5 +98,17 @@ const FEMALE_TOOLS_REVISION='female-tools-b1201c568f8b';
 const FEMALE_DAMAGE_REVISION='female-damage-bdb1f9209024';
 const FEMALE_MOUNT_REVISION='female-mount-03fcb7c45c33';
 function femaleBaseRevision(session){return session==='parado'?FEMALE_IDLE_REVISION:session==='caminhada'?FEMALE_WALK_REVISION:session==='pescaria'?FEMALE_FISH_REVISION:session==='ataques'?FEMALE_ATTACK_REVISION:session==='ataque_arco'?FEMALE_BOW_REVISION:session==='uso_ferramentas'?FEMALE_TOOLS_REVISION:session==='reacao_dano'?FEMALE_DAMAGE_REVISION:session==='mount'?FEMALE_MOUNT_REVISION:null;}
-const api={FEMALE_IDLE_REVISION,FEMALE_WALK_REVISION,FEMALE_FISH_REVISION,FEMALE_ATTACK_REVISION,FEMALE_BOW_REVISION,FEMALE_TOOLS_REVISION,FEMALE_DAMAGE_REVISION,FEMALE_MOUNT_REVISION,femaleBaseRevision,ORIGINAL_TOP_SHEET,originalTopFit,OFFICIAL_TOP_ATLAS,cleanTopCrop,torsoGeometry,defaultPoseTopV3,validatePoseTopV3,overlayPoseTopV3,posePublishIssue,poseTopIndex,topAssetData,topAssetImage,garmentMask,poseGeometry,defaultPoseTop,validatePoseTop,overlayPoseTop,TOP_ASSET,topSupported,defaultTop,validateTop,overlayTop,polygonContains,polygonCenter,validateComposition,compose,protectionMask,protectedGuides,poseOverlap,MAX_POINTS,AUTO_POINTS,LOCAL_POINTS,MANUAL_POINTS,matrixGuides,combinePoints,section,correctionVectors,intensityValue,localCandidates,scaledPoints,safePreview,sequence,nextFrame,sessions,directions,url,bounds,band,inverse,overlap,basePlan,autoPlan,manualPoints,safePoints,render};if(typeof module==='object'&&module.exports)module.exports=api;else root.SpriteAlign=api;
+// Size-only registration. The masculine reference is immutable; no local warps.
+function sizeMatch(ref,src){
+ if(ref.width!==src.width||ref.height!==src.height)throw Error('Dimensões de canvas diferentes.');
+ const a=bounds(ref),b=bounds(src),s=(a.h-1)/(b.h-1);
+ if(!Number.isFinite(s)||s<.60||s>1.65)throw Error('Diferença de escala muito grande; confira a pose original.');
+ const rx=band(ref,a,.12)?.x??a.cx,sx=band(src,b,.12)?.x??b.cx;
+ const plan={s,dx:rx-s*sx,dy:a.b-s*b.b};
+ if(b.l*s+plan.dx<2||b.r*s+plan.dx>ref.width-3||b.t*s+plan.dy<2||b.b*s+plan.dy>ref.height-3)throw Error('A correção cortaria a sprite. Confira a matriz.');
+ const out=render(src,ref.width,ref.height,plan,[],false),q=bounds(out);
+ if(Math.abs(q.h-a.h)>2||q.l<=0||q.t<=0||q.r>=ref.width-1||q.b>=ref.height-1)throw Error('Correção não coube no canvas.');
+ return {plan,out,ref:a,src:b,result:q};
+}
+const api={sizeMatch,FEMALE_IDLE_REVISION,FEMALE_WALK_REVISION,FEMALE_FISH_REVISION,FEMALE_ATTACK_REVISION,FEMALE_BOW_REVISION,FEMALE_TOOLS_REVISION,FEMALE_DAMAGE_REVISION,FEMALE_MOUNT_REVISION,femaleBaseRevision,ORIGINAL_TOP_SHEET,originalTopFit,OFFICIAL_TOP_ATLAS,cleanTopCrop,torsoGeometry,defaultPoseTopV3,validatePoseTopV3,overlayPoseTopV3,posePublishIssue,poseTopIndex,topAssetData,topAssetImage,garmentMask,poseGeometry,defaultPoseTop,validatePoseTop,overlayPoseTop,TOP_ASSET,topSupported,defaultTop,validateTop,overlayTop,polygonContains,polygonCenter,validateComposition,compose,protectionMask,protectedGuides,poseOverlap,MAX_POINTS,AUTO_POINTS,LOCAL_POINTS,MANUAL_POINTS,matrixGuides,combinePoints,section,correctionVectors,intensityValue,localCandidates,scaledPoints,safePreview,sequence,nextFrame,sessions,directions,url,bounds,band,inverse,overlap,basePlan,autoPlan,manualPoints,safePoints,render};if(typeof module==='object'&&module.exports)module.exports=api;else root.SpriteAlign=api;
 })(typeof window==='undefined'?globalThis:window);
