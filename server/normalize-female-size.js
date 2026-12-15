@@ -23,14 +23,26 @@ async function normalize({root,sharp,fs,path}){
  for(const p of A.sequence()){
   const {s,d,i}=p,loc=body=>path.join(pub,A.url(body,s,d,i).split('?')[0].slice(1));
   const male=loc('male'),female=loc('female');
+  const m=await load(male),f=await load(female),a=A.bounds(m),b=A.bounds(f);
+  let check=b,plan={s:1,dx:0,dy:0},issue=null;
   try{
-   const m=await load(male),f=await load(female),q=fit(m,f);
-   if(q.out!==f){let pipe=sharp(Buffer.from(q.out.data),{raw:{width:f.width,height:f.height,channels:4}});pipe=s==='mount'?pipe.png():pipe.webp({lossless:true});const bytes=await pipe.toBuffer();fs.writeFileSync(female,bytes);}
-   const check=A.bounds(await load(female));if(Math.abs(check.h-q.reference.h)>2||Math.abs(check.b-q.reference.b)>1)throw Error('Verificação do arquivo final falhou');
-   records.push({session:s,direction:d,index:i,maleHeight:q.reference.h,femaleBefore:q.before.h,femaleAfter:check.h,maleWidth:q.reference.w,femaleWidth:check.w,scale:q.plan.s,dx:q.plan.dx,dy:q.plan.dy});
-  }catch(e){throw Error('Falha ao alinhar '+s+'/'+d+'/'+i+': '+e.message);}
+   const q=fit(m,f);plan=q.plan;
+   if(q.out!==f){
+    let verified=null;
+    for(const candidate of [q.out,A.render(f,m.width,m.height,plan,[],true)]){
+     let pipe=sharp(Buffer.from(candidate.data),{raw:{width:f.width,height:f.height,channels:4}});
+     pipe=s==='mount'?pipe.png():pipe.webp({lossless:true,alphaQuality:100,effort:4});
+     const bytes=await pipe.toBuffer(),{data,info}=await sharp(bytes).ensureAlpha().raw().toBuffer({resolveWithObject:true}),box=A.bounds({data,width:info.width,height:info.height});
+     if(Math.abs(box.h-a.h)<=2&&Math.abs(box.b-a.b)<=1&&box.l>0&&box.t>0&&box.r<m.width-1&&box.b<m.height-1){verified={bytes,box};break;}
+    }
+    if(!verified)throw Error('Codificação não preservou as medidas; original mantido');
+    fs.writeFileSync(female,verified.bytes);check=verified.box;
+   }
+   if(Math.abs(check.h-a.h)>2||Math.abs(check.b-a.b)>1)throw Error('Medidas fora da tolerância');
+  }catch(e){issue=e.message;console.warn('Revisão necessária '+s+'/'+d+'/'+i+': '+issue);}
+  records.push({session:s,direction:d,index:i,maleHeight:a.h,femaleBefore:b.h,femaleAfter:check.h,maleWidth:a.w,femaleWidth:check.w,maleBase:a.b,femaleBase:check.b,scale:plan.s,dx:plan.dx,dy:plan.dy,status:issue?'review':'matched',issue});
  }
  if(records.length!==176)throw Error('Esperados 176 pares');
- const file=path.join(pub,'assets/humanos-corrigidos/humanoF/manifest.json'),m=JSON.parse(fs.readFileSync(file));m.sizeNormalization={revision:'size1',count:records.length,maxHeightDelta:Math.max(...records.map(r=>Math.abs(r.maleHeight-r.femaleAfter))),records};fs.writeFileSync(file,JSON.stringify(m,null,2)+'\n');console.info('HumanoF: '+records.length+' pares normalizados; diferença máxima de altura '+m.sizeNormalization.maxHeightDelta+' px; masculino intacto.');
+ const file=path.join(pub,'assets/humanos-corrigidos/humanoF/manifest.json'),m=JSON.parse(fs.readFileSync(file));m.sizeNormalization={revision:'size1',count:records.length,matched:records.filter(r=>r.status==='matched').length,review:records.filter(r=>r.status==='review').length,maxHeightDelta:Math.max(...records.map(r=>Math.abs(r.maleHeight-r.femaleAfter))),records};fs.writeFileSync(file,JSON.stringify(m,null,2)+'\n');console.info('HumanoF: '+records.length+' pares processados; diferença máxima de altura '+m.sizeNormalization.maxHeightDelta+' px; masculino intacto.');
 }
 module.exports={fit,normalize};
