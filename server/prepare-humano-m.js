@@ -86,16 +86,18 @@ const femaleSpec=[["01_Matriz_Feminina_Parada_8_Direcoes.png","parado",4,2,1,380
 const femaleRestSource='sprites/itens/0c5bf1b0-f8b4-11f1-ba8e-23a1f70dd96b.png',femaleRestGitBlob='1c3d6776dd4980c3be2603ebbe1a1dc0dcd9f544';
 const femaleWalkSource='sprites/itens/file_0000000052a0820ea13a3278d0c37a82.png',femaleWalkGitBlob='0fefe39af44ce8ca1792c88daa835f58ffda9664';
 const femaleFishSource='sprites/itens/33ec87d0-f8be-11f1-ba8e-23a1f70dd96b.png',femaleFishGitBlob='5d2a1b02397803a46d673ad9bab329998a20c0fe';
+const femaleCollectSource='sprites/itens/file_0000000037b081f6baf923782298853c.png',femaleCollectGitBlob='9ff0af6a2928fc6557a97e2fa3d2559702f46931';
 async function buildFemale(pack){
  const dest=path.join(root,'public/assets/humanos-corrigidos/humanoF');
  fs.rmSync(dest,{recursive:true,force:true});
  let count=0;
  for(const [name,session,cols,rows,frames,desired] of femaleSpec){
-  const raw=session==='parado'?fs.readFileSync(path.join(root,femaleRestSource)):session==='caminhada'?fs.readFileSync(path.join(root,femaleWalkSource)):session==='pescaria'?fs.readFileSync(path.join(root,femaleFishSource)):pack.get(name);if(!raw)throw Error('Folha feminina ausente '+name);
+  const raw=session==='parado'?fs.readFileSync(path.join(root,femaleRestSource)):session==='caminhada'?fs.readFileSync(path.join(root,femaleWalkSource)):session==='pescaria'?fs.readFileSync(path.join(root,femaleFishSource)):session==='coleta_agachamento'?fs.readFileSync(path.join(root,femaleCollectSource)):pack.get(name);if(!raw)throw Error('Folha feminina ausente '+name);
   if(session==='parado'&&crypto.createHash('sha1').update('blob '+raw.length).update(Buffer.from([0])).update(raw).digest('hex')!==femaleRestGitBlob)throw Error('Folha parada feminina diferente da aprovada');
   if(session==='caminhada'&&crypto.createHash('sha1').update('blob '+raw.length).update(Buffer.from([0])).update(raw).digest('hex')!==femaleWalkGitBlob)throw Error('Folha caminhada feminina diferente da aprovada');
   if(session==='pescaria'&&crypto.createHash('sha1').update('blob '+raw.length).update(Buffer.from([0])).update(raw).digest('hex')!==femaleFishGitBlob)throw Error('Folha pescaria feminina diferente da aprovada');
-  const meta=await sharp(raw).metadata();if(!meta.hasAlpha)throw Error('Folha feminina sem alpha '+name);if(session==='parado'&&(meta.width!==1774||meta.height!==887))throw Error('Dimensao inesperada da nova folha parada feminina');if(session==='caminhada'&&(meta.width!==887||meta.height!==1774))throw Error('Dimensao inesperada da nova caminhada feminina');if(session==='pescaria'&&(meta.width!==1248||meta.height!==3328))throw Error('Dimensao inesperada da nova pescaria feminina');
+  if(session==='coleta_agachamento'&&crypto.createHash('sha1').update('blob '+raw.length).update(Buffer.from([0])).update(raw).digest('hex')!==femaleCollectGitBlob)throw Error('Folha coleta feminina diferente da aprovada');
+  const meta=await sharp(raw).metadata();if(session==='coleta_agachamento'&&(meta.width!==1254||meta.height!==1254))throw Error('Dimensao inesperada da nova coleta feminina');if(!meta.hasAlpha)throw Error('Folha feminina sem alpha '+name);if(session==='parado'&&(meta.width!==1774||meta.height!==887))throw Error('Dimensao inesperada da nova folha parada feminina');if(session==='caminhada'&&(meta.width!==887||meta.height!==1774))throw Error('Dimensao inesperada da nova caminhada feminina');if(session==='pescaria'&&(meta.width!==1248||meta.height!==3328))throw Error('Dimensao inesperada da nova pescaria feminina');
   const {data,info:{width:w,height:h}}=await sharp(raw).ensureAlpha().raw().toBuffer({resolveWithObject:true});
   const group=[];
   for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
@@ -117,7 +119,7 @@ async function buildFemale(pack){
   console.info('HumanoF '+session+': '+group.length+' quadros');
  }
  if(count!==144)throw Error('Esperados 144 quadros femininos; recebidos '+count);
- fs.writeFileSync(path.join(dest,'manifest.json'),JSON.stringify({approved:true,source:"sprites/itens/Ilhama_Sprites_Feminina_Aprovadas_mais_Masculino_Ferramentas_Transparente.zip",gitBlob:"067dcd14c1998e81060be7e916ae88ef1344418a",restSource:femaleRestSource,restGitBlob:femaleRestGitBlob,walkSource:femaleWalkSource,walkGitBlob:femaleWalkGitBlob,fishSource:femaleFishSource,fishGitBlob:femaleFishGitBlob,frames:count,directions:dirs,sessions:Object.fromEntries(femaleSpec.map(x=>[x[1],x[4]])),cell:[512,640],mountedCell:[256,320]},null,2)+'\n');
+ fs.writeFileSync(path.join(dest,'manifest.json'),JSON.stringify({approved:true,source:"sprites/itens/Ilhama_Sprites_Feminina_Aprovadas_mais_Masculino_Ferramentas_Transparente.zip",gitBlob:"067dcd14c1998e81060be7e916ae88ef1344418a",restSource:femaleRestSource,restGitBlob:femaleRestGitBlob,walkSource:femaleWalkSource,walkGitBlob:femaleWalkGitBlob,fishSource:femaleFishSource,fishGitBlob:femaleFishGitBlob,collectSource:femaleCollectSource,collectGitBlob:femaleCollectGitBlob,frames:count,directions:dirs,sessions:Object.fromEntries(femaleSpec.map(x=>[x[1],x[4]])),cell:[512,640],mountedCell:[256,320]},null,2)+'\n');
  console.info('HumanoF aprovado: 144 quadros; matriz parada, montaria fixa, cavalo preservado.');
 }
 async function main(){
