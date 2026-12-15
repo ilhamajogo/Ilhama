@@ -355,3 +355,11 @@
 .quickConfigRow button{padding:3px;min-height:30px;font-size:12px}
 #ownedMounts button{width:100%;margin:8px 0}
 @media(orientation:landscape) and (max-height:550px){#combatDock{width:137px}#combatWheel{height:123px}#socialDock{width:min(43vw,340px)}#quickSlots button{height:30px}#chatMessages{height:45px}#focusControls{max-width:130px}.rightControls{bottom:65px}}
+
+/* Target switch and visual bag shortcut picker. */
+#combatWheel #spellSwap{left:64%;bottom:75%;font-size:9px;font-weight:700;aspect-ratio:1;letter-spacing:-.25px}
+#selectAnimalQuick{position:absolute;left:1%;bottom:0;width:43%;min-height:27px;padding:3px 2px;border:1px solid #b49760;border-radius:7px;background:#203329ed;color:#f4deb0;font-size:clamp(9px,2.2vw,11px);font-weight:600;z-index:2}
+#combatWheel [data-spell-slot="0"]{bottom:25%;left:3%}#combatWheel [data-spell-slot="1"]{bottom:48%;left:6%}#combatWheel [data-spell-slot="2"]{bottom:70%;left:17%}#combatWheel [data-spell-slot="3"]{bottom:77%;left:40%}
+#attackQuick[aria-pressed=true] span{font-size:clamp(8px,2.2vw,10px);max-width:100%;line-height:1.1;text-align:center}
+.quickConfigRow{grid-template-columns:20px minmax(0,1fr) 27px 27px 27px}.quickConfigRow .quickChoose{display:flex;align-items:center;gap:4px;text-align:left;overflow:hidden;font-size:11px;min-height:38px}.quickChoose .itemIcon{width:26px;height:26px;flex:none;object-fit:contain}
+#spellConfig{width:min(90vw,340px);background:#1d3025;color:#f0dfb9;border:1px solid #bfa36e;border-radius:10px;padding:14px}#spellConfig p{font-size:13px}
