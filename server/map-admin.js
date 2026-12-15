@@ -38,7 +38,8 @@ function install(app,express,options={}){
  app.get('/grande-ilhama.html',(req,res)=>{noStore(res);if(req.query.play==='1')return res.redirect(302,'/');res.sendFile(path.join(__dirname,'../public/grande-ilhama.html'));});
  app.get(RIG_PATH+'/atlas',(req,res)=>{noStore(res);if(!authenticated(req))return res.sendStatus(401);res.sendFile(path.join(__dirname,'sprite-align/generated/rig-atlas.json'));});
  app.get(RIG_PATH+'/mask/:body/:session/:dir/:index',(req,res)=>{noStore(res);if(!authenticated(req))return res.sendStatus(401);try{const {body,session,dir,index}=req.params;if(!/^\d$/.test(index))return res.sendStatus(404);require('./sprite-align/core').url(body,session,dir,Number(index));res.sendFile(path.join(__dirname,'sprite-align/generated',[body,session,dir,index].join('_')+'.png'));}catch{return res.sendStatus(404);}});
- // Equipamentos funcionam apenas por moldes locais; rotas de análise paga desativadas.
+ // Equipamentos sem análise paga.
+ require('./sprite-align/helmet-matrix').install(app,express,{authenticated,sameOrigin,noStore});
  const db=options.db;require('./sprite-align/publish').install(app,express,{db,authenticated,sameOrigin,noStore,onSpritePublish:options.onSpritePublish});const portBase=require('../public/grande-map'),editor=require('../public/grande-editor'),Island=require('../public/island-editor-map');
  const table='ilhama_map_revisions',sectors={porto:'06/23',naufragio:'naufragio'},publishing=new Set();
  require('./art-assets').install(app,express,{db,authenticated,sameOrigin,noStore});
