@@ -35,5 +35,6 @@ function hairLayer(original,key,w,h,look,dir){
  return cached(hairCache,k,c,64);
 }
 function compose(original,key,w,h,appearance,dir){const look=normalize(appearance);return {body:skinLayer(original,key,w,h,look),hair:hairLayer(original,key,w,h,look,dir),look};}
-const api={styles,colors,tones,directions,headAnchor,fallbackAnchor,sourceDirection,normalize,compose};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaPoseAppearance=api;
+function invalidate(){hairCache.clear();bodyCache.clear();anchors.clear();}
+const api={invalidate,styles,colors,tones,directions,headAnchor,fallbackAnchor,sourceDirection,normalize,compose};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaPoseAppearance=api;
 })(typeof window==='undefined'?globalThis:window);

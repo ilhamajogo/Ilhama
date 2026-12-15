@@ -1,0 +1,8 @@
+(function(root){'use strict';
+let versions={},task=null,revision=0;
+function refresh(){if(task)return task;task=(async()=>{const r=await fetch('/api/sprites/manifest',{cache:'no-store'});if(!r.ok)throw Error('Versões de sprites indisponíveis');const {frames}=await r.json();if(!frames||typeof frames!=='object'||Array.isArray(frames))throw Error('Manifesto de sprites inválido');const old=versions;versions=frames;return [...new Set([...Object.keys(old),...Object.keys(versions)])].filter(k=>old[k]!==versions[k]);})().finally(()=>{task=null;});return task;}
+const initial=refresh();initial.catch(e=>console.warn('Sprites:',e.message));
+function url(body,session,dir,index,original){const key=[body,session,dir,index].join('/'),v=versions[key];return /^[a-f0-9]{64}$/.test(v||'')?'/api/sprites/frame/'+key+'?rev='+v:original;}
+let updating=Promise.resolve();function sync(){updating=updating.catch(()=>{}).then(async()=>{await initial.catch(()=>{});const changed=await refresh();for(const key of changed){const [b,s,d,i]=key.split('/');if(s==='mount')await root.IlhamaMount?.refreshRider(b,d);else await root.IlhamaIdleV1?.refreshFrame(b,d,s,Number(i));}if(changed.length){revision++;root.dispatchEvent(new Event('ilhama-sprites-updated'));}});return updating;}
+root.IlhamaSpriteOverrides={ready:()=>initial,url,sync,revision:()=>revision};document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync().catch(console.warn);});
+})(window);

@@ -16,9 +16,11 @@ function request(body,dir,session,index){
  const im=new root.Image();
  im.onload=()=>{pending.delete(key);if(im.naturalWidth===512&&im.naturalHeight===640){images.set(key,im);done(true)}else{failed.add(key);done(false)}};
  im.onerror=()=>{pending.delete(key);failed.add(key);done(false)};
- im.src='/assets/humanos-corrigidos/'+(body==='male'?'humanoM':'humanoF')+'/'+session+'/'+directions[dir]+'/'+String(index).padStart(2,'0')+'.webp?v=approved5';
+ const original=originalUrl(body,dir,session,index),V=root.IlhamaSpriteOverrides;if(V)V.ready().then(()=>{im.src=V.url(body,session,dir,index,original);},()=>{pending.delete(key);done(false);});else im.src=original;
  return promise;
 }
+function originalUrl(body,dir,session,index){return '/assets/humanos-corrigidos/'+(body==='male'?'humanoM':'humanoF')+'/'+session+'/'+directions[dir]+'/'+String(index).padStart(2,'0')+'.webp?v=approved5';}
+async function refreshFrame(body,dir,session,index){if(!directions[dir])return;const key=keyFor(body,dir,session,index);if(pending.has(key))await pending.get(key);if(!images.has(key)&&!normalized.has(key)){failed.delete(key);return;}const im=new root.Image(),src=root.IlhamaSpriteOverrides.url(body,session,dir,index,originalUrl(body,dir,session,index));await new Promise((resolve,reject)=>{im.onload=resolve;im.onerror=()=>reject(Error('Sprite atualizada indisponível'));im.src=src;});if(im.naturalWidth!==512||im.naturalHeight!==640)throw Error('Sprite atualizada inválida');normalized.delete(key);images.set(key,im);metrics.delete(key);fishingBounds.delete(key);failed.delete(key);root.IlhamaPoseAppearance?.invalidate();}
 function keyFor(body,dir,session,frame){if(session==='parado')frame=0;return body+'/'+dir+'/'+session+'/'+frame;}
 function readyBody(body){return Object.keys(directions).every(dir=>{const k=keyFor(body,dir,'parado',0);return images.has(k)||normalized.has(k)})}
 function load(){
@@ -141,5 +143,5 @@ function drawLocomotion(g,player,local,dir,walking,elapsed,x,y,h){
 const reactions=new Map();
 function react(id,now){if(!id)return;for(const [key,until] of reactions)if(until<=now)reactions.delete(key);reactions.set(id,now+420);}
 function reacting(id,now){return (reactions.get(id)||0)>now;}
-root.IlhamaIdleV1={load,readyBody,draw,frame,activitySession,bowFrame,locomotionPose,drawLocomotion,drawActivity,drawFishing,fishingHand,react,reacting,resetReactions:()=>reactions.clear(),ready:()=>images.size+normalized.size};
+root.IlhamaIdleV1={load,refreshFrame,readyBody,draw,frame,activitySession,bowFrame,locomotionPose,drawLocomotion,drawActivity,drawFishing,fishingHand,react,reacting,resetReactions:()=>reactions.clear(),ready:()=>images.size+normalized.size};
 })(typeof window==='undefined'?globalThis:window);

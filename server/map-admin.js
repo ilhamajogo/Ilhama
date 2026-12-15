@@ -28,7 +28,7 @@ function install(app,express,options={}){
  app.get(['/Editmapadmin/sprites/core.js','/Editmapadmin/sprites/editor.js'],(req,res)=>{noStore(res);if(!authenticated(req))return res.sendStatus(401);res.type('application/javascript').send(fs.readFileSync(path.join(__dirname,'sprite-align',path.basename(req.path)),'utf8'));});
  app.post('/Editmapadmin/logout',(req,res)=>{if(!sameOrigin(req))return res.sendStatus(403);const key=sessionKey(req);if(key)sessions.delete(key);noStore(res);res.clearCookie(COOKIE,{httpOnly:true,secure:true,sameSite:'strict',path:'/'});res.redirect(303,ADMIN_PATH);});
  app.get('/grande-ilhama.html',(req,res)=>{noStore(res);if(req.query.play==='1')return res.redirect(302,'/');res.sendFile(path.join(__dirname,'../public/grande-ilhama.html'));});
- const db=options.db,portBase=require('../public/grande-map'),editor=require('../public/grande-editor'),Island=require('../public/island-editor-map');
+ const db=options.db;require('./sprite-align/publish').install(app,express,{db,authenticated,sameOrigin,noStore,onSpritePublish:options.onSpritePublish});const portBase=require('../public/grande-map'),editor=require('../public/grande-editor'),Island=require('../public/island-editor-map');
  const table='ilhama_map_revisions',sectors={porto:'06/23',naufragio:'naufragio'},publishing=new Set();
  require('./art-assets').install(app,express,{db,authenticated,sameOrigin,noStore});
  require('./nature-art').install(app,express,{db,authenticated,sameOrigin,noStore});
