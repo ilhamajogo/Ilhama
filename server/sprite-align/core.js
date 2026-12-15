@@ -1,6 +1,7 @@
 /* Ilhama: original RGBA -> non-destructive similarity registration + bounded inverse control-point displacement. */
 (function(root){'use strict';
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const MAX_POINTS=128,EDGE_POINTS=8,LOCAL_POINTS=MAX_POINTS-EDGE_POINTS;
 const sessions={parado:1,caminhada:4,pescaria:3,coleta_agachamento:2,ataques:3,ataque_arco:4,uso_ferramentas:3,reacao_dano:1,mount:1};
 const directions={down:'S',downRight:'SE',right:'L',upRight:'NE',up:'N',upLeft:'NO',left:'O',downLeft:'SO'};
 function url(body,session,dir,index){if(!['male','female'].includes(body)||!Object.hasOwn(sessions,session)||!Object.hasOwn(directions,dir)||!Number.isInteger(index)||index<0||index>=sessions[session])throw Error('Quadro inválido');const base='/assets/humanos-corrigidos/'+(body==='male'?'humanoM':'humanoF')+'/';return session==='mount'?base+'mount/'+dir+'-0.png?v=4':base+session+'/'+directions[dir]+'/'+String(index).padStart(2,'0')+'.webp?v=approved5';}
@@ -11,7 +12,7 @@ function inverse(x,y,t,points=[]){let u=x,v=y;if(points.length){let sx=0,sy=0,sw
 function overlap(ref,src,t={s:1,dx:0,dy:0},pts=[],step=3){let inter=0,union=0;for(let y=0;y<ref.height;y+=step)for(let x=0;x<ref.width;x+=step){const a=alpha(ref,x,y),[u,v]=inverse(x,y,t,pts),b=alpha(src,u,v);if(a||b)union++;if(a&&b)inter++;}return union?inter/union:0;}
 function basePlan(ref,src){const a=bounds(ref),b=bounds(src),raw=a.h/b.h,s=clamp(raw,.75,1.33),rh=band(ref,a,.12),sh=band(src,b,.12),rx=rh?.x??a.cx,sx=sh?.x??b.cx;const candidates=[{s:1,dx:0,dy:0}];for(const k of [0.97,1,1.03])for(const x of [-.025,0,.025]){const z=clamp(s*k,.75,1.33);candidates.push({s:z,dx:rx-z*sx+x*a.h,dy:a.b-z*b.b});}let best=candidates[0],score=-1;for(const p of candidates){const clipped=b.l*p.s+p.dx<0||b.r*p.s+p.dx>=ref.width||b.t*p.s+p.dy<0||b.b*p.s+p.dy>=ref.height;if(clipped)continue;const v=overlap(ref,src,p,[],3);if(v>score){score=v;best=p;}}return {transform:best,score,before:overlap(ref,src,{s:1,dx:0,dy:0},[],3),ref:a,src:b,limited:raw!==s};}
 function anchorPoints(w,h){return [[0,0],[w/2,0],[w-1,0],[0,h/2],[w-1,h/2],[0,h-1],[w/2,h-1],[w-1,h-1]].map(([x,y])=>({x,y,dx:0,dy:0}));}
-function safePoints(points,t,w,h){const limit=Math.min(w,h)*.10;return points.every(p=>[p.x,p.y,p.dx,p.dy].every(Number.isFinite)&&Math.hypot(p.dx,p.dy)<=limit)&&safeGrid(t,points,w,h);}
+function safePoints(points,t,w,h){const limit=Math.min(w,h)*.10;return points.length<=MAX_POINTS&&points.every(p=>[p.x,p.y,p.dx,p.dy].every(Number.isFinite)&&Math.hypot(p.dx,p.dy)<=limit)&&safeGrid(t,points,w,h);}
 function safeGrid(t,points,w,h){const step=12;for(let y=0;y<h-step;y+=step)for(let x=0;x<w-step;x+=step){const a=inverse(x,y,t,points),b=inverse(x+step,y,t,points),c=inverse(x,y+step,t,points),u=[(b[0]-a[0])/step,(b[1]-a[1])/step],v=[(c[0]-a[0])/step,(c[1]-a[1])/step],det=u[0]*v[1]-u[1]*v[0],base=1/(t.s*t.s);if(det<base*.45||det>base*2.2||Math.hypot(...u)>1.55/t.s||Math.hypot(...v)>1.55/t.s)return false;}return true;}
 // Intensity only changes the local correction. The uniform alignment is always
 // calculated from the original; no previous preview is ever resampled.
@@ -20,14 +21,18 @@ function intensityValue(value){const n=Number(value);return Number.isFinite(n)?c
 // Separate visible runs preserve gaps between limbs; ambiguous sections use
 // no correspondence instead of joining a hidden limb to the wrong one.
 function section(im,b,f){const y=Math.round(b.t+(b.h-1)*f),runs=[];let start=-1;for(let x=b.l;x<=b.r+1;x++){const on=x<=b.r&&alpha(im,x,y);if(on&&start<0)start=x;if(!on&&start>=0){if(x-start>=Math.max(2,Math.round(b.w*.012)))runs.push({l:start,r:x-1});start=-1;}}const merged=[];for(const r of runs){const prev=merged.at(-1);if(prev&&r.l-prev.r<=Math.max(2,b.w*.012))prev.r=r.r;else merged.push({...r});}return {y,runs:merged};}
-function localCandidates(ref,src,b){const t=b.transform,w=ref.width,h=ref.height,limit=Math.min(w*.095,h*.095,b.ref.h*.12),points=anchorPoints(w,h);const rows=[.08,.17,.29,.43,.57,.73,.9,.975];const choices=[];
-function add(x,y,u,v,priority){const dx=u*t.s+t.dx-x,dy=v*t.s+t.dy-y,len=Math.hypot(dx,dy),k=len>limit?limit/len:1;choices.push({x,y,dx:dx*k,dy:dy*k,priority});}
-for(const [j,f] of rows.entries()){const a=section(ref,b.ref,f),q=section(src,b.src,f);if(!a.runs.length||a.runs.length!==q.runs.length||a.runs.length>3)continue;
-for(let k=0;k<a.runs.length;k++){const r=a.runs[k],s=q.runs[k];const rw=r.r-r.l+1,sw=s.r-s.l+1;if(rw/sw>2.5||sw/rw>2.5)continue;const rc=(r.l+r.r)/2,sc=(s.l+s.r)/2;if(Math.abs(sc*t.s+t.dx-rc)>b.ref.h*.20)continue;add(r.l,a.y,s.l,q.y,2);if(r.r-r.l>=3)add(r.r,a.y,s.r,q.y,2);if(a.runs.length>1||j===0||j===1)add(rc,a.y,sc,q.y,1);}}
- // Two-dimensional edge points follow visible region widths as well as shifts.
- // Keep 24 interior points plus 8 fixed perimeter anchors for save validation.
-const selected=[];for(const p of choices){if(selected.length>=24)break;if(selected.some(q=>Math.hypot(p.x-q.x,p.y-q.y)<Math.max(2,w*.012)))continue;selected.push(p);}
-return [...points,...selected.map(({x,y,dx,dy})=>({x,y,dx,dy}))];}
+// Sample dense sections and use spatial coverage rather than truncating the
+// first rows. This leaves room for head, torso and both visible lower limbs.
+function localCandidates(ref,src,b){const t=b.transform,w=ref.width,h=ref.height,limit=Math.min(w*.095,h*.095,b.ref.h*.12),points=anchorPoints(w,h),choices=[];
+const rows=Array.from({length:32},(_,i)=>.025+.95*i/31);
+function add(x,y,u,v){const dx=u*t.s+t.dx-x,dy=v*t.s+t.dy-y,len=Math.hypot(dx,dy),k=len>limit?limit/len:1;choices.push({x,y,dx:dx*k,dy:dy*k});}
+for(const f of rows){const a=section(ref,b.ref,f),q=section(src,b.src,f);if(!a.runs.length||a.runs.length!==q.runs.length||a.runs.length>3)continue;
+for(let k=0;k<a.runs.length;k++){const r=a.runs[k],s=q.runs[k],rw=r.r-r.l+1,sw=s.r-s.l+1;if(rw/sw>2.5||sw/rw>2.5)continue;const rc=(r.l+r.r)/2,sc=(s.l+s.r)/2;if(Math.abs(sc*t.s+t.dx-rc)>b.ref.h*.20)continue;for(const u of [0,.25,.5,.75,1])add(r.l+(r.r-r.l)*u,a.y,s.l+(s.r-s.l)*u,q.y);}}
+const selected=[],minGap=Math.max(1.5,Math.min(w,h)*.004),minGap2=minGap*minGap;
+// Greedy farthest-point sampling in sprite pixel coordinates: every iteration
+// fills the largest uncovered part of the available silhouette.
+if(choices.length){const distances=choices.map(p=>(p.x-b.ref.cx)**2+(p.y-(b.ref.t+b.ref.b)/2)**2);for(let n=0;n<LOCAL_POINTS;n++){let best=-1,score=-1;for(let i=0;i<choices.length;i++)if(distances[i]>score){best=i;score=distances[i];}if(best<0||(n&&score<minGap2))break;const p=choices[best];selected.push(p);distances[best]=-1;for(let i=0;i<choices.length;i++){if(distances[i]<0)continue;const q=choices[i],d=(p.x-q.x)**2+(p.y-q.y)**2;distances[i]=n===0?d:Math.min(distances[i],d);}}}
+return [...points,...selected];}
 function correctionVectors(points,t,w,h){return points.filter(p=>p.x>0&&p.x<w-1&&p.y>0&&p.y<h-1).map(p=>({target:[p.x,p.y],source:inverse(p.x,p.y,t,points)}));}
 function scaledPoints(points,ratio){return points.map(p=>({...p,dx:p.dx*ratio,dy:p.dy*ratio}));}
 function safePreview(src,w,h,t,points){if(!safePoints(points,t,w,h))return false;const before=bounds(src);let after;try{after=bounds(render(src,w,h,t,points));}catch{return false;}return after.n>=before.n*.45&&after.n<=before.n*2.2&&after.l>0&&after.t>0&&after.r<w-1&&after.b<h-1;}
@@ -37,5 +42,5 @@ function sample(src,x,y,out,i,nearest){const w=src.width,h=src.height,d=src.data
 function render(src,w,h,t,points=[],nearest=false){const out=new Uint8ClampedArray(w*h*4);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const [u,v]=inverse(x,y,t,points);sample(src,u,v,out,(y*w+x)*4,nearest);}return {data:out,width:w,height:h};}
 function sequence(){return Object.keys(sessions).flatMap(s=>Object.keys(directions).flatMap(d=>Array.from({length:sessions[s]},(_,i)=>({s,d,i}))));}
 function nextFrame(current,delta){const all=sequence(),at=all.findIndex(x=>x.s===current.s&&x.d===current.d&&x.i===current.i);return all[((at<0?0:at)+delta+all.length)%all.length];}
-const api={section,correctionVectors,intensityValue,localCandidates,scaledPoints,safePreview,sequence,nextFrame,sessions,directions,url,bounds,band,inverse,overlap,basePlan,autoPlan,manualPoints,safePoints,render};if(typeof module==='object'&&module.exports)module.exports=api;else root.SpriteAlign=api;
+const api={MAX_POINTS,LOCAL_POINTS,section,correctionVectors,intensityValue,localCandidates,scaledPoints,safePreview,sequence,nextFrame,sessions,directions,url,bounds,band,inverse,overlap,basePlan,autoPlan,manualPoints,safePoints,render};if(typeof module==='object'&&module.exports)module.exports=api;else root.SpriteAlign=api;
 })(typeof window==='undefined'?globalThis:window);
