@@ -3,6 +3,9 @@
 const directions={down:'S',downRight:'SE',right:'L',upRight:'NE',up:'N',upLeft:'NO',left:'O',downLeft:'SO'},images=new Map(),normalized=new Map(),metrics=new Map(),W=192,H=256;
 function canvas(){const c=root.document.createElement('canvas');c.width=W;c.height=H;return c;}
 function bounds(im,w,h){const c=root.document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,w,h);const a=g.getImageData(0,0,w,h).data;let l=w,t=h,r=-1,b=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(a[(y*w+x)*4+3]>128){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);}return r>=l?{l,t,r,b}:null;}
+const helmetImages=new Map(),helmetPending=new Set(),helmetRetry=new Map();
+function helmetImage(item,body,session,dir,index){if(item!=='cloth_head'||body!=='male')return null;const k=[item,session,dir,index].join('/'),now=Date.now();if(!helmetPending.has(k)&&now>=(helmetRetry.get(k)||0)){helmetPending.add(k);helmetRetry.set(k,now+30000);fetch('/api/helmets/'+k,{cache:'no-store'}).then(async r=>{if(r.status===404){const old=helmetImages.get(k);old?.close();helmetImages.delete(k);return;}if(!r.ok)throw Error('Helmet indisponível');const im=await createImageBitmap(await r.blob()),w=session==='mount'?256:512,h=session==='mount'?320:640;if(im.width!==w||im.height!==h){im.close();return;}const old=helmetImages.get(k);helmetImages.set(k,im);old?.close();}).catch(()=>{}).finally(()=>helmetPending.delete(k));}return helmetImages.get(k)||null;}
+root.IlhamaHelmetVisual={image:helmetImage};
 const sessions={parado:1,caminhada:4},activities={pescaria:3,coleta_agachamento:2,ataques:3,ataque_arco:4,uso_ferramentas:3,reacao_dano:1};
 const pending=new Map(),failed=new Set();let loading=null;
 function request(body,dir,session,index){
@@ -44,10 +47,10 @@ function frame(body,dir,reference,session='parado',index=0){
   const scale=Math.min(210/380,(W-4)/(src.r-src.l+1));
   const c=canvas(),g=c.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
   g.drawImage(im,W/2-256*scale,246-561*scale,512*scale,640*scale);
-  normalized.set(key,c);images.delete(key);return c;
+  metrics.set(key,scale);normalized.set(key,c);images.delete(key);return c;
  }catch(e){return null;}
 }
-function draw(g,look,dir,reference,x,y,h,session='parado',index=0,tool=null,off=null,ammo=null){try{const body=look?.body==='female'?'female':'male',im=frame(body,dir,reference,session,index),A=root.IlhamaPoseAppearance;if(!im||!A)return false;const layers=A.compose(im,'pack-approved-mf-v5/'+keyFor(body,dir,session,index),W,H,look,dir);const w=h*W/H;g.save();try{g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';const dx=Math.round(x-w/2),dy=Math.round(y-h*123/128),dw=Math.round(w),dh=Math.round(h);const paint=()=>{g.drawImage(layers.body,dx,dy,dw,dh);if(layers.hair)g.drawImage(layers.hair,dx,dy,dw,dh);return true;};const withQuiver=()=>root.IlhamaQuiver?root.IlhamaQuiver.compose(g,{ammo,body,dir,session,index,im,dx,dy,dw,dh},paint):paint();const opt={id:tool,off,body,dir,session,index,im,dx,dy,dw,dh,paintBody:paint};const withTool=()=>root.IlhamaStoneTools&&['axe','pickaxe'].includes(tool)?root.IlhamaStoneTools.compose(g,opt,withQuiver):withQuiver();if(root.IlhamaWoodGear)root.IlhamaWoodGear.compose(g,opt,withTool);else withTool();}finally{g.restore();}return true;}catch(e){return false;}}
+function draw(g,look,dir,reference,x,y,h,session='parado',index=0,tool=null,off=null,ammo=null,gear=null){try{const body=look?.body==='female'?'female':'male',im=frame(body,dir,reference,session,index),A=root.IlhamaPoseAppearance;if(!im||!A)return false;const layers=A.compose(im,'pack-approved-mf-v5/'+keyFor(body,dir,session,index),W,H,look,dir);const w=h*W/H;g.save();try{g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';const dx=Math.round(x-w/2),dy=Math.round(y-h*123/128),dw=Math.round(w),dh=Math.round(h);const helmet=helmetImage(gear?.head,body,session,dir,index),hs=metrics.get(keyFor(body,dir,session,index));const paint=()=>{g.drawImage(layers.body,dx,dy,dw,dh);if(helmet&&hs){g.save();try{g.beginPath();g.rect(dx,dy,dw,dh);g.clip();g.drawImage(helmet,dx+(W/2-256*hs)*dw/W,dy+(246-561*hs)*dh/H,512*hs*dw/W,640*hs*dh/H);}finally{g.restore();}}else if(layers.hair)g.drawImage(layers.hair,dx,dy,dw,dh);return true;};const withQuiver=()=>root.IlhamaQuiver?root.IlhamaQuiver.compose(g,{ammo,body,dir,session,index,im,dx,dy,dw,dh},paint):paint();const opt={id:tool,off,body,dir,session,index,im,dx,dy,dw,dh,paintBody:paint};const withTool=()=>root.IlhamaStoneTools&&['axe','pickaxe'].includes(tool)?root.IlhamaStoneTools.compose(g,opt,withQuiver):withQuiver();if(root.IlhamaWoodGear)root.IlhamaWoodGear.compose(g,opt,withTool);else withTool();}finally{g.restore();}return true;}catch(e){return false;}}
 
 // Fixed waiting poses: measured grip relative to the visible body bounds,
 // using the actual fishing frame rather than the unrelated idle hand socket.
@@ -98,7 +101,7 @@ function drawFishing(g,player,local,dir,x,y,h,bx,by,now,reduced){
   g.strokeStyle='#d2d9cbcc';g.lineWidth=.85;g.beginPath();g.moveTo(tip.x,tip.y);g.quadraticCurveTo(tip.x+(bx-tip.x)*.55,(tip.y+by)/2+Math.min(9,Math.hypot(bx-tip.x,by-tip.y)*.08),bx,by);g.stroke();
   const wave=reduced?0:(now%1300)/1300;g.strokeStyle='rgba(208,239,232,'+(.4*(1-wave))+')';g.beginPath();g.ellipse(bx,by,3+wave*7,1.5+wave*3,0,0,Math.PI*2);g.stroke();
   g.fillStyle='#6d513b';g.fillRect(bx-2,by-1,4,3);g.fillStyle='#f0dfac';g.fillRect(bx-1,by-3,2,3);g.fillStyle='#bd5947';g.fillRect(bx-1,by-4,2,2);
-  const paintBody=()=>draw(g,look,dir,ref,x,y,h,'pescaria',i,null,null,(local&&local.id===player.id?local:player).ammo);
+  const paintBody=()=>draw(g,look,dir,ref,x,y,h,'pescaria',i,null,null,(local&&local.id===player.id?local:player).ammo,(local&&local.id===player.id?local:player).gear);
   if(rod.behind)A.paintFishingRod(g,rod);
   if(!paintBody())return false;
   if(!rod.behind){
@@ -126,7 +129,7 @@ function drawActivity(g,player,local,dir,kind,elapsed,duration,x,y,h,tool=null){
  else if(count>1)i=Math.floor(t/150)%count;
  const cardinal=dir.startsWith('up')?'up':dir.startsWith('down')?'down':dir;
  const reference=null;
- return draw(g,look,dir,reference,x,y,h,session,i,['chop','attack'].includes(kind)?(tool||source.equipped):null,kind==='attack'?source.gear?.off:null,source.ammo);
+ return draw(g,look,dir,reference,x,y,h,session,i,['chop','attack'].includes(kind)?(tool||source.equipped):null,kind==='attack'?source.gear?.off:null,source.ammo,source.gear);
 }
 // Locomotion owns both walking and rest in all directions. Never cache the last stride as rest.
 function locomotionPose(dir,walking,elapsed=0){
@@ -137,8 +140,8 @@ function drawLocomotion(g,player,local,dir,walking,elapsed,x,y,h){
  if(!player)return false;
  const source=local&&local.id===player.id?local:player,look=source.appearance||{};
  const p=locomotionPose(dir,walking,elapsed);
- return draw(g,look,p.dir,null,x,y,h,p.session,p.index,source.equipped,source.gear?.off,source.ammo)||
-  (p.session==='caminhada'&&draw(g,look,p.dir,null,x,y,h,'parado',0,source.equipped,source.gear?.off,source.ammo));
+ return draw(g,look,p.dir,null,x,y,h,p.session,p.index,source.equipped,source.gear?.off,source.ammo,source.gear)||
+  (p.session==='caminhada'&&draw(g,look,p.dir,null,x,y,h,'parado',0,source.equipped,source.gear?.off,source.ammo,source.gear));
 }
 const reactions=new Map();
 function react(id,now){if(!id)return;for(const [key,until] of reactions)if(until<=now)reactions.delete(key);reactions.set(id,now+420);}
