@@ -183,6 +183,15 @@ async function main(){
  await require('./prepare-stone-tools').prepareStoneTools({root,zipEntries,sharp,fs,path});
  await require('./prepare-wood-gear').prepare({root,zipEntries,sharp,fs,path});
  await require('./prepare-quiver').prepare({root,sharp,fs,path});
+ // Generate the cloth hood inventory icon from the exact approved frontal layer stored in Git.
+ const hoodSource=path.join(root,'sprites','itens','Capuz_Tecido_Frontal_Aprovado.png');
+ const hoodBytes=fs.readFileSync(hoodSource);
+ if(crypto.createHash('sha256').update(hoodBytes).digest('hex')!=='4f973c9e4d20ce31a4c2b8421c29cf76207283875eb70fa47b99c01db18573ba')throw Error('Capuz frontal diferente do aprovado');
+ const {data:hoodPixels,info:hoodInfo}=await sharp(hoodBytes).ensureAlpha().raw().toBuffer({resolveWithObject:true});
+ const hoodBox=bounds(hoodPixels,hoodInfo.width,hoodInfo.height);
+ const iconDir=path.join(root,'public','assets','item-icons');fs.mkdirSync(iconDir,{recursive:true});
+ await sharp(hoodBytes).extract(hoodBox).resize(120,120,{fit:'contain',kernel:'nearest',background:{r:0,g:0,b:0,alpha:0}}).extend({top:4,bottom:4,left:4,right:4,background:{r:0,g:0,b:0,alpha:0}}).png().toFile(path.join(iconDir,'cloth_head.png'));
+ console.info('Icone estatico do capuz de tecido gerado da pose frontal aprovada.');
  const rodFile=path.join(root,'sprites','itens','Ilhama_Vara_Pesca_8_Direcoes.png');
  if(fs.existsSync(rodFile)){
   const metadata=await sharp(rodFile).metadata();
