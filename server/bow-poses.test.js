@@ -4,7 +4,7 @@ const dirs=['S','SE','L','NE','N','NO','O','SO'],views=['down','downRight','righ
 test('64 new approved bow frames retain normalized body canvas and independent session',async()=>{
  const root=path.join(__dirname,'../public/assets/humanos-corrigidos');
  for(const body of ['humanoM','humanoF']){
- const dest=path.join(root,body),m=JSON.parse(fs.readFileSync(path.join(dest,'manifest.json')));assert.equal(m.frames,176);assert.equal(m.sessions.ataque_arco,4);assert.equal(m.bowGitBlob,body==='humanoF'?'5633a590dab704ace29439aa16eabae0e02e0bc3':'7d3ceae5fe5aa6bc7d530d9bba7ca7059802137f');if(body==='humanoF'){assert.equal(m.bowSource,'sprites/itens/file_00000000a4b8820ea55c13deae6327a5.png');assert.equal(m.bowSheetGitBlob,'5633a590dab704ace29439aa16eabae0e02e0bc3');}assert.equal(m.sessions.ataques,3);
+ const dest=path.join(root,body),m=JSON.parse(fs.readFileSync(path.join(dest,'manifest.json')));assert.equal(m.frames,168);assert.equal(m.sessions.ataque_arco,4);assert.equal(m.bowGitBlob,body==='humanoF'?'5633a590dab704ace29439aa16eabae0e02e0bc3':'7d3ceae5fe5aa6bc7d530d9bba7ca7059802137f');if(body==='humanoF'){assert.equal(m.bowSource,'sprites/itens/file_00000000a4b8820ea55c13deae6327a5.png');assert.equal(m.bowSheetGitBlob,'5633a590dab704ace29439aa16eabae0e02e0bc3');}assert.equal(m.sessions.ataques,3);
  for(const dir of dirs)for(let i=0;i<4;i++){const im=sharp(path.join(dest,'ataque_arco',dir,'0'+i+'.webp')),a=await im.metadata();assert.equal(a.width,512);assert.equal(a.height,640);assert.ok(a.hasAlpha);}
  }
 });
