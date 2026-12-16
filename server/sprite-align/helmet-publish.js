@@ -23,6 +23,14 @@ app.get('/api/helmets/cloth_head/icon.png',async(req,res)=>{try{
  const bytes=await sharp(b).extract({left,top,width:right-left+1,height:bottom-top+1}).resize(120,120,{fit:'contain',background:{r:0,g:0,b:0,alpha:0}}).extend({top:4,bottom:4,left:4,right:4,background:{r:0,g:0,b:0,alpha:0}}).png().toBuffer();
  clothIcon={bytes,until:Date.now()+60000};res.set('Cache-Control','public, max-age=60').type('png').send(bytes);
  }catch(e){noStore(res);res.sendStatus(503);}});
+// Fetch an entire animation bank at once, validating each approved layer against its original body.
+app.get('/api/helmets/cloth_head/bank/:session',async(req,res)=>{try{
+ const s=req.params.session,counts={parado:1,caminhada:4,pescaria:3,coleta_agachamento:2,ataques:3,ataque_arco:4,uso_ferramentas:3,mount:1};if(!Object.hasOwn(counts,s))return res.sendStatus(404);
+ const {data,error}=await db.from(table).select('frame_key,source_sha,revision,image_base64').eq('item_id','cloth_head').like('frame_key','male/'+s+'/%');if(error)throw Error(error.message);
+ const rows=new Map((data||[]).map(r=>[r.frame_key,r])),frames=[],missing=[];
+ for(const d of Object.keys(A.directions))for(let i=0;i<counts[s];i++){const key=[s,d,i].join('/'),e=entry('male/'+key),r=rows.get(e.key);if(!r||r.source_sha!==e.sourceSha){missing.push({key,reason:r?'source_changed':'unpublished'});continue;}const b=Buffer.from(r.image_base64,'base64');if(hash(b)!==r.revision){missing.push({key,reason:'checksum'});continue;}frames.push({key,image:r.image_base64});}
+ if(missing.length)console.warn('Capuz: banco incompleto',s,JSON.stringify(missing));noStore(res);res.json({frames,missing});
+ }catch(e){console.warn('Capuz: banco',e.message);noStore(res);res.sendStatus(503);}});
 app.get('/api/helmets/:item/:session/:dir/:index',async(req,res)=>{try{const {item,session,dir,index}=req.params;if(!validId(item)||Clothing.catalog[item]?.slot!=='head')return res.sendStatus(404);const e=entry(['male',session,dir,index].join('/')),row=await read(item,e.key);if(!row||row.source_sha!==e.sourceSha){noStore(res);return res.sendStatus(404);}const b=Buffer.from(row.image_base64,'base64');if(hash(b)!==row.revision)throw Error('PNG inválido');res.set('Cache-Control','no-store').type('png').send(b);}catch(e){noStore(res);res.sendStatus(503);}});
 }
 module.exports={install,cleanMold,validateImage};
