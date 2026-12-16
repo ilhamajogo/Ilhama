@@ -5,26 +5,26 @@ function canvas(){const c=root.document.createElement('canvas');c.width=W;c.heig
 function bounds(im,w,h){const c=root.document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,w,h);const a=g.getImageData(0,0,w,h).data;let l=w,t=h,r=-1,b=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(a[(y*w+x)*4+3]>128){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);}return r>=l?{l,t,r,b}:null;}
 // Cache the approved male hood by exact pose. No hair fallback while the hood is equipped.
 const helmetImages=new Map(),helmetBanks=new Map(),helmetRetry=new Map(),helmetCounts={parado:1,caminhada:4,pescaria:3,coleta_agachamento:2,ataques:3,ataque_arco:4,uso_ferramentas:3,mount:1};
-const helmetKey=(s,d,i)=>[s,d,i].join('/');
-function equippedHelmet(item,body){return item==='cloth_head'&&body==='male';}
-function helmetKeys(s){return Object.keys(directions).flatMap(d=>Array.from({length:helmetCounts[s]||0},(_,i)=>helmetKey(s,d,i)));}
-function loadHelmetBank(session){
- const keys=helmetKeys(session);if(!keys.length||keys.every(k=>helmetImages.has(k)))return Promise.resolve(true);
- if(helmetBanks.has(session))return helmetBanks.get(session);
- if(Date.now()<(helmetRetry.get(session)||0))return Promise.resolve(false);
+const helmetKey=(item,s,d,i)=>[item,s,d,i].join('/');
+function equippedHelmet(item,body){return typeof item==='string'&&/^[a-z][a-z0-9_]{0,42}_head$/.test(item)&&body==='male';}
+function helmetKeys(item,s){return Object.keys(directions).flatMap(d=>Array.from({length:helmetCounts[s]||0},(_,i)=>helmetKey(item,s,d,i)));}
+function loadHelmetBank(item,session){
+ const bank=item+'/'+session,keys=helmetKeys(item,session);if(!keys.length||keys.every(k=>helmetImages.has(k)))return Promise.resolve(true);
+ if(helmetBanks.has(bank))return helmetBanks.get(bank);
+ if(Date.now()<(helmetRetry.get(bank)||0))return Promise.resolve(false);
  const task=(async()=>{const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),12000);try{
- const r=await fetch('/api/helmets/cloth_head/bank/'+session,{cache:'no-store',signal:abort.signal});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();if(!Array.isArray(j.frames))throw Error('Banco de poses inválido');
+ const r=await fetch('/api/helmets/'+encodeURIComponent(item)+'/bank/'+session,{cache:'no-store',signal:abort.signal});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();if(!Array.isArray(j.frames))throw Error('Banco de poses inválido');
  const allowed=new Set(keys),w=session==='mount'?256:512,h=session==='mount'?320:640;
- for(const f of j.frames){if(!allowed.has(f.key)||helmetImages.has(f.key)||typeof f.image!=='string')continue;
- try{const bin=atob(f.image),bytes=Uint8Array.from(bin,c=>c.charCodeAt(0)),im=await createImageBitmap(new Blob([bytes],{type:'image/png'}));try{if(im.width!==w||im.height!==h)throw Error('Dimensão inválida');const b=bounds(im,w,h);if(!b)throw Error('Camada vazia');const c=root.document.createElement('canvas');c.width=b.r-b.l+1;c.height=b.b-b.t+1;c.getContext('2d').drawImage(im,b.l,b.t,c.width,c.height,0,0,c.width,c.height);helmetImages.set(f.key,{image:c,x:b.l,y:b.t,w,h});}finally{im.close();}}catch(e){console.warn('Capuz: '+f.key,e);}
+ for(const f of j.frames){const cacheKey=item+'/'+f.key;if(!allowed.has(cacheKey)||helmetImages.has(cacheKey)||typeof f.image!=='string')continue;
+ try{const bin=atob(f.image),bytes=Uint8Array.from(bin,c=>c.charCodeAt(0)),im=await createImageBitmap(new Blob([bytes],{type:'image/png'}));try{if(im.width!==w||im.height!==h)throw Error('Dimensão inválida');const b=bounds(im,w,h);if(!b)throw Error('Camada vazia');const c=root.document.createElement('canvas');c.width=b.r-b.l+1;c.height=b.b-b.t+1;c.getContext('2d').drawImage(im,b.l,b.t,c.width,c.height,0,0,c.width,c.height);helmetImages.set(cacheKey,{image:c,x:b.l,y:b.t,w,h});}finally{im.close();}}catch(e){console.warn('Capuz: '+f.key,e);}
  }
- const missing=keys.filter(k=>!helmetImages.has(k));if(missing.length){console.warn('Capuz: poses indisponíveis',missing,j.missing);helmetRetry.set(session,Date.now()+5000);return false;}return true;
- }catch(e){helmetRetry.set(session,Date.now()+5000);console.warn('Capuz: falha ao carregar '+session,e);return false;}finally{clearTimeout(timer);}})().finally(()=>helmetBanks.delete(session));helmetBanks.set(session,task);return task;
+ const missing=keys.filter(k=>!helmetImages.has(k));if(missing.length){console.warn('Capuz: poses indisponíveis',missing,j.missing);helmetRetry.set(bank,Date.now()+5000);return false;}return true;
+ }catch(e){helmetRetry.set(bank,Date.now()+5000);console.warn('Capuz: falha ao carregar '+session,e);return false;}finally{clearTimeout(timer);}})().finally(()=>helmetBanks.delete(bank));helmetBanks.set(bank,task);return task;
 }
-function helmetImage(item,body,session,dir,index){if(!equippedHelmet(item,body))return null;const k=helmetKey(session,dir,index);if(!helmetImages.has(k))void loadHelmetBank(session);return helmetImages.get(k)||null;}
+function helmetImage(item,body,session,dir,index){if(!equippedHelmet(item,body))return null;const k=helmetKey(item,session,dir,index);if(!helmetImages.has(k))void loadHelmetBank(item,session);return helmetImages.get(k)||null;}
 function drawHelmet(g,record,x,y,w,h){if(!record)return false;const sx=w/record.w,sy=h/record.h;g.drawImage(record.image,x+record.x*sx,y+record.y*sy,record.image.width*sx,record.image.height*sy);return true;}
-let helmetWarm=null;
-function preloadHelmet(item,body){if(!equippedHelmet(item,body))return Promise.resolve(true);const movement=Promise.all(['parado','caminhada'].map(loadHelmetBank)).then(a=>a.every(Boolean));if(!helmetWarm){helmetWarm=movement.then(async ok=>{if(!ok)return;const rest=Object.keys(helmetCounts).filter(s=>s!=='parado'&&s!=='caminhada');let i=0;const worker=async()=>{while(i<rest.length)await loadHelmetBank(rest[i++]);};await Promise.all([worker(),worker()]);}).finally(()=>{helmetWarm=null;});}return movement;}
+const helmetWarm=new Map();
+function preloadHelmet(item,body){if(!equippedHelmet(item,body))return Promise.resolve(true);const movement=Promise.all(['parado','caminhada'].map(s=>loadHelmetBank(item,s))).then(a=>a.every(Boolean));if(!helmetWarm.has(item)){helmetWarm.set(item,movement.then(async ok=>{if(!ok)return;const rest=Object.keys(helmetCounts).filter(s=>s!=='parado'&&s!=='caminhada');let i=0;const worker=async()=>{while(i<rest.length)await loadHelmetBank(item,rest[i++]);};await Promise.all([worker(),worker()]);}).finally(()=>helmetWarm.delete(item)));}return movement;}
 root.IlhamaHelmetVisual={image:helmetImage,draw:drawHelmet,equipped:equippedHelmet,preload:preloadHelmet,ready:()=>helmetImages.size};
 const sessions={parado:1,caminhada:4},activities={pescaria:3,coleta_agachamento:2,ataques:3,ataque_arco:4,uso_ferramentas:3};
 const pending=new Map(),failed=new Set();let loading=null;
