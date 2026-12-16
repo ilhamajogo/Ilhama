@@ -19,7 +19,7 @@ async function prepare({root,zipEntries,sharp,fs,path,place}){
    await place({png,w:width,h:height,flip:false},scale,512,640,256,561,path.join(dest,'ataque_arco',f.direction,String(f.index).padStart(2,'0')+'.webp'),true);
   }
   const p=path.join(dest,'manifest.json'),m=JSON.parse(fs.readFileSync(p));m.frames+=32;m.sessions.ataque_arco=4;m.bowSource=body==='humanoF'?femaleSource:source;m.bowGitBlob=body==='humanoF'?femaleGitBlob:gitBlob;m.bowSheetGitBlob=sha;fs.writeFileSync(p,JSON.stringify(m,null,2)+'\n');
-  console.info(body+' ataque_arco: 32 quadros aprovados; 176 quadros no total.');
+  console.info(body+' ataque_arco: 32 quadros aprovados; 168 quadros no total.');
  }
 }
 module.exports={prepare};

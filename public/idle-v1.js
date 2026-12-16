@@ -26,7 +26,7 @@ function drawHelmet(g,record,x,y,w,h){if(!record)return false;const sx=w/record.
 let helmetWarm=null;
 function preloadHelmet(item,body){if(!equippedHelmet(item,body))return Promise.resolve(true);const movement=Promise.all(['parado','caminhada'].map(loadHelmetBank)).then(a=>a.every(Boolean));if(!helmetWarm){helmetWarm=movement.then(async ok=>{if(!ok)return;const rest=Object.keys(helmetCounts).filter(s=>s!=='parado'&&s!=='caminhada');let i=0;const worker=async()=>{while(i<rest.length)await loadHelmetBank(rest[i++]);};await Promise.all([worker(),worker()]);}).finally(()=>{helmetWarm=null;});}return movement;}
 root.IlhamaHelmetVisual={image:helmetImage,draw:drawHelmet,equipped:equippedHelmet,preload:preloadHelmet,ready:()=>helmetImages.size};
-const sessions={parado:1,caminhada:4},activities={pescaria:3,coleta_agachamento:2,ataques:3,ataque_arco:4,uso_ferramentas:3,reacao_dano:1};
+const sessions={parado:1,caminhada:4},activities={pescaria:3,coleta_agachamento:2,ataques:3,ataque_arco:4,uso_ferramentas:3};
 const pending=new Map(),failed=new Set();let loading=null;
 function request(body,dir,session,index){
  if(!directions[dir])return Promise.resolve(false);
@@ -42,7 +42,7 @@ function request(body,dir,session,index){
  const original=originalUrl(body,dir,session,index),V=root.IlhamaSpriteOverrides;if(V)V.ready().then(()=>{im.src=V.url(body,session,dir,index,original);},()=>{pending.delete(key);done(false);});else im.src=original;
  return promise;
 }
-function originalUrl(body,dir,session,index){return '/assets/humanos-corrigidos/'+(body==='male'?'humanoM':'humanoF')+'/'+session+'/'+directions[dir]+'/'+String(index).padStart(2,'0')+'.webp?v='+(body==='female'?(session==='parado'?'female-idle-1c3d6776dd49-size1':session==='caminhada'?'female-walk-0fefe39af44c-size1':session==='pescaria'?'female-fish-5d2a1b023978-size1':session==='coleta_agachamento'?'female-collect-9ff0af6a2928-size1':session==='ataques'?'female-attack-a78fc84639b7-size1':session==='ataque_arco'?'female-bow-5633a590dab7-size1':session==='uso_ferramentas'?'female-tools-b1201c568f8b-size1':session==='reacao_dano'?'female-damage-bdb1f9209024-size1':'approved5'):'approved5');}
+function originalUrl(body,dir,session,index){return '/assets/humanos-corrigidos/'+(body==='male'?'humanoM':'humanoF')+'/'+session+'/'+directions[dir]+'/'+String(index).padStart(2,'0')+'.webp?v='+(body==='female'?(session==='parado'?'female-idle-1c3d6776dd49-size1':session==='caminhada'?'female-walk-0fefe39af44c-size1':session==='pescaria'?'female-fish-5d2a1b023978-size1':session==='coleta_agachamento'?'female-collect-9ff0af6a2928-size1':session==='ataques'?'female-attack-a78fc84639b7-size1':session==='ataque_arco'?'female-bow-5633a590dab7-size1':session==='uso_ferramentas'?'female-tools-b1201c568f8b-size1':'approved5'):'approved5');}
 async function refreshFrame(body,dir,session,index){if(!directions[dir])return;const key=keyFor(body,dir,session,index);if(pending.has(key))await pending.get(key);if(!images.has(key)&&!normalized.has(key)){failed.delete(key);return;}const im=new root.Image(),src=root.IlhamaSpriteOverrides.url(body,session,dir,index,originalUrl(body,dir,session,index));await new Promise((resolve,reject)=>{im.onload=resolve;im.onerror=()=>reject(Error('Sprite atualizada indisponível'));im.src=src;});if(im.naturalWidth!==512||im.naturalHeight!==640)throw Error('Sprite atualizada inválida');normalized.delete(key);images.set(key,im);metrics.delete(key);fishingBounds.delete(key);failed.delete(key);root.IlhamaPoseAppearance?.invalidate();}
 function keyFor(body,dir,session,frame){if(session==='parado')frame=0;return body+'/'+dir+'/'+session+'/'+frame;}
 function readyBody(body){return Object.keys(directions).every(dir=>{const k=keyFor(body,dir,'parado',0);return images.has(k)||normalized.has(k)})}
@@ -132,7 +132,7 @@ function drawFishing(g,player,local,dir,x,y,h,bx,by,now,reduced){
   return true;
  }finally{g.restore();}
 }
-function activitySession(kind,tool){return kind==='attack'&&tool==='wood_bow'?'ataque_arco':({fish:'pescaria',collect:'coleta_agachamento',cook:'coleta_agachamento',attack:'ataques',chop:'uso_ferramentas',react:'reacao_dano'})[kind];}
+function activitySession(kind,tool){return kind==='attack'&&tool==='wood_bow'?'ataque_arco':({fish:'pescaria',collect:'coleta_agachamento',cook:'coleta_agachamento',attack:'ataques',chop:'uso_ferramentas'})[kind];}
 function bowFrame(elapsed,duration){return Math.min(3,Math.floor(4*Math.max(0,Number(elapsed)||0)/Math.max(1,Number(duration)||780)));}
 function drawActivity(g,player,local,dir,kind,elapsed,duration,x,y,h,tool=null){
  if(!directions[dir]||!player)return false;
@@ -163,8 +163,5 @@ function drawLocomotion(g,player,local,dir,walking,elapsed,x,y,h){
  return draw(g,look,p.dir,null,x,y,h,p.session,p.index,source.equipped,source.gear?.off,source.ammo,source.gear)||
   (p.session==='caminhada'&&draw(g,look,p.dir,null,x,y,h,'parado',0,source.equipped,source.gear?.off,source.ammo,source.gear));
 }
-const reactions=new Map();
-function react(id,now){if(!id)return;for(const [key,until] of reactions)if(until<=now)reactions.delete(key);reactions.set(id,now+420);}
-function reacting(id,now){return (reactions.get(id)||0)>now;}
-root.IlhamaIdleV1={load,refreshFrame,readyBody,draw,frame,activitySession,bowFrame,locomotionPose,drawLocomotion,drawActivity,drawFishing,fishingHand,react,reacting,resetReactions:()=>reactions.clear(),ready:()=>images.size+normalized.size};
+root.IlhamaIdleV1={load,refreshFrame,readyBody,draw,frame,activitySession,bowFrame,locomotionPose,drawLocomotion,drawActivity,drawFishing,fishingHand,ready:()=>images.size+normalized.size};
 })(typeof window==='undefined'?globalThis:window);

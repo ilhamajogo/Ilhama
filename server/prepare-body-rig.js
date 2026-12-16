@@ -13,7 +13,7 @@ async function build(){
   const guess=P.headAnchor(data,info.width,info.height)||P.fallbackAnchor(data,info.width,info.height),found=H.match(im,templates[body+'/'+p.d],guess),headMap=found?{points:H.points(found,info.width,info.height),score:found.score,confidence:found.confidence,source:found.source,reviewed:false}:null;
   frames.push({headMap,key,id,body,session:p.s,dir:p.d,index:p.i,width:info.width,height:info.height,sourceSha:crypto.createHash('sha256').update(bytes).digest('hex'),alphaSha:crypto.createHash('sha256').update(m.alpha).digest('hex'),visible:m.visible,partial:m.partial,opaque:m.opaque,bounds:m.bounds,touchesEdge:m.edge,points:R.seed(im,p.s,p.d,m),reviewed:false,coverage:check});
  }
- if(frames.length!==352||new Set(frames.map(f=>f.key)).size!==352)throw Error('Atlas incompleto');
- fs.writeFileSync(path.join(out,'rig-atlas.json'),JSON.stringify({version:1,pairs:176,frames},null,0));console.info('Moldes corporais: 352 máscaras integrais verificadas, nenhuma diferença de alpha; regiões de cabeça registradas por referência visual; pontos aguardam revisão.');
+ if(frames.length!==336||new Set(frames.map(f=>f.key)).size!==336)throw Error('Atlas incompleto');
+ fs.writeFileSync(path.join(out,'rig-atlas.json'),JSON.stringify({version:1,pairs:168,frames},null,0));console.info('Moldes corporais: 336 máscaras integrais verificadas, nenhuma diferença de alpha; regiões de cabeça registradas por referência visual; pontos aguardam revisão.');
 }
 if(require.main===module)build().catch(e=>{console.error(e);process.exitCode=1;});module.exports={build};

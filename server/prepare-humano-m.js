@@ -13,7 +13,6 @@ const spec=[
  ['05_Coleta_e_agachamento.png','coleta_agachamento',4,4,2,298],
  ['06_Ataques.png','ataques',3,8,3,360],
  ['07_Uso_de_ferramentas.png','uso_ferramentas',3,8,3,350],
- ['08_Reacao_ao_dano.png','reacao_dano',4,2,1,355],
  ['09_Montaria_parada.png','montaria_parada',4,2,1,0]
 ];
 function zipEntries(file,expected='2d365f6f07915d45a79fb610b4ef1a0cb6b1e133',entryCount=7){
@@ -82,30 +81,28 @@ async function place(f,scale,W,H,cx,foot,target,webp){
  const canvas=sharp({create:{width:W,height:H,channels:4,background:{r:0,g:0,b:0,alpha:0}}}).composite([{input:tile,left,top}]);
  if(webp)await canvas.webp({lossless:true}).toFile(target);else await canvas.png().toFile(target);
 }
-const femaleSpec=[["01_Matriz_Feminina_Parada_8_Direcoes.png","parado",4,2,1,380],["02_Caminhada_Feminina_Aprovada.png","caminhada",4,8,4,380],["03_Pescaria_Feminina_Aprovada.png","pescaria",3,8,3,367],["04_Coleta_e_Agachamento_Feminina_Aprovada.png","coleta_agachamento",4,4,2,298],["05_Ataques_Feminina_Aprovada.png","ataques",3,8,3,360],["06_Uso_de_Ferramentas_Feminina_Aprovada.png","uso_ferramentas",3,8,3,350],["07_Reacao_ao_Dano_Feminina_Aprovada.png","reacao_dano",4,2,1,355],["08_Montaria_Parada_Feminina_Aprovada.png","montaria_parada",4,2,1,0]];
+const femaleSpec=[["01_Matriz_Feminina_Parada_8_Direcoes.png","parado",4,2,1,380],["02_Caminhada_Feminina_Aprovada.png","caminhada",4,8,4,380],["03_Pescaria_Feminina_Aprovada.png","pescaria",3,8,3,367],["04_Coleta_e_Agachamento_Feminina_Aprovada.png","coleta_agachamento",4,4,2,298],["05_Ataques_Feminina_Aprovada.png","ataques",3,8,3,360],["06_Uso_de_Ferramentas_Feminina_Aprovada.png","uso_ferramentas",3,8,3,350],["08_Montaria_Parada_Feminina_Aprovada.png","montaria_parada",4,2,1,0]];
 const femaleRestSource='sprites/itens/0c5bf1b0-f8b4-11f1-ba8e-23a1f70dd96b.png',femaleRestGitBlob='1c3d6776dd4980c3be2603ebbe1a1dc0dcd9f544';
 const femaleWalkSource='sprites/itens/file_0000000052a0820ea13a3278d0c37a82.png',femaleWalkGitBlob='0fefe39af44ce8ca1792c88daa835f58ffda9664';
 const femaleFishSource='sprites/itens/33ec87d0-f8be-11f1-ba8e-23a1f70dd96b.png',femaleFishGitBlob='5d2a1b02397803a46d673ad9bab329998a20c0fe';
 const femaleCollectSource='sprites/itens/file_0000000037b081f6baf923782298853c.png',femaleCollectGitBlob='9ff0af6a2928fc6557a97e2fa3d2559702f46931';
 const femaleAttackSource='sprites/itens/file_00000000525c820e89ca22c13c3e5d5c.png',femaleAttackGitBlob='a78fc84639b78dd6b6ad4b2d4e59fe499a1a2284';
 const femaleToolsSource='sprites/itens/file_000000002dc0820e838566acba7a799f.png',femaleToolsGitBlob='b1201c568f8bf44a3fa462592b88a4d0f2457d42';
-const femaleDamageSource='sprites/itens/reacao_de_dano_feminina_previa-1.png',femaleDamageGitBlob='bdb1f92090248a253d34a9f939c309ad484f7bb3';
 const femaleMountSource='sprites/itens/file_00000000c824820eac28f4ffb0d4a325.png',femaleMountGitBlob='03fcb7c45c33d28df35341f167059416e06d240b';
 async function buildFemale(pack){
  const dest=path.join(root,'public/assets/humanos-corrigidos/humanoF');
  fs.rmSync(dest,{recursive:true,force:true});
  let count=0;
  for(const [name,session,cols,rows,frames,desired] of femaleSpec){
-  const raw=session==='parado'?fs.readFileSync(path.join(root,femaleRestSource)):session==='caminhada'?fs.readFileSync(path.join(root,femaleWalkSource)):session==='pescaria'?fs.readFileSync(path.join(root,femaleFishSource)):session==='coleta_agachamento'?fs.readFileSync(path.join(root,femaleCollectSource)):session==='ataques'?fs.readFileSync(path.join(root,femaleAttackSource)):session==='uso_ferramentas'?fs.readFileSync(path.join(root,femaleToolsSource)):session==='reacao_dano'?fs.readFileSync(path.join(root,femaleDamageSource)):session==='montaria_parada'?fs.readFileSync(path.join(root,femaleMountSource)):pack.get(name);if(!raw)throw Error('Folha feminina ausente '+name);
+  const raw=session==='parado'?fs.readFileSync(path.join(root,femaleRestSource)):session==='caminhada'?fs.readFileSync(path.join(root,femaleWalkSource)):session==='pescaria'?fs.readFileSync(path.join(root,femaleFishSource)):session==='coleta_agachamento'?fs.readFileSync(path.join(root,femaleCollectSource)):session==='ataques'?fs.readFileSync(path.join(root,femaleAttackSource)):session==='uso_ferramentas'?fs.readFileSync(path.join(root,femaleToolsSource)):session==='montaria_parada'?fs.readFileSync(path.join(root,femaleMountSource)):pack.get(name);if(!raw)throw Error('Folha feminina ausente '+name);
   if(session==='parado'&&crypto.createHash('sha1').update('blob '+raw.length).update(Buffer.from([0])).update(raw).digest('hex')!==femaleRestGitBlob)throw Error('Folha parada feminina diferente da aprovada');
   if(session==='caminhada'&&crypto.createHash('sha1').update('blob '+raw.length).update(Buffer.from([0])).update(raw).digest('hex')!==femaleWalkGitBlob)throw Error('Folha caminhada feminina diferente da aprovada');
   if(session==='pescaria'&&crypto.createHash('sha1').update('blob '+raw.length).update(Buffer.from([0])).update(raw).digest('hex')!==femaleFishGitBlob)throw Error('Folha pescaria feminina diferente da aprovada');
   if(session==='coleta_agachamento'&&crypto.createHash('sha1').update('blob '+raw.length).update(Buffer.from([0])).update(raw).digest('hex')!==femaleCollectGitBlob)throw Error('Folha coleta feminina diferente da aprovada');
   if(session==='ataques'&&crypto.createHash('sha1').update('blob '+raw.length).update(Buffer.from([0])).update(raw).digest('hex')!==femaleAttackGitBlob)throw Error('Folha ataque feminina diferente da aprovada');
   if(session==='uso_ferramentas'&&crypto.createHash('sha1').update('blob '+raw.length).update(Buffer.from([0])).update(raw).digest('hex')!==femaleToolsGitBlob)throw Error('Folha ferramentas feminina diferente da aprovada');
-  if(session==='reacao_dano'&&crypto.createHash('sha1').update('blob '+raw.length).update(Buffer.from([0])).update(raw).digest('hex')!==femaleDamageGitBlob)throw Error('Folha reacao feminina diferente da aprovada');
   if(session==='montaria_parada'&&crypto.createHash('sha1').update('blob '+raw.length).update(Buffer.from([0])).update(raw).digest('hex')!==femaleMountGitBlob)throw Error('Folha montaria feminina diferente da aprovada');
-  const meta=await sharp(raw).metadata();if(session==='reacao_dano'&&(meta.width!==1774||meta.height!==887))throw Error('Dimensao inesperada da reacao feminina');if(session==='montaria_parada'&&(meta.width!==1586||meta.height!==992))throw Error('Dimensao inesperada da montaria feminina');if(session==='uso_ferramentas'&&(meta.width!==768||meta.height!==2048))throw Error('Dimensao inesperada das ferramentas femininas');if(session==='ataques'&&(meta.width!==768||meta.height!==2048))throw Error('Dimensao inesperada do ataque feminino');if(session==='coleta_agachamento'&&(meta.width!==1254||meta.height!==1254))throw Error('Dimensao inesperada da nova coleta feminina');if(!meta.hasAlpha)throw Error('Folha feminina sem alpha '+name);if(session==='parado'&&(meta.width!==1774||meta.height!==887))throw Error('Dimensao inesperada da nova folha parada feminina');if(session==='caminhada'&&(meta.width!==887||meta.height!==1774))throw Error('Dimensao inesperada da nova caminhada feminina');if(session==='pescaria'&&(meta.width!==1248||meta.height!==3328))throw Error('Dimensao inesperada da nova pescaria feminina');
+  const meta=await sharp(raw).metadata();if(session==='montaria_parada'&&(meta.width!==1586||meta.height!==992))throw Error('Dimensao inesperada da montaria feminina');if(session==='uso_ferramentas'&&(meta.width!==768||meta.height!==2048))throw Error('Dimensao inesperada das ferramentas femininas');if(session==='ataques'&&(meta.width!==768||meta.height!==2048))throw Error('Dimensao inesperada do ataque feminino');if(session==='coleta_agachamento'&&(meta.width!==1254||meta.height!==1254))throw Error('Dimensao inesperada da nova coleta feminina');if(!meta.hasAlpha)throw Error('Folha feminina sem alpha '+name);if(session==='parado'&&(meta.width!==1774||meta.height!==887))throw Error('Dimensao inesperada da nova folha parada feminina');if(session==='caminhada'&&(meta.width!==887||meta.height!==1774))throw Error('Dimensao inesperada da nova caminhada feminina');if(session==='pescaria'&&(meta.width!==1248||meta.height!==3328))throw Error('Dimensao inesperada da nova pescaria feminina');
   const {data,info:{width:w,height:h}}=await sharp(raw).ensureAlpha().raw().toBuffer({resolveWithObject:true});
   const group=[];
   for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
@@ -126,9 +123,9 @@ async function buildFemale(pack){
   }
   console.info('HumanoF '+session+': '+group.length+' quadros');
  }
- if(count!==144)throw Error('Esperados 144 quadros femininos; recebidos '+count);
- fs.writeFileSync(path.join(dest,'manifest.json'),JSON.stringify({approved:true,source:"sprites/itens/Ilhama_Sprites_Feminina_Aprovadas_mais_Masculino_Ferramentas_Transparente.zip",gitBlob:"067dcd14c1998e81060be7e916ae88ef1344418a",restSource:femaleRestSource,restGitBlob:femaleRestGitBlob,walkSource:femaleWalkSource,walkGitBlob:femaleWalkGitBlob,fishSource:femaleFishSource,fishGitBlob:femaleFishGitBlob,collectSource:femaleCollectSource,collectGitBlob:femaleCollectGitBlob,attackSource:femaleAttackSource,attackGitBlob:femaleAttackGitBlob,toolsSource:femaleToolsSource,toolsGitBlob:femaleToolsGitBlob,damageSource:femaleDamageSource,damageGitBlob:femaleDamageGitBlob,mountSource:femaleMountSource,mountGitBlob:femaleMountGitBlob,frames:count,directions:dirs,sessions:Object.fromEntries(femaleSpec.map(x=>[x[1],x[4]])),cell:[512,640],mountedCell:[256,320]},null,2)+'\n');
- console.info('HumanoF aprovado: 144 quadros; matriz parada, montaria fixa, cavalo preservado.');
+ if(count!==136)throw Error('Esperados 136 quadros femininos; recebidos '+count);
+ fs.writeFileSync(path.join(dest,'manifest.json'),JSON.stringify({approved:true,source:"sprites/itens/Ilhama_Sprites_Feminina_Aprovadas_mais_Masculino_Ferramentas_Transparente.zip",gitBlob:"067dcd14c1998e81060be7e916ae88ef1344418a",restSource:femaleRestSource,restGitBlob:femaleRestGitBlob,walkSource:femaleWalkSource,walkGitBlob:femaleWalkGitBlob,fishSource:femaleFishSource,fishGitBlob:femaleFishGitBlob,collectSource:femaleCollectSource,collectGitBlob:femaleCollectGitBlob,attackSource:femaleAttackSource,attackGitBlob:femaleAttackGitBlob,toolsSource:femaleToolsSource,toolsGitBlob:femaleToolsGitBlob,mountSource:femaleMountSource,mountGitBlob:femaleMountGitBlob,frames:count,directions:dirs,sessions:Object.fromEntries(femaleSpec.map(x=>[x[1],x[4]])),cell:[512,640],mountedCell:[256,320]},null,2)+'\n');
+ console.info('HumanoF aprovado: 136 quadros; matriz parada, montaria fixa, cavalo preservado.');
 }
 async function main(){
  fs.rmSync(out,{recursive:true,force:true});
@@ -162,7 +159,7 @@ async function main(){
   }
   console.info('HumanoM '+session+': '+group.length+' quadros');
  }
- if(count!==136)throw Error('Esperados 136 quadros ativos; recebidos '+count);
+ if(count!==128)throw Error('Esperados 128 quadros ativos; recebidos '+count);
  console.info('HumanoM aprovado: '+count+' quadros; ferramentas transparentes atualizadas.');
  const restPath="sprites/itens/file_0000000048f4820e964b6d08849f2b0d.png",rest=fs.readFileSync(path.join(root,restPath));
  if(crypto.createHash('sha1').update('blob '+rest.length+'\0').update(rest).digest('hex')!=="ecc535fc1ab0ff15b4a815577a5c72906c58e09e")throw Error('Folha parada HumanoM diferente da aprovada');
@@ -174,9 +171,9 @@ async function main(){
  const restScale=380/median(neutral.map(f=>f.h));
  for(const [i,f] of neutral.entries())await place(f,Math.min(restScale,500/f.w,530/f.h),512,640,256,561,path.join(out,'parado',dirs[i],'00.webp'),true);
  count+=neutral.length;
- if(count!==144)throw Error('Esperados 144 quadros masculinos incluindo repouso');
+ if(count!==136)throw Error('Esperados 136 quadros masculinos incluindo repouso');
  fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify({approved:true,frames:count,directions:dirs,sessions:{...Object.fromEntries(spec.map(x=>[x[1],x[4]])),parado:1},restSource:restPath,restGitBlob:"ecc535fc1ab0ff15b4a815577a5c72906c58e09e",cell:[512,640],mountedCell:[256,320]},null,2)+'\n');
- console.info('HumanoM parado: 8 quadros da nova folha aprovada; total 144; caminhada intacta.');
+ console.info('HumanoM parado: 8 quadros da nova folha aprovada; total 136; caminhada intacta.');
  await buildFemale(approved);
  await require('./prepare-bow-poses').prepare({root,zipEntries,sharp,fs,path,place});
  await require('./normalize-female-size').normalize({root,sharp,fs,path});

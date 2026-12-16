@@ -42,7 +42,7 @@ async function normalize({root,sharp,fs,path}){
   }catch(e){issue=e.message;console.warn('Revisão necessária '+s+'/'+d+'/'+i+': '+issue);}
   records.push({session:s,direction:d,index:i,maleHeight:a.h,femaleBefore:b.h,femaleAfter:check.h,maleWidth:a.w,femaleWidth:check.w,maleBase:a.b,femaleBase:check.b,scale:plan.s,dx:plan.dx,dy:plan.dy,status:issue?'review':'matched',issue});
  }
- if(records.length!==176)throw Error('Esperados 176 pares');
+ if(records.length!==168)throw Error('Esperados 168 pares');
  const file=path.join(pub,'assets/humanos-corrigidos/humanoF/manifest.json'),m=JSON.parse(fs.readFileSync(file));m.sizeNormalization={revision:'size1',count:records.length,matched:records.filter(r=>r.status==='matched').length,review:records.filter(r=>r.status==='review').length,maxHeightDelta:Math.max(...records.map(r=>Math.abs(r.maleHeight-r.femaleAfter))),records};fs.writeFileSync(file,JSON.stringify(m,null,2)+'\n');console.info('HumanoF: '+records.length+' pares processados; diferença máxima de altura '+m.sizeNormalization.maxHeightDelta+' px; masculino intacto.');
 }
 module.exports={fit,normalize};

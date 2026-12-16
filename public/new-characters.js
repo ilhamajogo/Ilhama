@@ -17,7 +17,7 @@ const visualImages=new Map();let visualVersion=0;
 function itemIcon(id){if(id==='cloth_head')return '/assets/item-icons/cloth_head.png?v=2';if(['wood_sword','wood_shield','wood_bow','wood_arrow'].includes(id))return '/assets/wood-gear-v1/'+id+'/icon.png?v='+(['wood_bow','wood_arrow'].includes(id)?2:1);if(['axe','pickaxe'].includes(id))return '/assets/stone-tools-v1/'+id+'/icon.png?v=2';return gearIcons.includes(id)?'/assets/item-icons/'+id+'.webp?v=1':null;}
 const clamp=n=>Math.max(0,Math.min(255,Math.round(n)));
 function selected(look){return !!look&&(look.hairStyle==='bald'||styles.includes(look.hairStyle));}
-function poseIndex(action,frame,dir){frame=Math.max(0,Math.floor(Number(frame)||0));if(action==='walk')return {col:frame%2===0?0:1,flip:frame%4===3&&(dir==='down'||dir==='up')};if(action==='use'||action==='react')return {col:frame%3===0?0:2,flip:false};return {col:0,flip:false};}
+function poseIndex(action,frame,dir){frame=Math.max(0,Math.floor(Number(frame)||0));if(action==='walk')return {col:frame%2===0?0:1,flip:frame%4===3&&(dir==='down'||dir==='up')};if(action==='use')return {col:frame%3===0?0:2,flip:false};return {col:0,flip:false};}
 function handSocket(body,dir,action,frame,slot='main'){
  const p=poseIndex(action,frame,dir),row=sockets[body]?.[dir]?.[p.col];
  if(!row||!['main','off'].includes(slot))return null;
@@ -73,8 +73,8 @@ function drawRegisteredHair(g,look,dir,cx,top,span){const p=loaded.get(look.body
 function draw(g,look,dir,action,frame,x,y,h,equipment,resolve){
  const pack=root.IlhamaIdleV1;if(!pack)return false;
  const tool=typeof equipment==='string'?equipment:equipment?.main;
- const session=action==='attack'&&tool==='wood_bow'?'ataque_arco':({idle:'parado',walk:'caminhada',collect:'coleta_agachamento',use:'uso_ferramentas',attack:'ataques',react:'reacao_dano',fish:'pescaria'})[action]||'parado';
- const counts={parado:1,caminhada:4,coleta_agachamento:2,uso_ferramentas:3,ataques:3,ataque_arco:4,reacao_dano:1,pescaria:3};
+ const session=action==='attack'&&tool==='wood_bow'?'ataque_arco':({idle:'parado',walk:'caminhada',collect:'coleta_agachamento',use:'uso_ferramentas',attack:'ataques',fish:'pescaria'})[action]||'parado';
+ const counts={parado:1,caminhada:4,coleta_agachamento:2,uso_ferramentas:3,ataques:3,ataque_arco:4,pescaria:3};
  const direction=['down','downRight','right','upRight','up','upLeft','left','downLeft'].includes(dir)?dir:'down';
  const i=session==='pescaria'?2:Math.max(0,Math.floor(Number(frame)||0))%counts[session];
  return pack.draw(g,look,direction,null,x,y,h,session,i,tool,equipment?.off,equipment?.ammo,equipment)||pack.draw(g,look,direction,null,x,y,h,'parado',0,tool,equipment?.off,equipment?.ammo,equipment);
