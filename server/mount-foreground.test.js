@@ -13,6 +13,6 @@ test('only south redraws the current original horse head with a balanced clipped
 });
 test('foreground is composited after both rider body and hair on the shared renderer',()=>{
  const s=fs.readFileSync(path.join(__dirname,'../public/mount-visual.js'),'utf8');
- const base=s.indexOf('g.drawImage(horse,left,top,W*scale,H*scale)'),body=s.indexOf('g.drawImage(layers?.body||rider.image'),hair=s.indexOf('if(layers?.hair)g.drawImage(layers.hair'),front=s.indexOf('drawHorseForeground(g,horse,row,left,top,scale);');
- assert.ok(base>=0&&base<body&&body<hair&&hair<front);assert.ok(s.includes("?.body==='female'?16:8"));assert.ok(s.includes('riderIndex=0'));
+ const base=s.indexOf('g.drawImage(horse,left,top,W*scale,H*scale)'),body=s.indexOf('g.drawImage(layers?.body||rider.image'),helmet=s.indexOf('root.IlhamaHelmetVisual.draw(g,helmet'),hair=s.indexOf('g.drawImage(layers.hair'),front=s.indexOf('drawHorseForeground(g,horse,row,left,top,scale);');
+ assert.ok(base>=0&&base<body&&body<helmet&&helmet<hair&&hair<front);assert.ok(s.includes("?.body==='female'?16:8"));assert.ok(s.includes('riderIndex=0'));assert.ok(s.includes('else if(!root.IlhamaHelmetVisual?.equipped'));
 });
