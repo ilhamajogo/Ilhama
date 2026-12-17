@@ -7,18 +7,20 @@ function create(snapshot=null,revision=0,previous=null){
  // Boats occupy water, but their landing cells remain available for walking.
  const hull=new Set();for(const o of map.decor.filter(o=>['port_merchant_02','port_merchant_03','port_merchant_south','departure_ship'].includes(o.id))){const half=Math.max(1,Math.floor((o.w||3)/2));for(let x=o.x-half;x<=o.x+half;x++)for(let y=o.y-Math.max(1,Math.floor((o.h||3)/2));y<=o.y;y++)hull.add(G.key(x,y));}
  const water=(x,y)=>map.valid(x,y)&&map.tiles[y*map.SECTOR+x]==='water'&&!dry.has(G.key(x,y))&&!hull.has(G.key(x,y))&&!occupied.has(G.key(x,y));
- const world={resourceRegion:true,map,water,occupied,...G.mapNaturalResources(map.decor,previous?.world),animals:new Map(),buildings:previous?.world.buildings||new Map(),drops:previous?.world.drops||new Map(),loot:new Map(),npc:null,captain:null};
- function position(p){const v=p.skills?.portTravel;if(v?.location==='porto'&&map.walkable(v.x,v.y))return {x:v.x,y:v.y};return {...map.spawn};}
- function arrive(p){p.skills??={};const v=position(p);p.skills.portTravel={location:'porto',...v};return v;}
+ const old=previous?.world,dx=previous?previous.map.origin.x-map.origin.x:0,dy=previous?previous.map.origin.y-map.origin.y:0,shift=(source)=>{if(!source)return new Map();if(!dx&&!dy)return source;return new Map([...source.values()].map(v=>({...v,x:v.x+dx,y:v.y+dy})).filter(v=>map.valid(v.x,v.y)).map(v=>[G.key(v.x,v.y),v]));};const prior=old?{trees:shift(old.trees),resources:shift(old.resources)}:undefined;
+ const world={resourceRegion:true,map,water,occupied,...G.mapNaturalResources(map.decor,prior),animals:new Map(),buildings:shift(old?.buildings),drops:shift(old?.drops),loot:new Map(),npc:null,captain:null};
+ function position(p){const v=p.skills?.portTravel;if(v?.location==='porto'&&Number.isInteger(v.x)&&Number.isInteger(v.y)){const x=v.x+(Number.isInteger(v.originX)?v.originX:Base.origin.x)-map.origin.x,y=v.y+(Number.isInteger(v.originY)?v.originY:Base.origin.y)-map.origin.y;if(map.walkable(x,y))return {x,y};}return {...map.spawn};}
+ function savedPosition(v){return {location:'porto',...v,...(map.origin.x!==Base.origin.x||map.origin.y!==Base.origin.y?{originX:map.origin.x,originY:map.origin.y}:{})};}
+ function arrive(p){p.skills??={};const v=position(p);p.skills.portTravel=savedPosition(v);return v;}
  function step(p,t,now=Date.now()){
   const from=position(p);
   if(!t||!Number.isInteger(t.x)||!Number.isInteger(t.y)||!map.canStep(from,t))return {error:'Caminho bloqueado.',position:from};
   if(now<(p.portNextMove||0))return {error:'Aguarde o passo.',position:from};
   const moveMs=G.moveDuration(from,t),prior=p.portNextMove||0;p.portNextMove=(prior>0&&now-prior<=45?prior:now)+moveMs;p.portMoveMs=moveMs;
-  p.skills.portTravel={location:'porto',x:t.x,y:t.y};return {ok:true,position:{x:t.x,y:t.y},moveMs};
+  p.skills.portTravel=savedPosition({x:t.x,y:t.y});return {ok:true,position:{x:t.x,y:t.y},moveMs};
  }
  function atPosition(p,fn){const x=p.x,y=p.y;Object.assign(p,position(p));try{return fn();}finally{p.x=x;p.y=y;}}
- function respawn(p){cancel(p);atPosition(p,()=>Lifecycle.respawn(world,p,map.spawn));p.skills.portTravel={location:'porto',...map.spawn};p.portNextMove=0;p.portMoveMs=450;return p;}
+ function respawn(p){cancel(p);atPosition(p,()=>Lifecycle.respawn(world,p,map.spawn));p.skills.portTravel=savedPosition(map.spawn);p.portNextMove=0;p.portMoveMs=450;return p;}
  function status(p,now=Date.now()){return atPosition(p,()=>Focus.status(world,p,now));}
  function cancel(p){p.portRoute=[];p.portIntent=null;Focus.stop(p);return G.cancelInteraction(world,p);}
  function select(p,t,now=Date.now(),direct=false){if(!map.valid(t?.x,t?.y)||p.hp<=0)return {error:'Alvo inválido.'};cancel(p);return atPosition(p,()=>{const k=G.key(t.x,t.y),node=world.trees.get(k)||world.resources.get(k);if(node||world.animals.has(k)||Loot.at(world,t.x,t.y,now,t.lootId)||world.drops.has(k)||G.activeFire(world,t,now)||water(t.x,t.y)){if(node&&node.ready>now)return {error:'Recurso ainda em recuperação.'};if(!Focus.select(world,p,t,now))return {error:'Aproxime-se do recurso.'};const warning=Focus.selectionWarning(world,p,now);if(warning){Focus.stopApproach(p);return {error:warning};}const selected=Focus.status(world,p,now).selected;if(!selected?.inRange&&!p.approach)return {error:selected?.kind==='water'?'Não há margem acessível para este ponto de pesca.':'Não há caminho até o alvo.'};if(direct&&selected?.kind==='water'&&selected.inRange)return G.startInteraction(world,p,{x:selected.x,y:selected.y},now);return {selected:true};}p.portRoute=map.path(position(p),t);return {walking:true};});}

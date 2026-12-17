@@ -6,7 +6,10 @@ function hqAddress(entry){if(!entry||!Number.isInteger(entry.atlas)||!Array.isAr
 function rectValid(rect,size){return Array.isArray(rect)&&rect.length===4&&rect.every(Number.isInteger)&&rect[0]>=0&&rect[1]>=0&&rect[2]>0&&rect[3]>0&&rect[0]+rect[2]<=size[0]&&rect[1]+rect[3]<=size[1];}
 function imageReady(im){return !!(im?.complete&&im.naturalWidth&&im.naturalHeight);}
 function loadHQ(fetcher=root.fetch?.bind(root),decoder=null){if(hqPending)return hqPending;if(!fetcher)return Promise.resolve(false);const decode=decoder||((url)=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error(url));im.src=url;}));hqPending=(async()=>{const base='/assets/editor-hq/';const [a,b]=await Promise.all(['manifest.json','complements.json'].map(async f=>{const r=await fetcher(base+f+'?v=1');if(!r.ok)throw Error(f);return r.json();}));hqMeta=a;hqComplements=b;const jobs=[...Object.entries(a).map(([key,m])=>({key,name:'harbor-'+key,m})),...Object.entries(b).map(([key,m])=>({key,name:key,m}))];const results=await Promise.allSettled(jobs.map(async ({key,name,m})=>{const im=await decode(base+name+'.webp?v=1');if((im.naturalWidth||im.width)!==m.size[0]||(im.naturalHeight||im.height)!==m.size[1])throw Error('Dimensões '+name);hqImages.set(key,im);}));const ok=results.every(r=>r.status==='fulfilled');if(!ok)hqPending=null;return ok;})().catch(e=>{console.warn('Atlas HQ:',e.message);hqPending=null;return false;});return hqPending;}
-function harborSprite(id){const aliases={crate:'harbor_crate_closed_e',barrel:'harbor_barrel_upright_s'};const e=root.IlhamaHarborCatalog?.[aliases[id]||id],a=hqAddress(e);if(!a)return null;const m=hqMeta[a.key],im=hqImages.get(a.key),r=m?.rects?.[a.index];if(imageReady(im)&&rectValid(r,m.size))return {im,rect:r,hq:true};const old=root.IlhamaHarborAtlases?.[e.atlas];return imageReady(old)?{im:old,rect:e.rect,hq:false}:null;}
+let mountainImage=null,mountainPending=null;
+function loadMountains(force=false){if(force){mountainImage=null;mountainPending=null;}if(imageReady(mountainImage))return Promise.resolve(true);if(mountainPending)return mountainPending;if(typeof root.Image!=='function')return Promise.resolve(false);const load=url=>new Promise(resolve=>{const im=new root.Image();im.onload=()=>resolve(im.naturalWidth===1448&&im.naturalHeight===1086?im:null);im.onerror=()=>resolve(null);im.src=url;});mountainPending=(async()=>{mountainImage=await load('/assets/mountain-modules.png?v=1')||await load('/api/art/mountain-modules.png?v=1');return !!mountainImage;})().finally(()=>{mountainPending=null;});return mountainPending;}
+function mountainsReady(){return imageReady(mountainImage);}
+function harborSprite(id){const mountain=root.IlhamaHarborCatalog?.[id]?.mountainRect;if(mountain)return mountainsReady()?{im:mountainImage,rect:mountain,hq:true}:null;const aliases={crate:'harbor_crate_closed_e',barrel:'harbor_barrel_upright_s'};const e=root.IlhamaHarborCatalog?.[aliases[id]||id],a=hqAddress(e);if(!a)return null;const m=hqMeta[a.key],im=hqImages.get(a.key),r=m?.rects?.[a.index];if(imageReady(im)&&rectValid(r,m.size))return {im,rect:r,hq:true};const old=root.IlhamaHarborAtlases?.[e.atlas];return imageReady(old)?{im:old,rect:e.rect,hq:false}:null;}
 function namedSprite(id){for(const [key,m] of Object.entries(hqComplements)){const r=m.rects?.[id],im=hqImages.get(key);if(imageReady(im)&&rectValid(r,m.size))return {im,rect:r,hq:true};}return null;}
 function drawRegion(g,s,x,y,w,h){g.save();g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(s.im,...s.rect,Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)));g.restore();}
 function artStatus(){return {loaded:hqImages.size,total:Object.keys(hqMeta).length+Object.keys(hqComplements).length};}
@@ -187,7 +190,7 @@ function fenceObject(g,o,x,y,c,tilt){
 }
 function detailed(g,o,x,y,cell,tilt,now=0,reduced=false){
  const entry=root.IlhamaHarborCatalog?.[o.id];
- if(entry?.rect||o.id==='crate'||o.id==='barrel'){const s=harborSprite(o.id);if(s){const w=o.w*cell,h=o.h*cell;drawRegion(g,s,x+cell/2-w/2,y+cell*tilt-h,w,h);return true;}return false;}
+ if(entry?.mountainRect||entry?.rect||o.id==='crate'||o.id==='barrel'){const s=harborSprite(o.id);if(s){const w=o.w*cell,h=o.h*cell;drawRegion(g,s,x+cell/2-w/2,y+cell*tilt-h,w,h);return true;}return false;}
  if(fenceObject(g,o,x,y,cell,tilt))return true;
  const high=namedSprite(o.id),r=root.IlhamaPortSpriteRects?.[o.id];if(!high&&!r)return false;
  const im=high?.im||root.IlhamaPortAtlases?.[r?.[0]];if(!imageReady(im))return false;
@@ -212,5 +215,5 @@ function finish(g,x,y,cell,tilt,p,kind){
  }
  };for(const side of ['n','s','w','e'])if(edge[side])strip(side);
 }
-const api={loadHQ,hqAddress,rectValid,harborSprite,namedSprite,drawRegion,artStatus,stone,deck,deckSupport,post,rail,prop,detailed,finish,tileBox,floorLayout};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaPortArt=api;
+const api={loadHQ,loadMountains,mountainsReady,hqAddress,rectValid,harborSprite,namedSprite,drawRegion,artStatus,stone,deck,deckSupport,post,rail,prop,detailed,finish,tileBox,floorLayout};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaPortArt=api;
 })(typeof window==='undefined'?globalThis:window);

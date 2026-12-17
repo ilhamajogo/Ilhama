@@ -1,6 +1,6 @@
 window.IlhamaHD=(function renderer(){
  'use strict';
- const pics=new Map(),cache=new Map(),dirs=[[0,1],[-1,0],[0,-1],[1,0]],N=40;
+ const pics=new Map(),cache=new Map(),dirs=[[0,1],[-1,0],[0,-1],[1,0]];let N=40;
  const defaults={body:'male',skin:'original',hairColor:'original',hairStyle:'original'};
  const skinColors={light:[238,193,154],warm:[212,153,95],medium:[177,120,79],brown:[136,87,57],deep:[90,59,46]};
  const hairColors={black:[40,35,32],brown:[105,66,43],blond:[185,147,78],red:[158,72,42],gray:[157,151,143]};
@@ -13,7 +13,7 @@ window.IlhamaHD=(function renderer(){
  function tileId(tiles,x,y){const t=at(tiles,x,y);if(t==='dirt')return 'dirt_rustic';if(t==='sand')return dirs.some(([dx,dy])=>!land(tiles,x+dx,y+dy))?'sand_wet':'sand_tropical';if(t==='rock')return rnd(x,y,9)>.74?'gravel':'rock_ground';if(t==='forest'){const path=20+Math.sin(y*.32)*2.5;return Math.abs(x-path)<.85?'dirt_rustic':rnd(x,y,9)>.82?'grass_tropical':'grass_base';}return 'deep_sea';}
  let ground=null,groundTiles=null,oceanTiles=[];
  const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
- const S=64,R=S/32;
+ let S=64,R=S/32;
  function textureFrame(id,w,h,frame=0){const strip=['deep_sea','shallow_sea'].includes(id)&&w>=h*4,fw=strip?w/4:w;return [strip?((frame%4+4)%4)*fw:0,0,fw,h];}
  function texture(id,frame=0){const im=pics.get(id),c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d',{willReadFrequently:true});if(im){g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(im,...textureFrame(id,im.naturalWidth||im.width,im.naturalHeight||im.height,frame),0,0,S,S);}else{g.fillStyle='#456d45';g.fillRect(0,0,S,S);}return g.getImageData(0,0,S,S).data;}
  const mod=(n,m)=>((n%m)+m)%m;
@@ -57,12 +57,22 @@ window.IlhamaHD=(function renderer(){
   if(image){dg.putImageData(image,0,0);chunks.push({x:bx/S,y:by/S,w:cw/S,h:ch/S,im:dest});}
  }
  frames.push(chunks);}groundTiles=tiles;ground={land:landCanvas,frames};}
- function terrain(g,tiles,camera,view,cell,tilt,now,reduced,explicitTerrain=false){if(groundTiles!==tiles||!ground)buildGround(tiles,explicitTerrain);const frame=reduced?0:Math.floor(now/240)%4,Q=window.IlhamaQuality;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';const w=Q?Q.width(g.canvas):g.canvas.width,h=Q?Q.height(g.canvas):g.canvas.height;
+ function terrainSmall(g,tiles,camera,view,cell,tilt,now,reduced,explicitTerrain=false){if(groundTiles!==tiles||!ground)buildGround(tiles,explicitTerrain);const frame=reduced?0:Math.floor(now/240)%4,Q=window.IlhamaQuality;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';const w=Q?Q.width(g.canvas):g.canvas.width,h=Q?Q.height(g.canvas):g.canvas.height;
  g.save();g.scale(cell/S,cell*tilt/S);g.translate(-camera.x*S,-camera.y*S);g.fillStyle=g.createPattern(oceanTiles[frame],'repeat');g.fillRect(camera.x*S,camera.y*S,w/cell*S,h/(cell*tilt)*S);g.restore();
  const x0=Math.max(0,camera.x),y0=Math.max(0,camera.y),x1=Math.min(N,camera.x+w/cell),y1=Math.min(N,camera.y+h/(cell*tilt));if(x1<=x0||y1<=y0)return;
  for(const c of ground.frames[frame])if(c.x<x1&&c.y<y1&&c.x+c.w>x0&&c.y+c.h>y0)g.drawImage(c.im,(c.x-camera.x)*cell,(c.y-camera.y)*cell*tilt,c.w*cell,c.h*cell*tilt);
  g.drawImage(ground.land,x0*S,y0*S,(x1-x0)*S,(y1-y0)*S,(x0-camera.x)*cell,(y0-camera.y)*cell*tilt,(x1-x0)*cell,(y1-y0)*cell*tilt);}
 
+ // Expanded maps are rendered in small padded chunks; never allocate a 240×240-SQM HD canvas.
+ let expandedTiles=null;const chunkCache=new Map(),CHUNK=16,PAD=1,RES=32;
+ function expandedChunk(tiles,size,cx,cy){const key=cx+','+cy;if(chunkCache.has(key)){const v=chunkCache.get(key);chunkCache.delete(key);chunkCache.set(key,v);return v;}const oldN=N,oldS=S,oldR=R,oldGround=ground,oldTiles=groundTiles,oldOcean=oceanTiles;let result;try{N=CHUNK+2*PAD;S=RES;R=1;const local=Array.from({length:N*N},(_,i)=>{const x=cx-PAD+i%N,y=cy-PAD+Math.floor(i/N);return x>=0&&y>=0&&x<size&&y<size?tiles[y*size+x]:'water';});buildGround(local,true);result={ground,ocean:oceanTiles};}finally{N=oldN;S=oldS;R=oldR;ground=oldGround;groundTiles=oldTiles;oceanTiles=oldOcean.length?oldOcean:result?.ocean||[];}chunkCache.set(key,result);while(chunkCache.size>24)chunkCache.delete(chunkCache.keys().next().value);return result;}
+ function terrain(g,tiles,camera,view,cell,tilt,now,reduced,explicitTerrain=false){const size=Math.sqrt(tiles.length);if(size===40){if(expandedTiles){expandedTiles=null;chunkCache.clear();}return terrainSmall(g,tiles,camera,view,cell,tilt,now,reduced,explicitTerrain);}if(!Number.isInteger(size)||size<40)return;
+ if(expandedTiles!==tiles){expandedTiles=tiles;chunkCache.clear();}const Q=window.IlhamaQuality,w=Q?Q.width(g.canvas):g.canvas.width,h=Q?Q.height(g.canvas):g.canvas.height,frame=reduced?0:Math.floor(now/240)%4;
+ const startX=Math.max(0,Math.floor(camera.x/CHUNK)*CHUNK),startY=Math.max(0,Math.floor(camera.y/CHUNK)*CHUNK),endX=Math.min(size,camera.x+w/cell),endY=Math.min(size,camera.y+h/(cell*tilt));if(!oceanTiles.length)expandedChunk(tiles,size,0,0);
+ g.save();g.scale(cell/64,cell*tilt/64);g.translate(-camera.x*64,-camera.y*64);g.fillStyle=g.createPattern(oceanTiles[frame],'repeat');g.fillRect(camera.x*64,camera.y*64,w/cell*64,h/(cell*tilt)*64);g.restore();
+ g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+ for(let y=startY;y<endY;y+=CHUNK)for(let x=startX;x<endX;x+=CHUNK){const ww=Math.min(CHUNK,size-x),hh=Math.min(CHUNK,size-y),dx=(x-camera.x)*cell,dy=(y-camera.y)*cell*tilt;const v=expandedChunk(tiles,size,x,y).ground;g.save();try{g.beginPath();g.rect(dx,dy,ww*cell,hh*cell*tilt);g.clip();for(const c of v.frames[frame])g.drawImage(c.im,(x-PAD+c.x-camera.x)*cell,(y-PAD+c.y-camera.y)*cell*tilt,c.w*cell,c.h*cell*tilt);g.drawImage(v.land,PAD*RES,PAD*RES,ww*RES,hh*RES,dx,dy,ww*cell,hh*cell*tilt);}finally{g.restore();}}
+ }
  // Cinematic ocean: the exact cached animated sea texture from the playable island.
  function storySea(g,W,H,now,intensity=0,reduced=false){
   if(oceanTiles.length!==4)return false;
