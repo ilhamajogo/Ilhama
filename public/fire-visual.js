@@ -1,4 +1,4 @@
-/* Isometric campfire sprite with subtle animated embers. No per-frame image allocation. */
+/* Eight-frame isometric campfire animation, fixed stone-ring anchor. No per-frame image allocation. */
 (function(root){
 'use strict';
 const flames=[
@@ -17,9 +17,19 @@ poly([[-10,-9],[-7,-12],[10,-4],[7,-1]],'#4e3525');poly([[-8,-10],[-5,-10],[9,-4
 poly(flames[a.frame],'#a94423');poly([[-7,-9],[-8,-17],[-4,-21],[-2,-15],[1,-27+(a.frame%2)*3],[4,-20],[5,-13],[8,-17],[8,-10],[4,-7]],'#ef8b30');poly([[-4,-9],[-5,-15],[-1,-13],[1,-21+(a.frame%2)*2],[4,-14],[4,-9]],'#ffd36b');rect(-1,-12,3,4,'#fff0ad');
 for(const q of a.particles){g.globalAlpha=q.alpha;rect(q.x,q.y,q.size,q.size,q.smoke?'#a5a397':'#ffbd55');}g.globalAlpha=1;
 }finally{g.restore();}return true;}
+const FRAME_MS=120,FRAME_COUNT=8;
+const sheet=typeof root.Image==='function'?new root.Image():null;
+if(sheet)sheet.src='/assets/campfire-animation.png?v=1';
+function animationFrame(now,x,y,reduced=false){const t=reduced?0:Math.max(0,now)+(x*71+y*109)%960;return Math.floor(t/FRAME_MS)%FRAME_COUNT;}
+// Fixed crops measured from the approved 1774x887 sheet. Keep the ground anchor identical in every frame.
+function frameRect(i){return {x:[26,470,913,1357][i%4],y:i<4?30:474,w:392,h:356};}
 const sprite=typeof root.Image==='function'?new root.Image():null;
 if(sprite)sprite.src='/assets/campfire-2p5d.webp?v=1';
 function draw(g,cx,fy,cell,now,x,y,reduced=false,rotation=0){
+ if(sheet?.complete&&sheet.naturalWidth===1774&&sheet.naturalHeight===887){
+  const f=frameRect(animationFrame(now,x,y,reduced)),w=cell*.92,h=w*f.h/f.w;
+  g.save();try{g.translate(Math.round(cx),Math.round(fy));g.imageSmoothingEnabled=true;if(rotation%2)g.scale(-1,1);g.drawImage(sheet,f.x,f.y,f.w,f.h,Math.round(-w/2),Math.round(-h),Math.round(w),Math.round(h));}finally{g.restore();}return true;
+ }
  if(!sprite?.complete||!sprite.naturalWidth||!sprite.naturalHeight)return drawFallback(g,cx,fy,cell,now,x,y,reduced,rotation);
  const w=cell*.92,h=w*sprite.naturalHeight/sprite.naturalWidth;
  g.save();try{
@@ -34,5 +44,5 @@ function draw(g,cx,fy,cell,now,x,y,reduced=false,rotation=0){
   }
  }finally{g.restore();}return true;
 }
-const api={sample,draw};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaFireVisual=api;
+const api={sample,draw,animationFrame,frameRect};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaFireVisual=api;
 })(typeof window==='undefined'?globalThis:window);
