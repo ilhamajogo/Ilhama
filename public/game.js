@@ -201,7 +201,7 @@ $('dropClose').onclick=()=>$('dropDialog').close();$('dropDialog').addEventListe
 let tutorialRequest=null,questSignature='',questFilter='open',questNavPending=false;
 const questLabels={available:'Disponível',active:'Em andamento',ready:'Pronta para entregar',completed:'Concluída',locked:'Bloqueada'};
 const questOpen=q=>['available','active','ready'].includes(q.status);
-const questDestination=q=>q.id===4&&q.status!=='available'?'Barqueiro':'Náufrago veterano';
+const questDestination=q=>q.to==='Barqueiro'&&q.status!=='available'?'Barqueiro':'Náufrago veterano';
 function goQuest(id){
  if(!self||!socket.connected||questNavPending)return;
  const q=self.tutorial?.journal?.find(v=>v.id===id);if(!q||!questOpen(q))return;
@@ -259,7 +259,7 @@ $('tutorialAct').onclick=()=>{
  socket.timeout(8000).emit('tutorialAct',request,(err,result)=>{
   if(!$('tutorialDialog').open)return;
   if(err||result?.error){$('tutorialStatus').textContent=result?.error||'Sem resposta. Converse novamente com o NPC.';$('tutorialAct').disabled=false;return;}
-  if(result?.accepted){$('tutorialDialog').close();if(result.view?.stage===4||request.stage===4){guideLast=0;goQuest(4);}return;}
+  if(result?.accepted){$('tutorialDialog').close();if(result.view?.captain){guideLast=0;goQuest(result.view.stage);}return;}
   if(result?.view){showTutorial(result.view);if(result.completed){$('tutorialStatus').textContent='Última missão entregue: +40 XP · +25 ouro. Passagem liberada.';storyEndingQueued=true;$('tutorialDialog').close();}}else $('tutorialAct').disabled=false;
  });
 };
