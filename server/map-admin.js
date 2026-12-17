@@ -42,7 +42,7 @@ function install(app,express,options={}){
  // Matriz helmet: aprovações exclusivamente no navegador.
  const db=options.db;require('./sprite-align/helmet-publish').install(app,express,{db,authenticated,sameOrigin,noStore});require('./sprite-align/publish').install(app,express,{db,authenticated,sameOrigin,noStore,onSpritePublish:options.onSpritePublish});const portBase=require('../public/grande-map'),editor=require('../public/grande-editor'),Island=require('../public/island-editor-map');
  const table='ilhama_map_revisions',sectors={porto:'06/23',naufragio:'naufragio'},publishing=new Set();
- require('./art-assets').install(app,express,{db,authenticated,sameOrigin,noStore});
+ const artAssets=require('./art-assets').install(app,express,{db,authenticated,sameOrigin,noStore});
  require('./nature-art').install(app,express,{db,authenticated,sameOrigin,noStore});
  const islandBase=options.islandBase;
  function baseFor(map){return map==='naufragio'?Island.base(islandBase):portBase;}
@@ -51,7 +51,7 @@ function install(app,express,options={}){
  app.post('/Editmapadmin/publish',(req,res,next)=>{noStore(res);if(!authenticated(req))return res.status(401).json({error:'Entre novamente na administração.'});if((!sameOrigin(req)&&!(req.get('origin')==='null'&&req.get('sec-fetch-site')==='same-origin'))||!req.is('application/json'))return res.status(403).json({error:'Solicitação recusada pela proteção de origem. Reabra o editor no mesmo navegador.'});next();},express.json({limit:'8mb'}),async(req,res)=>{
  const map=req.body?.map??'porto';if(!Object.hasOwn(sectors,map))return res.status(400).json({error:'Mapa inválido.'});const sector=sectors[map],base=baseFor(map);
  if(publishing.has(sector))return res.status(409).json({error:'Outra publicação em andamento.'});
- let snapshot;try{const model=editor.create(base);model.replace(req.body?.snapshot);const issues=model.checkMap();if(issues.length)throw Error(issues[0]);snapshot=model.snapshot();if(map==='naufragio')options.validateIsland?.(snapshot);if(!Number.isSafeInteger(req.body?.revision)||req.body.revision<0)throw Error('Versão inválida.');}catch(e){console.warn('Map publish validation:',e.message);return res.status(400).json({error:e.message});}
+ let snapshot;try{const model=editor.create(base);model.replace(req.body?.snapshot);const issues=model.checkMap();if(issues.length)throw Error(issues[0]);snapshot=model.snapshot();if(snapshot.objects.some(o=>o.id.startsWith('mountain_'))&&!await artAssets.mountainsAvailable())throw Error('Importe a folha original das rochas antes de publicar.');if(map==='naufragio')options.validateIsland?.(snapshot);if(!Number.isSafeInteger(req.body?.revision)||req.body.revision<0)throw Error('Versão inválida.');}catch(e){console.warn('Map publish validation:',e.message);return res.status(400).json({error:e.message});}
  publishing.add(sector);try{const current=await latest(sector);if(Number(current.revision)!==req.body.revision)return res.status(409).json({error:'O mapa oficial mudou. Exporte seu rascunho e reabra o editor antes de publicar.'});
  if(map==='porto'&&current.snapshot?.sectors?.some(id=>!snapshot.sectors?.includes(id)))return res.status(400).json({error:'Não é permitido apagar setores já publicados.'});
  const rows=current.revision?[{sector,snapshot}]:[{sector,snapshot:editor.create(base).snapshot()},{sector,snapshot}];

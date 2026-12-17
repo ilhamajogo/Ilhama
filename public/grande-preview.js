@@ -24,7 +24,7 @@ function resize(){const r=canvas.getBoundingClientRect(),old=editing?(editCamera
  const cols=ratio>=1?view*ratio*tilt:view;cell=Q.width(canvas)/Math.max(.1,cols);Q.begin(g);
  if(center){camera={x:center.x-Q.width(canvas)/(2*cell),y:center.y-Q.height(canvas)/(2*cell*tilt)};if(editing)editCamera={...camera};}else camera=null;
  if($('zoomReadout'))$('zoomReadout').textContent=Math.round(9/view*100)+'%';}
-function zoomBy(factor){const r=canvas.getBoundingClientRect(),ratio=r.width/Math.max(1,r.height);const max=Math.max(48,48/Math.max(.1,ratio*tilt));view=Math.max(.65,Math.min(max,view*factor));resize();}
+function zoomBy(factor){const r=canvas.getBoundingClientRect(),ratio=r.width/Math.max(1,r.height);const max=M.SECTOR>40?24:Math.max(48,48/Math.max(.1,ratio*tilt));view=Math.max(.65,Math.min(max,view*factor));resize();}
 $('zoomOut').onclick=()=>zoomBy(1.25);$('zoomIn').onclick=()=>zoomBy(.8);
 canvas.addEventListener('wheel',e=>{e.preventDefault();zoomBy(Math.exp(Math.max(-1,Math.min(1,e.deltaY*.002))));},{passive:false});
 window.addEventListener('resize',resize);document.addEventListener('fullscreenchange',resize);resize();
