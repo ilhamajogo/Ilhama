@@ -1,48 +1,52 @@
 (function(root){'use strict';
-// A small, local edge snap. Input is a user-selected polygon, not a detected
-// body part. No image pixels are changed and weak or ambiguous edges are left alone.
+// Segment the image inside a broad search zone. The polygon provides only
+// approximate foreground/background seeds. The output is a new pixel boundary.
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 function area(p){return p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a[0]*b[1]-a[1]*b[0];},0)/2;}
-function orient(a,b,c){return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);}
-function simple(p){for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];for(let j=i+2;j<p.length;j++){if(i===0&&j===p.length-1)continue;const c=p[j],d=p[(j+1)%p.length];if(orient(a,b,c)*orient(a,b,d)<0&&orient(c,d,a)*orient(c,d,b)<0)return false;}}return true;}
-function clean(p){return p.filter((v,i)=>i===0||dist(v,p[i-1])>.01).filter((v,i,a)=>i!==a.length-1||dist(v,a[0])>.01);}
-function densify(p){const lengths=p.map((v,i)=>dist(v,p[(i+1)%p.length])),total=lengths.reduce((a,b)=>a+b,0);let step=Math.max(5,total/Math.max(1,80-p.length));const out=[];for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length],n=Math.max(1,Math.ceil(lengths[i]/step));for(let j=0;j<n;j++)out.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n]);}return out.length>80?p.map(v=>v.slice()):out;}
-function pixel(im,x,y){x=Math.round(x);y=Math.round(y);if(x<0||y<0||x>=im.width||y>=im.height)return [0,0,0,0];const i=(y*im.width+x)*4;return [im.data[i],im.data[i+1],im.data[i+2],im.data[i+3]];}
-function contrast(a,b){const x=a[3]/255,y=b[3]/255,alpha=Math.abs(x-y);const rgb=Math.min(x,y)*(Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2]))/765;return Math.max(alpha,Math.min(1,rgb*2.1));}
-function edge(im,x,y,nx,ny){let s=0;for(const t of [-2,0,2]){const u=x-ny*t,v=y+nx*t;s+=contrast(pixel(im,u-nx*1.5,v-ny*1.5),pixel(im,u+nx*1.5,v+ny*1.5));}return s/3;}
-// Simplify a chain only when its deviation is below one pixel. Preserve
-// the user vertices as anchors (particularly at wrists and shared seams).
-function simplify(p,tol=1){let q=p.slice(),changed=true;while(changed&&q.length>3){changed=false;for(let i=0;i<q.length;i++){const a=q[(i+q.length-1)%q.length],b=q[i],c=q[(i+1)%q.length],l=dist(a,c);if(!l)continue;const t=((b[0]-a[0])*(c[0]-a[0])+(b[1]-a[1])*(c[1]-a[1]))/(l*l);if(t<0||t>1)continue;const err=dist(b,[a[0]+t*(c[0]-a[0]),a[1]+t*(c[1]-a[1])]);if(err<=tol){q.splice(i,1);changed=true;break;}}}return q;}
-function roughness(p){let s=0;for(let i=0;i<p.length;i++){const a=p[(i+p.length-1)%p.length],b=p[i],c=p[(i+1)%p.length],u=dist(a,b),v=dist(b,c);if(u&&v)s+=Math.acos(clamp(((b[0]-a[0])*(c[0]-b[0])+(b[1]-a[1])*(c[1]-b[1]))/(u*v),-1,1));}return s;}
-function perimeter(p){return p.reduce((s,a,i)=>s+dist(a,p[(i+1)%p.length]),0);}
-function refine(im,polygon,options={}){
- const original=clean(polygon.map(p=>p.slice())),fallback=(reason)=>({polygon:polygon.map(p=>p.slice()),changed:false,supported:0,reason});
- if(original.length<3||original.length>80||!simple(original)||Math.abs(area(original))<3)return fallback('Contorno precisa de correção manual.');
- const p=densify(original),n=p.length,rad=clamp(Math.round(options.radius||Math.max(3,Math.min(6,Math.sqrt(Math.abs(area(original)))*.065))),2,8),K=2*rad+1;
- const candidates=p.map((v,i)=>{const prev=p[(i+n-1)%n],next=p[(i+1)%n],tx=next[0]-prev[0],ty=next[1]-prev[1],len=Math.hypot(tx,ty)||1,nx=-ty/len,ny=tx/len;
- return Array.from({length:K},(_,j)=>{const d=j-rad,x=clamp(v[0]+nx*d,0,im.width-1),y=clamp(v[1]+ny*d,0,im.height-1),e=edge(im,x,y,nx,ny);return {x,y,d,e,score:e<.23?(d===0?0:-.12-Math.abs(d)*.04):e-.075*Math.abs(d)};});});
- // Cyclic dynamic program: prefer coherent changes along an edge instead of
- // jumping from one nearby line to another. Anchor the first point softly.
- let best=null;
- for(let start=0;start<K;start++){
-  let values=Array(K).fill(-Infinity);values[start]=candidates[0][start].score;const back=[];
-  for(let i=1;i<n;i++){const next=Array(K).fill(-Infinity),row=Array(K).fill(-1);for(let j=0;j<K;j++)for(let k=0;k<K;k++){if(Math.abs(j-k)>Math.max(3,Math.ceil(rad*.75)))continue;const v=values[k]+candidates[i][j].score-.14*Math.abs(j-k);if(v>next[j]){next[j]=v;row[j]=k;}}values=next;back.push(row);}
-  for(let end=0;end<K;end++){const score=values[end]-.14*Math.abs(end-start);if(!Number.isFinite(score)||Math.abs(end-start)>Math.max(3,Math.ceil(rad*.75))||best&&score<=best.score)continue;const idx=Array(n);idx[n-1]=end;for(let i=n-1;i>0;i--)idx[i-1]=back[i-1][idx[i]];if(idx[0]===start)best={score,idx};}
- }
- if(!best)return fallback('Sem contorno estável.');
- let supported=0,moved=0;
- // Do not selectively jump individual points to edges after solving. Blend
- // the coherent displacement field, then smooth its vectors cyclically.
- const offsets=p.map((v,i)=>{const c=candidates[i][best.idx[i]],z=candidates[i][rad];if(c.e>=.30)supported++;const confidence=clamp((c.e-.20)/.25,0,1),gain=clamp((c.e-z.e)/.22,0,1),weight=confidence*gain;return [(c.x-v[0])*weight,(c.y-v[1])*weight];});
- let smooth=offsets;
- for(let pass=0;pass<3;pass++)smooth=smooth.map((v,i)=>{const a=smooth[(i+n-1)%n],b=smooth[(i+1)%n];return [(a[0]+2*v[0]+b[0])/4,(a[1]+2*v[1]+b[1])/4];});
- const raw=p.map((v,i)=>{const d=smooth[i];if(Math.hypot(...d)>=.65)moved++;return [Math.round(clamp(v[0]+d[0],0,im.width-1)),Math.round(clamp(v[1]+d[1],0,im.height-1))];});
- const q=simplify(clean(raw),1.35),ratio=Math.abs(area(q)/area(original));
- // If the contour gains too much angular noise or perimeter, reject the
- // whole attempt instead of keeping an uneven chain.
- if(!moved||supported/n<.35||q.length<3||q.length>80||!simple(q)||area(q)*area(original)<=0||ratio<.78||ratio>1.30||roughness(q)>roughness(original)+1.6||perimeter(q)>perimeter(original)*1.16)return fallback('Borda ambígua ou contorno irregular: mantida a marcação manual.');
- if(JSON.stringify(q)===JSON.stringify(original))return fallback('Contorno já regular.');
- return {polygon:q,changed:true,supported:Math.round(100*supported/n),moved,radius:rad,reason:'Contorno suavizado e ajustado às bordas próximas; confira as divisões internas.'};
+function segmentDist(x,y,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1),0,1);return Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy);}
+function inside(x,y,p){let z=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])z=!z;}return z;}
+function simple(p){const o=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);for(let i=0;i<p.length;i++)for(let j=i+2;j<p.length;j++){if(i===0&&j===p.length-1)continue;const a=p[i],b=p[(i+1)%p.length],c=p[j],d=p[(j+1)%p.length];if(o(a,b,c)*o(a,b,d)<0&&o(c,d,a)*o(c,d,b)<0)return false;}return true;}
+function simplify(p,tol){let q=p.slice(),changed=true;while(changed&&q.length>3){changed=false;for(let i=0;i<q.length;i++){const a=q[(i+q.length-1)%q.length],b=q[i],c=q[(i+1)%q.length];if(segmentDist(b[0],b[1],a,c)<=tol){q.splice(i,1);changed=true;break;}}}return q;}
+function contrast(im,a,b){const d=im.data,i=a*4,j=b*4,x=d[i+3]/255,y=d[j+3]/255;return Math.max(Math.abs(x-y),Math.min(1,Math.min(x,y)*(Math.abs(d[i]-d[j])+Math.abs(d[i+1]-d[j+1])+Math.abs(d[i+2]-d[j+2]))/255));}
+// Integer-capacity Dinic max-flow, compact adjacency lists.
+function graph(n){const head=new Int32Array(n).fill(-1),to=new Int32Array(n*14+64),next=new Int32Array(to.length),cap=new Int32Array(to.length),level=new Int32Array(n),work=new Int32Array(n),queue=new Int32Array(n);let m=0;
+ function add(a,b,c,d=0){if(m+2>to.length)throw Error('Área muito grande');to[m]=b;cap[m]=c;next[m]=head[a];head[a]=m++;to[m]=a;cap[m]=d;next[m]=head[b];head[b]=m++;}
+ function bfs(s,t){level.fill(-1);let a=0,b=1;queue[0]=s;level[s]=0;while(a<b){const v=queue[a++];for(let e=head[v];e>=0;e=next[e])if(cap[e]>0&&level[to[e]]<0){level[to[e]]=level[v]+1;queue[b++]=to[e];}}return level[t]>=0;}
+ function push(v,t,f){if(v===t)return f;for(let e=work[v];e>=0;e=work[v]=next[e])if(cap[e]>0&&level[to[e]]===level[v]+1){const q=push(to[e],t,Math.min(f,cap[e]));if(q){cap[e]-=q;cap[e^1]+=q;return q;}}return 0;}
+ function solve(s,t){let passes=0;while(bfs(s,t)){if(++passes>1500)throw Error('Separação inconclusiva');work.set(head);while(push(s,t,1000000000));}return level;}
+ return {add,solve};
 }
+function outline(mask,w,h){const stride=w+1,edges=new Map(),add=(x,y,u,v)=>{const a=y*stride+x,b=v*stride+u;if(!edges.has(a))edges.set(a,[]);edges.get(a).push(b);};
+ const on=(x,y)=>x>=0&&x<w&&y>=0&&y<h&&mask[y*w+x];
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(on(x,y)){if(!on(x,y-1))add(x,y,x+1,y);if(!on(x+1,y))add(x+1,y,x+1,y+1);if(!on(x,y+1))add(x+1,y+1,x,y+1);if(!on(x-1,y))add(x,y+1,x,y);}
+ let best=null;while(edges.size){const start=edges.keys().next().value;let v=start,p=[],closed=false;for(let k=0;k<=4*w*h;k++){p.push([v%stride,Math.floor(v/stride)]);const out=edges.get(v);if(!out?.length)break;const n=out.pop();if(!out.length)edges.delete(v);v=n;if(v===start){closed=true;break;}}if(!closed){edges.delete(start);continue;}if(p.length>=3&&(!best||Math.abs(area(p))>Math.abs(area(best))))best=p;}return best;
+}
+function refine(im,polygon,options={}){const original=polygon.map(p=>p.slice()),fallback=reason=>({polygon:original,changed:false,supported:0,reason});try{
+ if(original.length<3||original.length>80||!simple(original)||Math.abs(area(original))<3)return fallback('Marque uma área fechada aproximada.');
+ const xs=original.map(p=>p[0]),ys=original.map(p=>p[1]),span=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys)),r=clamp(Math.round(options.radius||span*.24),5,42),l=clamp(Math.floor(Math.min(...xs)-r-2),0,im.width-1),t=clamp(Math.floor(Math.min(...ys)-r-2),0,im.height-1),right=clamp(Math.ceil(Math.max(...xs)+r+2),0,im.width-1),bottom=clamp(Math.ceil(Math.max(...ys)+r+2),0,im.height-1),w=right-l+1,h=bottom-t+1,n=w*h;
+ if(n>100000)return fallback('Região grande demais para rastrear com precisão no navegador.');
+ const guide=new Uint8Array(n),signed=new Float32Array(n),opaque=new Uint8Array(n),pix=new Int32Array(n);let deepest=-1,deep=0;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const k=y*w+x,xx=l+x,yy=t+y,i=yy*im.width+xx;pix[k]=i;opaque[k]=im.data[i*4+3]>=96?1:0;const yes=inside(xx+.5,yy+.5,original);guide[k]=yes?1:0;let d=Infinity;for(let j=0;j<original.length;j++)d=Math.min(d,segmentDist(xx+.5,yy+.5,original[j],original[(j+1)%original.length]));signed[k]=yes?d:-d;if(yes&&opaque[k]&&d>deep){deep=d;deepest=k;}}
+ if(deepest<0)return fallback('Nenhum pixel da sprite dentro da marcação.');
+ const g=graph(n+2),S=n,T=n+1,INF=1000000;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const k=y*w+x,d=signed[k],a=opaque[k],border=x===0||y===0||x===w-1||y===h-1;
+  // Outer/background seeds and an interior core. Within the search band
+  // image discontinuities dominate; a very small unary prior limits leaks.
+  let src=0,sink=0;if(!a||border||d<-r)sink=INF;else if(k===deepest||d>Math.min(r*.8,deep*.76))src=INF;else if(d>0)src=Math.round(1+4*d/r);else sink=Math.round(1+4*(-d)/r);
+  if(src)g.add(S,k,src);if(sink)g.add(k,T,sink);
+  for(const q of [x+1<w?k+1:-1,y+1<h?k+w:-1])if(q>=0){const edge=contrast(im,pix[k],pix[q]),cost=Math.max(1,Math.round(6+240*Math.exp(-7*edge)));g.add(k,q,cost,cost);}
+ }
+ const levels=g.solve(S,T),mask=new Uint8Array(n),seen=new Uint8Array(n),queue=new Int32Array(n);let total=0;for(let i=0;i<n;i++)if(levels[i]>=0&&opaque[i])mask[i]=1;
+ // Retain only the component containing the selected interior seed.
+ let a=0,b=1;queue[0]=deepest;seen[deepest]=1;while(a<b){const k=queue[a++],x=k%w,y=Math.floor(k/w);for(const q of [x?k-1:-1,x+1<w?k+1:-1,y?k-w:-1,y+1<h?k+w:-1])if(q>=0&&mask[q]&&!seen[q]){seen[q]=1;queue[b++]=q;}}for(let k=0;k<n;k++){mask[k]&=seen[k];total+=mask[k];}
+ if(total<3)return fallback('Não foi possível separar a região.');
+ function quality(m){let good=0,count=0,sum=0;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const k=y*w+x;for(const q of [x+1<w?k+1:-1,y+1<h?k+w:-1])if(q>=0&&m[k]!==m[q]){const e=contrast(im,pix[k],pix[q]);count++;sum+=e;if(e>.22)good++;}}return {support:count?good/count:0,mean:count?sum/count:0};}
+ const old=quality(guide),now=quality(mask);if(now.support<.38||now.mean<old.mean+.025&&now.support<old.support+.07)return fallback('Traços insuficientes para melhorar o contorno com segurança.');
+ let p=outline(mask,w,h);if(!p)return fallback('Não foi encontrado um contorno fechado.');p=p.map(([x,y])=>[clamp(x+l,0,im.width-1),clamp(y+t,0,im.height-1)]);
+ // Simplify only the extracted pixel contour, never the user's path.
+ let tol=.55,q=simplify(p,tol);while(q.length>80&&tol<3){tol+=.25;q=simplify(p,tol);}const ratio=Math.abs(area(q)/area(original));if(q.length<3||q.length>80||!simple(q)||ratio<.45||ratio>2.2)return fallback('Separação ambígua; reduza o alcance ou marque novamente.');
+ if(area(q)*area(original)<0)q.reverse();
+ return {polygon:q,changed:true,supported:Math.round(now.support*100),radius:r,method:'image-region-cut',reason:'Novo contorno extraído dos pixels e traços da sprite. Confira as divisões internas.'};
+ }catch(e){return fallback('Rastreamento inconclusivo: '+e.message);}}
 const api={refine,area};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaMoldContour=api;
 })(typeof window==='undefined'?globalThis:window);
