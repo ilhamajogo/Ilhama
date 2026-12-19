@@ -1,5 +1,5 @@
 'use strict';
-const A=require('./core'),H=require('./head-map');
+const A=require('./core'),H=require('./head-map'),Fidelity=require('./fidelity-top');
 function validate(matrix,out,mask){
  if(matrix.width!==out.width||matrix.height!==out.height||matrix.data.length!==out.data.length||mask.length!==matrix.width*matrix.height)throw Error('Dimensões divergentes');
  let alpha=0,protectedPixels=0,face=0,top=0,changedFace=0,changedTop=0;
@@ -25,6 +25,12 @@ function compose(matrix,donor,me,fe,pose){
   }
   if(faceMiss>faceTotal*.12)issues.push('Cobertura parcial da cabeça');
  }else issues.push('Cabeça não localizada ou geometria divergente');
+ let topFidelity=null;
+ if(pose.s==='parado'&&pose.d==='down'&&pose.i===0){
+  topFidelity=Fidelity.front(matrix,donor,out,mask);
+  if(!topFidelity.complete)issues.push('Contorno frontal incompleto: revisar antes de publicar.');
+  issues.push('Top fiel: contorno frontal experimental; conferir alças, decote e bainha.');
+ }else{
  const g=A.garmentMask(donor);
  if(g&&valid(ma)&&valid(fa)){
   const m=A.torsoGeometry(matrix,pose.s,pose.d),f=A.torsoGeometry(donor,pose.s,pose.d),mh=m.waist-m.neck,fh=f.waist-f.neck;
@@ -46,10 +52,11 @@ function compose(matrix,donor,me,fe,pose){
    }
   }else issues.push('Tronco não localizado');
  }else issues.push('Tecido não identificado com segurança');
+ }
  if(pose.s!=='parado'&&pose.s!=='caminhada')issues.push('Pose complexa: conferir oclusão das mãos e braços');
  const check=validate(matrix,out,mask);if(!check.exact)throw Error('Matriz protegida alterada');
  if(!check.changedFace)issues.push('Rosto não transferido');
  if(!check.changedTop)issues.push('Top não transferido');
- return {out,mask,check,issues};
+ return {out,mask,check,issues,topFidelity};
 }
 module.exports={compose,validate};
