@@ -54,3 +54,5 @@ test('registration audit has all official 168 pairs and separate previews',()=>{
 
 
 test('exact matching preserves original female palette and never reads male RGB',()=>{const X=require('../public/ilhama-size-exact'),m=fixture(20,12,24,48),f=fixture(19,12,26,48);for(let i=0;i<f.data.length;i+=4)if(f.data[i+3])f.data.set([17,43,89,255],i);const q=X.fit(m,f);assert.ok(q.after.exact);for(let i=0;i<q.out.data.length;i+=4)if(q.out.data[i+3])assert.deepEqual([...q.out.data.slice(i,i+4)],[17,43,89,255]);});
+
+test('size editor advances only after confirmed and reloaded exact save, never after restore or final frame',()=>{const js=fs.readFileSync(path.join(__dirname,'sprite-align/size.js'),'utf8'),html=fs.readFileSync(path.join(__dirname,'sprite-align/size.html'),'utf8');assert.ok(html.includes('Salvar no jogo e avançar'));const i=js.indexOf('if(!r.ok||!j.ok)'),a=js.indexOf('if(restore){say(',i),b=js.indexOf('if(!exact||!j.revision||revision!==j.revision)',a),c=js.indexOf('if(at>=0&&at<all.length-1){await select(all[at+1]);}',b);assert.ok(i>=0&&a>i&&b>a&&c>b);assert.ok(js.includes('frames(p.i);return load();'));});
