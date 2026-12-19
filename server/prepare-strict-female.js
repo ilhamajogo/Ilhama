@@ -1,0 +1,15 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),sharp=require('sharp'),A=require('./sprite-align/core'),C=require('./sprite-align/strict-composition');
+const pub=path.join(__dirname,'../public'),generated=path.join(__dirname,'sprite-align/generated'),dir=path.join(generated,'strict-female'),hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+async function load(file){const b=fs.readFileSync(file),{data,info}=await sharp(b).ensureAlpha().raw().toBuffer({resolveWithObject:true});return {im:{data,width:info.width,height:info.height},sha:hash(b)};}
+async function run(){fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(dir,{recursive:true});const atlas=JSON.parse(fs.readFileSync(path.join(generated,'rig-atlas.json'),'utf8')),entries=new Map(atlas.frames.map(e=>[e.key,e])),records=[];
+ for(const pose of A.sequence()){const key=[pose.s,pose.d,pose.i].join('/'),file=body=>path.join(pub,A.url(body,pose.s,pose.d,pose.i).split('?')[0].slice(1)),mf=file('male'),ff=file('female'),[m,f]=await Promise.all([load(mf),load(ff)]),me=entries.get('male/'+key),fe=entries.get('female/'+key);if(me?.sourceSha!==m.sha||fe?.sourceSha!==f.sha)throw Error('Atlas divergente '+key);
+ const row={key,session:pose.s,direction:pose.d,index:pose.i,maleSha:m.sha,femaleSha:f.sha,status:'review',preview:false,issues:[]};
+ try{const q=C.compose(m.im,f.im,me,fe,pose),bytes=await sharp(Buffer.from(q.out.data),{raw:{width:q.out.width,height:q.out.height,channels:4}}).png().toBuffer(),{data,info}=await sharp(bytes).ensureAlpha().raw().toBuffer({resolveWithObject:true});const check=C.validate(m.im,{data,width:info.width,height:info.height},q.mask);if(!check.exact)throw Error('PNG não preserva alpha ou pixels protegidos');const id=key.replaceAll('/','_');fs.writeFileSync(path.join(dir,id+'.png'),bytes);row.check=check;row.preview=true;row.issues=q.issues;row.layersReady=check.changedFace>0&&check.changedTop>0;row.previewSha=hash(bytes);row.approved=false;
+ // Display the exact changed regions separately; never use them as proof of anatomy.
+ const rgba=Buffer.alloc(q.mask.length*4);for(let p=0;p<q.mask.length;p++){if(!q.mask[p])continue;rgba.set(q.mask[p]===1?[70,185,255,160]:[240,185,60,160],p*4);}await sharp(rgba,{raw:{width:info.width,height:info.height,channels:4}}).png().toFile(path.join(dir,id+'_mask.png'));
+ }catch(e){row.issues=[e.message];}
+ if(hash(fs.readFileSync(mf))!==m.sha||hash(fs.readFileSync(ff))!==f.sha)throw Error('Fonte original alterada '+key);records.push(row);}
+ if(records.length!==168)throw Error('Esperados 168 pares');const summary={total:168,previews:records.filter(r=>r.preview).length,exact:records.filter(r=>r.check?.exact).length,bothLayers:records.filter(r=>r.layersReady).length,review:records.length,approved:0};fs.writeFileSync(path.join(dir,'report.json'),JSON.stringify({version:1,source:'official-male-immutable',summary,records},null,2));console.log('COMPOSICAO ESTRITA FEMININA '+JSON.stringify(summary));
+}
+if(require.main===module)run().catch(e=>{console.error(e);process.exitCode=1;});
