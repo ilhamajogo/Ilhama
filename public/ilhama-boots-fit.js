@@ -1,0 +1,5 @@
+(function(root){'use strict';
+function feet(data,w,h){let l=w,r=-1,t=h,b=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(data[(y*w+x)*4+3]<128)continue;l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);}if(r<l)throw Error('Corpo vazio');const height=b-t+1,top=Math.max(t,Math.round(b-height*.12));let fl=w,fr=-1;for(let y=top;y<=b;y++)for(let x=l;x<=r;x++){if(data[(y*w+x)*4+3]>=128){fl=Math.min(fl,x);fr=Math.max(fr,x);}}if(fr<fl)throw Error('Pés indisponíveis');return {x:fl,y:b,w:fr-fl+1,height};}
+function placement(data,w,h,source){const f=feet(data,w,h),scale=Math.min((f.w+f.height*.025)/source.width,f.height*.30/source.height);return {cx:f.x+(f.w-1)/2,cy:f.y+Math.max(1,f.height*.006)-source.height*scale/2,scale,angle:0,flip:false,layer:'front',strokes:[]};}
+const api={feet,placement};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaBootsFit=api;
+})(typeof window==='undefined'?globalThis:window);
