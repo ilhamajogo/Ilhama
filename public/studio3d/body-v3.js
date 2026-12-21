@@ -1,10 +1,10 @@
-/* Ilhama Studio 3D preview v5: facial relief, hands, feet and surface detail; same rig and dimensions. */
+/* Ilhama Studio 3D preview v6: rounder cranial vault, fuller profile, softer chin; unchanged body and rig. */
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./vendor/three-r160.min.js'));else root.IlhamaBodyLab=factory(root.THREE);})(typeof window==='undefined'?globalThis:window,function(T){'use strict';
 const directions=['S','SE','L','NE','N','NO','O','SO'],standard={height:1.65,footY:0,unit:'metre',up:'Y',forward:'+Z',cameraElevation:12,cell:[256,320]};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function smooth(a,b,k){const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25;}
 function createBody(){
- const root=new T.Group();root.name='IlhamaBody_preview_v5';const joints={},bones=[],forms=[],meshes=[];
+ const root=new T.Group();root.name='IlhamaBody_preview_v6';const joints={},bones=[],forms=[],meshes=[];
  function bone(parent,name,x,y,z){const b=new T.Bone();b.name=name;b.position.set(x,y,z);parent.add(b);joints[name]=b;bones.push(b);return b;}
  const pelvis=bone(root,'pelvis',0,.76,0),spine=bone(pelvis,'spine',0,.13,0),chest=bone(spine,'chest',0,.225,0),neck=bone(chest,'neck',0,.115,0),head=bone(neck,'head',0,.115,0);
  for(const [side,sgn] of [['left',-1],['right',1]]){
@@ -20,16 +20,19 @@ function createBody(){
  ell('chest',0,1.174,-.004,.165,.078,.103,.035);
  ell('neck',0,1.245,-.005,.064,.112,.067,.038);
  // Stylized head; cheek and jaw volumes blended with the cranium.
- ell('head',0,1.456,-.008,.148,.202,.137,.033);
- ell('head',0,1.392,.020,.124,.130,.123,.038);
- ell('head',0,1.344,.032,.091,.079,.104,.033);
- ell('head',0,1.321,.049,.064,.043,.083,.023);
+ ell('head',0,1.461,-.012,.156,.190,.151,.030);
+ // Broad upper skull and occipital volume: soften the crown without increasing height.
+ ell('head',0,1.548,-.018,.121,.099,.120,.024);
+ ell('head',0,1.472,-.047,.128,.138,.121,.020);
+ ell('head',0,1.392,.020,.130,.130,.123,.035);
+ ell('head',0,1.344,.032,.102,.077,.104,.033);
+ ell('head',0,1.325,.045,.077,.041,.087,.023);
  ell('head',0,1.427,.132,.014,.043,.021,.013);
  ell('head',0,1.398,.152,.020,.019,.024,.013);
  ell('head',0,1.374,.135,.012,.019,.015,.010);
  for(const [side,s] of [['left',-1],['right',1]]){
-  ell('head',s*.146,1.410,-.008,.023,.044,.027,.014);
-  ell('head',s*.147,1.381,-.002,.016,.020,.020,.011);
+  ell('head',s*.154,1.410,-.008,.023,.044,.027,.014);
+  ell('head',s*.155,1.381,-.002,.016,.020,.020,.011);
   ell('head',s*.018,1.392,.146,.014,.012,.018,.009);
   ell('head',s*.080,1.389,.071,.049,.065,.060,.027);
   const sn=side+'_';
