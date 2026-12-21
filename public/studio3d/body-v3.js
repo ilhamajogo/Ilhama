@@ -1,10 +1,10 @@
-/* Ilhama Studio 3D preview v7: facial features raised 3.5 cm; approved head silhouette and body retained. */
+/* Ilhama Studio 3D preview v8: reduced forehead height and higher facial landmarks; body and rig retained. */
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./vendor/three-r160.min.js'));else root.IlhamaBodyLab=factory(root.THREE);})(typeof window==='undefined'?globalThis:window,function(T){'use strict';
 const directions=['S','SE','L','NE','N','NO','O','SO'],standard={height:1.65,footY:0,unit:'metre',up:'Y',forward:'+Z',cameraElevation:12,cell:[256,320]};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function smooth(a,b,k){const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25;}
 function createBody(){
- const root=new T.Group();root.name='IlhamaBody_preview_v7';const joints={},bones=[],forms=[],meshes=[];
+ const root=new T.Group();root.name='IlhamaBody_preview_v8';const joints={},bones=[],forms=[],meshes=[];
  function bone(parent,name,x,y,z){const b=new T.Bone();b.name=name;b.position.set(x,y,z);parent.add(b);joints[name]=b;bones.push(b);return b;}
  const pelvis=bone(root,'pelvis',0,.76,0),spine=bone(pelvis,'spine',0,.13,0),chest=bone(spine,'chest',0,.225,0),neck=bone(chest,'neck',0,.115,0),head=bone(neck,'head',0,.115,0);
  for(const [side,sgn] of [['left',-1],['right',1]]){
@@ -20,20 +20,20 @@ function createBody(){
  ell('chest',0,1.174,-.004,.165,.078,.103,.035);
  ell('neck',0,1.245,-.005,.064,.112,.067,.038);
  // Stylized head; cheek and jaw volumes blended with the cranium.
- ell('head',0,1.461,-.012,.156,.190,.151,.030);
+ ell('head',0,1.454,-.012,.156,.180,.151,.030);
  // Broad upper skull and occipital volume: soften the crown without increasing height.
- ell('head',0,1.548,-.018,.121,.099,.120,.024);
- ell('head',0,1.472,-.047,.128,.138,.121,.020);
+ ell('head',0,1.535,-.018,.121,.093,.120,.024);
+ ell('head',0,1.467,-.047,.128,.132,.121,.020);
  ell('head',0,1.392,.020,.130,.130,.123,.035);
  ell('head',0,1.344,.032,.102,.077,.104,.033);
  ell('head',0,1.325,.045,.077,.041,.087,.023);
- ell('head',0,1.462,.132,.014,.043,.021,.013);
- ell('head',0,1.433,.152,.020,.019,.024,.013);
- ell('head',0,1.409,.135,.012,.019,.015,.010);
+ ell('head',0,1.487,.132,.014,.043,.021,.013);
+ ell('head',0,1.458,.152,.020,.019,.024,.013);
+ ell('head',0,1.434,.135,.012,.019,.015,.010);
  for(const [side,s] of [['left',-1],['right',1]]){
-  ell('head',s*.154,1.410,-.008,.023,.044,.027,.014);
-  ell('head',s*.155,1.381,-.002,.016,.020,.020,.011);
-  ell('head',s*.018,1.427,.146,.014,.012,.018,.009);
+  ell('head',s*.154,1.425,-.008,.023,.044,.027,.014);
+  ell('head',s*.155,1.396,-.002,.016,.020,.020,.011);
+  ell('head',s*.018,1.452,.146,.014,.012,.018,.009);
   ell('head',s*.080,1.389,.071,.049,.065,.060,.027);
   const sn=side+'_';
   ell(sn+'hip',s*.094,.725,-.003,.094,.152,.096,.026);
@@ -91,7 +91,7 @@ function createBody(){
  const origin=head.getWorldPosition(new T.Vector3());
  // Find the outer facial surface at each x/y using the same field as the body.
  function front(x,y){let hi=.25,lo=hi-.004;for(;lo>-.18&&field(x,y,lo)>0;lo-=.004)hi=lo;if(lo<=-.18)return null;for(let i=0;i<12;i++){const mid=(hi+lo)/2;if(field(x,y,mid)>0)hi=mid;else lo=mid;}return (hi+lo)/2;}
- const faceLift=.035;
+ const faceLift=.060;
  function local(x,y,offset){y+=faceLift;const z=front(x,y);if(z===null)throw Error('Detalhe facial fora da superfície');return new T.Vector3(x-origin.x,y-origin.y,z+offset-origin.z);}
  function patch(name,mat,cx,cy,rx,ry,offset,shape='round',tilt=0){
   const vertices=[],idx=[],rings=6,segments=48;const center=local(cx,cy,offset);vertices.push(center.x,center.y,center.z);
