@@ -1,10 +1,10 @@
 (function(root){'use strict';
 const names=['left','right'],copy=v=>JSON.parse(JSON.stringify(v)),finite=(v,l,h)=>Number.isFinite(v)&&v>=l&&v<=h;
-function split(data,w,h,dir){
+function split(data,w,h,dir,forcePair=false){
  if(data.length!==w*h*4||w<2||h<2)throw Error('Arte inválida');
  function piece(side,seam){let l=w,r=-1,t=h,b=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if((!seam||(side===0?x<seam[y]:x>=seam[y]))&&data[(y*w+x)*4+3]){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);}if(r<l)return null;const width=r-l+1,height=b-t+1,out=new Uint8ClampedArray(width*height*4);for(let y=t;y<=b;y++)for(let x=l;x<=r;x++)if(!seam||(side===0?x<seam[y]:x>=seam[y]))out.set(data.subarray((y*w+x)*4,(y*w+x)*4+4),((y-t)*width+x-l)*4);return {x:l,y:t,w:width,h:height,data:out};}
  const full=()=>piece(0,null);
- if(dir==='right'||dir==='left'){const p=full();if(!p)throw Error('Bota vazia');return {left:{...p,hidden:dir==='right'},right:{...p,hidden:dir==='left'},single:true};}
+ if(!forcePair&&(dir==='right'||dir==='left')){const p=full();if(!p)throw Error('Bota vazia');return {left:{...p,hidden:dir==='right'},right:{...p,hidden:dir==='left'},single:true};}
  // Find a vertical seam through the middle. Transparent and dark seam pixels cost less than bright leather.
  const lo=Math.max(1,Math.floor(w*.25)),hi=Math.min(w-1,Math.ceil(w*.75)),n=hi-lo+1,parents=new Int16Array(h*n);let prev=new Float64Array(n);
  const cost=(x,y)=>{const i=(y*w+x)*4,j=i-4;const a=Math.min(data[i+3],data[j+3])/255,lum=(data[i]+data[i+1]+data[i+2]+data[j]+data[j+1]+data[j+2])/1530;return a*(2+lum*8)+Math.abs(x-w*.5)/w*.8;};
