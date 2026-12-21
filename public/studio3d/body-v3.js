@@ -1,10 +1,10 @@
-/* Ilhama Studio 3D preview v4: oval head, neutral sculpted lips and refined continuous anatomy. */
+/* Ilhama Studio 3D preview v5: facial relief, hands, feet and surface detail; same rig and dimensions. */
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./vendor/three-r160.min.js'));else root.IlhamaBodyLab=factory(root.THREE);})(typeof window==='undefined'?globalThis:window,function(T){'use strict';
 const directions=['S','SE','L','NE','N','NO','O','SO'],standard={height:1.65,footY:0,unit:'metre',up:'Y',forward:'+Z',cameraElevation:12,cell:[256,320]};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function smooth(a,b,k){const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25;}
 function createBody(){
- const root=new T.Group();root.name='IlhamaBody_preview_v4';const joints={},bones=[],forms=[],meshes=[];
+ const root=new T.Group();root.name='IlhamaBody_preview_v5';const joints={},bones=[],forms=[],meshes=[];
  function bone(parent,name,x,y,z){const b=new T.Bone();b.name=name;b.position.set(x,y,z);parent.add(b);joints[name]=b;bones.push(b);return b;}
  const pelvis=bone(root,'pelvis',0,.76,0),spine=bone(pelvis,'spine',0,.13,0),chest=bone(spine,'chest',0,.225,0),neck=bone(chest,'neck',0,.115,0),head=bone(neck,'head',0,.115,0);
  for(const [side,sgn] of [['left',-1],['right',1]]){
@@ -24,10 +24,13 @@ function createBody(){
  ell('head',0,1.392,.020,.124,.130,.123,.038);
  ell('head',0,1.344,.032,.091,.079,.104,.033);
  ell('head',0,1.321,.049,.064,.043,.083,.023);
- ell('head',0,1.424,.137,.017,.041,.018,.012);
- ell('head',0,1.396,.149,.022,.019,.023,.013);
+ ell('head',0,1.427,.132,.014,.043,.021,.013);
+ ell('head',0,1.398,.152,.020,.019,.024,.013);
+ ell('head',0,1.374,.135,.012,.019,.015,.010);
  for(const [side,s] of [['left',-1],['right',1]]){
-  ell('head',s*.146,1.409,-.008,.023,.044,.027,.014);
+  ell('head',s*.146,1.410,-.008,.023,.044,.027,.014);
+  ell('head',s*.147,1.381,-.002,.016,.020,.020,.011);
+  ell('head',s*.018,1.392,.146,.014,.012,.018,.009);
   ell('head',s*.080,1.389,.071,.049,.065,.060,.027);
   const sn=side+'_';
   ell(sn+'hip',s*.094,.725,-.003,.094,.152,.096,.026);
@@ -35,17 +38,17 @@ function createBody(){
   ell(sn+'knee',s*.109,.425,.008,.060,.105,.062,.037);
   ell(sn+'knee',s*.113,.296,-.012,.064,.155,.066,.029);
   ell(sn+'ankle',s*.114,.137,-.003,.044,.11,.045,.031);
-  ell(sn+'ankle',s*.115,.071,.055,.069,.066,.113,.024);
-  ell(sn+'ankle',s*.115,.049,.118,.074,.043,.073,.018);
-  for(let t=0;t<5;t++){const x=s*(.067+t*.022),z=.167-t*.005;ell(sn+'ankle',x,.039,z,.017,.030,.033-t*.002,.008);}
+  ell(sn+'ankle',s*.115,.071,.055,.061,.066,.107,.024);
+  ell(sn+'ankle',s*.115,.049,.118,.068,.043,.066,.018);
+  for(let t=0;t<5;t++){const x=s*(.068+t*.023),z=.172-t*.007;ell(sn+'ankle',x,.034,z,.0165-t*.0009,.027-t*.001,.033-t*.003,.006);}
   ell(sn+'shoulder',s*.208,1.142,0,.078,.108,.079,.041);
   ell(sn+'shoulder',s*.235,1.048,.002,.070,.139,.067,.037,s*.19);
   ell(sn+'elbow',s*.259,.937,.007,.052,.087,.053,.032);
   ell(sn+'elbow',s*.271,.864,.022,.057,.117,.052,.029,s*.09);
   ell(sn+'wrist',s*.279,.748,.023,.037,.070,.038,.022);
-  ell(sn+'wrist',s*.286,.705,.025,.046,.061,.039,.017);
-  for(let t=0;t<4;t++)ell(sn+'wrist',s*(.258+t*.018),.657+(t===3?.009:0),.034,.013,.027,.020,.009);
-  ell(sn+'wrist',s*.245,.701,.044,.021,.038,.022,.017,-s*.3);
+  ell(sn+'wrist',s*.286,.706,.025,.044,.052,.033,.018);
+  for(let t=0;t<4;t++){const x=s*(.258+t*.019),y=[.657,.649,.653,.664][t];ell(sn+'wrist',x,y,.036,.0115,.033,.016,.006);}
+  ell(sn+'wrist',s*.245,.700,.046,.017,.032,.018,.013,-s*.30);
  }
  function distance(p,x,y,z){const dx=x-p.x,dy=y-p.y,dz=z-p.z;if(Math.abs(dx)>p.bound||Math.abs(dy)>p.bound||Math.abs(dz)>p.bound)return 1;const X=(dx*p.c+dy*p.s)/p.rx,Y=(-dx*p.s+dy*p.c)/p.ry,Z=dz/p.rz,k0=Math.sqrt(X*X+Y*Y+Z*Z);return (k0-1)*Math.min(p.rx,p.ry,p.rz);}
  function field(x,y,z){let d=1;for(const f of forms)d=smooth(d,distance(f,x,y,z),f.k);return Math.max(d,-y);}
@@ -59,6 +62,10 @@ function createBody(){
   for(const {f,d} of ds){if(d-best>.055)break;const w=Math.exp(-Math.max(0,d-best)/.012);sum.set(f.bi,(sum.get(f.bi)||0)+w);}
   const ws=[...sum].sort((a,b)=>b[1]-a[1]).slice(0,4),total=ws.reduce((s,p)=>s+p[1],0);for(let k=0;k<4;k++){indices.push(ws[k]?.[0]||0);weights.push(ws[k]?ws[k][1]/total:0);}
   const c=palette.skin.clone(),shade=clamp((.045-z)*1.4,0,.19);c.lerp(palette.shade,shade);
+  // Low-contrast pigment variation follows geometry and does not change the rig.
+  const gaussian=(v,mid,width)=>Math.exp(-Math.pow((v-mid)/width,2));
+  if(y>1.30){const ear=gaussian(Math.abs(x),.158,.021)*gaussian(y,1.411,.032);const cheek=gaussian(Math.abs(x),.087,.042)*gaussian(y,1.391,.035)*clamp((z-.055)*15,0,1);c.lerp(palette.shade,.16*ear+.07*cheek);}
+  else{const elbow=gaussian(Math.abs(x),.259,.050)*gaussian(y,.937,.041),knee=gaussian(Math.abs(x),.109,.060)*gaussian(y,.425,.045);c.lerp(palette.shade,.07*Math.max(elbow,knee));}
   const ease=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
   const shortsRegion=(1-ease(.191,.216,Math.abs(x)))*ease(.571,.595,y)*(1-ease(.838,.86,y));
   if(shortsRegion>0){const cloth=palette.shorts.clone(),hem=Math.max(ease(.81,.835,y),1-ease(.596,.618,y));cloth.lerp(palette.hem,hem*.72);const seam=Math.exp(-Math.pow(x/.009,2))*ease(.70,.74,y);cloth.lerp(palette.hem,seam*.24);c.lerp(cloth,shortsRegion);}
@@ -77,7 +84,7 @@ function createBody(){
  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.setAttribute('skinIndex',new T.Uint16BufferAttribute(indices,4));geo.setAttribute('skinWeight',new T.Float32BufferAttribute(weights,4));geo.setIndex(triangles);geo.computeVertexNormals();geo.computeBoundingBox();
  const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.88,metalness:0}),surface=new T.SkinnedMesh(geo,mat);surface.name='Corpo_continuo';root.add(surface);root.updateMatrixWorld(true);const skeleton=new T.Skeleton(bones);surface.bind(skeleton);surface.normalizeSkinWeights();surface.frustumCulled=false;meshes.push(surface);
  // Face details are projected onto the actual surface, not floating eyeball spheres.
- const white=new T.MeshStandardMaterial({color:0xfff1dd,roughness:.85,side:T.DoubleSide}),iris=new T.MeshStandardMaterial({color:0x71452e,roughness:.78,side:T.DoubleSide}),dark=new T.MeshStandardMaterial({color:0x33231f,roughness:.96,side:T.DoubleSide}),glint=new T.MeshBasicMaterial({color:0xfff6e9,side:T.DoubleSide}),lip=new T.MeshStandardMaterial({color:0xa66b56,roughness:.93,side:T.DoubleSide}),lowerLip=new T.MeshStandardMaterial({color:0xc18770,roughness:.92,side:T.DoubleSide}),mouthCrease=new T.MeshStandardMaterial({color:0x734539,roughness:1,side:T.DoubleSide});
+ const white=new T.MeshStandardMaterial({color:0xfff1dd,roughness:.85,side:T.DoubleSide}),iris=new T.MeshStandardMaterial({color:0x71452e,roughness:.78,side:T.DoubleSide}),dark=new T.MeshStandardMaterial({color:0x33231f,roughness:.96,side:T.DoubleSide}),glint=new T.MeshBasicMaterial({color:0xfff6e9,side:T.DoubleSide}),lip=new T.MeshStandardMaterial({color:0xa66b56,roughness:.93,side:T.DoubleSide}),lowerLip=new T.MeshStandardMaterial({color:0xc18770,roughness:.92,side:T.DoubleSide}),mouthCrease=new T.MeshStandardMaterial({color:0x734539,roughness:1,side:T.DoubleSide}),noseShade=new T.MeshStandardMaterial({color:0x99694f,roughness:1,side:T.DoubleSide});
  const origin=head.getWorldPosition(new T.Vector3());
  // Find the outer facial surface at each x/y using the same field as the body.
  function front(x,y){let hi=.25,lo=hi-.004;for(;lo>-.18&&field(x,y,lo)>0;lo-=.004)hi=lo;if(lo<=-.18)return null;for(let i=0;i<12;i++){const mid=(hi+lo)/2;if(field(x,y,mid)>0)hi=mid;else lo=mid;}return (hi+lo)/2;}
@@ -102,10 +109,11 @@ function createBody(){
   patch('brilho_'+side,glint,cx-s*.003-.006,cy+.009,.005,.006,.010,'round');
   stripe('sobrancelha_'+side,dark,[[s*.028,1.481],[s*.060,1.492],[s*.085,1.490],[s*.108,1.480]],.008,.0038);
   stripe('pálpebra_'+side,dark,[[s*.026,1.44],[s*.052,1.466],[s*.082,1.464],[s*.107,1.442]],.0038,.006);
+  stripe('narina_'+side,noseShade,[[s*.010,1.385],[s*.016,1.383],[s*.023,1.385]],.0021,.0030);
  }
  // Closed, relaxed mouth: softly shaped upper/lower lip, fine central crease.
- stripe('labio_superior',lip,[[-.029,1.347],[-.015,1.350],[-.007,1.352],[0,1.350],[.007,1.352],[.015,1.350],[.029,1.347]],.0042,.0040);
- stripe('labio_inferior',lowerLip,[[-.027,1.346],[-.014,1.341],[0,1.339],[.014,1.341],[.027,1.346]],.0050,.0041);
+ stripe('labio_superior',lip,[[-.029,1.347],[-.015,1.350],[-.007,1.352],[0,1.350],[.007,1.352],[.015,1.350],[.029,1.347]],.0037,.0040);
+ stripe('labio_inferior',lowerLip,[[-.027,1.346],[-.014,1.342],[0,1.340],[.014,1.342],[.027,1.346]],.0044,.0041);
  stripe('boca',mouthCrease,[[-.030,1.347],[-.015,1.346],[0,1.345],[.015,1.346],[.030,1.347]],.00165,.0062);
  stripe('sombra_labio',lip,[[-.013,1.332],[0,1.330],[.013,1.332]],.0012,.0034);
  function setPose(name){if(!['neutral','calibration'].includes(name))throw Error('Pose desconhecida');for(const [side,s] of [['left',-1],['right',1]]){joints[side+'_shoulder'].rotation.set(0,0,name==='calibration'?s*.53:0);joints[side+'_elbow'].rotation.set(0,0,0);}root.updateMatrixWorld(true);skeleton.update();}
