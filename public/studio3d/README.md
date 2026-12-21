@@ -1,8 +1,7 @@
-# Ilhama Studio 3D — Fase 02
+# Ilhama Studio 3D — Fase 03
 
-- /studio3d/ exibe o corpo masculino estilizado v2, inspirado na matriz parada original. /studio3d/technical.html preserva a Fase 01.
-- Superfície implícita com união suave, triangulação de tetraedros e compartilhamento de vértices: uma malha de corpo conectada, 17 ossos com pesos normalizados; traços faciais são malhas presas à cabeça.
-- Rosto e acabamento são aproximações paramétricas originais, ainda não equivalentes à arte 2D. Shorts são cor da superfície, não equipamento removível.
-- Câmera ortográfica, 8 direções, rotação livre, referência original por ângulo, visualização de esqueleto e arame.
-- Malha gerada no navegador, pode exigir alguns segundos de processamento inicial em celular. Sem animações, equipamentos, publicação no jogo ou mudanças aos personagens ativos.
-- Teste: node --test server/studio3d-body.test.js server/studio3d-body-v2.test.js
+- /studio3d/ : terceira versão, rosto projetado sobre a superfície, transições suavizadas e detalhes estilizados nas mãos, pés e shorts. Modo de inspeção do rosto e opção de material toon.
+- /studio3d/version2.html : versão 2 preservada. /studio3d/technical.html : versão 1.
+- O corpo v3 preserva as posições e hierarquia dos 17 ossos de v2; uma malha conectada, pesos normalizados; os traços faciais são malhas projetadas vinculadas à cabeça.
+- Sem equipamentos, sem novas animações e sem alteração do jogo. Aproximação artística procedural, ainda sujeita a aprovação visual. Three.js r160 hospedado localmente.
+- Teste: node --test server/studio3d-body-v3.test.js
