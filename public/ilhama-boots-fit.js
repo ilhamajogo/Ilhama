@@ -20,8 +20,8 @@ function referencePlacement(data,w,h,source,dir,body){
  const scale=r.bootWidth*ratio/source.width;
  const referenceCenter=f.bodyX+(r.bootX+r.bootWidth/2-r.bodyX)*widthRatio;
  const footCenter=f.x+(f.w-1)/2;
- const cx=body==='female'?footCenter:Math.max(footCenter-f.w*.12,Math.min(footCenter+f.w*.12,referenceCenter));
- return {cx,cy:f.y+.5-source.height*scale/2,scale,angle:0,flip:false,layer:'front',strokes:[]};
+ const cx=footCenter,stretchX=Math.min(1.35,Math.max(1,(f.w+Math.max(2,f.height*.012))/(source.width*scale)));
+ return {cx,cy:f.y+.5-source.height*scale/2,scale,stretchX,angle:0,flip:false,layer:'front',strokes:[]};
 }
 const api={feet,placement,referencePlacement,approved};if(typeof module==='object'&&module.exports)module.exports=api;else root.IlhamaBootsFit=api;
 })(typeof window==='undefined'?globalThis:window);
