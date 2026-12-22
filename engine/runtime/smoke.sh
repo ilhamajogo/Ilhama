@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+set -euo pipefail
+readonly REV='fc9157b919405ecde6f30e471255be4e2746884e'
+root="$(pwd)"
+work="$(mktemp -d)"
+tfs_pid=''
+web_pid=''
+cleanup() {
+  if [ -n "$web_pid" ]; then kill "$web_pid" 2>/dev/null || true; fi
+  if [ -n "$tfs_pid" ]; then kill "$tfs_pid" 2>/dev/null || true; fi
+  rm -rf "$work"
+}
+trap cleanup EXIT
+git init -q "$work/source"
+git -C "$work/source" remote add origin https://github.com/nekiro/TFS-1.5-Downgrades.git
+git -C "$work/source" fetch --depth=1 origin "$REV"
+git -C "$work/source" checkout --detach FETCH_HEAD
+test "$(git -C "$work/source" rev-parse HEAD)" = "$REV"
+sed -i 's/-Werror //g; s/INTERPROCEDURAL_OPTIMIZATION True/INTERPROCEDURAL_OPTIMIZATION False/' "$work/source/CMakeLists.txt"
+cmake -S "$work/source" -B "$work/build" -DCMAKE_BUILD_TYPE=Release -DUSE_LUAJIT=ON -DSKIP_GIT=ON
+cmake --build "$work/build" --target tfs --parallel 2
+test -x "$work/build/tfs"
+cd "$work/source"
+export MYSQL_PWD=ci_disposable_user_only
+sql=(mariadb --protocol=TCP --host=127.0.0.1 --port=3306 --user=ilhama_test --batch --skip-column-names ilhama_test)
+test "$("${sql[@]}" -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE()")" = 0
+"${sql[@]}" < schema.sql
+# Original test floor replaces the reference map. No RAR content or live database.
+rm -rf data/world
+python3 "$root/engine/runtime/generate_lab.py" data/items/items.otb data/world
+cp config.lua.dist config.lua
+cat >> config.lua <<'LUA'
+
+ip = "127.0.0.1"
+bindOnlyGlobalAddress = true
+loginProtocolPort = 17171
+gameProtocolPort = 17172
+statusProtocolPort = 17173
+mysqlHost = "127.0.0.1"
+mysqlPort = 3306
+mysqlUser = "ilhama_test"
+mysqlPass = "ci_disposable_user_only"
+mysqlDatabase = "ilhama_test"
+mysqlSock = ""
+mapName = "ilhama-lab"
+mapAuthor = "Ilhama"
+serverName = "Ilhama Lab"
+worldType = "no-pvp"
+maxPlayers = 20
+startupDatabaseOptimization = false
+LUA
+umask 077
+openssl genrsa -traditional -out key.pem 1024
+"$work/build/tfs" > "$work/tfs.log" 2>&1 &
+tfs_pid=$!
+cd "$root"
+PORT=18080 TFS_STATUS_HOST=127.0.0.1 TFS_STATUS_PORT=17173 node server/index.js > "$work/web.log" 2>&1 &
+web_pid=$!
+ready=0
+for attempt in $(seq 1 18); do
+  if ! kill -0 "$tfs_pid" 2>/dev/null || ! kill -0 "$web_pid" 2>/dev/null; then break; fi
+  if curl -fsS --max-time 6 http://127.0.0.1:18080/api/engine/status > "$work/status.json" && \
+    node -e 'const s=JSON.parse(require("fs").readFileSync(process.argv[1]));if(s.state!=="online"||s.protocol!=="8.60"||s.players!==0||s.capacity!==20)process.exit(1);console.log(s)' "$work/status.json"; then
+      ready=1
+      break
+  fi
+  sleep 5
+done
+tail -n 100 "$work/tfs.log"
+cat "$work/web.log"
+test "$ready" = 1
+test "$("${sql[@]}" -e 'SELECT COUNT(*) FROM accounts')" = 0
+test "$("${sql[@]}" -e 'SELECT COUNT(*) FROM players')" = 0
+echo "PASS: real TFS -> HTTP gateway -> zero players; original laboratory map."
