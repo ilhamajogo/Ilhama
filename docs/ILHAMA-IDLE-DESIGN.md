@@ -192,3 +192,11 @@ Os prints do menu inferior esquerdo mostram esta sequência: Depot, Forja, Imbue
 - A referência anterior indica consulta em modo somente leitura durante a caça e negociação na cidade. Despacho de loot é uma operação separada, sujeita a regras próprias.
 - Proposta técnica: catálogo e preços autoritativos no servidor, validação de acesso à cidade, disponibilidade, quantidade inteira positiva, Gold, capacidade e propriedade; impedir venda acidental de equipamento em uso ou protegido, preservar atributos individuais de itens e atualizar inventário e saldo atomicamente, sem duplicação. Mostrar preço total antes da confirmação. Integrar ao histórico econômico e regras do despacho.
 - Não publicar sprites ou prints de terceiros. Nenhum código de jogo alterado. Próxima modalidade: Valiosos (mercador), depois Leilão.
+
+### Comércio Valiosos — troca por recursos especiais
+- Três prints complementam a modalidade Valiosos do seletor de comércio, distinta da categoria Valiosos da loja de Coins e do NPC comum.
+- Catálogo em grade com filtros horizontais por categoria e busca. Seleção destaca o item e abre painel inferior com categoria, nome, prévia ampliada, recurso exigido, custo unitário, quantidade (slider e botões menos/mais), custo total e botão Comprar.
+- A aquisição utiliza itens/moedas especiais do jogo em vez de Gold. A referência mostra armas por 250 Silver Tokens e uma armadura por 100 Silver Tokens; valores apenas observados, não aprovados para Ilhama. Rodapé com inventário de diferentes recursos e respectivas quantidades. Origem e regras específicas de todos os recursos não demonstradas.
+- Itens indisponíveis aparecem escurecidos; botão de compra desabilitado quando o jogador não possui recursos suficientes. Referência anterior indica consulta durante a caça e negociação na cidade.
+- Proposta Ilhama: recursos especiais obtidos por atividades do jogo, catálogo próprio de trocas e equipamentos, requisito e custo claros, verificação de saldo de materiais e capacidade pelo servidor, consumo e entrega atômicos, histórico e proteção contra duplicação. Definir obtenção, preços, limites e elegibilidade posteriormente. Não vincular recursos a dinheiro real nesta fase.
+- Próxima modalidade: Leilão. Registro documental, sem alterações no código ou hospedagem.
