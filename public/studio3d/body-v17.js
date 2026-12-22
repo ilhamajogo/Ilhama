@@ -263,14 +263,15 @@ function buildClothShell(surface,skeleton,root){
  const src=surface.geometry,idx=src.index.array,group=src.groups[1],pa=src.attributes.position,normal=src.attributes.normal;
  const mapping=[],offsets=[],lookup=new Map(),edges=new Map(),faces=[],colors=[],uv=[],si=[],sw=[];
  function add(id,offset){const key=id+':'+offset;if(lookup.has(key))return lookup.get(key);const n=mapping.length;lookup.set(key,n);mapping.push(id);offsets.push(offset);
-  const col=src.attributes.color;colors.push(col.getX(id),col.getY(id),col.getZ(id));uv.push(src.attributes.uv.getX(id),src.attributes.uv.getY(id));
+  const col=src.attributes.color,fade=clamp((col.getX(id)-.17)/.15,0,1),base=new T.Color(0x624338);colors.push(T.MathUtils.lerp(col.getX(id),base.r,fade),T.MathUtils.lerp(col.getY(id),base.g,fade),T.MathUtils.lerp(col.getZ(id),base.b,fade));uv.push(src.attributes.uv.getX(id),src.attributes.uv.getY(id));
   for(let k=0;k<4;k++){si.push(src.attributes.skinIndex.array[id*4+k]);sw.push(src.attributes.skinWeight.array[id*4+k]);}return n;}
  function edge(a,b){const key=Math.min(a,b)+':'+Math.max(a,b);if(edges.has(key))edges.get(key).count++;else edges.set(key,{a,b,count:1});}
  for(let k=group.start;k<group.start+group.count;k+=3){const a=idx[k],b=idx[k+1],c=idx[k+2];faces.push(add(a,1),add(b,1),add(c,1));edge(a,b);edge(b,c);edge(c,a);}
+ const outerCount=faces.length;
  for(const {a,b,count} of edges.values())if(count===1){const A=add(a,1),B=add(b,1),C=add(a,0),D=add(b,0);faces.push(B,A,C,B,C,D);}
- const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(new Float32Array(mapping.length*3),3));geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setAttribute('skinIndex',new T.Uint16BufferAttribute(si,4));geo.setAttribute('skinWeight',new T.Float32BufferAttribute(sw,4));geo.setIndex(faces);
+ const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(new Float32Array(mapping.length*3),3));geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setAttribute('skinIndex',new T.Uint16BufferAttribute(si,4));geo.setAttribute('skinWeight',new T.Float32BufferAttribute(sw,4));geo.setIndex(faces);geo.addGroup(0,outerCount,0);geo.addGroup(outerCount,faces.length-outerCount,1);
  const material=surface.material[1].clone();material.name='Shorts · casca de tecido';material.side=T.DoubleSide;material.roughness=.94;material.bumpScale=.0034;
- const mesh=new T.SkinnedMesh(geo,material);mesh.name='Shorts_camada_independente';root.add(mesh);root.updateMatrixWorld(true);mesh.bind(skeleton,surface.bindMatrix);mesh.frustumCulled=false;mesh.castShadow=true;mesh.receiveShadow=true;
+ const edgeMat=material.clone();edgeMat.name='Borda costurada';edgeMat.color.setHex(0xbca28c);const mesh=new T.SkinnedMesh(geo,[material,edgeMat]);mesh.name='Shorts_camada_independente';root.add(mesh);root.updateMatrixWorld(true);mesh.bind(skeleton,surface.bindMatrix);mesh.frustumCulled=false;mesh.castShadow=true;mesh.receiveShadow=true;
  function sync(){const out=geo.attributes.position.array;for(let i=0;i<mapping.length;i++){const id=mapping[i],x=pa.getX(id),y=pa.getY(id),z=pa.getZ(id),band=Math.exp(-Math.pow((y-.829)/.014,2)),hem=Math.exp(-Math.pow((y-.604)/.013,2));const d=offsets[i]?(.004+.003*band+.002*hem):-.0005;out[i*3]=x+normal.getX(id)*d;out[i*3+1]=y+normal.getY(id)*d;out[i*3+2]=z+normal.getZ(id)*d;}geo.attributes.position.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingSphere();}
  sync();return {mesh,sync,stats:{vertices:mapping.length,triangles:faces.length/3}};
 }
@@ -291,7 +292,7 @@ function buildHair(head,origin){
  const dark=mat.clone();dark.color.setHex(0x35251f);
  // Sculpted cap; hairline is higher at the forehead and lower at the back.
  const N=64,M=22,verts=[],uv=[],ix=[];
- const point=(theta,t,extra=0)=>{const f=Math.cos(theta),end=1.38+.47*(1-f)/2+.16*Math.pow(Math.abs(Math.sin(theta)),5),a=.017+(end-.017)*t,ripple=.0018*Math.sin(theta*13+t*8);return new T.Vector3((.164+extra+ripple)*Math.sin(a)*Math.sin(theta)-origin.x,1.463+(.186+extra)*Math.cos(a)-origin.y,-.023+(.164+extra+ripple)*Math.sin(a)*Math.cos(theta)-origin.z);};
+ const point=(theta,t,extra=0)=>{const f=Math.cos(theta),end=.91+.94*(1-f)/2+.09*Math.pow(Math.abs(Math.sin(theta)),5),a=.017+(end-.017)*t,ripple=.0018*Math.sin(theta*13+t*8);return new T.Vector3((.164+extra+ripple)*Math.sin(a)*Math.sin(theta)-origin.x,1.463+(.186+extra)*Math.cos(a)-origin.y,-.023+(.164+extra+ripple)*Math.sin(a)*Math.cos(theta)-origin.z);};
  for(let j=0;j<=M;j++)for(let k=0;k<=N;k++){const q=point(k/N*2*Math.PI,j/M);verts.push(q.x,q.y,q.z);uv.push(k/N,j/M);if(j&&k){const a=j*(N+1)+k,b=a-1,c=a-N-1,d=c-1;ix.push(a,b,c,b,d,c);}}
  const cap=new T.BufferGeometry();cap.setAttribute('position',new T.Float32BufferAttribute(verts,3));cap.setAttribute('uv',new T.Float32BufferAttribute(uv,2));cap.setIndex(ix);cap.computeVertexNormals();
  const shell=new T.Mesh(cap,dark);shell.name='Base_cabelo';shell.material.side=T.DoubleSide;group.add(shell);
@@ -299,7 +300,14 @@ function buildHair(head,origin){
  const detail=new T.Group();detail.name='Mechas_finas';group.add(detail);
  for(let j=0;j<38;j++){const th=j/38*2*Math.PI,pts=[];for(let k=0;k<=12;k++){const t=.10+.88*k/12;pts.push(point(th+.31*Math.sin(t*Math.PI)*Math.cos(th-.8),t,.0035+.005*Math.sin(Math.PI*t)));}const curve=new T.CatmullRomCurve3(pts),geom=new T.TubeGeometry(curve,18,.0048+(j%3)*.0008,5,false);const mesh=new T.Mesh(geom,j%5===0?accent:mat);mesh.name='Mecha_'+j;group.add(mesh);}
  for(let j=0;j<52;j++){const th=(j+.41)/52*2*Math.PI,pts=[];for(let k=0;k<=8;k++){const t=.15+.80*k/8;pts.push(point(th+.30*Math.sin(t*Math.PI)*Math.cos(th-.8),t,.009));}const mesh=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),12,.00125,3,false),j%4===0?accent:mat);detail.add(mesh);}
- group.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;}});
+ // Merge strands by material to reduce mobile draw calls while keeping separate fine-detail LOD.
+ function mergeLocks(parent,filter){
+  const meshes=parent.children.filter(o=>o.isMesh&&filter(o));
+  const byMat=new Map();for(const m of meshes){if(!byMat.has(m.material))byMat.set(m.material,[]);byMat.get(m.material).push(m);}
+  for(const [material,items] of byMat){const pos=[],norm=[],indices=[];for(const m of items){const g=m.geometry,base=pos.length/3;for(const v of g.attributes.position.array)pos.push(v);for(const v of g.attributes.normal.array)norm.push(v);for(const j of g.index.array)indices.push(base+j);parent.remove(m);g.dispose();}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(norm,3));g.setIndex(indices);const m=new T.Mesh(g,material);parent.add(m);}
+ }
+ mergeLocks(group,m=>m.name.startsWith('Mecha_'));mergeLocks(detail,()=>true);
+ group.traverse(m=>{if(m.isMesh){m.castShadow=m.parent!==detail;m.receiveShadow=true;}});
  // Keep the original bald asset accessible for equipment fitting.
  group.visible=true;return {group,detail};
 }
@@ -576,6 +584,7 @@ function installSculptEditor(body,front,headOrigin){
   let prior=null;const size=renderer.getSize(new T.Vector2()),pixel=renderer.getPixelRatio(),bg=scene.background,visibility=root.visible;let oldSceneRoot=null;const grid=scene.children.find(o=>o.type==='GridHelper'),gridVisible=grid?.visible;
   function addView(label,angle,center,h,shift){
    const cam=new T.OrthographicCamera(-h*.8,h*.8,h,-h,.1,20),r=5;cam.position.set(shift+r*Math.sin(angle),center+h*.1,r*Math.cos(angle));cam.lookAt(shift,center,0);cam.updateProjectionMatrix();
+   if(root.userData.hairDetail)root.userData.hairDetail.visible=h<.7;if(root.userData.nails)root.userData.nails.visible=h<.75;
    renderer.render(scene,cam);
    const figure=document.createElement('figure');figure.style.cssText='margin:0;min-width:0';const im=document.createElement('img');im.src=renderer.domElement.toDataURL('image/png');im.alt=label;im.style.cssText='width:100%;border-radius:6px';const title=document.createElement('figcaption');title.textContent=label;figure.append(im,title);box.appendChild(figure);
   }
@@ -595,7 +604,7 @@ function installSculptEditor(body,front,headOrigin){
    msg('Vistas geradas pelo Three.js a partir da malha atual.');
   }catch(e){msg('Falha na inspeção: '+e.message);}finally{
    root.visible=visibility;scene.background=bg;if(grid)grid.visible=gridVisible;if(oldSceneRoot){scene.remove(oldSceneRoot);oldSceneRoot.traverse(o=>{if(o.isMesh){o.geometry?.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material])m?.dispose();}});}
-   renderer.setPixelRatio(pixel);renderer.setSize(size.x,size.y,false);inspectionRendering=false;button.disabled=false;renderer.render(scene,camera);
+   if(root.userData.hairDetail)root.userData.hairDetail.visible=(camera.top-camera.bottom)<1.25;if(root.userData.nails)root.userData.nails.visible=(camera.top-camera.bottom)<1.5;renderer.setPixelRatio(pixel);renderer.setSize(size.x,size.y,false);inspectionRendering=false;button.disabled=false;renderer.render(scene,camera);
   }
  };
  function draw(){if(!captured||pending)return;pending=true;requestAnimationFrame(()=>{pending=false;if(captured){const {renderer,scene,camera}=captured;renderer.render(scene,camera);}});}
