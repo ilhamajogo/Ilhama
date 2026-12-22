@@ -1,0 +1,22 @@
+services:
+  database:
+    image: mariadb:10.11
+    environment:
+      MARIADB_DATABASE: ilhama_test
+      MARIADB_USER: ilhama_test
+      MARIADB_PASSWORD: ${ILHAMA_TEST_DB_PASSWORD:?Set a new test database password}
+      MARIADB_ROOT_PASSWORD: ${ILHAMA_TEST_ROOT_PASSWORD:?Set a separate root password}
+    volumes:
+      - test_db:/var/lib/mysql
+    networks:
+      - isolated
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+networks:
+  isolated:
+    internal: true
+volumes:
+  test_db:

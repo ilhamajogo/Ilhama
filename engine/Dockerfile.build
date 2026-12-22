@@ -1,0 +1,11 @@
+# Compilation-only environment. Supply reviewed TFS sources as build context directory tfs-source/.
+FROM debian:12-slim
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential cmake libboost-system-dev libboost-filesystem-dev libboost-iostreams-dev libcrypto++-dev libpugixml-dev libluajit-5.1-dev libmariadb-dev libmariadb-dev-compat ca-certificates && rm -rf /var/lib/apt/lists/*
+WORKDIR /work/tfs
+COPY tfs-source/CMakeLists.txt ./
+COPY tfs-source/cmake/ ./cmake/
+COPY tfs-source/src/ ./src/
+# This legacy source uses warnings-as-errors. Keep warnings visible while diagnosing modern compiler compatibility.
+RUN sed -i 's/ -Werror / /' CMakeLists.txt && cmake -S . -B /work/build -DCMAKE_BUILD_TYPE=Release -DUSE_LUAJIT=ON && cmake --build /work/build --target tfs -j2
+# No game startup, credentials, map, or third-party executable.
+CMD ["sh","-c","test -x /work/build/tfs && echo 'TFS binary compiled; runtime not configured'"]
