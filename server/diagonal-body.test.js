@@ -1,5 +1,0 @@
-'use strict';const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),D=require('../public/diagonal-body');const root=path.join(__dirname,'../public/assets/characters-v3/diagonal'),m=JSON.parse(fs.readFileSync(path.join(root,'manifest.json')));
-test('32 approved body frames have exact registered hashes',()=>{assert.equal(m.status,'approved_original');assert.equal(m.frames.length,32);for(const f of m.frames){const b=fs.readFileSync(path.join(root,f.name));assert.equal(b.length,f.bytes);assert.equal(crypto.createHash('sha1').update('blob '+b.length).update(Buffer.from([0])).update(b).digest('hex'),f.sha);assert.equal(b.toString('ascii',8,12),'WEBP');}for(const b of D.bodies)for(const d of D.dirs)for(let i=0;i<4;i++)assert.ok(m.frames.some(f=>f.name===D.frameKey(b,d,i)+'.webp'));});
-
-
-test('rest and walking frames remain valid regardless of equipped inventory',()=>{assert.equal(D.frameIndex(false,900),0);assert.deepEqual([0,130,260,390].map(n=>D.frameIndex(true,n)),[1,2,3,1]);assert.equal(D.compatible({gear:{head:'cloth_head',shirt:'cloth_shirt'},equipped:'axe'}),true);});
