@@ -1,10 +1,10 @@
-/* Ilhama Studio 3D preview v16: interactive touch sculpting on unchanged V15 body. */
+/* Ilhama Studio 3D preview v18: advanced eye and mouth contour modeling with compatible saved drafts. */
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./vendor/three-r160.min.js'));else root.IlhamaBodyLab=factory(root.THREE);})(typeof window==='undefined'?globalThis:window,function(T){'use strict';
 const directions=['S','SE','L','NE','N','NO','O','SO'],standard={height:1.65,footY:0,unit:'metre',up:'Y',forward:'+Z',cameraElevation:12,cell:[256,320]};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function smooth(a,b,k){const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25;}
 function createBody(){
- const root=new T.Group();root.name='IlhamaBody_preview_v17';const joints={},bones=[],forms=[],meshes=[];
+ const root=new T.Group();root.name='IlhamaBody_preview_v18';const joints={},bones=[],forms=[],meshes=[];
  function bone(parent,name,x,y,z){const b=new T.Bone();b.name=name;b.position.set(x,y,z);parent.add(b);joints[name]=b;bones.push(b);return b;}
  const pelvis=bone(root,'pelvis',0,.76,0),spine=bone(pelvis,'spine',0,.13,0),chest=bone(spine,'chest',0,.225,0),neck=bone(chest,'neck',0,.115,0),head=bone(neck,'head',0,.115,0);
  for(const [side,sgn] of [['left',-1],['right',1]]){
@@ -155,9 +155,9 @@ function createBody(){
   Promise.resolve().then(()=>{
    const status=document.getElementById('status');
    if(status&&status.textContent==='Corpo 3D carregado'){
-    status.textContent='Corpo 3D carregado · V17';
+    status.textContent='Corpo 3D carregado · V18';
     const info=document.getElementById('info');
-    if(info)info.textContent+=' · V17 · Formatos de rosto e salvamento · Base V15';
+    if(info)info.textContent+=' · V18 · Criação facial avançada · Base V15';
    }
   });
  }
@@ -185,7 +185,7 @@ function installSculptEditor(body,front,headOrigin){
  #ilhamaSculpt .arrows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
  #ilhamaSculpt small{line-height:1.4;color:#c0d4ce}
  </style>
- <strong>Editor de modelagem 3D · V17</strong>
+ <strong>Editor de modelagem 3D · V18</strong>
  <div class="tools" id="scModes">
  <button type="button" data-mode="orbit" aria-pressed="true">Girar câmera</button>
  <button type="button" data-mode="grab" aria-pressed="false">Mover pincel</button>
@@ -198,10 +198,21 @@ function installSculptEditor(body,front,headOrigin){
  <label>Passo das setas <select id="scStep"><option value=".005">0,5 cm</option><option value=".01" selected>1 cm</option><option value=".025">2,5 cm</option><option value=".03">3 cm</option></select></label>
  <div class="arrows"><span></span><button type="button" data-arrow="0,1,0">↑ Subir</button><span></span><button type="button" data-arrow="-1,0,0">← Esquerda</button><button type="button" data-arrow="0,-1,0">↓ Descer</button><button type="button" data-arrow="1,0,0">Direita →</button><button type="button" data-arrow="0,0,-1">Recuar</button><span></span><button type="button" data-arrow="0,0,1">Avançar</button></div>
  <div class="tools"><button type="button" id="scUndo">Desfazer</button><button type="button" id="scRedo">Refazer</button><button type="button" id="scReset">Restaurar V15</button></div>
- <label>Formato dos olhos <select id="scEyeShape"><option value="original">Original</option><option value="round">Arredondados</option><option value="almond">Amendoados</option><option value="wide">Alongados</option><option value="narrow">Estreitos</option></select></label>
- <button type="button" id="scEyeApply">Aplicar formato dos olhos</button>
- <label>Formato da boca <select id="scMouthShape"><option value="original">Original</option><option value="full">Lábios volumosos</option><option value="thin">Lábios finos</option><option value="wide">Boca larga</option><option value="small">Boca pequena</option><option value="soft">Contorno suave</option></select></label>
- <button type="button" id="scMouthApply">Aplicar formato da boca</button>
+ <details open id="scFacePanel" style="border:1px solid #54736e;border-radius:8px;padding:10px">
+ <summary style="font-weight:700;cursor:pointer">Criação facial — modelos e detalhes</summary>
+ <div style="display:grid;gap:9px;margin-top:10px">
+ <label>Editar <select id="scFacePart"><option value="eyes">Olhos</option><option value="mouth">Boca</option></select></label>
+ <div id="scGallery" class="tools" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px"></div>
+ <small>Escolha um modelo para testar no personagem. Ajuste os controles para personalizar o formato.</small>
+ <label>Largura <output id="scFWVal">100%</output><input id="scFW" type="range" min="65" max="140" value="100"></label>
+ <label>Altura / abertura <output id="scFHVal">100%</output><input id="scFH" type="range" min="55" max="145" value="100"></label>
+ <label>Relevo <output id="scFZVal">100%</output><input id="scFZ" type="range" min="60" max="140" value="100"></label>
+ <label>Inclinação <output id="scFTVal">0°</output><input id="scFT" type="range" min="-20" max="20" value="0"></label>
+ <label id="scSpaceRow">Distância entre olhos <output id="scFSVal">0 mm</output><input id="scFS" type="range" min="-12" max="12" value="0"></label>
+ <label id="scCurveRow">Curvatura <output id="scFCVal">0%</output><input id="scFC" type="range" min="-100" max="100" value="0"></label>
+ <div class="tools"><button type="button" id="scFaceApply">Aplicar ajustes</button><button type="button" id="scFaceDefault">Restaurar formato original</button><button type="button" id="scFaceZoom">Aproximar rosto</button></div>
+ <small>As setas acima continuam disponíveis para mover olhos e boca. A restauração do formato mantém a posição geral da parte.</small>
+ </div></details>
  <div class="tools"><button type="button" id="scServerSave">Salvar no servidor</button><button type="button" id="scServerLoad">Carregar último salvo</button></div>
  <div class="tools"><button type="button" id="scLocalLoad">Recuperar rascunho do celular</button><button type="button" id="scExport">Exportar código</button><button type="button" id="scImport">Importar ajustes</button></div>
  <textarea id="scData" rows="4" hidden placeholder="Cole aqui o código de ajustes salvo anteriormente."></textarea>
@@ -257,9 +268,47 @@ function installSculptEditor(body,front,headOrigin){
   }
   for(const [p,a] of changes)p.p.array.set(a);
  }
- function apply(op){if(op.kind==='brush')deform(op);else if(op.kind==='arrow')arrow(op);else if(op.kind==='shape')shape(op);else throw Error('Operação desconhecida');}
- $('scEyeApply').onclick=()=>one({kind:'shape',part:'eyes',preset:$('scEyeShape').value});
- $('scMouthApply').onclick=()=>one({kind:'shape',part:'mouth',preset:$('scMouthShape').value});
+ const facePresets={
+ eyes:{natural:['Natural',100,100,100,0,0,0],round:['Redondos',90,125,100,0,0,0],almond:['Amendoados',110,86,100,0,0,0],wide:['Alongados',125,84,100,0,0,0],narrow:['Estreitos',103,60,100,0,0,0],soft:['Suaves',100,107,90,-3,0,10],angular:['Angulares',108,79,100,8,0,0],droop:['Caídos',105,95,100,-13,0,0],lift:['Elevados',105,95,100,13,0,0]},
+ mouth:{natural:['Natural',100,100,100,0,0,0],full:['Volumosa',104,124,127,0,0,0],thin:['Fina',100,62,75,0,0,0],wide:['Larga',128,95,100,0,0,0],small:['Pequena',73,87,95,0,0,0],soft:['Suave',95,95,90,0,0,0],cupid:['Arco de cupido',100,113,112,0,0,0],straight:['Reta',113,75,85,0,0,0],smile:['Sorriso leve',110,100,100,0,0,45],downturned:['Cantos baixos',100,95,100,0,0,-42]}
+ };
+ function validFeature(op){if(!op||!Object.hasOwn(facePresets,op.part)||!Object.hasOwn(facePresets[op.part],op.preset)||!op.p)return false;const ranges={w:[.65,1.4],h:[.55,1.45],z:[.6,1.4],tilt:[-20,20],space:[-.012,.012],curve:[-1,1]};return Object.entries(ranges).every(([k,[a,b]])=>typeof op.p[k]==='number'&&Number.isFinite(op.p[k])&&op.p[k]>=a&&op.p[k]<=b);}
+ function advancedFeature(op){
+  if(!validFeature(op))throw Error('Formato inválido.');
+  const p=op.p,eyes=op.part==='eyes',selected=parts.filter(q=>featureGroups[op.part].test(q.m.name)),sets=eyes?[selected.filter(q=>q.m.name.endsWith('_L')),selected.filter(q=>q.m.name.endsWith('_R'))]:[selected],sample=depthMap(),changes=[];
+  function bounds(group,base){let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;for(const q of group){const a=base?initial[parts.indexOf(q)]:q.p.array,o=q.origin;for(let i=0;i<a.length;i+=3){x0=Math.min(x0,a[i]+o.x);x1=Math.max(x1,a[i]+o.x);y0=Math.min(y0,a[i+1]+o.y);y1=Math.max(y1,a[i+1]+o.y);}}return {x:(x0+x1)/2,y:(y0+y1)/2,w:x1-x0,h:y1-y0};}
+  const bases=sets.map(g=>bounds(g,true)),curr=sets.map(g=>bounds(g,false)),mid=eyes?(curr[0].x+curr[1].x)/2:0,sep=eyes?Math.abs(bases[1].x-bases[0].x)/2:0;
+  for(let j=0;j<sets.length;j++){const group=sets[j],b=bases[j],cur=curr[j];if(!group.length)continue;
+   const sign=eyes?(b.x<0?-1:1):1,centerX=eyes?mid+sign*(sep+p.space/2):cur.x,angle=p.tilt*Math.PI/180*sign,co=Math.cos(angle),si=Math.sin(angle);
+   for(const q of group){const a=initial[parts.indexOf(q)],o=q.origin,next=q.p.array.slice();
+    for(let i=0;i<a.length;i+=3){
+     const x=a[i]+o.x,y=a[i+1]+o.y,z=a[i+2]+o.z,dx=x-b.x,dy=y-b.y,u=clamp(dx/Math.max(b.w/2,.0001),-1,1),abs=Math.abs(u);
+     let X=dx*p.w,Y=dy*p.h,contour=1;
+     if(eyes){if(op.preset==='round')contour=1+.18*abs;else if(op.preset==='almond')contour=1-.24*abs;else if(op.preset==='angular')contour=1-.35*abs;else if(op.preset==='soft')contour=1+.09*abs;Y=Y*contour+p.curve*.003*(1-u*u);}
+     else{if(op.preset==='cupid'&&q.m.name==='labio_superior')Y+=.0035*(Math.exp(-Math.pow((abs-.28)/.21,2))-.7*Math.exp(-Math.pow(u/.18,2)));if(op.preset==='straight')Y*=.85+.15*abs;if(op.preset==='soft')Y*=1-.14*abs;Y+=p.curve*.009*u*u;}
+     const wx=centerX+X*co-Y*si,wy=cur.y+X*si+Y*co,depth=sample(wx,wy),baseZ=front(x,y);
+     if(!Number.isFinite(depth)||!Number.isFinite(baseZ))throw Error('O formato ultrapassa a superfície. Reduza largura, altura ou inclinação.');
+     next[i]=wx-o.x;next[i+1]=wy-o.y;next[i+2]=depth+Math.max(.002,(z-baseZ)*p.z)-o.z;
+    }changes.push([q,next]);
+   }
+  }
+  for(const [q,a] of changes)q.p.array.set(a);
+ }
+ function apply(op){if(op.kind==='brush')deform(op);else if(op.kind==='arrow')arrow(op);else if(op.kind==='shape')shape(op);else if(op.kind==='feature')advancedFeature(op);else throw Error('Operação desconhecida');}
+ let faceChoice={eyes:'natural',mouth:'natural'};
+ const faceFields=['scFW','scFH','scFZ','scFT','scFS','scFC'];
+ const suffix=['%','%','%','°',' mm','%'];
+ function faceLabels(){faceFields.forEach((id,i)=>$(id+'Val').value=$(id).value+suffix[i]);}
+ function faceValues(part,name){const v=facePresets[part][name];faceFields.forEach((id,i)=>$(id).value=v[i+1]);faceLabels();}
+ function featureOp(){const part=$('scFacePart').value,v=faceFields.map(id=>Number($(id).value));return {kind:'feature',part,preset:faceChoice[part],p:{w:v[0]/100,h:v[1]/100,z:v[2]/100,tilt:v[3],space:v[4]/1000,curve:v[5]/100}};}
+ function faceIcon(part,name){if(part==='eyes'){const narrow=['narrow','angular','wide'].includes(name),round=name==='round',tilt=name==='lift'?-10:name==='droop'?10:0;return '<svg viewBox="0 0 56 30" width="56" height="30" aria-hidden="true"><g transform="rotate('+tilt+' 28 15)"><path d="M5 15 Q28 '+(round?'-4':narrow?'8':'2')+' 51 15 Q28 '+(round?'34':narrow?'22':'28')+' 5 15Z" fill="#e9d8c4" stroke="#3d302b" stroke-width="2"/><ellipse cx="28" cy="15" rx="'+(round?8:6)+'" ry="'+(narrow?4:7)+'" fill="#69503a"/><circle cx="28" cy="15" r="3" fill="#292320"/></g></svg>';}const thin=name==='thin'||name==='straight',full=name==='full',curve=name==='smile'?-4:name==='downturned'?4:0;return '<svg viewBox="0 0 56 30" width="56" height="30" aria-hidden="true"><path d="M6 '+(15+curve)+' Q17 '+(thin?13:full?4:8)+' 23 12 Q28 '+(name==='cupid'?15:11)+' 33 12 Q39 '+(thin?13:full?4:8)+' 50 '+(15+curve)+' Q28 '+(thin?20:full?31:26)+' 6 '+(15+curve)+'Z" fill="#ba7965" stroke="#8b4f43"/><path d="M6 '+(15+curve)+' Q28 16 50 '+(15+curve)+'" fill="none" stroke="#60352d" stroke-width="1.4"/></svg>';}
+ function gallery(){const part=$('scFacePart').value,box=$('scGallery');box.replaceChildren();for(const [name,v] of Object.entries(facePresets[part])){const b=document.createElement('button');b.type='button';b.style.cssText='display:grid;justify-items:center;gap:4px;min-width:0;padding:5px 2px;font-size:12px';b.setAttribute('aria-pressed',String(faceChoice[part]===name));b.innerHTML=faceIcon(part,name);const label=document.createElement('span');label.textContent=v[0];b.appendChild(label);b.onclick=()=>{faceChoice[part]=name;faceValues(part,name);gallery();one(featureOp());};box.appendChild(b);}$('scSpaceRow').style.display=part==='eyes'?'flex':'none';}
+ $('scFacePart').onchange=()=>{const part=$('scFacePart').value;faceValues(part,faceChoice[part]);gallery();};
+ for(const id of faceFields)$(id).oninput=faceLabels;
+ $('scFaceApply').onclick=()=>one(featureOp());
+ $('scFaceDefault').onclick=()=>{const part=$('scFacePart').value;faceChoice[part]='natural';faceValues(part,'natural');gallery();one(featureOp());};
+ $('scFaceZoom').onclick=()=>document.getElementById('focusHead')?.click();
+ gallery();faceLabels();
  function record(op){apply(op);active.ops.push(op);refresh();}
  function one(op){finish();begin();try{record(op);finish();msg('Ajuste aplicado. Salve os ajustes para enviar.');}catch(e){restore(active.before);active=null;msg(e.message);}}
  function neutral(){const pose=document.getElementById('pose');if(pose&&pose.value!=='neutral'){pose.value='neutral';pose.dispatchEvent(new Event('change'));}}
@@ -274,7 +323,7 @@ function installSculptEditor(body,front,headOrigin){
  $('scExport').onclick=()=>{finish();showTransfer();$('scData').value=JSON.stringify({format:'ilhama-sculpt-v1',base:'V15',groups:log});msg('Código gerado. Copie e envie no chat; ele permite reproduzir sua edição.');};
  $('scImport').onclick=()=>{showTransfer();$('scData').focus();msg('Cole um código V15 e toque em Aplicar código.');};
  $('scCopy').onclick=async()=>{const t=$('scData');t.focus();t.select();t.setSelectionRange(0,t.value.length);try{await navigator.clipboard.writeText(t.value);msg('Código copiado.');}catch(_){msg('Código selecionado. Use a opção Copiar do celular e envie no chat.');}};
- function valid(o){const vec=(v,lim)=>Array.isArray(v)&&v.length===3&&v.every(n=>typeof n==='number'&&Number.isFinite(n)&&Math.abs(n)<=lim);if(!o)return false;if(o.kind==='shape')return Object.hasOwn(shapes,o.part)&&Object.hasOwn(shapes[o.part],o.preset);return vec(o.d,.10)&&((o.kind==='arrow'&&(Object.hasOwn(featureGroups,o.part)||Object.hasOwn(regions,o.part)))||(o.kind==='brush'&&vec(o.c,3)&&Number.isFinite(o.r)&&o.r>=.02&&o.r<=.22&&typeof o.mirror==='boolean'));}
+ function valid(o){const vec=(v,lim)=>Array.isArray(v)&&v.length===3&&v.every(n=>typeof n==='number'&&Number.isFinite(n)&&Math.abs(n)<=lim);if(!o)return false;if(o.kind==='feature')return validFeature(o);if(o.kind==='shape')return Object.hasOwn(shapes,o.part)&&Object.hasOwn(shapes[o.part],o.preset);return vec(o.d,.10)&&((o.kind==='arrow'&&(Object.hasOwn(featureGroups,o.part)||Object.hasOwn(regions,o.part)))||(o.kind==='brush'&&vec(o.c,3)&&Number.isFinite(o.r)&&o.r>=.02&&o.r<=.22&&typeof o.mirror==='boolean'));}
  $('scApply').onclick=()=>{finish();let data;try{data=JSON.parse($('scData').value);if(data.format!=='ilhama-sculpt-v1'||data.base!=='V15'||!Array.isArray(data.groups)||data.groups.length>500||data.groups.some(g=>!Array.isArray(g)||!g.every(valid))||data.groups.reduce((n,g)=>n+g.length,0)>2500)throw Error('Código inválido ou de outra versão.');}catch(e){msg(e.message);return;}
   const prev=snapshot(),oldH=history,oldR=redo,oldL=log;try{parts.forEach((p,i)=>p.p.array.set(initial[i]));history=[];redo=[];log=[];for(const g of data.groups){const before=snapshot();for(const o of g)apply(o);history.push({before,ops:g});if(history.length>15)history.shift();log.push(g);}refresh();controls();backup();msg('Ajustes importados.');}catch(e){restore(prev);history=oldH;redo=oldR;log=oldL;controls();msg(e.message);}
  };
