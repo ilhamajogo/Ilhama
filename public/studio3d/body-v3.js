@@ -1,10 +1,10 @@
-/* Ilhama Studio 3D preview v12: rounded chin, continuous perioral volume and sculpted lips. */
+/* Ilhama Studio 3D preview v13: raise sculpted mouth by 1.2 cm, preserving lip volume and chin. */
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./vendor/three-r160.min.js'));else root.IlhamaBodyLab=factory(root.THREE);})(typeof window==='undefined'?globalThis:window,function(T){'use strict';
 const directions=['S','SE','L','NE','N','NO','O','SO'],standard={height:1.65,footY:0,unit:'metre',up:'Y',forward:'+Z',cameraElevation:12,cell:[256,320]};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function smooth(a,b,k){const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25;}
 function createBody(){
- const root=new T.Group();root.name='IlhamaBody_preview_v12';const joints={},bones=[],forms=[],meshes=[];
+ const root=new T.Group();root.name='IlhamaBody_preview_v13';const joints={},bones=[],forms=[],meshes=[];
  function bone(parent,name,x,y,z){const b=new T.Bone();b.name=name;b.position.set(x,y,z);parent.add(b);joints[name]=b;bones.push(b);return b;}
  const pelvis=bone(root,'pelvis',0,.76,0),spine=bone(pelvis,'spine',0,.13,0),chest=bone(spine,'chest',0,.225,0),neck=bone(chest,'neck',0,.115,0),head=bone(neck,'head',0,.115,0);
  for(const [side,sgn] of [['left',-1],['right',1]]){
@@ -121,7 +121,7 @@ function createBody(){
  }
  // Closed, relaxed mouth: softly shaped upper/lower lip, fine central crease.
  // Sculpt both lips as curved 3D surfaces following the actual facial surface.
- const mouthY=1.296,mouthHalf=.037;
+ const mouthY=1.308,mouthHalf=.037;
  function lipSeam(u){return mouthY+.0012*Math.pow(u,2)-.0015*Math.exp(-Math.pow(u/.18,2));}
  function sculptLip(name,material,upper){
   const v=[],idx=[],cols=48,rows=10;
@@ -143,7 +143,7 @@ function createBody(){
  sculptLip('labio_inferior',lowerLip,false);
  const seamPoints=Array.from({length:13},(_,i)=>{const u=-1+i/6;return [mouthHalf*u,lipSeam(u)];});
  stripe('boca',mouthCrease,seamPoints,.0017,.0084);
- stripe('sombra_labio',lip,[[-.014,1.278],[0,1.277],[.014,1.278]],.0009,.0033);
+ stripe('sombra_labio',lip,[[-.014,1.290],[0,1.289],[.014,1.290]],.0009,.0033);
  function setPose(name){if(!['neutral','calibration'].includes(name))throw Error('Pose desconhecida');for(const [side,s] of [['left',-1],['right',1]]){joints[side+'_shoulder'].rotation.set(0,0,name==='calibration'?s*.53:0);joints[side+'_elbow'].rotation.set(0,0,0);}root.updateMatrixWorld(true);skeleton.update();}
  function setStyle(mode){if(!['soft','toon'].includes(mode))throw Error('Estilo inválido');if(mode==='toon'){if(!surface.userData.toon){const gradient=new T.DataTexture(new Uint8Array([92,162,224,255]),4,1,T.RedFormat);gradient.minFilter=gradient.magFilter=T.NearestFilter;gradient.generateMipmaps=false;gradient.needsUpdate=true;surface.userData.toon=new T.MeshToonMaterial({vertexColors:true,gradientMap:gradient});}surface.material=surface.userData.toon;}else surface.material=mat;}
  setPose('neutral');return {root,joints,skeleton,meshes,surface,geometry:geo,setPose,setStyle,stats:{vertices:vertices.length/3,triangles:triangles.length/3}};
