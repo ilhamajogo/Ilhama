@@ -47,10 +47,16 @@ function install(app,express,options={}){
  const draftTable='ilhama_studio3d_drafts';
  const draftParts=new Set(['mouth','eyes','brows','nose','chin','ears','head','neck','torso']);
  const draftShapes={eyes:new Set(['original','round','almond','wide','narrow']),mouth:new Set(['original','full','thin','wide','small','soft'])};
+ const customPresets={eyes:new Set(['natural','round','almond','wide','narrow','soft','angular','droop','lift']),mouth:new Set(['natural','full','thin','wide','small','soft','cupid','straight','smile','downturned'])};
+ function validCustomFeature(op){
+  if(!Object.hasOwn(customPresets,op.part)||!customPresets[op.part].has(op.preset)||!op.p||typeof op.p!=='object')return false;
+  const ranges={w:[.65,1.4],h:[.55,1.45],z:[.6,1.4],tilt:[-20,20],space:[-.012,.012],curve:[-1,1]};
+  return Object.entries(ranges).every(([k,[min,max]])=>typeof op.p[k]==='number'&&Number.isFinite(op.p[k])&&op.p[k]>=min&&op.p[k]<=max);
+ }
  function validateStudioDraft(d){
   const vec=(v,limit)=>Array.isArray(v)&&v.length===3&&v.every(n=>typeof n==='number'&&Number.isFinite(n)&&Math.abs(n)<=limit);
   if(!d||d.format!=='ilhama-sculpt-v1'||d.base!=='V15'||!Array.isArray(d.groups)||d.groups.length>500)throw Error('Rascunho incompatível.');
-  let count=0;for(const group of d.groups){if(!Array.isArray(group))throw Error('Grupo inválido.');for(const op of group){if(++count>2500||!op)throw Error('Limite de ajustes excedido.');const ok=op.kind==='shape'?Object.hasOwn(draftShapes,op.part)&&draftShapes[op.part].has(op.preset):op.kind==='arrow'?draftParts.has(op.part)&&vec(op.d,.10):op.kind==='brush'?vec(op.d,.10)&&vec(op.c,3)&&Number.isFinite(op.r)&&op.r>=.02&&op.r<=.22&&typeof op.mirror==='boolean':false;if(!ok)throw Error('Ajuste inválido.');}}
+  let count=0;for(const group of d.groups){if(!Array.isArray(group))throw Error('Grupo inválido.');for(const op of group){if(++count>2500||!op)throw Error('Limite de ajustes excedido.');const ok=op.kind==='feature'?validCustomFeature(op):op.kind==='shape'?Object.hasOwn(draftShapes,op.part)&&draftShapes[op.part].has(op.preset):op.kind==='arrow'?draftParts.has(op.part)&&vec(op.d,.10):op.kind==='brush'?vec(op.d,.10)&&vec(op.c,3)&&Number.isFinite(op.r)&&op.r>=.02&&op.r<=.22&&typeof op.mirror==='boolean':false;if(!ok)throw Error('Ajuste inválido.');}}
   return d;
  }
  app.get('/Editmapadmin/studio3d/draft',async(req,res)=>{noStore(res);if(!authenticated(req))return res.status(401).json({error:'Entre na administração para carregar.'});try{const {data,error}=await db.from(draftTable).select('id,created_at,snapshot').order('created_at',{ascending:false}).limit(1).maybeSingle();if(error)throw error;res.json({ok:true,draft:data||null});}catch(e){console.error('Studio draft read:',e.message);res.status(503).json({error:'Não foi possível carregar o rascunho.'});}});
