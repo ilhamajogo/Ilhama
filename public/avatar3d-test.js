@@ -2,7 +2,7 @@
 const REV='6bfe953d-2d28-4336-b8ab-51d32bf660b4',SHA='b59247c2a2e383f34107490a12ede9cfd3ba95a3091fb8f262dea6977d4e24f7';
 const W=192,H=256,worldH=2.35,HEIGHT=1.65;
 const angles={down:0,downRight:Math.PI/4,right:Math.PI/2,upRight:3*Math.PI/4,up:Math.PI,upLeft:-3*Math.PI/4,left:-Math.PI/2,downLeft:-Math.PI/4};
-let T,renderer,scene,camera,pivot,normal,rig,mixer,idle,bones={},frame,ready=false,failed=false,projection=null,previousTilt=null,visible3D=false,basePose=[],lastBudget=-Infinity,budget=0;const frames=new Map();unused=false;
+let T,renderer,scene,camera,pivot,normal,rig,mixer,idle,bones={},frame,ready=false,failed=false,projection=null,previousTilt=null,visible3D=false,basePose=[],lastBudget=-Infinity,budget=0;const frames=new Map();
 const status=document.getElementById('avatar3dStatus'),retry=document.getElementById('avatar3dRetry');
 function report(s){if(status)status.textContent=s;}
 function fail(e){ready=false;failed=true;report('3D indisponível. Recarregue o jogo. '+e.message);if(retry)retry.hidden=false;console.warn('Ilhama GLB:',e);}
@@ -52,7 +52,7 @@ async function init(){
   mixer=new T.AnimationMixer(rig);idle=gltf.animations.find(a=>a.name==='idle')||gltf.animations[0];if(!idle)throw Error('Animação de repouso ausente.');mixer.clipAction(idle).play();mixer.setTime(0);scene.updateMatrixWorld(true);basePose=Object.values(bones).map(b=>({b,p:b.position.clone(),q:b.quaternion.clone(),s:b.scale.clone()}));
   frame=document.createElement('canvas');frame.width=W;frame.height=H;frame.ctx=frame.getContext('2d');if(!frame.ctx)throw Error('Canvas indisponível.');
   setupCamera(.75);for(const dir of Object.keys(angles))renderFrame(dir,false,0,.75,true);ready=true;failed=false;if(retry)retry.hidden=true;report('Personagem 3D carregado.');return true;
- }catch(e){fail(e);return false;}
+ }catch(e){fail(e);throw e;}
 }
 function renderFrame(dir,walking,t,tilt,reduced){
  const key=[dir,walking,t,tilt,reduced].join('|');
