@@ -1,10 +1,10 @@
-/* Ilhama Studio 3D preview v18: advanced eye and mouth contour modeling with compatible saved drafts. */
+/* Ilhama Studio 3D preview v18.1: restore saved character automatically when the editor opens. */
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./vendor/three-r160.min.js'));else root.IlhamaBodyLab=factory(root.THREE);})(typeof window==='undefined'?globalThis:window,function(T){'use strict';
 const directions=['S','SE','L','NE','N','NO','O','SO'],standard={height:1.65,footY:0,unit:'metre',up:'Y',forward:'+Z',cameraElevation:12,cell:[256,320]};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function smooth(a,b,k){const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25;}
 function createBody(){
- const root=new T.Group();root.name='IlhamaBody_preview_v18';const joints={},bones=[],forms=[],meshes=[];
+ const root=new T.Group();root.name='IlhamaBody_preview_v18_1';const joints={},bones=[],forms=[],meshes=[];
  function bone(parent,name,x,y,z){const b=new T.Bone();b.name=name;b.position.set(x,y,z);parent.add(b);joints[name]=b;bones.push(b);return b;}
  const pelvis=bone(root,'pelvis',0,.76,0),spine=bone(pelvis,'spine',0,.13,0),chest=bone(spine,'chest',0,.225,0),neck=bone(chest,'neck',0,.115,0),head=bone(neck,'head',0,.115,0);
  for(const [side,sgn] of [['left',-1],['right',1]]){
@@ -155,9 +155,9 @@ function createBody(){
   Promise.resolve().then(()=>{
    const status=document.getElementById('status');
    if(status&&status.textContent==='Corpo 3D carregado'){
-    status.textContent='Corpo 3D carregado · V18';
+    status.textContent='Corpo 3D carregado · V18.1';
     const info=document.getElementById('info');
-    if(info)info.textContent+=' · V18 · Criação facial avançada · Base V15';
+    if(info)info.textContent+=' · V18.1 · Recuperação automática · Base V15';
    }
   });
  }
@@ -185,7 +185,7 @@ function installSculptEditor(body,front,headOrigin){
  #ilhamaSculpt .arrows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
  #ilhamaSculpt small{line-height:1.4;color:#c0d4ce}
  </style>
- <strong>Editor de modelagem 3D · V18</strong>
+ <strong>Editor de modelagem 3D · V18.1</strong>
  <div class="tools" id="scModes">
  <button type="button" data-mode="orbit" aria-pressed="true">Girar câmera</button>
  <button type="button" data-mode="grab" aria-pressed="false">Mover pincel</button>
@@ -228,7 +228,7 @@ function installSculptEditor(body,front,headOrigin){
  function restore(arr){parts.forEach((p,i)=>p.p.array.set(arr[i]));refresh();}
  function controls(){ $('scUndo').disabled=!history.length;$('scRedo').disabled=!redo.length;}
  function begin(){active={before:snapshot(),ops:[]};}
- function sendDraft(action){window.parent.postMessage({kind:'ilhama-studio3d-v17',action,data:{format:'ilhama-sculpt-v1',base:'V15',groups:log}},'*');}
+ function sendDraft(action,automatic=false){window.parent.postMessage({kind:'ilhama-studio3d-v17',action,automatic,data:{format:'ilhama-sculpt-v1',base:'V15',groups:log}},'*');}
  function backup(){sendDraft('backup');}
  function finish(){if(!active)return;if(active.ops.length){history.push(active);if(history.length>15)history.shift();log.push(active.ops);redo=[];backup();}active=null;controls();}
  function weight(x,y,z,c,r){const d=Math.hypot(x-c[0],y-c[1],z-c[2])/r;if(d>=1)return 0;const t=1-d;return t*t*(3-2*t);}
@@ -330,7 +330,23 @@ function installSculptEditor(body,front,headOrigin){
  $('scServerSave').onclick=()=>{finish();$('scServerSave').disabled=true;msg('Salvando no servidor…');sendDraft('save');};
  $('scServerLoad').onclick=()=>{if(log.length&&!confirm('Substituir as alterações atuais pelo último salvo?'))return;sendDraft('load');};
  $('scLocalLoad').onclick=()=>{if(log.length&&!confirm('Recuperar o rascunho do navegador?'))return;sendDraft('recover');};
- window.addEventListener('message',e=>{if(e.source!==window.parent||e.origin!==new URL(document.baseURI).origin||e.data?.kind!=='ilhama-studio3d-response')return;const d=e.data;$('scServerSave').disabled=false;if(d.action==='restore'&&d.data){$('scData').value=JSON.stringify(d.data);$('scApply').click();}else msg(String(d.message||'Resposta recebida.'));});
+ let startupRestore=true, startupLocalTried=false;
+ window.addEventListener('message',e=>{
+  if(e.source!==window.parent||e.origin!==new URL(document.baseURI).origin||e.data?.kind!=='ilhama-studio3d-response')return;
+  const d=e.data;
+  if(d.action==='initializing')return;
+  $('scServerSave').disabled=false;
+  if(startupRestore&&(active?.ops.length||log.length)){startupRestore=false;msg('Alterações atuais preservadas. Carregue o último salvo manualmente se desejar.');return;}
+  if(d.action==='restore'&&d.data){
+   const initialLoad=startupRestore;startupRestore=false;
+   $('scData').value=JSON.stringify(d.data);$('scApply').click();
+   if($('scMsg').textContent==='Ajustes importados.')msg(d.message||(initialLoad?'Último modelo recuperado automaticamente.':'Modelo recuperado.'));
+   return;
+  }
+  if(startupRestore&&!startupLocalTried){startupLocalTried=true;sendDraft('recover',true);return;}
+  startupRestore=false;msg(String(d.message||'Resposta recebida.'));
+ });
+ if(window.parent!==window){msg('Recuperando o último modelo salvo…');sendDraft('load',true);}else startupRestore=false;
  function pick(e){if(!captured)return null;const rect=canvas.getBoundingClientRect(),mouse=new T.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),ray=new T.Raycaster();ray.setFromCamera(mouse,captured.camera);const hits=ray.intersectObject(surface,false);if(!hits.length)return null;const h=hits[0],p=root.worldToLocal(h.point.clone()),n=h.face.normal.clone().transformDirection(surface.matrixWorld);return {c:[p.x,p.y,p.z],n};}
  function cursor(e){const rect=vp.getBoundingClientRect(),cr=canvas.getBoundingClientRect(),cam=captured.camera,size=2*Number($('scRadius').value)/100*cr.height/(cam.top-cam.bottom);ring.style.width=size+'px';ring.style.height=size+'px';ring.style.left=e.clientX-rect.left+'px';ring.style.top=e.clientY-rect.top+'px';ring.style.display='block';}
  function dab(c,d){record({kind:'brush',c:c.map(n=>+n.toFixed(5)),d:d.map(n=>+n.toFixed(5)),r:Number($('scRadius').value)/100,mirror:$('scMirror').checked});}
