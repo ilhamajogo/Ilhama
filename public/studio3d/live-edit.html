@@ -7,7 +7,7 @@
 <label>Selecionar GLB <input id="glbFile" type="file" accept=".glb,model/gltf-binary,application/octet-stream"></label><p id="glbStatus" role="status">Selecione seu personagem.</p><div id="glbView"></div>
 <div class="bar"><button data-v="front">Frente</button><button data-v="side">Lateral</button><button data-v="back">Costas</button><button data-v="head">Rosto</button><button id="glbPlus">Zoom +</button><button id="glbMinus">Zoom −</button><button id="glbRotate">Girar base 90°</button></div>
 <div class="bar"><button id="glbPlay">Pausar animação</button><button id="glbRest">Pose original</button><button id="glbBones">Esqueleto</button><select id="glbClip" aria-label="Animação"></select></div>
-<div class="bar"><button id="glbSave">Guardar no navegador</button><button id="glbClear">Remover cópia local</button><button id="glbBack">Voltar ao editor anterior</button></div><p id="glbMeta"></p><small>Esta importação é uma prévia. O editor de formas e os equipamentos existentes ainda não foram adaptados ao novo esqueleto.</small>
+<div class="bar"><button id="glbServerSave">Salvar personagem no servidor</button><button id="glbServerLoad">Carregar último do servidor</button><button id="glbSave">Guardar no navegador</button><button id="glbClear">Remover cópia local</button><button id="glbBack">Voltar ao editor anterior</button></div><p id="glbMeta"></p><small>Esta importação é uma prévia. O editor de formas e os equipamentos existentes ainda não foram adaptados ao novo esqueleto.</small>
 </section>
 <script>
 (function(){
@@ -58,6 +58,25 @@ let T,Loader,Orbit,Room,renderer,scene,camera,controls,clock,ready,active=false,
 function db(){return new Promise((ok,no)=>{const r=indexedDB.open('ilhama-studio3d-imports',1);r.onupgradeneeded=()=>r.result.createObjectStore('models');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);});}
 async function store(mode,op){const d=await db();return new Promise((ok,no)=>{const tx=d.transaction('models',mode),r=op(tx.objectStore('models'));let value;r.onsuccess=()=>value=r.result;tx.oncomplete=()=>{d.close();ok(value)};tx.onerror=()=>{d.close();no(tx.error)};tx.onabort=()=>{d.close();no(tx.error)};});}
 async function save(){if(!blob)throw Error('Selecione um arquivo primeiro.');await store('readwrite',s=>s.put({blob,name,yaw},'current'));}
+const glbAPI='/Editmapadmin/studio3d/glb';let serverBusy=false;
+async function serverResponse(res){if(res.status===401)throw Error('Entre na administração pelo botão no topo e tente novamente.');let result;try{result=await res.json();}catch(e){throw Error('Servidor indisponível (HTTP '+res.status+').');}if(!res.ok||!result.ok)throw Error(result.error||'Falha no servidor.');return result;}
+async function loadServerModel(ask=true){
+ if(serverBusy||busy)return;
+ if(ask&&blob&&!confirm('Carregar a última versão do servidor no lugar do modelo atualmente exibido?'))return;
+ serverBusy=true;$('glbServerSave').disabled=$('glbServerLoad').disabled=$('glbFile').disabled=$('glbClear').disabled=true;say('Consultando o modelo salvo…');
+ try{const result=await serverResponse(await fetch(glbAPI,{credentials:'same-origin',cache:'no-store'}));if(!result.model){say('Nenhum GLB salvo no servidor. Selecione um arquivo.');return;}const m=result.model;const res=await fetch(glbAPI+'/'+encodeURIComponent(m.id),{credentials:'same-origin',cache:'no-store'});if(!res.ok)throw Error('Falha ao recuperar o GLB (HTTP '+res.status+').');const file=await res.blob();if(file.size!==m.bytes)throw Error('Arquivo incompleto.');const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');if(hash!==m.sha256)throw Error('Falha de integridade.');
+ await openModel(file,m.filename,m.yaw);if(blob===file)say('GLB recuperado do servidor · '+new Date(m.created_at).toLocaleString('pt-BR')+'.');
+ }catch(e){say(e.message+' A cópia local foi preservada.');}finally{serverBusy=false;$('glbServerSave').disabled=$('glbServerLoad').disabled=$('glbFile').disabled=$('glbClear').disabled=false;}
+}
+$('glbServerSave').onclick=async()=>{
+ if(serverBusy||busy)return;if(!blob){say('Importe o personagem primeiro.');return;}
+ if(blob.size>32*1024*1024){say('Limite de salvamento no servidor: 32 MiB.');return;}
+ serverBusy=true;$('glbServerSave').disabled=$('glbServerLoad').disabled=$('glbFile').disabled=$('glbClear').disabled=true;
+ const file=blob,label=name,angle=yaw;
+ try{say('Enviando '+label+' ao servidor…');const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');const data=await serverResponse(await fetch(glbAPI,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'model/gltf-binary','X-Ilhama-Filename':encodeURIComponent(label),'X-Ilhama-Yaw':String(angle)},body:file}));const m=data.model;if(!m||m.bytes!==file.size||m.sha256!==hash)throw Error('Servidor não confirmou a integridade.');say('Personagem salvo no servidor em '+new Date(m.created_at).toLocaleString('pt-BR')+' · '+(m.bytes/1048576).toFixed(2)+' MiB.');}
+ catch(e){say(e.message+' O arquivo local não foi apagado.');}finally{serverBusy=false;$('glbServerSave').disabled=$('glbServerLoad').disabled=$('glbFile').disabled=$('glbClear').disabled=false;}
+};
+$('glbServerLoad').onclick=()=>loadServerModel(true);
 function resize(){if(!renderer||!view.clientWidth||!view.clientHeight)return;renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(view.clientWidth,view.clientHeight);camera.aspect=view.clientWidth/view.clientHeight;camera.updateProjectionMatrix();}
 async function init(){if(ready)return ready;ready=(async()=>{
  const mods=await Promise.all([import('three'),import('three/addons/loaders/GLTFLoader.js'),import('three/addons/controls/OrbitControls.js'),import('three/addons/environments/RoomEnvironment.js')]);T=mods[0];Loader=mods[1].GLTFLoader;Orbit=mods[2].OrbitControls;Room=mods[3].RoomEnvironment;
@@ -82,7 +101,7 @@ async function openModel(file,label,angle=null){if(busy)return;busy=true;say('Le
  $('glbMeta').textContent=label+' · '+vertices.toLocaleString('pt-BR')+' vértices · '+Math.round(triangles).toLocaleString('pt-BR')+' triângulos · '+bones.size+' ossos · '+mats.size+' material(is) · '+maps.size+' mapas · '+gltf.animations.length+' animação(ões).';
  try{await save();say('Modelo importado e guardado neste navegador.')}catch(e){say('Modelo importado. Não foi possível guardar a cópia local: '+e.message)}
  }catch(e){say('Não foi possível importar: '+e.message)}finally{busy=false;$('glbFile').value='';}}
-$('openImport').onclick=async()=>{lab.hidden=false;frame.hidden=true;active=true;try{await init();resize();if(!model){let old;try{old=await store('readonly',s=>s.get('current'))}catch(e){console.warn(e)}if(old?.blob)await openModel(old.blob,old.name,old.yaw);else say('Selecione ilhama-male-v2-athletic-idle.glb no celular.')}else say('Modelo importado em exibição.')}catch(e){say('Falha ao iniciar visualizador: '+e.message)}};
+$('openImport').onclick=async()=>{lab.hidden=false;frame.hidden=true;active=true;try{await init();resize();if(!model){let old;try{old=await store('readonly',s=>s.get('current'))}catch(e){console.warn(e)}if(old?.blob)await openModel(old.blob,old.name,old.yaw);else await loadServerModel(false)}else say('Modelo importado em exibição.')}catch(e){say('Falha ao iniciar visualizador: '+e.message)}};
 $('glbBack').onclick=()=>{active=false;lab.hidden=true;frame.hidden=false;};$('glbFile').onchange=e=>{const f=e.target.files[0];if(f)openModel(f,f.name)};
 for(const b of lab.querySelectorAll('[data-v]'))b.onclick=()=>go(b.dataset.v);
 $('glbPlus').onclick=()=>{if(controls){camera.position.sub(controls.target).multiplyScalar(.8).add(controls.target);controls.update()}};$('glbMinus').onclick=()=>{if(controls){camera.position.sub(controls.target).multiplyScalar(1.25).add(controls.target);controls.update()}};
