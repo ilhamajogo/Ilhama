@@ -41,3 +41,16 @@ Prints do analisador de caçada, loot da sessão, condições de saída, detalhe
 
 ## Estado técnico
 O TFS de referência e seu leitor experimental passaram pelos testes de laboratório, com MariaDB e consulta HTTP. O mapa global real ainda não foi inicializado. Render permanece suspenso. Este documento não muda código de jogo, dados ou hospedagem.
+
+## Complemento de referências — analisador, loot e controle da caçada
+22/12/2026. Descrição funcional dos prints; valores e aparência não são especificações finais.
+- Analisador: duração, estimativa do próximo nível, abas sessão/dano recebido/dano causado, abates, XP, gold, gastos, saldo, métricas por hora (XP efetiva/bruta), suprimentos, equipamentos consumidos e loot discriminados por quantidade e valor. Definir avaliação do loot e custos sem dupla contabilização. Reset de métricas não altera recompensas reais; opacidade opcional.
+- Detalhes: região, favorito, recordes pessoais de XP/h e saldo/h, criaturas e descrição.
+- Bestiário flutuante: acompanhamento de criaturas selecionadas e progresso individual, sem sair do mapa.
+- Action Bar: conjuntos de ações, alvo/seguir líder, postura, distância em SQM, kite, prioridade reordenável, condições por ação (sempre, quantidade de alvos, HP/MP). Editor de magias, runas e itens com custo, cooldown, requisitos e alvo. Motor autoritativo no servidor.
+- Loot da sessão: grade de itens e quantidades, coleta individual. A referência indica expiração de 15 minutos; prazo do Ilhama ainda não definido. Resgate atômico no servidor, validar propriedade, capacidade e evitar duplicação.
+- Em paisagem, painel de ações expansível à direita, HUD à esquerda, mapa ao centro, atalhos inferiores e chat compacto; em retrato, HUD superior e ações sobre o mapa.
+- Pendências de referência: condições de saída, atributos, grupos, detalhes de equipamento e criação de personagem.
+
+## Ordem de coleta de referências escolhida pelo usuário
+A partir de agora, seguir a ordem de navegação da interface, começando pela mochila no canto inferior esquerdo e seu Depot (depósito). Registrar cada tela e suas interações antes de implementar. Depósito e inventário devem ser módulos distintos, com movimentação de itens validada pelo servidor. Regras de acesso, categorias, limites e funções específicas serão detalhadas conforme os prints. Não alterar engine, mapa, banco ou hospedagem nesta etapa.
