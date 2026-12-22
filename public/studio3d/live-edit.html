@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ilhama | Prévia 3D ao vivo</title>
+<style> *{box-sizing:border-box}body{margin:0;background:#132320;color:#e8e9df;font:15px system-ui,sans-serif}header{padding:12px 16px;border-bottom:1px solid #41534c}h1{font-size:19px;margin:0 0 8px}.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}button,a{border:1px solid #71867b;padding:9px 12px;border-radius:7px;color:#f2e2b9;background:#263c35;font:inherit;text-decoration:none}#state{font-size:13px;margin:8px 0 0;line-height:1.4}iframe{display:block;border:0;width:100%;height:calc(100dvh - 140px);min-height:380px}small{color:#bac7bf}</style></head>
+<body><header><h1>Ilhama — Editor 3D V17</h1><div class="bar"><button id="refresh">Verificar agora</button><button id="pause" aria-pressed="false">Pausar atualização</button><a href="/Editmapadmin" target="_blank" rel="noopener noreferrer">Entrar na administração</a></div><p id="state" role="status">Carregando o laboratório…</p><small>Editor experimental. Entre na administração para salvar no servidor. Os rascunhos locais não alteram o jogo.</small></header><iframe id="preview" title="Prévia interativa do modelo 3D" sandbox="allow-scripts allow-modals" referrerpolicy="no-referrer"></iframe>
+<script>
+(function(){
+'use strict';
+const frame=document.getElementById('preview'),state=document.getElementById('state'),pause=document.getElementById('pause'),refresh=document.getElementById('refresh');
+const raw='https://raw.githubusercontent.com/ilhamajogo/Ilhama/studio3d-live/public/studio3d/body-v17.js';
+let template=null,last=null,busy=false,paused=false,remote=false,dirty=false,saving=false; const draftKey='ilhama-studio3d-v17-draft',api='/Editmapadmin/studio3d/draft';
+function show(source){
+  const base=new URL('./',location.href).href;
+  const marker=/<script src="body-v3\.js[^"]*"><\/script>/;
+  if(!marker.test(template))throw Error('A estrutura do laboratório mudou');
+  const safe=source.replace(/<\/script/gi,'<\\/script');
+  const doc=template.replace('<head>','<head><base href="'+base+'">').replace(marker,()=>'<script>'+safe+'</'+'script>').replace('FASE 03 · REFINAMENTO','PRÉVIA EXPERIMENTAL').replace('<a href="/">Voltar ao jogo</a>','');
+  frame.srcdoc=doc;last=source;
+}
+async function read(url){const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);return response.text();}
+async function check(force=false){
+ if(busy||(!force&&paused))return;busy=true;refresh.disabled=true;
+ try{
+  if(!template)template=await read('./index.html');
+  const code=await read(raw+'?preview='+Date.now());
+  if(!code.includes('IlhamaBodyLab')||code.length<1000)throw Error('Modelo inválido');
+  const changed=code!==last;if(changed&&dirty){state.textContent='Nova versão disponível. Salve os ajustes antes de atualizar.';return;}if(changed)show(code);remote=true;
+  state.textContent=(changed?'Nova prévia recebida':'Prévia sincronizada')+' · '+new Date().toLocaleTimeString('pt-BR')+(paused?' · atualização pausada':'');
+ }catch(error){
+  if(last===null){state.textContent='Não foi possível carregar o editor V17: '+error.message;return;}
+  state.textContent=(remote?'Mantendo última prévia recebida':'Usando versão publicada como reserva')+' · Falha ao consultar a prévia: '+error.message+'.';
+ }finally{busy=false;refresh.disabled=false;}
+}
+function reply(action,message,data){frame.contentWindow?.postMessage({kind:'ilhama-studio3d-response',action,message,data},'*');}
+function validDraft(d){return d?.format==='ilhama-sculpt-v1'&&d.base==='V15'&&Array.isArray(d.groups)&&d.groups.length<=500&&d.groups.every(Array.isArray)&&d.groups.reduce((n,g)=>n+g.length,0)<=2500;}
+function localBackup(d){try{localStorage.setItem(draftKey,JSON.stringify(d));return true;}catch(_){return false;}}
+async function request(method,data){const res=await fetch(api,{method,credentials:'same-origin',cache:'no-store',...(method==='POST'?{headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})});if(res.status===401)throw Error('Entre na administração pelo botão no topo e tente novamente.');const out=await res.json();if(!res.ok||!out.ok)throw Error(out.error||'Servidor indisponível.');return out;}
+window.addEventListener('message',async e=>{
+ if(e.source!==frame.contentWindow||e.origin!=='null'||e.data?.kind!=='ilhama-studio3d-v17')return;
+ const {action,data}=e.data;
+ if(action==='backup'){if(!validDraft(data))return;dirty=true;if(!localBackup(data))reply('status','Não foi possível guardar o rascunho local. Salve no servidor ou exporte.');return;}
+ if(action==='recover'){try{const saved=JSON.parse(localStorage.getItem(draftKey)||'null');if(!validDraft(saved))throw Error('Nenhum rascunho local encontrado.');reply('restore','Rascunho recuperado.',saved);}catch(err){reply('status',err.message);}return;}
+ if(action==='save'){if(saving)return;if(!validDraft(data)){reply('status','Rascunho inválido ou acima do limite de ajustes.');return;}localBackup(data);saving=true;try{const result=await request('POST',data);dirty=true;reply('status','Salvo no servidor em '+new Date(result.created_at).toLocaleString('pt-BR')+'.');}catch(err){reply('status',err.message+' O rascunho local continua disponível se o armazenamento do navegador estiver ativo.');}finally{saving=false;}return;}
+ if(action==='load'){try{const out=await request('GET');if(!validDraft(out.draft?.snapshot))throw Error('Nenhum rascunho salvo no servidor.');reply('restore','Rascunho do servidor carregado.',out.draft.snapshot);}catch(err){reply('status',err.message);} }
+});
+refresh.onclick=()=>{if(dirty){if(!confirm('Atualizar a versão? Exporte ou salve os ajustes antes. Você poderá recuperar o rascunho local.'))return;dirty=false;}check(true);};pause.onclick=()=>{paused=!paused;pause.textContent=paused?'Retomar atualização':'Pausar atualização';pause.setAttribute('aria-pressed',String(paused));if(!paused)check(true);};
+setInterval(()=>{if(!document.hidden)check();},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});check(true);
+})();
+</script></body></html>
