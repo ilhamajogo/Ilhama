@@ -1,4 +1,4 @@
-/* Ilhama Studio 3D preview v20: sprite-inspired relief, hand-painted contours and detailed fabric; preserve saved face and topology. */
+/* Ilhama Studio 3D preview v21: whole-character surface finish, hands, feet and cloth; preserve saved face and rig. */
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./vendor/three-r160.min.js'));else root.IlhamaBodyLab=factory(root.THREE);})(typeof window==='undefined'?globalThis:window,function(T){'use strict';
 const directions=['S','SE','L','NE','N','NO','O','SO'],standard={height:1.65,footY:0,unit:'metre',up:'Y',forward:'+Z',cameraElevation:12,cell:[256,320]};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -63,8 +63,79 @@ function refineTorso(positions,colors){
  }
 }
 
+// V21: full-body finish in bind coordinates. Preserve the original skeleton and face.
+// All details are part of the welded surface, so they follow its existing skin weights.
+function finishAvatar(positions,colors){
+ const g=(x,c,r)=>Math.exp(-Math.pow((x-c)/r,2));
+ const e=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
+ for(let i=0;i<positions.length;i+=3){
+  const x=positions[i],y=positions[i+1],z=positions[i+2],a=Math.abs(x),sg=x<0?-1:1;
+  if(y>=1.29)continue;
+  let dx=0,dy=0,dz=0,tone=1;
+  const front=e(.015,.08,z),rear=e(.015,.08,-z);
+  // Bring the shoulders/neck connection and torso contours into a coherent stylized surface.
+  const torso=e(.86,.92,y)*(1-e(1.19,1.29,y))*(1-e(.162,.23,a));
+  const upper=g(y,1.165,.052)*g(a,.105,.064),neckLine=g(y,1.214-.23*a,.013)*g(a,.066,.063);
+  const sidePlane=g(a,.144,.031)*g(y,1.00,.105);
+  const lowerFold=g(y,.903+.15*a,.023)*g(a,.105,.045);
+  dz+=torso*(front*(.006*upper-.003*neckLine-.004*sidePlane-.002*lowerFold)-rear*(.006*upper-.004*sidePlane));
+  tone+=torso*(front*(.13*upper-.18*neckLine-.15*sidePlane-.09*lowerFold)+rear*(.11*upper-.12*sidePlane));
+  // Round out shoulder-to-arm transitions and add localized elbow and wrist details.
+  const arm=e(.20,.245,a)*e(.72,.77,y)*(1-e(1.21,1.28,y));
+  const outer=g(a,.286,.039),shoulder=g(y,1.16,.049)*g(a,.244,.052);
+  const armPlane=g(y,1.026,.071)*g(a,.259,.049),elbow=g(y,.936,.022)*g(a,.259,.044);
+  const fore=g(y,.850,.063)*g(a,.273,.035),wrist=g(y,.754,.016)*g(a,.279,.04);
+  dz+=arm*(front-rear)*(.006*shoulder+.007*armPlane-.004*elbow+.004*fore-.002*wrist);
+  tone+=arm*(.10*shoulder+.13*armPlane-.15*elbow+.10*fore-.14*wrist-.09*outer);
+  // Hands: gentle knuckle relief and finger separations, kept in the same grip silhouette.
+  const hand=e(.225,.247,a)*e(.627,.645,y)*(1-e(.716,.748,y));
+  if(hand>0){
+   const palm=e(.026,.043,z),knuckle=g(y,.676,.014);
+   const gaps=[.2675,.2865,.3055].reduce((v,k)=>Math.max(v,g(a,k,.0055)),0);
+   const digit=e(.635,.649,y)*(1-e(.674,.693,y));
+   const thumb=g(a,.245,.014)*g(y,.693,.021);
+   dz+=hand*(palm*(.004*knuckle-.0035*gaps*digit+.003*thumb));
+   tone+=hand*(palm*(.18*knuckle-.24*gaps*digit+.10*thumb)-.10*g(y,.715,.009));
+  }
+  // Fabric: actual raised shorts contour, inset hems, and broad drape shading.
+  const shorts=(1-e(.191,.219,a))*e(.579,.601,y)*(1-e(.839,.864,y));
+  if(shorts>0){
+   const sideMask=e(.11,.18,a),band=g(y,.828,.017),hem=g(y,.606,.012);
+   const legPanel=g(a,.102,.063)*g(y,.701,.103);
+   const seam=g(a,.174,.008)*e(.613,.650,y)*(1-e(.796,.819,y));
+   const folds=g(a,.080+.38*(y-.70),.013)*g(y,.719,.057);
+   const pocket=g(y,.785-.47*Math.max(0,a-.09),.008)*e(.082,.103,a)*(1-e(.160,.180,a));
+   const backPocket=g(y,.744,.008)*e(.068,.087,a)*(1-e(.139,.157,a));
+   const center=g(a,.012,.010)*g(y,.763,.061);
+   dx+=sg*shorts*sideMask*(.010*legPanel+.004*band+.005*hem);
+   dz+=shorts*(front-rear)*(.009*legPanel+.004*band+.004*hem-.003*folds-.002*seam);
+   const edge=g(y,.843,.006)+g(y,.811,.007)+g(y,.591,.007);
+   tone+=shorts*(.19*legPanel+.17*band+.13*hem-.26*edge-.29*seam-.23*folds-front*(.29*pocket+.21*center)-rear*.24*backPocket);
+  }
+  // Knees, calf contours and ankle transition. No change to length or rig.
+  const leg=(1-e(.17,.205,a))*e(.075,.12,y)*(1-e(.55,.585,y));
+  const knee=g(y,.425,.042)*g(a,.110,.046);
+  const calf=g(y,.285,.090)*g(a,.114,.044);
+  const shin=g(y,.273,.115)*g(a,.105,.030);
+  const ankle=g(y,.145,.022)*g(a,.114,.055);
+  dz+=leg*(front*(.005*knee+.003*shin-.002*ankle)-rear*(.008*calf-.003*ankle));
+  tone+=leg*(front*(.14*knee+.10*shin-.12*ankle)+rear*(.16*calf-.12*ankle-.09*g(y,.405,.019)));
+  // Toe creases and foot sole shading; keep the foot plane at ground level.
+  const foot=(1-e(.18,.212,a))*(1-e(.080,.126,y))*e(.005,.022,y);
+  if(foot>0){
+   const toeZone=e(.115,.167,z),toeGaps=[.0795,.1025,.1255,.1485].reduce((v,k)=>Math.max(v,g(a,k,.0055)),0);
+   const toeTop=g(y,.052,.024),instep=g(z,.090,.053)*g(a,.112,.040);
+   dy-=foot*toeZone*toeTop*toeGaps*.004;
+   tone+=foot*(.12*instep+.12*toeZone*toeTop-.25*toeZone*toeTop*toeGaps-.18*(1-e(.012,.038,y)));
+  }
+  positions[i]=x+dx;positions[i+1]=Math.max(0,y+dy);positions[i+2]=z+dz;
+  tone=clamp(tone,.53,1.30);
+  colors[i]=clamp(colors[i]*tone,0,1);colors[i+1]=clamp(colors[i+1]*tone,0,1);colors[i+2]=clamp(colors[i+2]*tone,0,1);
+ }
+}
+
 function createBody(){
- const root=new T.Group();root.name='IlhamaBody_preview_v20';const joints={},bones=[],forms=[],meshes=[];
+ const root=new T.Group();root.name='IlhamaBody_preview_v21';const joints={},bones=[],forms=[],meshes=[];
  function bone(parent,name,x,y,z){const b=new T.Bone();b.name=name;b.position.set(x,y,z);parent.add(b);joints[name]=b;bones.push(b);return b;}
  const pelvis=bone(root,'pelvis',0,.76,0),spine=bone(pelvis,'spine',0,.13,0),chest=bone(spine,'chest',0,.225,0),neck=bone(chest,'neck',0,.115,0),head=bone(neck,'head',0,.115,0);
  for(const [side,sgn] of [['left',-1],['right',1]]){
@@ -149,6 +220,7 @@ function createBody(){
   }
  }
  refineTorso(vertices,colors);
+ finishAvatar(vertices,colors);
  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.setAttribute('skinIndex',new T.Uint16BufferAttribute(indices,4));geo.setAttribute('skinWeight',new T.Float32BufferAttribute(weights,4));geo.setIndex(triangles);geo.computeVertexNormals();geo.computeBoundingBox();
  const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.88,metalness:0}),surface=new T.SkinnedMesh(geo,mat);surface.name='Corpo_continuo';root.add(surface);root.updateMatrixWorld(true);const skeleton=new T.Skeleton(bones);surface.bind(skeleton);surface.normalizeSkinWeights();surface.frustumCulled=false;meshes.push(surface);
  // Face details are projected onto the actual surface, not floating eyeball spheres.
@@ -216,9 +288,9 @@ function createBody(){
   Promise.resolve().then(()=>{
    const status=document.getElementById('status');
    if(status&&status.textContent==='Corpo 3D carregado'){
-    status.textContent='Corpo 3D carregado · V20';
+    status.textContent='Corpo 3D carregado · V21';
     const info=document.getElementById('info');
-    if(info)info.textContent+=' · V20 · Relevo e acabamento da sprite · Base V15';
+    if(info)info.textContent+=' · V21 · Acabamento integral · Base V15';
    }
   });
  }
@@ -246,7 +318,7 @@ function installSculptEditor(body,front,headOrigin){
  #ilhamaSculpt .arrows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
  #ilhamaSculpt small{line-height:1.4;color:#c0d4ce}
  </style>
- <strong>Editor de modelagem 3D · V20</strong>
+ <strong>Editor de modelagem 3D · V21</strong>
  <div class="tools" id="scModes">
  <button type="button" data-mode="orbit" aria-pressed="true">Girar câmera</button>
  <button type="button" data-mode="grab" aria-pressed="false">Mover pincel</button>
