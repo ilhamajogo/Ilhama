@@ -289,3 +289,27 @@ Os prints do menu inferior esquerdo mostram esta sequência: Depot, Forja, Imbue
 - Gerenciar: convidar membros, habilitar/desabilitar candidaturas, requisitos por nível/vocação, descrição de recrutamento, títulos de ranks, histórico e saída da guild. Tela de exploração/criação e processo de aprovação não aparecem em detalhe.
 - Proposta técnica Ilhama: entidades de guild, membros/ranks, convites/candidaturas, tesouraria, itens, logs de auditoria, expedições por período, progresso/abates elegíveis, marcos únicos, altares/receitas e buffs com expiração. Validar permissões e pertencimento no servidor; depósitos e liberações de vagas atômicos, idempotência de contribuições e recompensas, regras claras para saída/expulsão, proteção de recursos e moderação. Contribuições voluntárias de recursos virtuais; não reproduzir exigências particulares de guilds nem pressão por participação.
 - Números, tiers, nomes, bônus, horários, limites e custos são exemplos observados ou parâmetros pendentes, não aprovações de balanceamento. Não copiar nomes de jogadores, conversas privadas, brasões ou artes; identidade própria. Registro documental, sem implementação, alterações de banco ou deploy.
+
+### Wiki / Cyclopedia — Itens, Bestiary e Bosstiary (7 prints)
+- Janela integrada com três abas principais: Itens, Bestiary, Bosstiary. Usar identidade visual e catálogo próprios do Ilhama. Os números a seguir são exemplos da referência, não metas definitivas nem comprovação de regras não exibidas.
+
+**Itens**
+- Catálogo com ícone, nome, categoria, descrição quando disponível, peso em oz, ataque, defesa, armadura conforme aplicável, criaturas que fornecem o item, atalho para leilão.
+- Filtros horizontais por categoria com contagem (referência 1.338 itens, 19 munições); visualização em lista ou grade, busca por nome, paginação e ordenação por nome A–Z/Z–A, maior ataque, defesa, armadura ou peso.
+- Preferência individual de auto loot nos itens elegíveis e destino persistente por item; exemplo Vender e Não despachar; integrar os destinos já documentados (Depot e Guild quando elegíveis) ao Despachar loot. Coleta e despacho são decisões distintas; não despachar conserva o item coletado. A tela mostra produtos de criatura sem checkbox de auto loot, portanto elegibilidade e comportamento padrão a definir. Atalho de mercado e referências cruzadas para criaturas.
+- Exemplos: abyss hammer 47 ataque, 21 defesa, 55 oz, dropado por Grimeleech, Hand of Cursed Fate, Phantasm; amber staff 43 ataque, 25 defesa, 35 oz. Não usar tais nomes/atributos como catálogo original automaticamente.
+
+**Bestiary**
+- Filtros por família de criatura (ex. anfíbio, aquático, verme); contagem de entradas (270 na referência), grade/lista, ordenação por maior percentual de progresso, paginação e botão Destacar.
+- Card de criatura com sprite, nome, estrelas de fases concluídas, contagem de abates na fase atual e barra de progresso. Detalhe apresenta total histórico, fase atual, restante, percentual, navegação entre fases e benefício de cada fase; atalhos Ver hunts e Acompanhar (integrar ao painel de acompanhamento durante caçada).
+- Exemplo Spider: total 16.495, duas estrelas, fase 3 com 8.995/10.000 (89% exibido), faltam 1.005; recompensa da fase +1% XP permanente. Separar total acumulado de progresso da fase; não inferir os limites das outras fases, abrangência de cada bônus ou regra de acumulação.
+- Atributos principais: HP, XP concedida, dano corpo a corpo, intervalo de ataque e velocidade. Resistências/tipos de dano em barras percentuais (referência físico 100%, fogo 120%, terra 100%, energia 100%); interpretar multiplicador elemental de forma explícita no Ilhama e confirmar fórmula antes de implementar.
+- Proposta: recompensas permanentes por marcos, relacionadas ao painel Personagem; registrar abates elegíveis e conceder cada recompensa uma única vez, com dados autoritativos no servidor.
+
+**Bosstiary**
+- Contadores de pontos e abates de boss, resumo Top 3, ajuda contextual, cards de bosses diários com sprite, total de abates, abates restantes para próxima estrela e três estrelas. Exemplo primeira estrela exige 5 abates; demais limites não mostrados.
+- A referência mostra bônus de drop de 1,7x / 2,5x / 3,3x associados a uma, duas e três estrelas, respectivamente, mediante pontos e gold. Custos e fórmulas não exibidos. Registrar somente como observação; para Ilhama, preferir recompensas previsíveis por marcos e evitar mecanismos pagos de sorte ou rerrolagem.
+- Configuração por boss: Padrão (bônus selecionado para sala/roteiro quando desbloqueado), Run e Boss (presets de barra, exemplo Manter minha barra); seleção específica da sessão tem precedência conforme a referência. Referência informa cobrança no início da run. Não implementar cobrança sem definição explícita do modelo e regras.
+- A referência também mostra Bad Luck: contagem independente por boss que aumenta a chance de recompensa subsequente após abates. Incremento, teto e reset não apresentados. Para o Ilhama, considerar garantia de recompensa por progresso acumulado, sem pagamentos para aumentar chance.
+- Integrações: catálogo de criaturas e bosses, caçadas/salas/roteiros, painel de acompanhamento, atributos do personagem, inventário, leilão e regras de loot. Separar definições globais de progresso por personagem e preferências individuais. Usar eventos idempotentes e validar requisitos do servidor.
+- Registro documental apenas: sem alteração de jogo, banco ou deploy. Balanceamento, recompensas, regras de desbloqueio e nomes finais pendentes.
