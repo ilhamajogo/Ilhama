@@ -59,6 +59,18 @@ function install(app,express,options={}){
   if(result.error){const created=await db.storage.createBucket(glbBucket,{public:false,fileSizeLimit:glbMax,allowedMimeTypes:['model/gltf-binary']});if(created.error)throw created.error;result=await db.storage.getBucket(glbBucket);}
   if(result.error||!result.data||result.data.public)throw Error('Bucket privado indisponível.');return db.storage.from(glbBucket);
  }
+ // Only the explicitly approved immutable game asset is public. Draft revisions remain private.
+ const approvedModelId='6bfe953d-2d28-4336-b8ab-51d32bf660b4',approvedModelHash='b59247c2a2e383f34107490a12ede9cfd3ba95a3091fb8f262dea6977d4e24f7';
+ let approvedGLB=null,approvedRequest=null;
+ app.get('/game-avatar/male-v2.glb',async(req,res)=>{
+  try{
+   if(!approvedGLB){
+    if(!approvedRequest)approvedRequest=(async()=>{const {data,error}=await db.from(glbTable).select('object_key,bytes,sha256').eq('id',approvedModelId).single();if(error)throw error;if(data.sha256!==approvedModelHash)throw Error('Matriz não aprovada.');const result=await db.storage.from(glbBucket).download(data.object_key);if(result.error)throw result.error;const b=Buffer.from(await result.data.arrayBuffer());if(b.length!==data.bytes||crypto.createHash('sha256').update(b).digest('hex')!==approvedModelHash)throw Error('Integridade inválida.');approvedGLB=b;return b;})().finally(()=>{approvedRequest=null;});
+    await approvedRequest;
+   }
+   res.set({'Content-Type':'model/gltf-binary','Cache-Control':'public, max-age=31536000, immutable','X-Content-Type-Options':'nosniff','ETag':'"'+approvedModelHash+'"'}).send(approvedGLB);
+  }catch(e){console.error('Game avatar:',e.message);res.status(503).set('Cache-Control','no-store').json({error:'Personagem 3D indisponível.'});}
+ });
  const glbFields='id,created_at,filename,sha256,bytes,yaw';
  app.get(glbPath,async(req,res)=>{noStore(res);if(!authenticated(req))return res.status(401).json({error:'Entre na administração para carregar.'});try{const {data,error}=await db.from(glbTable).select(glbFields).order('created_at',{ascending:false}).limit(1).maybeSingle();if(error)throw error;res.json({ok:true,model:data||null});}catch(e){console.error('GLB metadata:',e.message);res.status(503).json({error:'Não foi possível consultar o GLB salvo.'});}});
  app.get(glbPath+'/:id',async(req,res)=>{noStore(res);if(!authenticated(req))return res.status(401).json({error:'Entre na administração.'});if(!/^[0-9a-f-]{36}$/i.test(req.params.id))return res.sendStatus(404);try{const {data,error}=await db.from(glbTable).select('object_key,filename,bytes,sha256').eq('id',req.params.id).maybeSingle();if(error)throw error;if(!data)return res.sendStatus(404);const bucket=await privateGLBBucket(),download=await bucket.download(data.object_key);if(download.error)throw download.error;const body=Buffer.from(await download.data.arrayBuffer());if(body.length!==data.bytes||crypto.createHash('sha256').update(body).digest('hex')!==data.sha256)throw Error('Falha de integridade do GLB.');res.set({'Content-Type':'model/gltf-binary','Content-Disposition':'attachment; filename="character.glb"'}).send(body);}catch(e){console.error('GLB download:',e.message);res.status(503).json({error:'Não foi possível carregar o arquivo salvo.'});}});
