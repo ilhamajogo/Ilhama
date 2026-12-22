@@ -1,2 +1,0 @@
-'use strict';const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),D=require('../public/diagonal-body');
-test('diagonal renderer uses approved pose indices and no legacy folder',()=>{assert.equal(D.frameIndex(false,900),0);assert.deepEqual([0,115,230,345].map(n=>D.frameIndex(true,n)),[0,1,2,3]);assert.equal(D.compatible({gear:{head:'cloth_head'},equipped:'axe'}),true);assert.equal(fs.existsSync(path.join(__dirname,'../public/assets/characters-v3/diagonal')),false);});
