@@ -213,7 +213,7 @@ function configureStudio(renderer,scene,root){
  if(key){key.intensity=2.5;key.position.set(-3,4,4);key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-1.4,right:1.4,top:1.6,bottom:-1.6,near:.1,far:12});key.shadow.normalBias=.012;key.shadow.bias=-.00015;key.target.position.set(0,.8,0);scene.add(key.target);}
  if(rim){rim.intensity=1.8;rim.position.set(3,3,-3);}
  const fill=new T.DirectionalLight(0xd4e4ff,.78);fill.position.set(3,1.7,3);scene.add(fill);
- root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+ root.traverse(o=>{if(o.isMesh){o.castShadow=!o.name.startsWith('cornea_')&&o.name!=='Unhas_detalhe'&&o.parent?.name!=='Mechas_finas';o.receiveShadow=true;}});
  // Small procedural studio environment for PBR reflectance.
  const env=new T.Scene();env.background=new T.Color(0x555b63);
  const emit=(w,h,x,y,z,power)=>{const p=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:power,side:T.DoubleSide}));p.position.set(x,y,z);p.lookAt(0,0,0);env.add(p);};
@@ -260,20 +260,25 @@ function refineV23(p,c){
  }
 }
 function buildClothShell(surface,skeleton,root){
- const src=surface.geometry,idx=src.index.array,group=src.groups[1],pa=src.attributes.position,normal=src.attributes.normal;
- const mapping=[],offsets=[],lookup=new Map(),edges=new Map(),faces=[],colors=[],uv=[],si=[],sw=[];
- function add(id,offset){const key=id+':'+offset;if(lookup.has(key))return lookup.get(key);const n=mapping.length;lookup.set(key,n);mapping.push(id);offsets.push(offset);
-  const col=src.attributes.color,fade=clamp((col.getX(id)-.17)/.15,0,1),base=new T.Color(0x624338);colors.push(T.MathUtils.lerp(col.getX(id),base.r,fade),T.MathUtils.lerp(col.getY(id),base.g,fade),T.MathUtils.lerp(col.getZ(id),base.b,fade));uv.push(src.attributes.uv.getX(id),src.attributes.uv.getY(id));
-  for(let k=0;k<4;k++){si.push(src.attributes.skinIndex.array[id*4+k]);sw.push(src.attributes.skinWeight.array[id*4+k]);}return n;}
- function edge(a,b){const key=Math.min(a,b)+':'+Math.max(a,b);if(edges.has(key))edges.get(key).count++;else edges.set(key,{a,b,count:1});}
- for(let k=group.start;k<group.start+group.count;k+=3){const a=idx[k],b=idx[k+1],c=idx[k+2];faces.push(add(a,1),add(b,1),add(c,1));edge(a,b);edge(b,c);edge(c,a);}
- const outerCount=faces.length;
- for(const {a,b,count} of edges.values())if(count===1){const A=add(a,1),B=add(b,1),C=add(a,0),D=add(b,0);faces.push(B,A,C,B,C,D);}
- const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(new Float32Array(mapping.length*3),3));geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setAttribute('skinIndex',new T.Uint16BufferAttribute(si,4));geo.setAttribute('skinWeight',new T.Float32BufferAttribute(sw,4));geo.setIndex(faces);geo.addGroup(0,outerCount,0);geo.addGroup(outerCount,faces.length-outerCount,1);
- const material=surface.material[1].clone();material.name='Shorts · casca de tecido';material.side=T.DoubleSide;material.roughness=.94;material.bumpScale=.0034;
- const edgeMat=material.clone();edgeMat.name='Borda costurada';edgeMat.color.setHex(0xbca28c);const mesh=new T.SkinnedMesh(geo,[material,edgeMat]);mesh.name='Shorts_camada_independente';root.add(mesh);root.updateMatrixWorld(true);mesh.bind(skeleton,surface.bindMatrix);mesh.frustumCulled=false;mesh.castShadow=true;mesh.receiveShadow=true;
- function sync(){const out=geo.attributes.position.array;for(let i=0;i<mapping.length;i++){const id=mapping[i],x=pa.getX(id),y=pa.getY(id),z=pa.getZ(id),band=Math.exp(-Math.pow((y-.829)/.014,2)),hem=Math.exp(-Math.pow((y-.604)/.013,2));const d=offsets[i]?(.004+.003*band+.002*hem):-.0005;out[i*3]=x+normal.getX(id)*d;out[i*3+1]=y+normal.getY(id)*d;out[i*3+2]=z+normal.getZ(id)*d;}geo.attributes.position.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingSphere();}
- sync();return {mesh,sync,stats:{vertices:mapping.length,triangles:faces.length/3}};
+ const src=surface.geometry,idx=src.index.array,pa=src.attributes.position,n=src.attributes.normal;
+ const colors=[],uv=[],si=[],sw=[],anchors=[],offsets=[],lookup=new Map(),edges=new Map(),faces=[],pos=[],base=new T.Color(0x624338);
+ const original=id=>({x:pa.getX(id),y:pa.getY(id),z:pa.getZ(id),weights:[[id,1]]});
+ function blend(a,b,t){const acc=new Map();for(const [id,w] of a.weights)acc.set(id,(acc.get(id)||0)+w*(1-t));for(const [id,w] of b.weights)acc.set(id,(acc.get(id)||0)+w*t);return {x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,z:a.z+(b.z-a.z)*t,weights:[...acc].filter(q=>q[1]>1e-8)};}
+ function clip(poly,key,limit,sign){const out=[];for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],va=(a[key]-limit)*sign,vb=(b[key]-limit)*sign;if(va>=0)out.push(a);if((va<0)!==(vb<0))out.push(blend(a,b,va/(va-vb)));}return out;}
+ function add(q,outer){const key=[q.x,q.y,q.z].map(v=>Math.round(v*1e6)).join(':')+':'+outer;if(lookup.has(key))return lookup.get(key);const id=anchors.length;lookup.set(key,id);anchors.push(q.weights);offsets.push(outer);pos.push(q.x,q.y,q.z);
+  let r=0,g=0,b=0,u=0,v=0;const wmap=new Map();for(const [j,w] of q.weights){const col=src.attributes.color;r+=col.getX(j)*w;g+=col.getY(j)*w;b+=col.getZ(j)*w;u+=src.attributes.uv.getX(j)*w;v+=src.attributes.uv.getY(j)*w;for(let k=0;k<4;k++){const bi=src.attributes.skinIndex.array[j*4+k],bw=src.attributes.skinWeight.array[j*4+k]*w;wmap.set(bi,(wmap.get(bi)||0)+bw);}}
+  const mix=clamp((r-.17)/.15,0,1);colors.push(T.MathUtils.lerp(r,base.r,mix),T.MathUtils.lerp(g,base.g,mix),T.MathUtils.lerp(b,base.b,mix));uv.push(u,v);const ws=[...wmap].sort((a,b)=>b[1]-a[1]).slice(0,4),sum=ws.reduce((s,a)=>s+a[1],0)||1;for(let k=0;k<4;k++){si.push(ws[k]?.[0]||0);sw.push((ws[k]?.[1]||0)/sum);}return id;}
+ function edge(a,b,qa,qb){const key=Math.min(a,b)+':'+Math.max(a,b);if(edges.has(key))edges.get(key).count++;else edges.set(key,{a,b,qa,qb,count:1});}
+ // Clip the original mesh to exact hem and waistband planes rather than entire triangles.
+ for(let k=0;k<idx.length;k+=3){let poly=[original(idx[k]),original(idx[k+1]),original(idx[k+2])];if(poly.every(q=>q.y<.574)||poly.every(q=>q.y>.856)||poly.every(q=>Math.abs(q.x)>.225))continue;
+  poly=clip(poly,'y',.574,1);if(poly.length<3)continue;poly=clip(poly,'y',.856,-1);if(poly.length<3)continue;poly=clip(poly,'x',-.225,1);if(poly.length<3)continue;poly=clip(poly,'x',.225,-1);if(poly.length<3)continue;
+  const ids=poly.map(q=>add(q,1));for(let i=1;i<ids.length-1;i++)if(ids[0]!==ids[i]&&ids[i]!==ids[i+1]&&ids[0]!==ids[i+1])faces.push(ids[0],ids[i],ids[i+1]);for(let i=0;i<ids.length;i++){const j=(i+1)%ids.length;if(ids[i]!==ids[j])edge(ids[i],ids[j],poly[i],poly[j]);}}
+ const outerCount=faces.length;for(const {a,b,qa,qb,count} of edges.values())if(count===1){const c=add(qa,0),d=add(qb,0);faces.push(b,a,c,b,c,d);}
+ const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setAttribute('skinIndex',new T.Uint16BufferAttribute(si,4));geo.setAttribute('skinWeight',new T.Float32BufferAttribute(sw,4));geo.setIndex(faces);geo.addGroup(0,outerCount,0);geo.addGroup(outerCount,faces.length-outerCount,1);
+ const material=surface.material[1].clone();material.name='Shorts · tecido com espessura';material.side=T.DoubleSide;material.roughness=.94;material.bumpScale=.0034;const edgeMat=material.clone();edgeMat.name='Bainha';edgeMat.color.setHex(0x9a7a65);
+ const mesh=new T.SkinnedMesh(geo,[material,edgeMat]);mesh.name='Shorts_camada_independente';root.add(mesh);root.updateMatrixWorld(true);mesh.bind(skeleton,surface.bindMatrix);mesh.frustumCulled=false;mesh.castShadow=true;mesh.receiveShadow=true;
+ function sync(){const out=geo.attributes.position.array;for(let i=0;i<anchors.length;i++){let x=0,y=0,z=0,nx=0,ny=0,nz=0;for(const [j,w] of anchors[i]){x+=pa.getX(j)*w;y+=pa.getY(j)*w;z+=pa.getZ(j)*w;nx+=n.getX(j)*w;ny+=n.getY(j)*w;nz+=n.getZ(j)*w;}const len=Math.hypot(nx,ny,nz)||1,band=Math.exp(-Math.pow((y-.836)/.012,2)),hem=Math.exp(-Math.pow((y-.585)/.009,2)),d=offsets[i]?(.0045+.003*band+.002*hem):-.0005;out[i*3]=x+nx/len*d;out[i*3+1]=y+ny/len*d;out[i*3+2]=z+nz/len*d;}geo.attributes.position.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingSphere();}
+ sync();return {mesh,sync,stats:{vertices:anchors.length,triangles:faces.length/3}};
 }
 function buildCorneas(meshes){
  const layers=[];
@@ -298,7 +303,7 @@ function buildHair(head,origin){
  const shell=new T.Mesh(cap,dark);shell.name='Base_cabelo';shell.material.side=T.DoubleSide;group.add(shell);
  // Curved broad locks with tapered ends; fewer tubes in distant views.
  const detail=new T.Group();detail.name='Mechas_finas';group.add(detail);
- for(let j=0;j<38;j++){const th=j/38*2*Math.PI,pts=[];for(let k=0;k<=12;k++){const t=.10+.88*k/12;pts.push(point(th+.31*Math.sin(t*Math.PI)*Math.cos(th-.8),t,.0035+.005*Math.sin(Math.PI*t)));}const curve=new T.CatmullRomCurve3(pts),geom=new T.TubeGeometry(curve,18,.0048+(j%3)*.0008,5,false);const mesh=new T.Mesh(geom,j%5===0?accent:mat);mesh.name='Mecha_'+j;group.add(mesh);}
+ for(let j=0;j<38;j++){const th=j/38*2*Math.PI,pts=[];for(let k=0;k<=12;k++){const t=.10+.88*k/12;pts.push(point(th+.31*Math.sin(t*Math.PI)*Math.cos(th-.8),t,.0035+.005*Math.sin(Math.PI*t)));}const curve=new T.CatmullRomCurve3(pts),geom=new T.TubeGeometry(curve,18,.0032+(j%3)*.00055,5,false);const ap=geom.attributes.position;for(let row=0;row<=18;row++){const t=row/18,center=curve.getPointAt(t),taper=.35+.65*Math.sin(Math.PI*t)**.4;for(let k=0;k<=5;k++){const id=row*6+k;ap.setXYZ(id,center.x+(ap.getX(id)-center.x)*taper,center.y+(ap.getY(id)-center.y)*taper,center.z+(ap.getZ(id)-center.z)*taper);}}geom.computeVertexNormals();const mesh=new T.Mesh(geom,j%5===0?accent:mat);mesh.name='Mecha_'+j;group.add(mesh);}
  for(let j=0;j<52;j++){const th=(j+.41)/52*2*Math.PI,pts=[];for(let k=0;k<=8;k++){const t=.15+.80*k/8;pts.push(point(th+.30*Math.sin(t*Math.PI)*Math.cos(th-.8),t,.009));}const mesh=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),12,.00125,3,false),j%4===0?accent:mat);detail.add(mesh);}
  // Merge strands by material to reduce mobile draw calls while keeping separate fine-detail LOD.
  function mergeLocks(parent,filter){
@@ -312,30 +317,19 @@ function buildHair(head,origin){
  group.visible=true;return {group,detail};
 }
 function buildNails(surface,skeleton,root){
- const src=surface.geometry,p=src.attributes.position,ix=src.index.array,n=src.attributes.normal;
- const candidates={hand:[],foot:[]};for(let i=0;i<p.count;i++){const y=p.getY(i),a=Math.abs(p.getX(i));if(y>.62&&y<.708&&a>.23)candidates.hand.push(i);if(y<.085&&p.getZ(i)>.135)candidates.foot.push(i);}
- const pairs=[],vertices=[],uv=[],indices=[],si=[],sw=[];
- // Surface anchors: use closest visible vertex in bind space; rigid rig is not replaced.
- for(const side of [-1,1]){
-  for(let j=0;j<4;j++){const x=side*(.258+j*.019),y=[.653,.645,.649,.660][j];make('hand',x,y,.040,.006,.009);}
-  for(let j=0;j<5;j++){const x=side*(.068+j*.023),z=.174-j*.007;make('foot',x,.044,z,.008-j*.00075,.010-j*.0009);}
- }
- function make(kind,x,y,z,rx,ry){
-  const hand=kind==='hand',ids=candidates[kind],base=vertices.length/3,N=20;
-  function add(u,v){
-   const X=x+u*rx,Y=hand?y+v*ry:y,Z=hand?z:z+v*ry;let best=-1,d=Infinity;
-   for(const id of ids){if(Math.sign(p.getX(id))!==Math.sign(x))continue;const a=p.getX(id)-X,b=p.getY(id)-Y,c=p.getZ(id)-Z;const q=hand?a*a+b*b+.22*c*c:a*a+c*c+.18*b*b;if(q<d){best=id;d=q;}}
-   if(best<0)return;
-   const off=.0016,px=X,py=hand?Y:p.getY(best)+off,pz=hand?p.getZ(best)+off:Z;
-   vertices.push(px,py,pz);uv.push((u+1)/2,(v+1)/2);pairs.push({id:best,dx:px-p.getX(best),dy:py-p.getY(best),dz:pz-p.getZ(best)});
-   for(let k=0;k<4;k++){si.push(src.attributes.skinIndex.array[best*4+k]);sw.push(src.attributes.skinWeight.array[best*4+k]);}
-  }
-  add(0,0);for(let i=0;i<N;i++){const a=i/N*2*Math.PI;add(Math.cos(a),Math.sin(a));}for(let i=0;i<N;i++)indices.push(base,base+1+i,base+1+(i+1)%N);
- }
- const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setAttribute('skinIndex',new T.Uint16BufferAttribute(si,4));geo.setAttribute('skinWeight',new T.Float32BufferAttribute(sw,4));geo.setIndex(indices);geo.computeVertexNormals();
- const m=new T.SkinnedMesh(geo,new T.MeshPhysicalMaterial({name:'Unhas',color:0xc99580,roughness:.52,clearcoat:.22,clearcoatRoughness:.45,side:T.DoubleSide}));m.name='Unhas_detalhe';root.add(m);root.updateMatrixWorld(true);m.bind(skeleton,surface.bindMatrix);m.frustumCulled=false;
- function sync(){const a=geo.attributes.position.array;for(let i=0;i<pairs.length;i++){const q=pairs[i];a[i*3]=p.getX(q.id)+q.dx;a[i*3+1]=p.getY(q.id)+q.dy;a[i*3+2]=p.getZ(q.id)+q.dz;}geo.attributes.position.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingSphere();}
- return {mesh:m,sync};
+ const src=surface.geometry,p=src.attributes.position,idx=src.index.array;
+ const candidates={hand:[],foot:[]};for(let k=0;k<idx.length;k+=3){const t=[idx[k],idx[k+1],idx[k+2]],y=t.map(i=>p.getY(i)),x=t.map(i=>Math.abs(p.getX(i))),z=t.map(i=>p.getZ(i));if(Math.max(...y)>.615&&Math.min(...y)<.71&&Math.max(...x)>.23)candidates.hand.push(t);if(Math.min(...y)<.09&&Math.max(...z)>.13)candidates.foot.push(t);}
+ const anchors=[],vertices=[],uv=[],indices=[],si=[],sw=[];
+ function project(kind,X,Y){const hand=kind==='hand';let best=null,max=-Infinity;for(const ids of candidates[kind]){const a=ids[0],b=ids[1],c=ids[2],ax=p.getX(a),bx=p.getX(b),cx=p.getX(c),ay=hand?p.getY(a):p.getZ(a),by=hand?p.getY(b):p.getZ(b),cy=hand?p.getY(c):p.getZ(c);const d=(by-cy)*(ax-cx)+(cx-bx)*(ay-cy);if(Math.abs(d)<1e-12)continue;const u=((by-cy)*(X-cx)+(cx-bx)*(Y-cy))/d,v=((cy-ay)*(X-cx)+(ax-cx)*(Y-cy))/d,w=1-u-v;if(Math.min(u,v,w)<-.0001)continue;const depth=u*(hand?p.getZ(a):p.getY(a))+v*(hand?p.getZ(b):p.getY(b))+w*(hand?p.getZ(c):p.getY(c));if(depth>max){max=depth;best={ids,weights:[u,v,w]};}}return best;}
+ function make(kind,x,y,rx,ry){const base=vertices.length/3,N=20,R=3,points=[];function add(u,v){const hand=kind==='hand',hit=project(kind,x+u*rx,y+v*ry);if(!hit)return false;points.push({...hit,off:.0013+.001*Math.max(0,1-u*u-v*v),hand,u,v});return true;}
+  if(!add(0,0))return;for(let j=1;j<=R;j++)for(let k=0;k<N;k++){const a=k/N*2*Math.PI,t=j/R;if(!add(Math.cos(a)*t,Math.sin(a)*t))return;}
+  for(const q of points){anchors.push(q);vertices.push(0,0,0);uv.push((q.u+1)/2,(q.v+1)/2);const map=new Map();for(let j=0;j<3;j++)for(let k=0;k<4;k++){const bi=src.attributes.skinIndex.array[q.ids[j]*4+k],bw=src.attributes.skinWeight.array[q.ids[j]*4+k]*q.weights[j];map.set(bi,(map.get(bi)||0)+bw);}const ws=[...map].sort((a,b)=>b[1]-a[1]).slice(0,4),sum=ws.reduce((a,b)=>a+b[1],0)||1;for(let k=0;k<4;k++){si.push(ws[k]?.[0]||0);sw.push((ws[k]?.[1]||0)/sum);}}
+  for(let k=0;k<N;k++){const j=(k+1)%N;indices.push(base,base+1+k,base+1+j);for(let r=1;r<R;r++){const a=base+1+(r-1)*N+k,b=base+1+(r-1)*N+j,c=base+1+r*N+k,d=base+1+r*N+j;indices.push(a,c,b,b,c,d);}}}
+ for(const side of [-1,1]){for(let j=0;j<4;j++)make('hand',side*(.258+j*.019),[.654,.646,.650,.661][j],.0058,.007);for(let j=0;j<5;j++)make('foot',side*(.068+j*.023),.173-j*.007,.007-j*.00065,.0075-j*.00075);}
+ const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setAttribute('skinIndex',new T.Uint16BufferAttribute(si,4));geo.setAttribute('skinWeight',new T.Float32BufferAttribute(sw,4));geo.setIndex(indices);
+ const m=new T.SkinnedMesh(geo,new T.MeshPhysicalMaterial({name:'Unhas',color:0xe1ae96,roughness:.58,clearcoat:.15,clearcoatRoughness:.52,side:T.DoubleSide}));m.name='Unhas_detalhe';root.add(m);root.updateMatrixWorld(true);m.bind(skeleton,surface.bindMatrix);m.frustumCulled=false;
+ function sync(){const a=geo.attributes.position.array;for(let i=0;i<anchors.length;i++){const q=anchors[i];let x=0,y=0,z=0;for(let j=0;j<3;j++){const id=q.ids[j],w=q.weights[j];x+=p.getX(id)*w;y+=p.getY(id)*w;z+=p.getZ(id)*w;}a[i*3]=x;a[i*3+1]=y+(q.hand?0:q.off);a[i*3+2]=z+(q.hand?q.off:0);}geo.attributes.position.needsUpdate=true;geo.computeVertexNormals();if(anchors.length)geo.computeBoundingSphere();}
+ sync();return {mesh:m,sync};
 }
 
 function createBody(){
@@ -599,7 +593,7 @@ function installSculptEditor(body,front,headOrigin){
     // Match current user sculpt delta on the historical surface for a fair visual inspection.
     const oldMeshes=new Map(prior.meshes.map(m=>[m.name,m]));
     for(let j=0;j<parts.length;j++){const p=parts[j],q=oldMeshes.get(p.m.name);if(!q||q.geometry.attributes.position.array.length!==p.p.array.length)continue;const a=q.geometry.attributes.position.array;for(let k=0;k<a.length;k++)a[k]+=p.p.array[k]-initial[j][k];q.geometry.attributes.position.needsUpdate=true;q.geometry.computeVertexNormals();q.geometry.computeBoundingSphere();}
-    root.visible=false;oldSceneRoot.visible=true;addView('V22 · frente',0,.825,1.02,0);oldSceneRoot.visible=false;root.visible=true;addView('V23 · frente',0,.825,1.02,0);
+    root.visible=false;oldSceneRoot.visible=true;addView('V22 · frente',0,.825,1.02,0);oldSceneRoot.visible=false;root.visible=true;addView('V23 · frente',0,.825,1.02,0);const hairVisible=root.userData.hair?.visible;if(root.userData.hair)root.userData.hair.visible=false;addView('V23 · sem cabelo (comparação)',0,.825,1.02,0);if(root.userData.hair)root.userData.hair.visible=hairVisible;
    }else{const t=document.createElement('p');t.textContent='V22 indisponível para comparação nesta conexão.';box.appendChild(t);}
    msg('Vistas geradas pelo Three.js a partir da malha atual.');
   }catch(e){msg('Falha na inspeção: '+e.message);}finally{
