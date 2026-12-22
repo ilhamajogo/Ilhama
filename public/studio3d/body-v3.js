@@ -1,10 +1,10 @@
-/* Ilhama Studio 3D preview v14: raise sculpted mouth by another 2.5 cm, preserving lip geometry. */
+/* Ilhama Studio 3D preview v14.1: raise sculpted mouth by another 2.5 cm, preserving lip geometry. */
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./vendor/three-r160.min.js'));else root.IlhamaBodyLab=factory(root.THREE);})(typeof window==='undefined'?globalThis:window,function(T){'use strict';
 const directions=['S','SE','L','NE','N','NO','O','SO'],standard={height:1.65,footY:0,unit:'metre',up:'Y',forward:'+Z',cameraElevation:12,cell:[256,320]};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function smooth(a,b,k){const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25;}
 function createBody(){
- const root=new T.Group();root.name='IlhamaBody_preview_v14';const joints={},bones=[],forms=[],meshes=[];
+ const root=new T.Group();root.name='IlhamaBody_preview_v14_1';const joints={},bones=[],forms=[],meshes=[];
  function bone(parent,name,x,y,z){const b=new T.Bone();b.name=name;b.position.set(x,y,z);parent.add(b);joints[name]=b;bones.push(b);return b;}
  const pelvis=bone(root,'pelvis',0,.76,0),spine=bone(pelvis,'spine',0,.13,0),chest=bone(spine,'chest',0,.225,0),neck=bone(chest,'neck',0,.115,0),head=bone(neck,'head',0,.115,0);
  for(const [side,sgn] of [['left',-1],['right',1]]){
@@ -146,7 +146,19 @@ function createBody(){
  stripe('sombra_labio',lip,[[-.014,1.315],[0,1.314],[.014,1.315]],.0009,.0033);
  function setPose(name){if(!['neutral','calibration'].includes(name))throw Error('Pose desconhecida');for(const [side,s] of [['left',-1],['right',1]]){joints[side+'_shoulder'].rotation.set(0,0,name==='calibration'?s*.53:0);joints[side+'_elbow'].rotation.set(0,0,0);}root.updateMatrixWorld(true);skeleton.update();}
  function setStyle(mode){if(!['soft','toon'].includes(mode))throw Error('Estilo inválido');if(mode==='toon'){if(!surface.userData.toon){const gradient=new T.DataTexture(new Uint8Array([92,162,224,255]),4,1,T.RedFormat);gradient.minFilter=gradient.magFilter=T.NearestFilter;gradient.generateMipmaps=false;gradient.needsUpdate=true;surface.userData.toon=new T.MeshToonMaterial({vertexColors:true,gradientMap:gradient});}surface.material=surface.userData.toon;}else surface.material=mat;}
- setPose('neutral');return {root,joints,skeleton,meshes,surface,geometry:geo,setPose,setStyle,stats:{vertices:vertices.length/3,triangles:triangles.length/3}};
+ setPose('neutral');
+ // Show the actual loaded model revision, after the studio finishes initializing.
+ if(typeof document!=='undefined' && typeof window!=='undefined'){
+  Promise.resolve().then(()=>{
+   const status=document.getElementById('status');
+   if(status&&status.textContent==='Corpo 3D carregado'){
+    status.textContent='Corpo 3D carregado · V14.1';
+    const info=document.getElementById('info');
+    if(info)info.textContent+=' · V14.1 · Boca +2,5 cm em relação à V13';
+   }
+  });
+ }
+ return {root,joints,skeleton,meshes,surface,geometry:geo,setPose,setStyle,stats:{vertices:vertices.length/3,triangles:triangles.length/3}};
 }
 return {createBody,standard,directions};
 });
