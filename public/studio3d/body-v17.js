@@ -1,10 +1,42 @@
-/* Ilhama Studio 3D preview v18.1: restore saved character automatically when the editor opens. */
+/* Ilhama Studio 3D preview v19: reference-inspired torso, back, waist and hip detailing; preserve saved face and topology. */
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./vendor/three-r160.min.js'));else root.IlhamaBodyLab=factory(root.THREE);})(typeof window==='undefined'?globalThis:window,function(T){'use strict';
 const directions=['S','SE','L','NE','N','NO','O','SO'],standard={height:1.65,footY:0,unit:'metre',up:'Y',forward:'+Z',cameraElevation:12,cell:[256,320]};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function smooth(a,b,k){const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25;}
+
+// V19: localized torso surface detailing; preserve the V15 topology and facial coordinates.
+function refineTorso(positions,colors){
+ const bell=(v,c,r)=>Math.exp(-Math.pow((v-c)/r,2));
+ const fade=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
+ for(let i=0;i<positions.length;i+=3){
+  const x=positions[i],y=positions[i+1],z=positions[i+2],ax=Math.abs(x);
+  // No edits to the head/neck, forearms, hands or lower legs.
+  const vertical=fade(.69,.79,y)*(1-fade(1.19,1.29,y));
+  if(vertical===0||ax>.283)continue;
+  const sideMask=1-fade(.166,.237,ax),front=fade(.045,.105,z),back=fade(.035,.105,-z);
+  const shoulder=bell(y,1.145,.060)*bell(ax,.177,.045);
+  const waist=bell(y,.915,.073)*fade(.085,.155,ax)*sideMask;
+  const hip=bell(y,.793,.060)*fade(.08,.146,ax)*sideMask;
+  positions[i]=x*(1+vertical*(.040*shoulder-.035*waist+.018*hip));
+  // Soft torso contours, with subtle shading rather than hard seams.
+  const chest=bell(y,1.105,.065)*bell(ax,.085,.066);
+  const sternum=bell(y,1.106,.064)*bell(ax,0,.018);
+  const lowerContour=bell(y,1.035,.018)*bell(ax,.081,.059);
+  const abdomen=bell(y,.966,.095)*bell(ax,.055,.074);
+  const shoulderBlade=bell(y,1.111,.077)*bell(ax,.092,.059);
+  const backLine=bell(y,1.045,.130)*bell(ax,0,.021);
+  const pelvisCurve=bell(y,.791,.067)*bell(ax,.073,.10);
+  positions[i+2]=z+vertical*sideMask*(front*(.012*chest-.003*sternum-.003*lowerContour+.003*abdomen+.003*pelvisCurve)-back*(.008*shoulderBlade-.003*backLine+.003*pelvisCurve));
+  // Small pigment cues to match the reference's illustrated folds and outlines.
+  const detail=vertical*sideMask*(front*(.035*sternum+.035*lowerContour+.025*bell(y,.920,.012)*bell(ax,0,.014))+back*.032*backLine);
+  const band=bell(y,.833,.010)*sideMask*vertical;
+  const shade=1-Math.min(.12,detail+.055*band);
+  colors[i]*=shade;colors[i+1]*=shade;colors[i+2]*=shade;
+ }
+}
+
 function createBody(){
- const root=new T.Group();root.name='IlhamaBody_preview_v18_1';const joints={},bones=[],forms=[],meshes=[];
+ const root=new T.Group();root.name='IlhamaBody_preview_v19';const joints={},bones=[],forms=[],meshes=[];
  function bone(parent,name,x,y,z){const b=new T.Bone();b.name=name;b.position.set(x,y,z);parent.add(b);joints[name]=b;bones.push(b);return b;}
  const pelvis=bone(root,'pelvis',0,.76,0),spine=bone(pelvis,'spine',0,.13,0),chest=bone(spine,'chest',0,.225,0),neck=bone(chest,'neck',0,.115,0),head=bone(neck,'head',0,.115,0);
  for(const [side,sgn] of [['left',-1],['right',1]]){
@@ -88,6 +120,7 @@ function createBody(){
    else{const a=vertex(I[0],O[0]),b=vertex(I[0],O[1]),c=vertex(I[1],O[1]),d=vertex(I[1],O[0]);tri(a,b,c,normal);tri(a,c,d,normal);}
   }
  }
+ refineTorso(vertices,colors);
  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.setAttribute('skinIndex',new T.Uint16BufferAttribute(indices,4));geo.setAttribute('skinWeight',new T.Float32BufferAttribute(weights,4));geo.setIndex(triangles);geo.computeVertexNormals();geo.computeBoundingBox();
  const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.88,metalness:0}),surface=new T.SkinnedMesh(geo,mat);surface.name='Corpo_continuo';root.add(surface);root.updateMatrixWorld(true);const skeleton=new T.Skeleton(bones);surface.bind(skeleton);surface.normalizeSkinWeights();surface.frustumCulled=false;meshes.push(surface);
  // Face details are projected onto the actual surface, not floating eyeball spheres.
@@ -155,9 +188,9 @@ function createBody(){
   Promise.resolve().then(()=>{
    const status=document.getElementById('status');
    if(status&&status.textContent==='Corpo 3D carregado'){
-    status.textContent='Corpo 3D carregado · V18.1';
+    status.textContent='Corpo 3D carregado · V19';
     const info=document.getElementById('info');
-    if(info)info.textContent+=' · V18.1 · Recuperação automática · Base V15';
+    if(info)info.textContent+=' · V19 · Tronco e quadril refinados · Base V15';
    }
   });
  }
@@ -185,7 +218,7 @@ function installSculptEditor(body,front,headOrigin){
  #ilhamaSculpt .arrows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
  #ilhamaSculpt small{line-height:1.4;color:#c0d4ce}
  </style>
- <strong>Editor de modelagem 3D · V18.1</strong>
+ <strong>Editor de modelagem 3D · V19</strong>
  <div class="tools" id="scModes">
  <button type="button" data-mode="orbit" aria-pressed="true">Girar câmera</button>
  <button type="button" data-mode="grab" aria-pressed="false">Mover pincel</button>
