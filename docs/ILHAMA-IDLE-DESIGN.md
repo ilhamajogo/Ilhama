@@ -138,3 +138,17 @@ Os prints do menu inferior esquerdo mostram esta sequência: Depot, Forja, Imbue
 - Sala da missão: anfitrião, participantes, vocação, nível, estado de prontidão, vagas, contador de prontos, convite pelo nome do personagem e botão começar. A referência mostra seletores separados de conjuntos da Action Bar para o percurso (Run) e o boss, com opção de manter a barra atual. Não confundir esses conjuntos com as regras de uma caçada comum.
 - Proposta Ilhama: missões encadeadas, progresso persistente por personagem, requisitos verificados no servidor, controle de acesso e prontidão das salas, recompensas entregues uma única vez conforme as regras de cada missão. Nomes, nível, abates, quantidade de vagas, possibilidade de repetir e balanceamento ainda a definir. Não reproduzir nomes de quests, artes, jogadores ou textos originais da referência.
 - Próxima referência na ordem: Arena. Registro documental, sem implementação.
+
+### Arena — revisão das referências
+- Catálogo de arenas com dificuldade progressiva, nível recomendado, taxa de entrada em Gold e indicador de conclusão.
+- Detalhes: descrição, nível recomendado, quantidade de bosses, taxa de entrada e limite de tempo por boss. Exemplo da primeira arena da referência: nível recomendado 30, dez bosses em sequência, 1.000 gp e cinco minutos por boss. Valores não aprovados para Ilhama.
+- Escada de adversários numerados, com ícones e nomes, e mesa do vencedor com prévia dos itens. A referência distingue recompensa já recebida; repetir uma arena concluída não concede nova recompensa, mas continua cobrando a taxa.
+- Proposta: progresso e recompensas por personagem, validação de entrada e custos pelo servidor, controle de tempo e avanço das etapas, concessão única de recompensa. Definir regras de derrota, interrupção, repetição e escolha do prêmio. Identidade e balanceamento próprios.
+
+### Torre — referências iniciais
+- Conforme o print anterior da Torre Arcana: desafio por andares com ondas progressivamente mais fortes e boss a cada dez andares.
+- Interface com andar atual, barra de progresso até o próximo baú, indicador de recorde/progresso, linha vertical de andares, botão de resgatar recompensas pendentes e botão enfrentar o andar atual.
+- A referência mostra contador 20/20 ao lado da entrada; significado e regra de renovação não confirmados. Outra aventura ativa bloqueia o início do desafio.
+- Proposta Ilhama: salvar progresso por personagem, avanço por conclusão de andar, recompensas de marcos com resgate único, validar acesso e impedir aventuras simultâneas. Definir ondas, número de andares, frequência dos bosses, recompensas e eventuais limites de tentativas. Não assumir os parâmetros da referência como definitivos.
+- Os dois prints adicionais enviados após Arena ainda não puderam ser inspecionados; este registro se baseia no print anterior da Torre já visível na conversa. Complementar quando acessíveis.
+- Próxima aba na ordem: Treino. Registro documental; nenhum código de jogo, banco ou hospedagem modificado.
