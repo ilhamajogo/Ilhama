@@ -1,0 +1,39 @@
+name: TFS legacy reader synthetic test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/tfs-legacy.yml'
+      - 'engine/legacy/**'
+permissions:
+  contents: read
+concurrency:
+  group: tfs-legacy-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  runtime:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 35
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_DATABASE: ilhama_test
+          MARIADB_USER: ilhama_test
+          MARIADB_PASSWORD: ci_disposable_user_only
+          MARIADB_ROOT_PASSWORD: ci_disposable_root_only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends git cmake build-essential libboost-date-time-dev libboost-system-dev libboost-filesystem-dev libboost-iostreams-dev libcrypto++-dev libpugixml-dev libluajit-5.1-dev libmariadb-dev libmariadb-dev-compat libfmt-dev mariadb-client openssl curl python3
+      - name: Compile opt-in reader and start synthetic test world
+        run: bash engine/legacy/smoke.sh
