@@ -142,19 +142,28 @@ function proceduralMaps(kind,size=256){
  const base=canvas(),bump=canvas(),rough=canvas();
  const cb=base.getContext('2d'),ch=bump.getContext('2d'),cr=rough.getContext('2d');
  if(!cb||!ch||!cr)return {};
- let seed=17209;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ const salts={skin:0x51ed270b,cloth:0x2c9277b5,lip:0x6a09e667,iris:0xbb67ae85};
+ let seed=(17209^(salts[kind]||0x3c6ef372))>>>0;
+ const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
  const B=cb.createImageData(size,size),H=ch.createImageData(size,size),R=cr.createImageData(size,size);
  const clampByte=n=>Math.max(0,Math.min(255,Math.round(n)));
+ const tau=Math.PI*2;
+ // Integer-frequency harmonics make the maps tile seamlessly while avoiding harsh pixel noise.
+ const softGrain=(u,v,fu,fv,phase=0)=>.5*(Math.sin(tau*(u*fu+.13*Math.sin(tau*v*3+phase)))+Math.cos(tau*(v*fv+.11*Math.sin(tau*u*4-phase))));
  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
   const i=(y*size+x)*4,u=x/size,v=y/size,n=rnd()-.5;
   let r=248,g=246,b=243,h=128+n*10,q=220+n*10;
   if(kind==='skin'){
-   const wave=Math.sin(u*37.7)*Math.cos(v*25.13)*2.2,grain=n*7+wave;
-   r=248+grain;g=244+grain;b=240+grain;h=132+n*15;q=206+n*14;
+   const broad=softGrain(u,v,6,7,.2),mid=softGrain(u,v,37,43,.7),pores=Math.sin(tau*(u*109+.08*Math.sin(tau*v*17)))*Math.sin(tau*(v*127+.06*Math.sin(tau*u*13)));
+   const pigment=broad*1.35+mid*.55+n*1.05;
+   r=248+pigment;g=244+pigment*.92;b=240+pigment*.78;
+   h=128+broad*2.1+mid*1.1+pores*1.1+n*1.1;q=206+broad*3.5+mid*1.8+n*1.8;
   }else if(kind==='cloth'){
-   const warp=Math.sin(x*Math.PI*.5),weft=Math.sin(y*Math.PI*.5),weave=(warp+weft)*.5;
-   const fleck=Math.sin(u*31.4+v*12.6)*Math.cos(v*25.1)*2;
-   r=235+weave*10+n*9+fleck;g=229+weave*10+n*9+fleck;b=222+weave*9+n*9+fleck;h=128+weave*37+n*12;q=229+weave*10+n*9;
+   const warp=Math.cos(tau*(u*64+.08*Math.sin(tau*v*8))),weft=Math.cos(tau*(v*64+.08*Math.sin(tau*u*8))),weave=(warp+weft)*.5;
+   const twill=softGrain(u,v,13,15,.4),fleck=softGrain(u,v,83,97,.9);
+   const fiber=weave*3.4+twill*1.25+n*1.5+fleck*.7;
+   r=235+fiber;g=229+fiber*.96;b=222+fiber*.88;
+   h=128+weave*25+twill*4+fleck*1.5+n*2;q=229+weave*4+twill*1.2+n*2;
   }else if(kind==='lip'){
    const ridge=Math.sin(u*2*Math.PI*32+Math.sin(v*12)*.5);
    r=249+n*3;g=239+ridge*3;b=235+ridge*3;h=128+ridge*20+n*7;q=170+ridge*10;
@@ -190,7 +199,7 @@ function setupBodyMaterials(g){
  const idx=g.index.array,skin=[],fabric=[];
  for(let i=0;i<idx.length;i+=3){const a0=idx[i]*3,a1=idx[i+1]*3,a2=idx[i+2]*3,x=(a[a0]+a[a1]+a[a2])/3,y=(a[a0+1]+a[a1+1]+a[a2+1])/3;(cloth(x,y)?fabric:skin).push(idx[i],idx[i+1],idx[i+2]);}
  g.setIndex(skin.concat(fabric));g.clearGroups();g.addGroup(0,skin.length,0);g.addGroup(skin.length,fabric.length,1);
- return [new T.MeshPhysicalMaterial({name:'Pele procedural',vertexColors:true,roughness:.86,metalness:0,bumpScale:.0011,clearcoat:.12,clearcoatRoughness:.60,sheen:.12,sheenColor:0xb96f53,sheenRoughness:.8,...proceduralMaps('skin',512)}),new T.MeshStandardMaterial({name:'Tecido trançado procedural',vertexColors:true,roughness:.97,metalness:0,bumpScale:.0028,...proceduralMaps('cloth')})];
+ return [new T.MeshPhysicalMaterial({name:'Pele procedural',vertexColors:true,roughness:.86,metalness:0,bumpScale:.0011,clearcoat:.12,clearcoatRoughness:.60,sheen:.12,sheenColor:0xb96f53,sheenRoughness:.8,...proceduralMaps('skin',512)}),new T.MeshStandardMaterial({name:'Tecido trançado procedural',vertexColors:true,roughness:.97,metalness:0,bumpScale:.0028,...proceduralMaps('cloth',512)})];
 }
 function enhanceFaceMaterials(meshes,surface){
  const irisMaps=proceduralMaps('iris'),lipMaps=proceduralMaps('lip',128);
@@ -257,6 +266,41 @@ function refineV23(p,c){
   }
   p[i]+=dx;p[i+1]=Math.max(0,y+dy);p[i+2]+=dz;
   for(let k=0;k<3;k++)c[i+k]=clamp(c[i+k]*clamp(t,.72,1.2),0,1);
+ }
+}
+// V23 polish: clarify the reference's athletic forms with very small, skin-only relief.
+// Keep facial landmarks and the existing 17-bone weights untouched.
+function refineV23Polish(p,c){
+ const g=(v,a,w)=>Math.exp(-Math.pow((v-a)/w,2)),e=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
+ for(let i=0;i<p.length;i+=3){
+  const x=p[i],y=p[i+1],z=p[i+2],a=Math.abs(x),sg=x<0?-1:1;
+  if(y>1.29)continue;
+  const front=e(.025,.085,z),back=e(.025,.085,-z),shorts=(1-e(.191,.216,a))*e(.571,.595,y)*(1-e(.838,.86,y)),skin=1-shorts;
+  let dx=0,dz=0,tone=1;
+  const torso=e(.86,.91,y)*(1-e(1.20,1.29,y))*(1-e(.16,.226,a));
+  const pec=g(y,1.111,.044)*g(a,.083,.061),sternum=g(a,.014,.015)*g(y,1.095,.064);
+  const pecEdge=g(y,1.046+.033*Math.pow(a/.17,2),.015)*g(a,.092,.060);
+  dz+=torso*front*(.0065*pec-.0022*sternum-.0020*pecEdge);
+  tone+=torso*front*(.050*pec-.080*sternum-.105*pecEdge);
+  const absZone=e(.87,.90,y)*(1-e(1.045,1.075,y))*front*(1-e(.13,.17,a));
+  const absRows=g(y,1.014,.022)+g(y,.964,.022)+g(y,.914,.022);
+  const absBlocks=(g(a,.038,.026)+g(a,.101,.027))*absRows,absCenter=g(a,.012,.009)*g(y,.963,.086);
+  const oblique=g(a,.143,.015)*g(y,.963,.088);
+  dz+=absZone*(.0018*absBlocks-.0012*absCenter+.0009*oblique);
+  tone+=absZone*(.052*absBlocks-.085*absCenter-.065*oblique);
+  const arm=e(.19,.24,a)*e(.76,.80,y)*(1-e(1.20,1.27,y));
+  const biceps=g(y,1.006,.052)*g(a,.253,.039),triceps=g(y,.993,.059)*g(a,.291,.028);
+  dx+=sg*arm*.0022*biceps;
+  dz+=arm*(front*(.0042*biceps+.0022*g(y,.854,.059)*g(a,.275,.039))-back*.0034*triceps);
+  tone+=arm*(front*(.045*biceps-.035*g(y,.936,.020)*g(a,.259,.037))-.055*back*triceps);
+  const leg=(1-e(.17,.205,a))*e(.07,.11,y)*(1-e(.55,.59,y));
+  const quad=g(y,.505,.071)*g(a,.111,.049),calf=g(y,.286,.075)*g(a,.114,.041),shin=g(y,.257,.105)*g(a,.108,.032);
+  dx+=sg*leg*.0024*quad;
+  dz+=leg*(front*(.0032*quad+.0014*shin)-back*.0036*calf);
+  tone+=leg*(front*(.040*quad+.025*shin)-back*.055*calf);
+  p[i]=x+dx*skin;p[i+2]=z+dz*skin;
+  const shade=clamp(1+(tone-1)*skin,.86,1.14);
+  for(let k=0;k<3;k++)c[i+k]=clamp(c[i+k]*shade,0,1);
  }
 }
 function buildClothShell(surface,skeleton,root){
@@ -420,6 +464,7 @@ function createBody(){
  refineTorso(vertices,colors);
  finishAvatar(vertices,colors);
  refineV23(vertices,colors);
+ refineV23Polish(vertices,colors);
  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.setAttribute('skinIndex',new T.Uint16BufferAttribute(indices,4));geo.setAttribute('skinWeight',new T.Float32BufferAttribute(weights,4));geo.setIndex(triangles);geo.computeVertexNormals();geo.computeBoundingBox();
  const mat=setupBodyMaterials(geo),surface=new T.SkinnedMesh(geo,mat);surface.name='Corpo_continuo';root.add(surface);root.updateMatrixWorld(true);const skeleton=new T.Skeleton(bones);surface.bind(skeleton);surface.normalizeSkinWeights();surface.frustumCulled=false;meshes.push(surface);
  // Face details are projected onto the actual surface, not floating eyeball spheres.
