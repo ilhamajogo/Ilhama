@@ -215,3 +215,21 @@ Os prints do menu inferior esquerdo mostram esta sequência: Depot, Forja, Imbue
 - A existência dessas telas não comprova funcionamento, elegibilidade, condições legais ou segurança das transações. Não reproduzir dados pessoais, formulários de identificação financeira, preços, imagens ou nomes de jogadores.
 - Escopo Ilhama: registrar RMT exclusivamente como referência de produto, separado do mercado interno. Não implementar nem ativar pagamentos reais, carteiras digitais, saques, cadastro financeiro ou conversão de ativos do jogo em dinheiro. Qualquer reconsideração futura exigirá avaliação jurídica, de privacidade, segurança, proteção de menores e conformidade com prestadores de pagamento por responsáveis habilitados.
 - O protótipo permanece restrito ao comércio de ativos fictícios com moeda exclusivamente interna, sem valor resgatável. Registro documental apenas, sem mudanças no código, banco ou hospedagem.
+
+### Mais — Personagem e Outfit (7 prints)
+**Personagem — painel consolidado de atributos**
+- Cabeçalho com retrato do personagem (incluindo montaria quando em uso), nome, nível, vocação, vida e mana máximas, velocidade e capacidade de carga em oz.
+- Atributos e skills: Fist, Club, Sword, Axe, Distance, Shielding e Magic Level. Cada linha tem ícone, nível base, bônus adicional destacado separadamente quando presente, percentual de progresso e barra para o próximo nível.
+- Progresso no Bestiary: entradas concluídas/total, percentual e bônus de experiência, dano e loot de boss.
+- Ofensiva: intervalo de dano, chance crítica, recuperação de vida e mana por dano (leech), bônus de tier e Bestiary. Defensiva: armadura e defesa.
+- Forja: indicadores percentuais Onslaught, Ruse, Momentum e Transcendence; os prints não estabelecem as fórmulas desses efeitos.
+- Proteções separadas por físico, fogo, gelo, terra, energia, morte e sagrado. Bônus de loot de boss discriminado por Bestiary, eventos, transmissão e seguidor na Twitch, com total; integrações externas são apenas observação, não requisito aprovado.
+- Proposta técnica: calcular atributos efetivos no servidor a partir de vocação, nível, skills, equipamentos, forja, imbuements, proficiência e outros bônus aplicáveis; usar os mesmos resultados no combate e na interface. Fórmulas, regras de combinação, limites e balanceamento do Ilhama a definir. Não copiar valores de um personagem da referência como padrão.
+
+**Outfit — guarda-roupa e montarias**
+- Menu de personalização com abas Outfits e Montarias, campo de busca, filtro de adquiridos, catálogo em grade, opção de modelo masculino/feminino na aba de roupas e indicação de itens disponíveis na loja ou por gold.
+- Prévia ampliada do personagem com roupa e montaria selecionadas, botão de girar a visualização, opção de usar/desusar montaria (inclui A Pé), dois controles de addons marcados Em breve na referência.
+- Quatro canais de cor independentes: Cabeça, Corpo, Pernas e Pés; cada canal tem amostra da cor atual e usa uma paleta em grade. A cor selecionada é destacada e a prévia reflete a combinação. Rodapé mostra outfit e montaria em seleção, com botão Salvar.
+- Na referência, todas as montarias concedem +10 de velocidade, diferenciando-se visualmente. Há uma opção de aquisição por gold (Donkey, 25.000 gp no print) e outras pela loja. Esses números são observações, não balanceamento aprovado do Ilhama.
+- Proposta: manter cosméticos independentes dos equipamentos de combate; usar arte própria e máscaras de cor por região do sprite, com composição da montaria e orientação na prévia. Salvar no personagem apenas escolhas autorizadas pela coleção/desbloqueios, validar no servidor, permitir voltar sem alterar a aparência. Definir posteriormente bônus de montaria, formas de aquisição, addons e paleta.
+- Registro documental de design; sem copiar sprites, textos descritivos ou dados pessoais dos jogadores e sem alterar código, banco ou hospedagem.
