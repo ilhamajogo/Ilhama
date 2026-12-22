@@ -44,6 +44,32 @@ function install(app,express,options={}){
  // Matriz helmet: aprovações exclusivamente no navegador.
  const db=options.db;require('./sprite-align/body-mold-api').install(app,express,{db,authenticated,sameOrigin,noStore});require('./sprite-align/manus-mold').install(app,express,{db,authenticated,sameOrigin,noStore});require('./sprite-align/manus-helmet-batch').install(app,express,{db,authenticated,sameOrigin,noStore});require('./sprite-align/helmet-publish').install(app,express,{db,authenticated,sameOrigin,noStore});require('./sprite-align/cloth-boots').install(app,express,{db,authenticated,sameOrigin,noStore});require('./sprite-align/publish').install(app,express,{db,authenticated,sameOrigin,noStore,onSpritePublish:options.onSpritePublish});const portBase=require('../public/grande-map'),editor=require('../public/grande-editor'),Island=require('../public/island-editor-map');
  // Isolated 3D laboratory drafts, restricted to the existing administrator session.
+
+ // Private, revisioned GLB storage for the experimental studio only.
+ const glbTable='ilhama_studio3d_glb_revisions',glbBucket='ilhama-studio3d-models',glbMax=32*1024*1024;
+ const glbPath='/Editmapadmin/studio3d/glb';let glbUploading=false;
+ function validateGLB(b){
+  if(!Buffer.isBuffer(b)||b.length<20||b.length>glbMax||b.readUInt32LE(0)!==0x46546c67||b.readUInt32LE(4)!==2||b.readUInt32LE(8)!==b.length)throw Error('GLB 2.0 inválido.');
+  let offset=12,json=null,bin=false;while(offset<b.length){if(offset+8>b.length)throw Error('Bloco GLB incompleto.');const len=b.readUInt32LE(offset),type=b.readUInt32LE(offset+4);offset+=8;if(len%4||offset+len>b.length)throw Error('Bloco GLB inválido.');if(json===null&&type!==0x4e4f534a)throw Error('JSON GLB ausente.');if(type===0x4e4f534a){if(json!==null||len>4*1024*1024)throw Error('JSON GLB inválido.');json=JSON.parse(b.subarray(offset,offset+len).toString('utf8'));}else if(type===0x004e4942){if(bin)throw Error('Bloco binário duplicado.');bin=true;}offset+=len;}
+  if(!json||json.asset?.version!=='2.0'||!Array.isArray(json.meshes)||!json.meshes.length)throw Error('O GLB não contém malha válida.');
+  if([...(json.buffers||[]),...(json.images||[])].some(x=>x.uri&&!/^data:/i.test(x.uri)))throw Error('Use GLB com todos os recursos incorporados.');
+ }
+ async function privateGLBBucket(){
+  let result=await db.storage.getBucket(glbBucket);
+  if(result.error){const created=await db.storage.createBucket(glbBucket,{public:false,fileSizeLimit:glbMax,allowedMimeTypes:['model/gltf-binary']});if(created.error)throw created.error;result=await db.storage.getBucket(glbBucket);}
+  if(result.error||!result.data||result.data.public)throw Error('Bucket privado indisponível.');return db.storage.from(glbBucket);
+ }
+ const glbFields='id,created_at,filename,sha256,bytes,yaw';
+ app.get(glbPath,async(req,res)=>{noStore(res);if(!authenticated(req))return res.status(401).json({error:'Entre na administração para carregar.'});try{const {data,error}=await db.from(glbTable).select(glbFields).order('created_at',{ascending:false}).limit(1).maybeSingle();if(error)throw error;res.json({ok:true,model:data||null});}catch(e){console.error('GLB metadata:',e.message);res.status(503).json({error:'Não foi possível consultar o GLB salvo.'});}});
+ app.get(glbPath+'/:id',async(req,res)=>{noStore(res);if(!authenticated(req))return res.status(401).json({error:'Entre na administração.'});if(!/^[0-9a-f-]{36}$/i.test(req.params.id))return res.sendStatus(404);try{const {data,error}=await db.from(glbTable).select('object_key,filename,bytes,sha256').eq('id',req.params.id).maybeSingle();if(error)throw error;if(!data)return res.sendStatus(404);const bucket=await privateGLBBucket(),download=await bucket.download(data.object_key);if(download.error)throw download.error;const body=Buffer.from(await download.data.arrayBuffer());if(body.length!==data.bytes||crypto.createHash('sha256').update(body).digest('hex')!==data.sha256)throw Error('Falha de integridade do GLB.');res.set({'Content-Type':'model/gltf-binary','Content-Disposition':'attachment; filename="character.glb"'}).send(body);}catch(e){console.error('GLB download:',e.message);res.status(503).json({error:'Não foi possível carregar o arquivo salvo.'});}});
+ app.post(glbPath,(req,res,next)=>{noStore(res);if(!authenticated(req))return res.status(401).json({error:'Entre na administração para salvar.'});if(!sameOrigin(req)||!req.is('model/gltf-binary'))return res.status(403).json({error:'Envio não autorizado.'});next();},express.raw({type:'model/gltf-binary',limit:glbMax}),async(req,res)=>{
+  if(glbUploading)return res.status(409).json({error:'Outro salvamento está em andamento.'});
+  let filename,yaw;try{validateGLB(req.body);filename=decodeURIComponent(String(req.get('x-ilhama-filename')||'character.glb')).replace(/[\\/\u0000-\u001f\u007f]/g,'_').slice(0,180);if(!filename.toLowerCase().endsWith('.glb'))throw Error('Nome GLB inválido.');yaw=Number(req.get('x-ilhama-yaw')||0);if(!Number.isFinite(yaw))throw Error('Rotação inválida.');yaw=((yaw%(2*Math.PI))+2*Math.PI)%(2*Math.PI);}catch(e){return res.status(400).json({error:e.message});}
+  glbUploading=true;let bucket,key;try{const sha256=crypto.createHash('sha256').update(req.body).digest('hex');const latest=await db.from(glbTable).select(glbFields).order('created_at',{ascending:false}).limit(1).maybeSingle();if(latest.error)throw latest.error;if(latest.data?.sha256===sha256&&Math.abs(latest.data.yaw-yaw)<1e-8&&latest.data.filename===filename)return res.json({ok:true,model:latest.data,reused:true});
+   bucket=await privateGLBBucket();key=crypto.randomUUID()+'.glb';const up=await bucket.upload(key,req.body,{contentType:'model/gltf-binary',upsert:false,cacheControl:'0'});if(up.error)throw up.error;
+   const result=await db.from(glbTable).insert({object_key:key,filename,sha256,bytes:req.body.length,yaw}).select(glbFields).single();if(result.error){await bucket.remove([key]);throw result.error;}res.json({ok:true,model:result.data});
+  }catch(e){console.error('GLB save:',e.message);res.status(503).json({error:'Não foi possível salvar o GLB no servidor. A cópia local permanece.'});}finally{glbUploading=false;}
+ });
  const draftTable='ilhama_studio3d_drafts';
  const draftParts=new Set(['mouth','eyes','brows','nose','chin','ears','head','neck','torso']);
  const draftShapes={eyes:new Set(['original','round','almond','wide','narrow']),mouth:new Set(['original','full','thin','wide','small','soft'])};
