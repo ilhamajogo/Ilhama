@@ -2,7 +2,7 @@
 Data: 22/12/2026. Síntese dos prints de referência do Huntera enviados pelo usuário. Documento de planejamento, não implementação ou aprovação de balanceamento. Identidade, artes, ícones, textos e layout final próprios do Ilhama. Não publicar os prints, dados de jogadores ou sprites de terceiros.
 
 ## Direção
-MMORPG idle mobile/web, com mundo visível em pixel art e ações automáticas. TFS como base de testes; mapa global original pretendido, sujeito à autorização de uso e validação técnica. Não exigir movimentação manual durante as caçadas. O servidor governa ações e progresso; o cliente exibe o estado real.
+MMORPG idle mobile/web, com mundo visível em pixel art e ações automáticas. TFS como base de testes; cidade central original e mapas independentes de caçada, conforme decisão posterior do usuário. Não exigir movimentação manual durante as caçadas. O servidor governa ações e progresso; o cliente exibe o estado real.
 
 ## HUD e navegação
 - Retrato, nome, vocação, nível, HP, MP, XP, stamina, capacidade, equipamentos, gold e Ilhama Coins.
@@ -352,3 +352,6 @@ Os prints do menu inferior esquerdo mostram esta sequência: Depot, Forja, Imbue
 - O usuário apresentou dois exemplos adicionais identificados como Outfit Premium. Considerá-los referências de personalização, em conjunto com o guarda-roupa documentado anteriormente.
 - Proposta para Ilhama: distinguir visuais gratuitos, visuais disponíveis com Premium ativo e visuais desbloqueados permanentemente; indicar a condição de acesso na grade, permitir prévia e validar a permissão no servidor ao equipar. Os visuais devem ter arte própria, sem copiar sprites de terceiros.
 - Lista de outfits, condições de aquisição, addons, comportamento após expirar Premium e preços permanecem a definir; não inferir aprovação de cobrança ou de outros benefícios. Nenhuma implementação de gameplay ou pagamento nesta atualização documental.
+
+## Decisão aprovada — cidade única e hunts independentes
+22/12/2026. Substituir a adaptação do mapa global por uma cidade compartilhada, com templo de renascimento, banco, depot, comércio, forja, treino, guilda e acesso às aventuras. Cada hunt terá mapa próprio, acessado pelo catálogo; solo ou grupo. Gerar mapas originais pequenos antes de desenhar a arte definitiva. O protótipo usa quatro regiões separadas no OTBM, não instâncias privadas reais; estas exigem alocação e isolamento de sessões no servidor. O layout de teste contém uma cidade 48×48 protegida e três hunts 24×24 com rota em circuito e pontos de entrada. Não contém NPCs, criaturas, teleporte, combate ou arte final. A regra Free/Premium e as demais decisões anteriores continuam válidas. A cidade e os nomes de hunt são provisórios para o laboratório.

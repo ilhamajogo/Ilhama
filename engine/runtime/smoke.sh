@@ -25,9 +25,10 @@ export MYSQL_PWD=ci_disposable_user_only
 sql=(mariadb --protocol=TCP --host=127.0.0.1 --port=3306 --user=ilhama_test --batch --skip-column-names ilhama_test)
 test "$("${sql[@]}" -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE()")" = 0
 "${sql[@]}" < schema.sql
-# Original test floor replaces the reference map. No RAR content or live database.
+# Original city and hunt test floors replace the reference map. No RAR content or live database.
 rm -rf data/world
-python3 "$root/engine/runtime/generate_lab.py" data/items/items.otb data/world
+python3 "$root/engine/runtime/test_world.py"
+python3 "$root/engine/runtime/generate_world.py" data/items/items.otb data/world
 cp config.lua.dist config.lua
 cat >> config.lua <<'LUA'
 
@@ -42,7 +43,7 @@ mysqlUser = "ilhama_test"
 mysqlPass = "ci_disposable_user_only"
 mysqlDatabase = "ilhama_test"
 mysqlSock = ""
-mapName = "ilhama-lab"
+mapName = "ilhama-world"
 mapAuthor = "Ilhama"
 serverName = "Ilhama Lab"
 worldType = "no-pvp"
@@ -71,4 +72,4 @@ cat "$work/web.log"
 test "$ready" = 1
 test "$("${sql[@]}" -e 'SELECT COUNT(*) FROM accounts')" = 0
 test "$("${sql[@]}" -e 'SELECT COUNT(*) FROM players')" = 0
-echo "PASS: real TFS -> HTTP gateway -> zero players; original laboratory map."
+echo "PASS: real TFS -> HTTP gateway -> zero players; original city and separated hunts."
