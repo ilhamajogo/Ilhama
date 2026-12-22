@@ -1,4 +1,4 @@
-/* Ilhama Studio 3D preview v22: procedural PBR textures, separate skin and cloth materials, facial detail and studio lighting. */
+/* Ilhama Studio 3D preview v23 candidate: sculpt refinement, skinned clothing shell, optional hair, cornea and nails, visual inspection. */
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./vendor/three-r160.min.js'));else root.IlhamaBodyLab=factory(root.THREE);})(typeof window==='undefined'?globalThis:window,function(T){'use strict';
 const directions=['S','SE','L','NE','N','NO','O','SO'],standard={height:1.65,footY:0,unit:'metre',up:'Y',forward:'+Z',cameraElevation:12,cell:[256,320]};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -190,7 +190,7 @@ function setupBodyMaterials(g){
  const idx=g.index.array,skin=[],fabric=[];
  for(let i=0;i<idx.length;i+=3){const a0=idx[i]*3,a1=idx[i+1]*3,a2=idx[i+2]*3,x=(a[a0]+a[a1]+a[a2])/3,y=(a[a0+1]+a[a1+1]+a[a2+1])/3;(cloth(x,y)?fabric:skin).push(idx[i],idx[i+1],idx[i+2]);}
  g.setIndex(skin.concat(fabric));g.clearGroups();g.addGroup(0,skin.length,0);g.addGroup(skin.length,fabric.length,1);
- return [new T.MeshStandardMaterial({name:'Pele procedural',vertexColors:true,roughness:.79,metalness:0,bumpScale:.0014,...proceduralMaps('skin')}),new T.MeshStandardMaterial({name:'Tecido trançado procedural',vertexColors:true,roughness:.97,metalness:0,bumpScale:.0028,...proceduralMaps('cloth')})];
+ return [new T.MeshPhysicalMaterial({name:'Pele procedural',vertexColors:true,roughness:.86,metalness:0,bumpScale:.0011,clearcoat:.12,clearcoatRoughness:.60,sheen:.12,sheenColor:0xb96f53,sheenRoughness:.8,...proceduralMaps('skin',512)}),new T.MeshStandardMaterial({name:'Tecido trançado procedural',vertexColors:true,roughness:.97,metalness:0,bumpScale:.0028,...proceduralMaps('cloth')})];
 }
 function enhanceFaceMaterials(meshes,surface){
  const irisMaps=proceduralMaps('iris'),lipMaps=proceduralMaps('lip',128);
@@ -222,8 +222,116 @@ function configureStudio(renderer,scene,root){
  env.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
 }
 
+
+// V23 candidate: preserve topology of the editable surface and build synchronized detail layers.
+function refineV23(p,c){
+ const g=(v,a,w)=>Math.exp(-Math.pow((v-a)/w,2)),e=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
+ for(let i=0;i<p.length;i+=3){
+  const x=p[i],y=p[i+1],z=p[i+2],a=Math.abs(x),sg=x<0?-1:1,f=e(.018,.09,z),b=e(.018,.09,-z);
+  let dx=0,dy=0,dz=0,t=1;
+  const torso=e(.86,.91,y)*(1-e(1.205,1.29,y))*(1-e(.165,.227,a));
+  const collar=g(y,1.205-.20*a,.018)*g(a,.09,.064),chest=g(y,1.115,.055)*g(a,.088,.069);
+  const chestEdge=g(y,1.045+.038*Math.pow(a/.17,2),.021)*g(a,.088,.061);
+  const mid=g(a,0,.021)*g(y,1.105,.065),abd=g(y,.966,.08)*g(a,.055,.062),back=g(y,1.105,.071)*g(a,.095,.059),spine=g(a,0,.022)*g(y,1.064,.14);
+  dz+=torso*(f*(.010*chest-.004*chestEdge-.004*mid+.004*collar+.003*abd)-b*(.008*back-.004*spine));
+  t+=torso*(f*(.06*chest-.08*chestEdge-.08*mid+.065*collar+.045*abd)+b*(.07*back-.08*spine));
+  const shoulder=g(y,1.146,.058)*g(a,.220,.061),upper=g(y,1.043,.077)*g(a,.257,.045),elbow=g(y,.938,.023)*g(a,.259,.037),fore=g(y,.857,.065)*g(a,.276,.043),arm=e(.185,.240,a)*e(.748,.795,y)*(1-e(1.23,1.28,y));
+  dx+=sg*arm*(.006*shoulder+.003*upper-.003*elbow+.003*fore);
+  dz+=arm*(f-b)*(.004*shoulder+.004*upper-.004*elbow+.004*fore);
+  t+=arm*(.05*shoulder+.06*upper-.12*elbow+.07*fore);
+  const leg=(1-e(.17,.205,a))*e(.07,.11,y)*(1-e(.55,.59,y)),knee=g(y,.425,.037)*g(a,.110,.038),calf=g(y,.293,.083)*g(a,.114,.047),ankle=g(y,.137,.021)*g(a,.114,.043);
+  dz+=leg*(f*(.004*knee-.002*ankle)-b*(.006*calf-.002*ankle));t+=leg*(.07*knee+.07*b*calf-.09*ankle);
+  // Finger web creases and nail beds remain on the existing hand/foot rig.
+  const hand=e(.226,.248,a)*e(.62,.638,y)*(1-e(.701,.733,y)),fingerGap=[.2675,.2865,.3055].reduce((n,k)=>Math.max(n,g(a,k,.004)),0);
+  dz+=hand*(f-b)*(-.0035*fingerGap*g(y,.657,.026));t-=hand*.15*fingerGap*g(y,.656,.028);
+  const toe=(1-e(.18,.21,a))*(1-e(.078,.102,y))*e(.116,.164,z),toeGap=[.0795,.1025,.1255,.1485].reduce((n,k)=>Math.max(n,g(a,k,.004)),0);
+  dy-=toe*.0035*toeGap*e(.012,.034,y);t-=toe*.13*toeGap;
+  // Only the ears receive geometry sculpting above the neck. Preserve facial landmarks used by saved edits.
+  if(y>1.29){
+   dx=dy=dz=0;t=1;
+   const ear=g(y,1.425,.027)*g(z,.006,.020)*e(.145,.166,a);
+   const earRim=g(y,1.431,.035)*g(z,.017,.012)*e(.145,.163,a);
+   dx-=sg*.006*ear;dx+=sg*.0018*earRim;t-=.12*ear;
+   const cheek=g(a,.099,.038)*g(y,1.421,.044)*f,tip=g(a,0,.022)*g(y,1.459,.019)*f;
+   c[i]=clamp(c[i]*(1+.04*cheek+.025*tip),0,1);c[i+1]*=1-.035*cheek-.025*tip;c[i+2]*=1-.045*cheek;
+  }
+  p[i]+=dx;p[i+1]=Math.max(0,y+dy);p[i+2]+=dz;
+  for(let k=0;k<3;k++)c[i+k]=clamp(c[i+k]*clamp(t,.72,1.2),0,1);
+ }
+}
+function buildClothShell(surface,skeleton,root){
+ const src=surface.geometry,idx=src.index.array,group=src.groups[1],pa=src.attributes.position,normal=src.attributes.normal;
+ const mapping=[],offsets=[],lookup=new Map(),edges=new Map(),faces=[],colors=[],uv=[],si=[],sw=[];
+ function add(id,offset){const key=id+':'+offset;if(lookup.has(key))return lookup.get(key);const n=mapping.length;lookup.set(key,n);mapping.push(id);offsets.push(offset);
+  const col=src.attributes.color;colors.push(col.getX(id),col.getY(id),col.getZ(id));uv.push(src.attributes.uv.getX(id),src.attributes.uv.getY(id));
+  for(let k=0;k<4;k++){si.push(src.attributes.skinIndex.array[id*4+k]);sw.push(src.attributes.skinWeight.array[id*4+k]);}return n;}
+ function edge(a,b){const key=Math.min(a,b)+':'+Math.max(a,b);if(edges.has(key))edges.get(key).count++;else edges.set(key,{a,b,count:1});}
+ for(let k=group.start;k<group.start+group.count;k+=3){const a=idx[k],b=idx[k+1],c=idx[k+2];faces.push(add(a,1),add(b,1),add(c,1));edge(a,b);edge(b,c);edge(c,a);}
+ for(const {a,b,count} of edges.values())if(count===1){const A=add(a,1),B=add(b,1),C=add(a,0),D=add(b,0);faces.push(B,A,C,B,C,D);}
+ const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(new Float32Array(mapping.length*3),3));geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setAttribute('skinIndex',new T.Uint16BufferAttribute(si,4));geo.setAttribute('skinWeight',new T.Float32BufferAttribute(sw,4));geo.setIndex(faces);
+ const material=surface.material[1].clone();material.name='Shorts · casca de tecido';material.side=T.DoubleSide;material.roughness=.94;material.bumpScale=.0034;
+ const mesh=new T.SkinnedMesh(geo,material);mesh.name='Shorts_camada_independente';root.add(mesh);root.updateMatrixWorld(true);mesh.bind(skeleton,surface.bindMatrix);mesh.frustumCulled=false;mesh.castShadow=true;mesh.receiveShadow=true;
+ function sync(){const out=geo.attributes.position.array;for(let i=0;i<mapping.length;i++){const id=mapping[i],x=pa.getX(id),y=pa.getY(id),z=pa.getZ(id),band=Math.exp(-Math.pow((y-.829)/.014,2)),hem=Math.exp(-Math.pow((y-.604)/.013,2));const d=offsets[i]?(.004+.003*band+.002*hem):-.0005;out[i*3]=x+normal.getX(id)*d;out[i*3+1]=y+normal.getY(id)*d;out[i*3+2]=z+normal.getZ(id)*d;}geo.attributes.position.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingSphere();}
+ sync();return {mesh,sync,stats:{vertices:mapping.length,triangles:faces.length/3}};
+}
+function buildCorneas(meshes){
+ const layers=[];
+ for(const src of meshes.filter(m=>m.name.startsWith('iris_'))){
+  const geometry=src.geometry.clone(),mat=new T.MeshPhysicalMaterial({name:'Córnea curva',color:0xffffff,metalness:0,roughness:.12,clearcoat:1,clearcoatRoughness:.07,transparent:true,opacity:.13,depthWrite:false,side:T.DoubleSide});
+  const m=new T.Mesh(geometry,mat);m.name='cornea_'+src.name.slice(-1);m.renderOrder=4;src.parent.add(m);
+  function sync(){const a=src.geometry.attributes.position.array,b=geometry.attributes.position.array;let cx=0,cy=0;for(let i=0;i<a.length;i+=3){cx+=a[i];cy+=a[i+1];}cx/=a.length/3;cy/=a.length/3;for(let i=0;i<a.length;i+=3){const r=Math.hypot((a[i]-cx)/.022,(a[i+1]-cy)/.024);b[i]=a[i];b[i+1]=a[i+1];b[i+2]=a[i+2]+.0012+.0023*Math.max(0,1-r*r);}geometry.attributes.position.needsUpdate=true;geometry.computeVertexNormals();geometry.computeBoundingSphere();}
+  sync();layers.push({mesh:m,sync});
+ }
+ return layers;
+}
+function buildHair(head,origin){
+ const group=new T.Group();group.name='Cabelo_opcional';head.add(group);
+ const mat=new T.MeshPhysicalMaterial({name:'Cabelo castanho · mechas',color:0x493126,roughness:.78,metalness:0,anisotropy:.50,clearcoat:.09,clearcoatRoughness:.55});
+ const accent=mat.clone();accent.color.setHex(0x624331);accent.roughness=.83;
+ const dark=mat.clone();dark.color.setHex(0x35251f);
+ // Sculpted cap; hairline is higher at the forehead and lower at the back.
+ const N=64,M=22,verts=[],uv=[],ix=[];
+ const point=(theta,t,extra=0)=>{const f=Math.cos(theta),end=1.38+.47*(1-f)/2+.16*Math.pow(Math.abs(Math.sin(theta)),5),a=.017+(end-.017)*t,ripple=.0018*Math.sin(theta*13+t*8);return new T.Vector3((.164+extra+ripple)*Math.sin(a)*Math.sin(theta)-origin.x,1.463+(.186+extra)*Math.cos(a)-origin.y,-.023+(.164+extra+ripple)*Math.sin(a)*Math.cos(theta)-origin.z);};
+ for(let j=0;j<=M;j++)for(let k=0;k<=N;k++){const q=point(k/N*2*Math.PI,j/M);verts.push(q.x,q.y,q.z);uv.push(k/N,j/M);if(j&&k){const a=j*(N+1)+k,b=a-1,c=a-N-1,d=c-1;ix.push(a,b,c,b,d,c);}}
+ const cap=new T.BufferGeometry();cap.setAttribute('position',new T.Float32BufferAttribute(verts,3));cap.setAttribute('uv',new T.Float32BufferAttribute(uv,2));cap.setIndex(ix);cap.computeVertexNormals();
+ const shell=new T.Mesh(cap,dark);shell.name='Base_cabelo';shell.material.side=T.DoubleSide;group.add(shell);
+ // Curved broad locks with tapered ends; fewer tubes in distant views.
+ const detail=new T.Group();detail.name='Mechas_finas';group.add(detail);
+ for(let j=0;j<38;j++){const th=j/38*2*Math.PI,pts=[];for(let k=0;k<=12;k++){const t=.10+.88*k/12;pts.push(point(th+.31*Math.sin(t*Math.PI)*Math.cos(th-.8),t,.0035+.005*Math.sin(Math.PI*t)));}const curve=new T.CatmullRomCurve3(pts),geom=new T.TubeGeometry(curve,18,.0048+(j%3)*.0008,5,false);const mesh=new T.Mesh(geom,j%5===0?accent:mat);mesh.name='Mecha_'+j;group.add(mesh);}
+ for(let j=0;j<52;j++){const th=(j+.41)/52*2*Math.PI,pts=[];for(let k=0;k<=8;k++){const t=.15+.80*k/8;pts.push(point(th+.30*Math.sin(t*Math.PI)*Math.cos(th-.8),t,.009));}const mesh=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),12,.00125,3,false),j%4===0?accent:mat);detail.add(mesh);}
+ group.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;}});
+ // Keep the original bald asset accessible for equipment fitting.
+ group.visible=true;return {group,detail};
+}
+function buildNails(surface,skeleton,root){
+ const src=surface.geometry,p=src.attributes.position,ix=src.index.array,n=src.attributes.normal;
+ const candidates={hand:[],foot:[]};for(let i=0;i<p.count;i++){const y=p.getY(i),a=Math.abs(p.getX(i));if(y>.62&&y<.708&&a>.23)candidates.hand.push(i);if(y<.085&&p.getZ(i)>.135)candidates.foot.push(i);}
+ const pairs=[],vertices=[],uv=[],indices=[],si=[],sw=[];
+ // Surface anchors: use closest visible vertex in bind space; rigid rig is not replaced.
+ for(const side of [-1,1]){
+  for(let j=0;j<4;j++){const x=side*(.258+j*.019),y=[.653,.645,.649,.660][j];make('hand',x,y,.040,.006,.009);}
+  for(let j=0;j<5;j++){const x=side*(.068+j*.023),z=.174-j*.007;make('foot',x,.044,z,.008-j*.00075,.010-j*.0009);}
+ }
+ function make(kind,x,y,z,rx,ry){
+  const hand=kind==='hand',ids=candidates[kind],base=vertices.length/3,N=20;
+  function add(u,v){
+   const X=x+u*rx,Y=hand?y+v*ry:y,Z=hand?z:z+v*ry;let best=-1,d=Infinity;
+   for(const id of ids){if(Math.sign(p.getX(id))!==Math.sign(x))continue;const a=p.getX(id)-X,b=p.getY(id)-Y,c=p.getZ(id)-Z;const q=hand?a*a+b*b+.22*c*c:a*a+c*c+.18*b*b;if(q<d){best=id;d=q;}}
+   if(best<0)return;
+   const off=.0016,px=X,py=hand?Y:p.getY(best)+off,pz=hand?p.getZ(best)+off:Z;
+   vertices.push(px,py,pz);uv.push((u+1)/2,(v+1)/2);pairs.push({id:best,dx:px-p.getX(best),dy:py-p.getY(best),dz:pz-p.getZ(best)});
+   for(let k=0;k<4;k++){si.push(src.attributes.skinIndex.array[best*4+k]);sw.push(src.attributes.skinWeight.array[best*4+k]);}
+  }
+  add(0,0);for(let i=0;i<N;i++){const a=i/N*2*Math.PI;add(Math.cos(a),Math.sin(a));}for(let i=0;i<N;i++)indices.push(base,base+1+i,base+1+(i+1)%N);
+ }
+ const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setAttribute('skinIndex',new T.Uint16BufferAttribute(si,4));geo.setAttribute('skinWeight',new T.Float32BufferAttribute(sw,4));geo.setIndex(indices);geo.computeVertexNormals();
+ const m=new T.SkinnedMesh(geo,new T.MeshPhysicalMaterial({name:'Unhas',color:0xc99580,roughness:.52,clearcoat:.22,clearcoatRoughness:.45,side:T.DoubleSide}));m.name='Unhas_detalhe';root.add(m);root.updateMatrixWorld(true);m.bind(skeleton,surface.bindMatrix);m.frustumCulled=false;
+ function sync(){const a=geo.attributes.position.array;for(let i=0;i<pairs.length;i++){const q=pairs[i];a[i*3]=p.getX(q.id)+q.dx;a[i*3+1]=p.getY(q.id)+q.dy;a[i*3+2]=p.getZ(q.id)+q.dz;}geo.attributes.position.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingSphere();}
+ return {mesh:m,sync};
+}
+
 function createBody(){
- const root=new T.Group();root.name='IlhamaBody_preview_v22';const joints={},bones=[],forms=[],meshes=[];
+ const root=new T.Group();root.name='IlhamaBody_preview_v23';const joints={},bones=[],forms=[],meshes=[];
  function bone(parent,name,x,y,z){const b=new T.Bone();b.name=name;b.position.set(x,y,z);parent.add(b);joints[name]=b;bones.push(b);return b;}
  const pelvis=bone(root,'pelvis',0,.76,0),spine=bone(pelvis,'spine',0,.13,0),chest=bone(spine,'chest',0,.225,0),neck=bone(chest,'neck',0,.115,0),head=bone(neck,'head',0,.115,0);
  for(const [side,sgn] of [['left',-1],['right',1]]){
@@ -309,6 +417,7 @@ function createBody(){
  }
  refineTorso(vertices,colors);
  finishAvatar(vertices,colors);
+ refineV23(vertices,colors);
  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.setAttribute('skinIndex',new T.Uint16BufferAttribute(indices,4));geo.setAttribute('skinWeight',new T.Float32BufferAttribute(weights,4));geo.setIndex(triangles);geo.computeVertexNormals();geo.computeBoundingBox();
  const mat=setupBodyMaterials(geo),surface=new T.SkinnedMesh(geo,mat);surface.name='Corpo_continuo';root.add(surface);root.updateMatrixWorld(true);const skeleton=new T.Skeleton(bones);surface.bind(skeleton);surface.normalizeSkinWeights();surface.frustumCulled=false;meshes.push(surface);
  // Face details are projected onto the actual surface, not floating eyeball spheres.
@@ -366,6 +475,12 @@ function createBody(){
  stripe('boca',mouthCrease,seamPoints,.0017,.0084);
  stripe('sombra_labio',lip,[[-.014,1.345],[0,1.344],[.014,1.345]],.0009,.0033);
  enhanceFaceMaterials(meshes,surface);
+ for(const m of meshes){if(m.name.startsWith('sobrancelha_')){m.material=m.material.clone();m.material.color.setHex(0x453128);m.material.roughness=.84;}if(m.name.startsWith('pálpebra_')){m.material=m.material.clone();m.material.color.setHex(0x684838);}}
+ const garment=buildClothShell(surface,skeleton,root),corneas=buildCorneas(meshes),hair=buildHair(head,origin),nails=buildNails(surface,skeleton,root);
+ const syncDetails=()=>{garment.sync();nails.sync();for(const c of corneas)c.sync();};
+ root.userData.hair=hair.group;root.userData.hairDetail=hair.detail;root.userData.nails=nails.mesh;root.userData.garment=garment.mesh;
+ root.userData.syncDetails=syncDetails;
+ root.userData.detailStats=garment.stats;
  function setPose(name){if(!['neutral','calibration'].includes(name))throw Error('Pose desconhecida');for(const [side,s] of [['left',-1],['right',1]]){joints[side+'_shoulder'].rotation.set(0,0,name==='calibration'?s*.53:0);joints[side+'_elbow'].rotation.set(0,0,0);}root.updateMatrixWorld(true);skeleton.update();}
  function setStyle(mode){if(!['soft','toon'].includes(mode))throw Error('Estilo inválido');if(mode==='toon'){if(!surface.userData.stylized){surface.userData.stylized=mat.map(m=>{const q=m.clone();q.roughness=1;q.bumpScale*=.45;return q;});Object.defineProperty(surface.userData.stylized,'wireframe',{get(){return this[0].wireframe;},set(v){for(const m of this)m.wireframe=v;}});}surface.material=surface.userData.stylized;}else surface.material=mat;}
  // Preserve the studio wireframe toggle when materials are split into skin and cloth.
@@ -380,9 +495,9 @@ function createBody(){
   Promise.resolve().then(()=>{
    const status=document.getElementById('status');
    if(status&&status.textContent==='Corpo 3D carregado'){
-    status.textContent='Corpo 3D carregado · V22';
+    status.textContent='Corpo 3D carregado · V23 experimental';
     const info=document.getElementById('info');
-    if(info)info.textContent+=' · V22 · Materiais PBR e texturas procedurais · Base V15';
+    if(info)info.textContent+=' · V23 experimental · Malha e camadas de detalhes · Base V15';
    }
   });
  }
@@ -410,7 +525,10 @@ function installSculptEditor(body,front,headOrigin){
  #ilhamaSculpt .arrows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
  #ilhamaSculpt small{line-height:1.4;color:#c0d4ce}
  </style>
- <strong>Editor de modelagem 3D · V22</strong>
+ <strong>Editor de modelagem 3D · V23 experimental</strong>
+ <div class="tools"><button type="button" id="scHair" aria-pressed="true">Cabelo: visível</button><button type="button" id="scInspect">Gerar vistas de inspeção</button></div>
+ <small>Inspeção real da malha: frente, lateral, costas, rosto, mãos, pés e tecido; comparação com V22 congelada.</small>
+ <div id="scInspection" hidden></div>
  <div class="tools" id="scModes">
  <button type="button" data-mode="orbit" aria-pressed="true">Girar câmera</button>
  <button type="button" data-mode="grab" aria-pressed="false">Mover pincel</button>
@@ -448,8 +566,40 @@ function installSculptEditor(body,front,headOrigin){
  const $=id=>panel.querySelector('#'+id),msg=t=>{$('scMsg').textContent=t;};
  $('scTransfer').style.display='none';
  const ring=document.createElement('div');ring.style.cssText='position:absolute;border:2px solid #c5fff0;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);display:none;z-index:5;box-shadow:0 0 0 1px #1c3738';if(getComputedStyle(vp).position==='static')vp.style.position='relative';vp.appendChild(ring);
+ let inspectionRendering=false;
+ $('scHair').onclick=()=>{const h=root.userData.hair;h.visible=!h.visible;$('scHair').setAttribute('aria-pressed',String(h.visible));$('scHair').textContent=h.visible?'Cabelo: visível':'Cabelo: oculto';draw();};
+ $('scInspect').onclick=async()=>{
+  if(!captured){msg('A cena ainda não está pronta.');return;}
+  const button=$('scInspect'),box=$('scInspection');button.disabled=true;box.hidden=false;box.textContent='Gerando vistas reais da malha…';
+  neutral();finish();
+  const {renderer,scene,camera}=captured,views=[['Frente',0,.825,1.02,0],['Lateral',Math.PI/2,.825,1.02,0],['Costas',Math.PI,.825,1.02,0],['Rosto',.13,1.46,.235,0],['Mão direita',.18,.70,.105,.28],['Pés',.20,.12,.18,0],['Tecido',.22,.72,.21,0]];
+  let prior=null;const size=renderer.getSize(new T.Vector2()),pixel=renderer.getPixelRatio(),bg=scene.background,visibility=root.visible;let oldSceneRoot=null;const grid=scene.children.find(o=>o.type==='GridHelper'),gridVisible=grid?.visible;
+  function addView(label,angle,center,h,shift){
+   const cam=new T.OrthographicCamera(-h*.8,h*.8,h,-h,.1,20),r=5;cam.position.set(shift+r*Math.sin(angle),center+h*.1,r*Math.cos(angle));cam.lookAt(shift,center,0);cam.updateProjectionMatrix();
+   renderer.render(scene,cam);
+   const figure=document.createElement('figure');figure.style.cssText='margin:0;min-width:0';const im=document.createElement('img');im.src=renderer.domElement.toDataURL('image/png');im.alt=label;im.style.cssText='width:100%;border-radius:6px';const title=document.createElement('figcaption');title.textContent=label;figure.append(im,title);box.appendChild(figure);
+  }
+  try{
+   const response=await fetch('https://raw.githubusercontent.com/ilhamajogo/Ilhama/65453d56a637709621cb56c31817b2d9e905f606/public/studio3d/body-v17.js');if(response.ok){const src=await response.text();prior=new Function('require','const module={exports:{}};\n'+src+'\nreturn module.exports;')(()=>T).createBody();oldSceneRoot=prior.root;oldSceneRoot.visible=false;scene.add(oldSceneRoot);}
+  }catch(e){console.warn('Comparação V22:',e);}
+  try{
+   inspectionRendering=true;renderer.setPixelRatio(1);renderer.setSize(480,600,false);scene.background=new T.Color(0x283338);if(grid)grid.visible=false;
+   box.textContent='';box.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px';
+   for(const view of views)addView(...view);
+   if(prior){
+    // Match current user sculpt delta on the historical surface for a fair visual inspection.
+    const oldMeshes=new Map(prior.meshes.map(m=>[m.name,m]));
+    for(let j=0;j<parts.length;j++){const p=parts[j],q=oldMeshes.get(p.m.name);if(!q||q.geometry.attributes.position.array.length!==p.p.array.length)continue;const a=q.geometry.attributes.position.array;for(let k=0;k<a.length;k++)a[k]+=p.p.array[k]-initial[j][k];q.geometry.attributes.position.needsUpdate=true;q.geometry.computeVertexNormals();q.geometry.computeBoundingSphere();}
+    root.visible=false;oldSceneRoot.visible=true;addView('V22 · frente',0,.825,1.02,0);oldSceneRoot.visible=false;root.visible=true;addView('V23 · frente',0,.825,1.02,0);
+   }else{const t=document.createElement('p');t.textContent='V22 indisponível para comparação nesta conexão.';box.appendChild(t);}
+   msg('Vistas geradas pelo Three.js a partir da malha atual.');
+  }catch(e){msg('Falha na inspeção: '+e.message);}finally{
+   root.visible=visibility;scene.background=bg;if(grid)grid.visible=gridVisible;if(oldSceneRoot){scene.remove(oldSceneRoot);oldSceneRoot.traverse(o=>{if(o.isMesh){o.geometry?.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material])m?.dispose();}});}
+   renderer.setPixelRatio(pixel);renderer.setSize(size.x,size.y,false);inspectionRendering=false;button.disabled=false;renderer.render(scene,camera);
+  }
+ };
  function draw(){if(!captured||pending)return;pending=true;requestAnimationFrame(()=>{pending=false;if(captured){const {renderer,scene,camera}=captured;renderer.render(scene,camera);}});}
- function refresh(){for(const p of parts){p.p.needsUpdate=true;p.g.computeVertexNormals();p.g.computeBoundingBox();p.g.computeBoundingSphere();}surface.boundingSphere=null;surface.boundingBox=null;draw();}
+ function refresh(){for(const p of parts){p.p.needsUpdate=true;p.g.computeVertexNormals();p.g.computeBoundingBox();p.g.computeBoundingSphere();}surface.boundingSphere=null;surface.boundingBox=null;root.userData.syncDetails?.();draw();}
  function restore(arr){parts.forEach((p,i)=>p.p.array.set(arr[i]));refresh();}
  function controls(){ $('scUndo').disabled=!history.length;$('scRedo').disabled=!redo.length;}
  function begin(){active={before:snapshot(),ops:[]};}
@@ -584,7 +734,7 @@ function installSculptEditor(body,front,headOrigin){
  function release(e){if(!stroke||e.pointerId!==stroke.id)return;e.stopImmediatePropagation();stroke=null;ring.style.display='none';finish();msg('Pincel aplicado. Use Desfazer se precisar.');}
  let studioConfigured=false;
  const oldHook=surface.onBeforeRender;
- surface.onBeforeRender=function(renderer,scene,camera,...rest){captured={renderer,scene,camera};if(!studioConfigured){studioConfigured=true;Promise.resolve().then(()=>{try{configureStudio(renderer,scene,root);draw();}catch(e){console.warn('Configuração de estúdio:',e);}});}if(!canvas){canvas=renderer.domElement;canvas.style.touchAction='none';canvas.addEventListener('pointerdown',press,true);canvas.addEventListener('pointermove',move,true);for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,release,true);}if(oldHook)oldHook.call(this,renderer,scene,camera,...rest);};
+ surface.onBeforeRender=function(renderer,scene,camera,...rest){if(inspectionRendering)return;captured={renderer,scene,camera};const detail=root.userData.hairDetail;if(detail)detail.visible=(camera.top-camera.bottom)<1.25;const nails=root.userData.nails;if(nails)nails.visible=(camera.top-camera.bottom)<1.5;if(!studioConfigured){studioConfigured=true;Promise.resolve().then(()=>{try{configureStudio(renderer,scene,root);draw();}catch(e){console.warn('Configuração de estúdio:',e);}});}if(!canvas){canvas=renderer.domElement;canvas.style.touchAction='none';canvas.addEventListener('pointerdown',press,true);canvas.addEventListener('pointermove',move,true);for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,release,true);}if(oldHook)oldHook.call(this,renderer,scene,camera,...rest);};
  controls();
 }
 
