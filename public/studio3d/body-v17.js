@@ -1,4 +1,4 @@
-/* Ilhama Studio 3D preview v21: whole-character surface finish, hands, feet and cloth; preserve saved face and rig. */
+/* Ilhama Studio 3D preview v22: procedural PBR textures, separate skin and cloth materials, facial detail and studio lighting. */
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./vendor/three-r160.min.js'));else root.IlhamaBodyLab=factory(root.THREE);})(typeof window==='undefined'?globalThis:window,function(T){'use strict';
 const directions=['S','SE','L','NE','N','NO','O','SO'],standard={height:1.65,footY:0,unit:'metre',up:'Y',forward:'+Z',cameraElevation:12,cell:[256,320]};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -134,8 +134,96 @@ function finishAvatar(positions,colors){
  }
 }
 
+
+// V22: deterministic procedural texture maps; no external art assets.
+function proceduralMaps(kind,size=256){
+ if(typeof document==='undefined')return {};
+ const canvas=()=>{const c=document.createElement('canvas');c.width=c.height=size;return c;};
+ const base=canvas(),bump=canvas(),rough=canvas();
+ const cb=base.getContext('2d'),ch=bump.getContext('2d'),cr=rough.getContext('2d');
+ if(!cb||!ch||!cr)return {};
+ let seed=17209;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ const B=cb.createImageData(size,size),H=ch.createImageData(size,size),R=cr.createImageData(size,size);
+ const clampByte=n=>Math.max(0,Math.min(255,Math.round(n)));
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+  const i=(y*size+x)*4,u=x/size,v=y/size,n=rnd()-.5;
+  let r=248,g=246,b=243,h=128+n*10,q=220+n*10;
+  if(kind==='skin'){
+   const wave=Math.sin(u*37.7)*Math.cos(v*25.13)*2.2,grain=n*7+wave;
+   r=248+grain;g=244+grain;b=240+grain;h=132+n*15;q=206+n*14;
+  }else if(kind==='cloth'){
+   const warp=Math.sin(x*Math.PI*.5),weft=Math.sin(y*Math.PI*.5),weave=(warp+weft)*.5;
+   const fleck=Math.sin(u*31.4+v*12.6)*Math.cos(v*25.1)*2;
+   r=235+weave*10+n*9+fleck;g=229+weave*10+n*9+fleck;b=222+weave*9+n*9+fleck;h=128+weave*37+n*12;q=229+weave*10+n*9;
+  }else if(kind==='lip'){
+   const ridge=Math.sin(u*2*Math.PI*32+Math.sin(v*12)*.5);
+   r=249+n*3;g=239+ridge*3;b=235+ridge*3;h=128+ridge*20+n*7;q=170+ridge*10;
+  }else if(kind==='iris'){
+   const dx=u-.5,dy=v-.5,rad=Math.hypot(dx,dy)*2,t=Math.atan2(dy,dx);
+   const fibres=.5*Math.sin(t*63+rad*23)+.3*Math.sin(t*109-rad*11)+.2*Math.sin(t*137+rad*27);
+   const rim=1-Math.pow(clamp(rad,0,1),8)*.68;
+   const amber=(.78+.16*fibres+.10*Math.sin(rad*24))*rim;
+   r=205*amber+28;g=154*amber+18;b=97*amber+11;h=128+fibres*9;q=110;
+  }
+  B.data.set([clampByte(r),clampByte(g),clampByte(b),255],i);
+  const hh=clampByte(h),qq=clampByte(q);H.data.set([hh,hh,hh,255],i);R.data.set([qq,qq,qq,255],i);
+ }
+ cb.putImageData(B,0,0);ch.putImageData(H,0,0);cr.putImageData(R,0,0);
+ const tex=(c,color)=>{const t=new T.CanvasTexture(c);t.colorSpace=color?T.SRGBColorSpace:T.NoColorSpace;t.wrapS=t.wrapT=kind==='iris'?T.ClampToEdgeWrapping:T.RepeatWrapping;t.anisotropy=4;return t;};
+ return {map:tex(base,true),bumpMap:tex(bump,false),roughnessMap:tex(rough,false)};
+}
+function applyPlanarUV(g){
+ const a=g.attributes.position.array,uv=[];let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+ for(let i=0;i<a.length;i+=3){minX=Math.min(minX,a[i]);maxX=Math.max(maxX,a[i]);minY=Math.min(minY,a[i+1]);maxY=Math.max(maxY,a[i+1]);}
+ for(let i=0;i<a.length;i+=3)uv.push((a[i]-minX)/Math.max(.00001,maxX-minX),(a[i+1]-minY)/Math.max(.00001,maxY-minY));
+ g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+}
+function setupBodyMaterials(g){
+ const a=g.attributes.position.array,uv=[];
+ const cloth=(x,y)=>Math.abs(x)<.202&&y>.585&&y<.851;
+ // Continuous UVs based on angle around the torso or limb; preserve vertex IDs for the editor.
+ for(let i=0;i<a.length;i+=3){
+  const x=a[i],y=a[i+1],z=a[i+2],arm=Math.abs(x)>.215&&y>.62&&y<1.23,leg=y<.60,center=arm?Math.sign(x)*.26:leg?Math.sign(x)*.112:0;
+  const u=Math.atan2(x-center,z)/(2*Math.PI)+.5;uv.push(u*2,y*2.5);
+ }
+ g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+ const idx=g.index.array,skin=[],fabric=[];
+ for(let i=0;i<idx.length;i+=3){const a0=idx[i]*3,a1=idx[i+1]*3,a2=idx[i+2]*3,x=(a[a0]+a[a1]+a[a2])/3,y=(a[a0+1]+a[a1+1]+a[a2+1])/3;(cloth(x,y)?fabric:skin).push(idx[i],idx[i+1],idx[i+2]);}
+ g.setIndex(skin.concat(fabric));g.clearGroups();g.addGroup(0,skin.length,0);g.addGroup(skin.length,fabric.length,1);
+ return [new T.MeshStandardMaterial({name:'Pele procedural',vertexColors:true,roughness:.79,metalness:0,bumpScale:.0014,...proceduralMaps('skin')}),new T.MeshStandardMaterial({name:'Tecido trançado procedural',vertexColors:true,roughness:.97,metalness:0,bumpScale:.0028,...proceduralMaps('cloth')})];
+}
+function enhanceFaceMaterials(meshes,surface){
+ const irisMaps=proceduralMaps('iris'),lipMaps=proceduralMaps('lip',128);
+ for(const m of meshes){
+  if(m===surface)continue;
+  applyPlanarUV(m.geometry);
+  if(m.name.startsWith('iris_')){m.material.color.setHex(0xc99c6a);Object.assign(m.material,irisMaps,{roughness:.52,bumpScale:.00035});}
+  else if(m.name.startsWith('labio_')){Object.assign(m.material,lipMaps,{roughness:.76,bumpScale:.00065});}
+  else if(m.name.startsWith('esclera_'))m.material.roughness=.48;
+  else if(m.name.startsWith('pupila_'))m.material.roughness=.42;
+  else if(m.name.startsWith('brilho_'))m.material=new T.MeshStandardMaterial({color:0xfff6e9,emissive:0xffe9cf,emissiveIntensity:.8,roughness:.35,side:T.DoubleSide});
+  m.material.needsUpdate=true;
+ }
+}
+function configureStudio(renderer,scene,root){
+ renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.16;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+ const lights=scene.children.filter(o=>o.isDirectionalLight),hemi=scene.children.find(o=>o.isHemisphereLight);
+ if(hemi)hemi.intensity=.85;
+ const key=lights[0],rim=lights[1];
+ if(key){key.intensity=2.5;key.position.set(-3,4,4);key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-1.4,right:1.4,top:1.6,bottom:-1.6,near:.1,far:12});key.shadow.normalBias=.012;key.shadow.bias=-.00015;key.target.position.set(0,.8,0);scene.add(key.target);}
+ if(rim){rim.intensity=1.8;rim.position.set(3,3,-3);}
+ const fill=new T.DirectionalLight(0xd4e4ff,.78);fill.position.set(3,1.7,3);scene.add(fill);
+ root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+ // Small procedural studio environment for PBR reflectance.
+ const env=new T.Scene();env.background=new T.Color(0x555b63);
+ const emit=(w,h,x,y,z,power)=>{const p=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:power,side:T.DoubleSide}));p.position.set(x,y,z);p.lookAt(0,0,0);env.add(p);};
+ emit(4,5,-4,4,3,2.2);emit(3,4,4,2,-3,1.5);emit(4,3,0,5,0,1.1);
+ try{const pm=new T.PMREMGenerator(renderer);const target=pm.fromScene(env,.08,.1,30);scene.environment=target.texture;scene.userData.ilhamaEnvironment=target;pm.dispose();}catch(err){console.warn('Ambiente PBR indisponível',err);}
+ env.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
+}
+
 function createBody(){
- const root=new T.Group();root.name='IlhamaBody_preview_v21';const joints={},bones=[],forms=[],meshes=[];
+ const root=new T.Group();root.name='IlhamaBody_preview_v22';const joints={},bones=[],forms=[],meshes=[];
  function bone(parent,name,x,y,z){const b=new T.Bone();b.name=name;b.position.set(x,y,z);parent.add(b);joints[name]=b;bones.push(b);return b;}
  const pelvis=bone(root,'pelvis',0,.76,0),spine=bone(pelvis,'spine',0,.13,0),chest=bone(spine,'chest',0,.225,0),neck=bone(chest,'neck',0,.115,0),head=bone(neck,'head',0,.115,0);
  for(const [side,sgn] of [['left',-1],['right',1]]){
@@ -222,7 +310,7 @@ function createBody(){
  refineTorso(vertices,colors);
  finishAvatar(vertices,colors);
  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.setAttribute('skinIndex',new T.Uint16BufferAttribute(indices,4));geo.setAttribute('skinWeight',new T.Float32BufferAttribute(weights,4));geo.setIndex(triangles);geo.computeVertexNormals();geo.computeBoundingBox();
- const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.88,metalness:0}),surface=new T.SkinnedMesh(geo,mat);surface.name='Corpo_continuo';root.add(surface);root.updateMatrixWorld(true);const skeleton=new T.Skeleton(bones);surface.bind(skeleton);surface.normalizeSkinWeights();surface.frustumCulled=false;meshes.push(surface);
+ const mat=setupBodyMaterials(geo),surface=new T.SkinnedMesh(geo,mat);surface.name='Corpo_continuo';root.add(surface);root.updateMatrixWorld(true);const skeleton=new T.Skeleton(bones);surface.bind(skeleton);surface.normalizeSkinWeights();surface.frustumCulled=false;meshes.push(surface);
  // Face details are projected onto the actual surface, not floating eyeball spheres.
  const white=new T.MeshStandardMaterial({color:0xfff1dd,roughness:.85,side:T.DoubleSide}),iris=new T.MeshStandardMaterial({color:0x71452e,roughness:.78,side:T.DoubleSide}),dark=new T.MeshStandardMaterial({color:0x33231f,roughness:.96,side:T.DoubleSide}),glint=new T.MeshBasicMaterial({color:0xfff6e9,side:T.DoubleSide}),lip=new T.MeshStandardMaterial({color:0xa36150,roughness:.87,side:T.DoubleSide}),lowerLip=new T.MeshStandardMaterial({color:0xb97965,roughness:.85,side:T.DoubleSide}),mouthCrease=new T.MeshStandardMaterial({color:0x704338,roughness:1,side:T.DoubleSide}),noseShade=new T.MeshStandardMaterial({color:0x99694f,roughness:1,side:T.DoubleSide});
  const origin=head.getWorldPosition(new T.Vector3());
@@ -277,8 +365,12 @@ function createBody(){
  const seamPoints=Array.from({length:13},(_,i)=>{const u=-1+i/6;return [mouthHalf*u,lipSeam(u)];});
  stripe('boca',mouthCrease,seamPoints,.0017,.0084);
  stripe('sombra_labio',lip,[[-.014,1.345],[0,1.344],[.014,1.345]],.0009,.0033);
+ enhanceFaceMaterials(meshes,surface);
  function setPose(name){if(!['neutral','calibration'].includes(name))throw Error('Pose desconhecida');for(const [side,s] of [['left',-1],['right',1]]){joints[side+'_shoulder'].rotation.set(0,0,name==='calibration'?s*.53:0);joints[side+'_elbow'].rotation.set(0,0,0);}root.updateMatrixWorld(true);skeleton.update();}
- function setStyle(mode){if(!['soft','toon'].includes(mode))throw Error('Estilo inválido');if(mode==='toon'){if(!surface.userData.toon){const gradient=new T.DataTexture(new Uint8Array([92,162,224,255]),4,1,T.RedFormat);gradient.minFilter=gradient.magFilter=T.NearestFilter;gradient.generateMipmaps=false;gradient.needsUpdate=true;surface.userData.toon=new T.MeshToonMaterial({vertexColors:true,gradientMap:gradient});}surface.material=surface.userData.toon;}else surface.material=mat;}
+ function setStyle(mode){if(!['soft','toon'].includes(mode))throw Error('Estilo inválido');if(mode==='toon'){if(!surface.userData.stylized){surface.userData.stylized=mat.map(m=>{const q=m.clone();q.roughness=1;q.bumpScale*=.45;return q;});Object.defineProperty(surface.userData.stylized,'wireframe',{get(){return this[0].wireframe;},set(v){for(const m of this)m.wireframe=v;}});}surface.material=surface.userData.stylized;}else surface.material=mat;}
+ // Preserve the studio wireframe toggle when materials are split into skin and cloth.
+ for(const group of [mat])Object.defineProperty(group,'wireframe',{get(){return this[0].wireframe;},set(v){for(const m of this)m.wireframe=v;}});
+
  setPose('neutral');
  if(typeof document!=='undefined'&&typeof window!=='undefined'){
   try{installSculptEditor({root,joints,surface,meshes},front,origin);}catch(e){console.error('Editor 3D:',e);}
@@ -288,9 +380,9 @@ function createBody(){
   Promise.resolve().then(()=>{
    const status=document.getElementById('status');
    if(status&&status.textContent==='Corpo 3D carregado'){
-    status.textContent='Corpo 3D carregado · V21';
+    status.textContent='Corpo 3D carregado · V22';
     const info=document.getElementById('info');
-    if(info)info.textContent+=' · V21 · Acabamento integral · Base V15';
+    if(info)info.textContent+=' · V22 · Materiais PBR e texturas procedurais · Base V15';
    }
   });
  }
@@ -318,7 +410,7 @@ function installSculptEditor(body,front,headOrigin){
  #ilhamaSculpt .arrows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
  #ilhamaSculpt small{line-height:1.4;color:#c0d4ce}
  </style>
- <strong>Editor de modelagem 3D · V21</strong>
+ <strong>Editor de modelagem 3D · V22</strong>
  <div class="tools" id="scModes">
  <button type="button" data-mode="orbit" aria-pressed="true">Girar câmera</button>
  <button type="button" data-mode="grab" aria-pressed="false">Mover pincel</button>
@@ -490,8 +582,9 @@ function installSculptEditor(body,front,headOrigin){
   stroke.x=e.clientX;stroke.y=e.clientY;
  }
  function release(e){if(!stroke||e.pointerId!==stroke.id)return;e.stopImmediatePropagation();stroke=null;ring.style.display='none';finish();msg('Pincel aplicado. Use Desfazer se precisar.');}
+ let studioConfigured=false;
  const oldHook=surface.onBeforeRender;
- surface.onBeforeRender=function(renderer,scene,camera,...rest){captured={renderer,scene,camera};if(!canvas){canvas=renderer.domElement;canvas.style.touchAction='none';canvas.addEventListener('pointerdown',press,true);canvas.addEventListener('pointermove',move,true);for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,release,true);}if(oldHook)oldHook.call(this,renderer,scene,camera,...rest);};
+ surface.onBeforeRender=function(renderer,scene,camera,...rest){captured={renderer,scene,camera};if(!studioConfigured){studioConfigured=true;Promise.resolve().then(()=>{try{configureStudio(renderer,scene,root);draw();}catch(e){console.warn('Configuração de estúdio:',e);}});}if(!canvas){canvas=renderer.domElement;canvas.style.touchAction='none';canvas.addEventListener('pointerdown',press,true);canvas.addEventListener('pointermove',move,true);for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,release,true);}if(oldHook)oldHook.call(this,renderer,scene,camera,...rest);};
  controls();
 }
 
