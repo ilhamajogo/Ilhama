@@ -129,3 +129,12 @@ Os prints do menu inferior esquerdo mostram esta sequência: Depot, Forja, Imbue
 - Lista de salas abertas, estado vazio, opção de sala privada apenas por convite, botão abrir sala desabilitado quando requisitos não atendidos.
 - Proposta técnica: validar requisitos, stamina, entrada/cooldown diário e disponibilidade de grupo no servidor; controlar convites e vagas; registrar conclusão, recompensas e progresso do bestiário de bosses de forma idempotente. Regras de reset, distribuição de loot, bônus diário, invasões e resgate de recompensas permanecem a definir. Não copiar nomes, artes ou balanceamento do Huntera.
 - Próximas referências: abas Invasões e Recompensas, se disponíveis; depois Quests. Nenhum código de jogo ou hospedagem alterados.
+
+### Quests — revisão das referências
+- Catálogo de quests com ícone, nome, requisitos (nível ou abates de criaturas), quantidade de missões concluídas, barra de progresso e número de salas abertas.
+- Detalhes da quest: descrição, nível requerido, lista de missões individuais e prévia das recompensas. Uma quest pode conter uma ou várias missões.
+- Ao selecionar uma missão, exibir objetivo, salas abertas e opção de abrir uma sala pública ou privada por convite.
+- Recompensas: distinguir recompensas garantidas (incluindo visuais/outfits quando aplicável) de uma recompensa a escolher entre várias alternativas. A forma exata de escolha/resgate ainda precisa ser confirmada.
+- Sala da missão: anfitrião, participantes, vocação, nível, estado de prontidão, vagas, contador de prontos, convite pelo nome do personagem e botão começar. A referência mostra seletores separados de conjuntos da Action Bar para o percurso (Run) e o boss, com opção de manter a barra atual. Não confundir esses conjuntos com as regras de uma caçada comum.
+- Proposta Ilhama: missões encadeadas, progresso persistente por personagem, requisitos verificados no servidor, controle de acesso e prontidão das salas, recompensas entregues uma única vez conforme as regras de cada missão. Nomes, nível, abates, quantidade de vagas, possibilidade de repetir e balanceamento ainda a definir. Não reproduzir nomes de quests, artes, jogadores ou textos originais da referência.
+- Próxima referência na ordem: Arena. Registro documental, sem implementação.
