@@ -54,3 +54,32 @@ O TFS de referência e seu leitor experimental passaram pelos testes de laborat�
 
 ## Ordem de coleta de referências escolhida pelo usuário
 A partir de agora, seguir a ordem de navegação da interface, começando pela mochila no canto inferior esquerdo e seu Depot (depósito). Registrar cada tela e suas interações antes de implementar. Depósito e inventário devem ser módulos distintos, com movimentação de itens validada pelo servidor. Regras de acesso, categorias, limites e funções específicas serão detalhadas conforme os prints. Não alterar engine, mapa, banco ou hospedagem nesta etapa.
+
+## Inventário — referências por ordem de navegação (22/12/2026)
+Os prints do menu inferior esquerdo mostram esta sequência: Depot, Forja, Imbuements, Despachar loot, Blessings, Natal (evento sazonal), Mochila. São referências funcionais, não uma obrigação de copiar nomenclatura, ícones, valores ou eventos.
+
+### Depot
+- Duas abas: Armazém e Baú da conta. Armazém com categorias horizontais de itens, busca, ordenação, grade de slots e quantidades.
+- Bolsa e mochila visíveis na mesma tela para transferências.
+- Baú da conta compartilhado entre personagens da mesma conta; slots disponíveis e bloqueados, expansão, saldo de gold com limite, depósito e retirada. A referência mostra quatro slots iniciais, expansão por gold e capacidade de gold ampliável. Valores próprios do Ilhama ainda a definir.
+- Transferência por toque ou arrastar, conforme referência. Proposta técnica: validar propriedade, acesso ao depósito, pilhas, capacidade, saldo e concorrência no servidor, preservando identificadores únicos e atributos de itens. Não duplicar itens.
+
+### Forja
+- Quatro abas: Fusão, Transferência, Conversão, Histórico.
+- Fusão: lista de itens elegíveis agrupados por tipo/classe/tier e quantidade; selecionar duas cópias do mesmo tipo e tier; prévia do nível seguinte.
+- Transferência: doador tier 2+ e receptor tier 0 da mesma classe na referência; doador consumido e receptor recebe tier do doador menos um, com custo em gold. Exibir claramente itens consumidos e resultado antes de confirmar.
+- Conversão: recursos de forja em etapas, conversão automática opcional, expansão de limite e saldos; histórico datado de operações e custos.
+- Regras finais, nomes, taxas e custos do Ilhama pendentes. Operações atômicas e confirmação antes de consumir itens. Sem compras com dinheiro real no protótipo.
+
+### Imbuements (encantamentos)
+- Santuário acessado pelo menu de inventário. Saldo de gold no cabeçalho, lista de equipamentos elegíveis com ícone, tier do item quando aplicável, status equipado e slots vazios/ocupados; referência mostra arma, armadura, botas e mochila.
+- Fluxo: escolher equipamento → escolher slot → escolher grau (Basic, Intricate, Powerful) → escolher efeito compatível. Navegação de volta aos equipamentos e fechamento do painel.
+- Efeitos da referência, em % do grau básico/intermediário/poderoso:
+  - Arma: conversão de dano físico em fogo, terra, gelo, energia ou morte: 10/25/50.
+  - Recuperação de HP a partir do dano causado: 5/10/25.
+  - Recuperação de MP a partir do dano causado: 3/5/8.
+  - Crítico: opção visível parcialmente; valores não demonstrados.
+  - Armadura: recuperação de HP 5/10/25; resistência a dano de morte 2/5/10; resistência a terra, fogo, gelo, energia e sagrado 3/8/15.
+- Esses percentuais são observações do jogo de referência, não balanceamento aprovado para o Ilhama.
+- Diferenciar classe de efeito e grau de encantamento do tier da forja. Catálogo por tipo de equipamento/slot. Proposta técnica: efeito, materiais, custo, duração, restrições de acumulação, confirmação, remoção/renovação e histórico; validar tudo no servidor. Custos, materiais, duração e tela de confirmação não estão demonstrados nestes sete prints; ficam pendentes.
+- Próxima referência na ordem: Despachar loot. Depois Blessings, evento sazonal (opcional) e Mochila. 
