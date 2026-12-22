@@ -54,16 +54,7 @@ function prepare(look={}){
 }
 function direction(dx,dy){return Math.abs(dx)>Math.abs(dy)?(dx<0?'left':'right'):(dy<0?'up':'down');}
 function drawAwakening(g,HD,look,cx,foot,cell,p,dir){
- const height=cell*1.185;
- if(p.phase!=='wake')return HD.character(g,look,dir,p.phase==='walk'?p.frame+1:0,cx,foot,cell*.79,height,{action:p.phase==='walk'?'walk':'idle',frame:p.frame},{});
- const art=wakeCache.get(wakeKey(look));
- if(art){const {c,b}=art.frames[p.frame],s=height*.90/art.standHeight;
-  g.save();g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
-  g.drawImage(c,Math.round(cx-(b.l+b.r+1)*s/2),Math.round(foot-(b.b+1)*s),Math.round(c.width*s),Math.round(c.height*s));g.restore();return true;
- }
- // While the official atlas loads, reuse the complete original character sprite, never a fabricated body.
- if(p.frame===0){g.save();g.translate(cx,foot);g.rotate(-Math.PI/2);const result=HD.character(g,look,'right',0,0,0,cell*.79,height,{action:'idle',frame:0},{});g.restore();return result;}
- return HD.character(g,look,dir,0,cx,foot,cell*.79,height,{action:'idle',frame:0},{});
+ return !!root.IlhamaAvatar3D?.draw(g,{},null,dir,p.phase==='walk',p.frame*180,p.frame*180,cx,foot,cell*1.185,.75,false);
 }
 // All sea colors and details come from the in-game HD texture, not flat polygon bands.
 function shipPlan(W,H,time,impact,reduced=false){
@@ -114,7 +105,7 @@ function draw(g,HD,N,meta,world,player,id,time,reduced=false){
  if(!g||!HD?.ready()||!meta||!player)return false;
  const Q=root.IlhamaQuality,W=Q?.width(g.canvas)??g.canvas.width,H=Q?.height(g.canvas)??g.canvas.height,cell=64,tilt=.75,t=reduced?0:time/1000;
  if(Q)Q.begin(g);else g.setTransform(1,0,0,1,0,0);
- if(id!=='ending')prepare(player.appearance);
+ // Player visuals now use the GLB; no old awakening atlas is requested.
  if(id==='storm'||id==='impact'){storm(g,HD,meta,W,H,cell,tilt,time,id==='impact',reduced);}
  else{
  const spawn=beachPoint(meta,player),center=id==='ending'&&validPoint(meta.departureBoat)?meta.departureBoat:id==='wreck'&&validPoint(meta.boat)?meta.boat:spawn;
