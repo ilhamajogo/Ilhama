@@ -18,16 +18,65 @@ function boneRotate(name,axis,a){
  const local=axis.clone().applyQuaternion(b.parent.getWorldQuaternion(new T.Quaternion()).invert());
  b.quaternion.premultiply(new T.Quaternion().setFromAxisAngle(local,a));b.updateMatrixWorld(true);
 }
+// Target child directions rather than adding rotations to the original, rigid idle pose.
+function pointOf(b){return b.getWorldPosition(new T.Vector3());}
+function aimBone(name,child,target){
+ const b=bones[name],c=bones[child];if(!b||!c)return;
+ b.updateWorldMatrix(true,true);
+ const current=pointOf(c).sub(pointOf(b)),desired=target.clone();
+ if(current.lengthSq()<1e-12||desired.lengthSq()<1e-12)return;
+ const worldDelta=new T.Quaternion().setFromUnitVectors(current.normalize(),desired.normalize());
+ const parentWorld=b.parent.getWorldQuaternion(new T.Quaternion());
+ const localDelta=parentWorld.clone().invert().multiply(worldDelta).multiply(parentWorld);
+ b.quaternion.premultiply(localDelta).normalize();b.updateMatrixWorld(true);
+}
+const WALK_FRAMES=12,WALK_MS=840;
 function walkPose(phase,angle){
- // Prototype cycle on the existing rig. Not an authored/retargeted walk clip.
  const t=phase*Math.PI*2,s=Math.sin(t),q=Math.cos(t);
- const axis=new T.Vector3(Math.cos(angle),0,-Math.sin(angle));
- boneRotate('L_Thigh',axis,.28*s);boneRotate('R_Thigh',axis,-.28*s);
- boneRotate('L_Calf',axis,.27*Math.max(0,-q));boneRotate('R_Calf',axis,.27*Math.max(0,q));
- boneRotate('L_Foot',axis,-.09*Math.max(0,-q));boneRotate('R_Foot',axis,-.09*Math.max(0,q));
- boneRotate('L_Upperarm',axis,-.19*s);boneRotate('R_Upperarm',axis,.19*s);
- boneRotate('L_Forearm',axis,-.07*Math.max(0,s));boneRotate('R_Forearm',axis,-.07*Math.max(0,-s));
- normal.position.y+=.009*(1-Math.cos(t*2));
+ const yaw=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),angle);
+ const world=(x,y,z)=>new T.Vector3(x,y,z).applyQuaternion(yaw);
+ const pos=name=>pointOf(bones[name]);
+ // Slightly inclined, relaxed torso. Separate waist and spine correction from arm swing.
+ aimBone('Waist','Spine01',world(.014*s,1,.025));
+ aimBone('Spine01','Spine02',world(.014*s,1,.032));
+ aimBone('Spine02','NeckTwist01',world(-.009*s,1,.025));
+ // Arms hang almost vertically. Forearms follow the shoulder with a little elbow flex.
+ for(const [side,sign] of [['L',1],['R',-1]]){
+  const swing=-sign*.245*s;
+  aimBone(side+'_Upperarm',side+'_Forearm',world(sign*.048,-Math.cos(swing),Math.sin(swing)));
+  const flex=swing+.10+.055*Math.max(0,-sign*q);
+  aimBone(side+'_Forearm',side+'_Hand',world(sign*.018,-Math.cos(flex),Math.sin(flex)));
+ }
+ // Two-bone leg solve: a planted portion of the stride and a lifted returning foot.
+ const legs=['L','R'].every(side=>['Thigh','Calf','Foot','ToeBase'].every(n=>bones[side+'_'+n]));
+ if(!legs)return;
+ const floor=Math.min(pos('L_Foot').y,pos('R_Foot').y);
+ const lengths={};
+ for(const side of ['L','R']){
+  const h=pos(side+'_Thigh'),k=pos(side+'_Calf'),a=pos(side+'_Foot');
+  lengths[side]=[h.distanceTo(k),k.distanceTo(a)];
+ }
+ normal.position.y-=.030+.010*Math.cos(t*2);
+ scene.updateMatrixWorld(true);
+ for(const [side,sign,offset] of [['L',1,0],['R',-1,.5]]){
+  const p=(phase+offset)%1,stance=p<.60,u=stance?p/.60:(p-.60)/.40;
+  const [upper,lower]=lengths[side],leg=upper+lower;
+  const stride=leg*.37;
+  const travel=stance?stride*(.5-u):stride*(-.5+u*u*(3-2*u));
+  const lift=stance?0:leg*.10*Math.sin(Math.PI*u);
+  const h=pos(side+'_Thigh'),target=h.clone().add(world(-sign*leg*.018,0,travel));target.y=floor+lift;
+  const delta=target.clone().sub(h),dist=T.MathUtils.clamp(delta.length(),Math.abs(upper-lower)+.0001,leg-.0005);
+  const axis=delta.normalize(),forward=world(0,0,1);
+  const kneeAxis=forward.addScaledVector(axis,-forward.dot(axis)).normalize();
+  const along=(upper*upper+dist*dist-lower*lower)/(2*dist);
+  const height=Math.sqrt(Math.max(0,upper*upper-along*along));
+  const knee=h.clone().addScaledVector(axis,along).addScaledVector(kneeAxis,height);
+  const ankle=h.clone().addScaledVector(axis,dist);
+  aimBone(side+'_Thigh',side+'_Calf',knee.clone().sub(h));
+  aimBone(side+'_Calf',side+'_Foot',ankle.clone().sub(pos(side+'_Calf')));
+  const toePitch=stance?-.08-.10*Math.pow(u,3):-.10+.20*Math.sin(Math.PI*u);
+  aimBone(side+'_Foot',side+'_ToeBase',world(sign*.13,toePitch,1));
+ }
 }
 async function init(){
  report('Carregando personagem GLB…');
@@ -61,16 +110,16 @@ function renderFrame(dir,walking,t,tilt,reduced){
  const angle=angles[dir]??0;pivot.rotation.y=angle;normal.position.y=normal.userData.baseY;
  for(const {b,p,q,s} of basePose){b.position.copy(p);b.quaternion.copy(q);b.scale.copy(s);}
  mixer.setTime(walking||reduced?0:(t*.125)%idle.duration);scene.updateMatrixWorld(true);
- if(walking&&!reduced)walkPose(t/8,angle);
+ if(walking&&!reduced)walkPose(t/WALK_FRAMES,angle);
  scene.updateMatrixWorld(true);renderer.render(scene,camera);
  const image=document.createElement('canvas');image.width=W;image.height=H;image.getContext('2d').drawImage(renderer.domElement,0,0);
- const item={image,...projection};if(frames.size>=112){const evict=[...frames.keys()].find(k=>!k.includes('|false|0|'));if(evict)frames.delete(evict);else frames.delete(frames.keys().next().value);}
+ const item={image,...projection};if(frames.size>=160){const evict=[...frames.keys()].find(k=>!k.includes('|false|0|'));if(evict)frames.delete(evict);else frames.delete(frames.keys().next().value);}
  frames.set(key,item);return item;
 }
 function draw(ctx,p,self,dir,walking,elapsed,now,cx,foot,height,tilt=.75,reduced=false){
  if(!ready&&!frames.size)return false;
  try{
-  dir=Object.hasOwn(angles,dir)?dir:'down';const t=reduced?0:walking?Math.floor((Math.max(0,elapsed)%720)/90):Math.floor((Math.max(0,now)%2000)/125);
+  dir=Object.hasOwn(angles,dir)?dir:'down';const t=reduced?0:walking?Math.floor((Math.max(0,elapsed)%WALK_MS)/(WALK_MS/WALK_FRAMES)):Math.floor((Math.max(0,now)%2000)/125);
   const key=[dir,!!walking,t,tilt,reduced].join('|');let item=frames.get(key);
   if(now!==lastBudget){lastBudget=now;budget=2;}
   if(!item&&ready&&!failed&&budget>0){budget--;item=renderFrame(dir,!!walking,t,tilt,reduced);}
