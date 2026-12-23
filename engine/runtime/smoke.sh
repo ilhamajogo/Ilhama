@@ -53,6 +53,8 @@ LUA
 umask 077
 mkdir -p data/scripts/ilhama_lab
 cp "$root/engine/runtime/lab_movement.lua" data/scripts/ilhama_lab/movement.lua
+cp "$root/engine/runtime/lab_mossling.xml" data/monster/monsters/ilhama_lab_mossling.xml
+python3 "$root/engine/runtime/install_lab_monster.py" data/monster/monsters.xml
 openssl genrsa -traditional -out key.pem 1024
 "$work/build/tfs" > "$work/tfs.log" 2>&1 &
 tfs_pid=$!
@@ -78,6 +80,6 @@ echo "PASS: real TFS -> HTTP gateway -> zero players; original city and separate
 
 # Create one ordinary player only after the empty-world checks passed.
 export ILHAMA_LAB_PASSWORD="$(openssl rand -hex 16)"
-"${sql[@]}" -e "INSERT INTO accounts (id,name,password) VALUES (1,'ilhama_lab',SHA1('$ILHAMA_LAB_PASSWORD')); INSERT INTO players (id,name,account_id,level,vocation,experience,health,healthmax,mana,manamax,posx,posy,posz,town_id,stamina,lastlogin) VALUES (1,'Ilhama Lab Adventurer',1,8,4,4200,185,185,35,35,280,280,7,1,720,1);"
+"${sql[@]}" -e "INSERT INTO accounts (id,name,password) VALUES (1,'ilhama_lab',SHA1('$ILHAMA_LAB_PASSWORD')); INSERT INTO players (id,name,account_id,level,vocation,experience,health,healthmax,mana,manamax,posx,posy,posz,town_id,stamina,lastlogin,skill_fist) VALUES (1,'Ilhama Lab Adventurer',1,8,4,4200,185,185,35,35,280,280,7,1,1500,1,75);"
 node "$root/engine/runtime/test-player.mjs" "$work/source" || { tail -n 100 "$work/tfs.log"; exit 1; }
 unset ILHAMA_LAB_PASSWORD

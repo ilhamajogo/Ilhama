@@ -57,7 +57,7 @@ def main():
         # The engine-side observer, not this socket, confirms successful login.
         # Drain server output while the integration test drives the character.
         s.settimeout(0.5)
-        deadline = time.monotonic()+45
+        deadline = time.monotonic()+90
         while time.monotonic() < deadline:
             try:
                 if not s.recv(65536):

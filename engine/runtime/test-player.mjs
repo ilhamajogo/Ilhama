@@ -41,6 +41,35 @@ async function dispatch(command){
   }
   throw Error('No engine acknowledgement for command '+id);
 }
+
+async function readFight(){
+  const raw=await readFile(join(directory,'ilhama-lab-fight.txt'),'utf8');
+  const m=/^(busy|done) (\d+) (\d+) (\d+) (\d+) (\d+)\s*$/.exec(raw);
+  assert.ok(m,'invalid combat report');
+  return {status:m[1],hp:Number(m[2]),mana:Number(m[3]),xp:Number(m[4]),gold:Number(m[5]),collected:Number(m[6])};
+}
+async function awaitFight(){
+  let report=await readFight();
+  assert.equal(report.status,'busy','native combat must start');
+  assert.equal(controller.tick(++time,{combatBusy:report.status==='busy'}).pending,null);
+  const deadline=Date.now()+45000;
+  while(Date.now()<deadline){
+    if(ended)throw Error('Fixture connection ended during combat');
+    report=await readFight();
+    if(report.status==='done'){
+      assert.ok(report.hp>0);
+      assert.ok(report.xp>0);
+      assert.equal(report.gold,1);
+      assert.equal(report.collected,1);
+      console.log('PASS: TFS native attack, XP and loot transfer',JSON.stringify(report));
+      return report;
+    }
+    assert.equal(controller.tick(++time,{combatBusy:true}).pending,null);
+    await sleep(150);
+  }
+  throw Error('Native encounter did not finish');
+}
+
 async function settle(state){
   const p=state.pending;
   return controller.acknowledge(p.id,await dispatch(p),++time);
@@ -56,12 +85,13 @@ try{
     state=await settle(controller.tick(++time));
     assert.equal(state.position.x,516+i);
   }
-  state=controller.tick(++time,{combatBusy:true});
-  assert.equal(state.pending,null);
+  const report=await awaitFight();
+  state=await settle(controller.tick(++time,{combatBusy:report.status==="busy"}));
+  assert.equal(state.position.x,519);
   state=await settle(controller.stop(++time));
   assert.equal(state.phase,'city');
   assert.deepEqual(state.position,initial.position);
-  console.log('PASS: authenticated TFS Player -> transfer -> 3 actual steps -> return.');
+  console.log('PASS: authenticated TFS Player -> transfer -> movement -> native encounter -> loot -> resume -> return.');
 }finally{
   client.kill();
 }

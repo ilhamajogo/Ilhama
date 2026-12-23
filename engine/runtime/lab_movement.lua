@@ -16,9 +16,78 @@ local function ack(id, ok, p)
     f:close()
     assert(os.rename("ilhama-lab-ack.tmp","ilhama-lab-ack.txt"))
 end
+
+-- One encounter in the disposable fixture. All rewards come from TFS.
+local fight = nil
+local deathPosition = nil
+local deathEvent = CreatureEvent("IlhamaLabMosslingDeath")
+function deathEvent.onDeath(creature, corpse, killer, mostDamageKiller)
+    if fight and creature:getId() == fight.id and
+       mostDamageKiller and mostDamageKiller:getId() == fight.playerId then
+        deathPosition = creature:getPosition()
+    end
+    return true
+end
+deathEvent:register()
+
+local function reportFight(status, p, gold)
+    local f = assert(io.open("ilhama-lab-fight.tmp","w"))
+    f:write(string.format("%s %d %d %d %d %d\n",status,
+        p:getHealth(),p:getMana(),p:getExperience()-fight.xp,
+        p:getItemCount(2148)-fight.gold,gold or 0))
+    f:close()
+    assert(os.rename("ilhama-lab-fight.tmp","ilhama-lab-fight.txt"))
+end
+
+local function startFight(p)
+    if fight then return end
+    local bag = p:getSlotItem(CONST_SLOT_BACKPACK)
+    if not bag then bag = p:addItem(1987,1,false,CONST_SLOT_BACKPACK) end
+    assert(bag and bag:isContainer(),"fixture backpack unavailable")
+    local m = assert(Game.createMonster("Ilhama Lab Mossling",Position(519,259,7),false,false))
+    fight = {id=m:getId(),playerId=p:getId(),xp=p:getExperience(),
+        gold=p:getItemCount(2148),done=false}
+    assert(m:registerEvent("IlhamaLabMosslingDeath"))
+    assert(p:setTarget(m))
+    reportFight("busy",p,0)
+end
+
+local function pollFight(p)
+    if not fight or fight.done then return end
+    if Creature(fight.id) then
+        reportFight("busy",p,0)
+        return
+    end
+    assert(deathPosition,"monster removed without credited kill")
+    local tile = assert(Tile(deathPosition))
+    local corpse
+    for _,item in ipairs(tile:getItems() or {}) do
+        if item:getId()==5964 and item:isContainer() and
+           item:getCorpseOwner()==p:getId() then
+            corpse=item
+            break
+        end
+    end
+    assert(corpse,"native loot container unavailable")
+    local bag=assert(p:getSlotItem(CONST_SLOT_BACKPACK))
+    local gold=0
+    for _,item in ipairs(corpse:getItems()) do
+        if item:getId()==2148 then
+            local count=item:getCount()
+            assert(item:moveTo(bag,0),"native loot transfer refused")
+            gold=gold+count
+        end
+    end
+    assert(gold==1 and p:getExperience()>fight.xp,"native rewards missing")
+    assert(p:getItemCount(2148)==fight.gold+gold,"loot not in inventory")
+    fight.done=true
+    reportFight("done",p,gold)
+end
+
 function event.onThink(interval)
     local p = Player("Ilhama Lab Adventurer")
     if not p or p:getGuid() ~= 1 then return true end
+    pollFight(p)
     local f = io.open("ilhama-lab-command.txt","r")
     if not f then return true end
     local line = f:read("*l") or ""
@@ -30,6 +99,10 @@ function event.onThink(interval)
     local before = p:getPosition()
     local dest = Position(x,y,z)
     local allowed = false
+    if fight and not fight.done then
+        ack(id,false,before)
+        return true
+    end
     if kind == "observe" then
         allowed = id == 0 and same(before,town) and same(dest,town)
     elseif kind == "transfer" then
@@ -46,6 +119,9 @@ function event.onThink(interval)
         end
     end
     local actual = p:getPosition()
+    if allowed and kind=="walk" and same(actual,Position(518,259,7)) then
+        startFight(p)
+    end
     ack(id,allowed and same(actual,dest),actual)
     return true
 end
