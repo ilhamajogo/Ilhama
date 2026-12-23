@@ -3,8 +3,8 @@ import {inflateSync} from 'node:zlib';import {createHash} from 'node:crypto';imp
 const root=new URL('../',import.meta.url),out=new URL('dist-global/',root);
 await rm(out,{recursive:true,force:true});await mkdir(new URL('assets/community/',out),{recursive:true});await mkdir(new URL('modules/',out),{recursive:true});
 for(const file of ['index.html','style.css','app.js','world.js','zip.js'])await copyFile(new URL(file,import.meta.url),new URL(file,out));
-for(const file of ['otsp.js','otsp-renderer.js'])await copyFile(new URL('server/'+file,root),new URL('modules/'+file,out));
-for(const file of ['AUTHORS.md','LICENSE.txt'])await copyFile(new URL('preview/assets/community/'+file,root),new URL('assets/community/'+file,out));
+for(const file of ['otsp.js','otsp-renderer.js'])await copyFile(new URL('resources/'+file,import.meta.url),new URL('modules/'+file,out));
+for(const file of ['AUTHORS.md','LICENSE.txt'])await copyFile(new URL('resources/'+file,import.meta.url),new URL('assets/community/'+file,out));
 const data=Buffer.from((await readFile(new URL('port-hope.b64',import.meta.url),'utf8')).trim(),'base64');
 assert.equal(createHash('sha256').update(data).digest('hex'),'01607825ef0870772d269c228ba127c51726e98a53c099a76f05e04d06c47c92');
 const sample=JSON.parse(inflateSync(data));assert.equal(sample.size,49);assert.equal(sample.rows.length,49);assert.equal(sample.spawns.length,4);
