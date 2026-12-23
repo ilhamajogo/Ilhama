@@ -10,7 +10,7 @@ await copyFile(new URL('preview/visual-catalog.json',root),new URL('visual-catal
 await copyFile(new URL('90d31c60-fe96-11f1-b874-7b151f5ce02b.png',root),new URL('vorvik-logo.png',out));
 // The user's ZIP has exactly these Git blob hashes; pin and verify the upstream copies.
 const {createHash}=await import('node:crypto');
-const {parseDat,spriteReader}=await import('../server/otsp.js');
+const {parseDat,spriteReader,visualIds}=await import('../server/otsp.js');
 const source='https://raw.githubusercontent.com/peonso/opentibia_sprite_pack/ae88e1828671b349e729dd21177dde15ea41e123/client_files/';
 const packed={};
 for(const [name,size,sha] of [['otsp.dat',86625,'5d191e1c11b7a955dccc48c681b70a9e2b68239f'],['otsp.spr',9280502,'38f6d9ecaaf7a2c3d8a0f9becf13fc979e508676']]){
@@ -20,5 +20,9 @@ for(const [name,size,sha] of [['otsp.dat',86625,'5d191e1c11b7a955dccc48c681b70a9
 }
 const reader=spriteReader(packed['otsp.spr']),catalog=parseDat(packed['otsp.dat'],reader.count);
 if(catalog.defs.size!==2783)throw Error('Unexpected asset count');for(let i=1;i<=reader.count;i++)reader.rgba(i);
+for(const [group,entries] of Object.entries(visualIds)){
+ const category=group==='outfits'||group==='monsters'?'outfit':'item';
+ for(const value of Object.values(entries).flat())if(!catalog.defs.has(category+':'+value))throw Error('Missing mapped visual: '+category+':'+value);
+}
 console.log('Verified '+reader.count+' sprites and '+catalog.defs.size+' DAT definitions.');
 console.log('Built isolated static VorviK preview.');

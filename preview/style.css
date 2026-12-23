@@ -158,3 +158,7 @@ footer a{color:#e2c083;text-decoration:underline}
 #drawer .sprite-example{width:128px;height:128px;image-rendering:pixelated;object-fit:contain;margin:10px auto;background:#252833;border:1px solid #7b684a}
 #drawer .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media(min-width:800px){.playing main{max-width:800px;margin:auto}.playing #game{border-inline:1px solid #5a4b36}.playing .hud{padding:10px 18px}.playing .game-tabs button{min-height:65px}}
+
+/* Use the exact DAT/SPR outfit in the selection card, not a drawn placeholder. */
+.vocation .vocation-sprite{position:absolute;left:3%;bottom:4%;width:46%;height:auto;aspect-ratio:1;max-height:91%;object-fit:contain;z-index:0;image-rendering:pixelated;margin:0;border:0;background:transparent;box-shadow:none;filter:drop-shadow(2px 3px 3px #000a)}
+.vocation-copy{max-width:61%}.hunt canvas.hunt-icon{margin:0;object-fit:contain;image-rendering:pixelated;background:#151820;width:49px;height:49px}
