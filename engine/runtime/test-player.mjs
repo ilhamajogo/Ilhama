@@ -8,6 +8,7 @@ import {setTimeout as sleep} from 'node:timers/promises';
 import {createAdventureController} from '../../server/adventures.js';
 import {createHotkeyEngine} from '../../server/hotkeys.js';
 import {createHuntAnalyzer} from '../../server/hunt-analyzer.js';
+import {createPartyRegistry} from '../../server/party.js';
 
 const directory=resolve(process.argv[2]);
 const layout=JSON.parse(await readFile(new URL('./world-layout.json',import.meta.url),'utf8'));
@@ -133,6 +134,45 @@ async function storage(kind,accepted,bag,depot){
   console.log('PASS: native storage '+kind,JSON.stringify({accepted,bag,depot}));
 }
 
+
+let memberClient;
+async function checkNativeParty(){
+  const registry=createPartyRegistry({hunts:[{id:"cavernas",minLevel:8}]});
+  const a={id:"leader",level:8,vocation:"knight",available:true};
+  const b={id:"member",level:8,vocation:"druid",available:true};
+  const party=registry.create(a,"cavernas",0);
+  const invitation=registry.invite(party.id,a.id,b,1,{allowed:true});
+  registry.accept(invitation.id,b,2,{allowed:true});
+  registry.ready(party.id,b.id,true,3);
+  const session=registry.start(party.id,a.id,4,[a,b]);
+  assert.equal(session.members.length,2);
+  memberClient=spawn('python3',[new URL('./login_fixture.py',import.meta.url).pathname,join(directory,'key.pem'),'member'],{stdio:['ignore','ignore','inherit']});
+  let memberEnded=false;
+  memberClient.on('exit',()=>{memberEnded=true;});
+  memberClient.on('error',()=>{memberEnded=true;});
+  const file=join(directory,'ilhama-lab-party-start.txt');
+  await writeFile(file+'.tmp','start\n',{mode:0o600});
+  await rename(file+'.tmp',file);
+  const deadline=Date.now()+20000;
+  while(Date.now()<deadline){
+    if(ended||memberEnded)throw Error('Party fixture connection ended');
+    let raw;
+    try{raw=await readFile(join(directory,'ilhama-lab-party-ack.txt'),'utf8');}
+    catch(e){if(e.code!=='ENOENT')throw e;}
+    if(raw){
+      const m=/^done (\d+) (\d+) 1\s*$/.exec(raw);
+      assert.ok(m,'invalid party result');
+      assert.ok(Number(m[1])>0);
+      assert.equal(m[1],m[2]);
+      registry.finish(party.id,session.sessionId,5);
+      console.log('PASS: two native players, shared XP, disband, return and save',JSON.stringify({leaderXp:Number(m[1]),memberXp:Number(m[2])}));
+      return;
+    }
+    await sleep(100);
+  }
+  throw Error('Native party integration timed out');
+}
+
 async function settle(state){
   const p=state.pending;
   return controller.acknowledge(p.id,await dispatch(p),++time);
@@ -171,7 +211,9 @@ try{
   assert.deepEqual(state.position,initial.position);
   await storage('withdraw',true,1,0);
   await storage('deposit',true,0,1);
+  await checkNativeParty();
   console.log('PASS: authenticated TFS Player -> transfer -> movement -> native encounter -> loot -> resume -> return.');
 }finally{
+  memberClient?.kill();
   client.kill();
 }

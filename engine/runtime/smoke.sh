@@ -56,6 +56,7 @@ LUA
 umask 077
 mkdir -p data/scripts/ilhama_lab
 cp "$root/engine/runtime/lab_movement.lua" data/scripts/ilhama_lab/movement.lua
+cp "$root/engine/runtime/lab_party.lua" data/scripts/ilhama_lab/party.lua
 cp "$root/engine/runtime/lab_mossling.xml" data/monster/monsters/ilhama_lab_mossling.xml
 python3 "$root/engine/runtime/install_lab_monster.py" data/monster/monsters.xml
 python3 "$root/engine/runtime/install_lab_stamina.py" "$work/source"
@@ -85,6 +86,7 @@ echo "PASS: real TFS -> HTTP gateway -> zero players; original city and separate
 # Create one ordinary player only after the empty-world checks passed.
 export ILHAMA_LAB_PASSWORD="$(openssl rand -hex 16)"
 "${sql[@]}" -e "INSERT INTO accounts (id,name,password) VALUES (1,'ilhama_lab',SHA1('$ILHAMA_LAB_PASSWORD')); INSERT INTO players (id,name,account_id,level,vocation,experience,health,healthmax,mana,manamax,posx,posy,posz,town_id,stamina,lastlogin,skill_fist) VALUES (1,'Ilhama Lab Adventurer',1,8,4,4200,100,185,35,35,280,280,7,1,720,1,75);"
+"${sql[@]}" -e "INSERT INTO accounts (id,name,password) VALUES (2,'ilhama_lab_two',SHA1('$ILHAMA_LAB_PASSWORD')); INSERT INTO players (id,name,account_id,level,vocation,experience,health,healthmax,mana,manamax,posx,posy,posz,town_id,stamina,lastlogin,skill_fist) VALUES (2,'Ilhama Lab Partner',2,8,2,4200,185,185,35,35,281,280,7,1,720,1,75);"
 node "$root/engine/runtime/test-player.mjs" "$work/source" || { tail -n 100 "$work/tfs.log"; exit 1; }
 unset ILHAMA_LAB_PASSWORD
 
@@ -93,3 +95,7 @@ unset ILHAMA_LAB_PASSWORD
 test "$("${sql[@]}" -e 'SELECT COALESCE(SUM(count),0) FROM player_depotitems WHERE player_id=1 AND itemtype=2148')" = 1
 test "$("${sql[@]}" -e 'SELECT COALESCE(SUM(count),0) FROM player_items WHERE player_id=1 AND itemtype=2148')" = 0
 echo "PASS: earned coin saved once in native MariaDB depot."
+
+# Verify the second native character received and saved real experience.
+test "$("${sql[@]}" -e 'SELECT COUNT(*) FROM players WHERE id=2 AND experience>4200 AND posx=281 AND posy=280 AND posz=7')" = 1
+echo "PASS: second native player saved earned XP and returned to town."

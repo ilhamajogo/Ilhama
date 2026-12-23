@@ -33,9 +33,9 @@ def string(value):
     b = value.encode("ascii")
     return struct.pack("<H",len(b)) + b
 
-def login_body(modulus, key, password, stamp, nonce):
-    plain = (b"\0" + key + b"\0" + string("ilhama_lab")
-             + string("Ilhama Lab Adventurer") + string(password)
+def login_body(modulus, key, password, stamp, nonce, account, character):
+    plain = (b"\0" + key + b"\0" + string(account)
+             + string(character) + string(password)
              + struct.pack("<IB",stamp,nonce))
     if len(key) != 16 or len(plain) > 128 or modulus.bit_length() != 1024:
         raise ValueError("invalid fixture login parameters")
@@ -45,6 +45,9 @@ def login_body(modulus, key, password, stamp, nonce):
     return struct.pack("<BHH",0x0a,2,860) + encrypted
 
 def main():
+    fixture = sys.argv[2] if len(sys.argv) == 3 else "leader"
+    accounts = {"leader": ("ilhama_lab", "Ilhama Lab Adventurer"), "member": ("ilhama_lab_two", "Ilhama Lab Partner")}
+    account, character = accounts[fixture]
     password = os.environ["ILHAMA_LAB_PASSWORD"]
     if len(password) != 32 or any(c not in "0123456789abcdef" for c in password):
         raise ValueError("fixture password must be random hex")
@@ -53,11 +56,11 @@ def main():
     with socket.create_connection(("127.0.0.1",17172),timeout=5) as s:
         length, = struct.unpack("<H",receive_exact(s,2))
         stamp,nonce = parse_challenge(receive_exact(s,length))
-        s.sendall(frame(login_body(modulus,secrets.token_bytes(16),password,stamp,nonce)))
+        s.sendall(frame(login_body(modulus,secrets.token_bytes(16),password,stamp,nonce,account,character)))
         # The engine-side observer, not this socket, confirms successful login.
         # Drain server output while the integration test drives the character.
         s.settimeout(0.5)
-        deadline = time.monotonic()+150
+        deadline = time.monotonic()+210
         while time.monotonic() < deadline:
             try:
                 if not s.recv(65536):
