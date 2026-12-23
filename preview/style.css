@@ -103,3 +103,10 @@ progress.stamina::-webkit-progress-value{background:linear-gradient(#96b776,#425
 @media(min-width:760px){#game{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:9px;align-items:start}#game .hud,#game .game-tabs,#game .activity,#game #reset{grid-column:1/-1}#game .world,#game #panel{margin:0}#game .world{grid-column:1}#game .game-tabs{grid-row:2}#game #panel{grid-column:2}#avatar{height:76px;width:76px}#minimap{width:92px;height:92px}}
 
 footer a{color:#e2c083;text-decoration:underline}
+
+#art-status{font-size:10px;color:#d7ba85;text-align:center}
+.map-stage{background:#172119}.world #map{image-rendering:pixelated}
+.playing .masthead .brand-meta{max-width:210px}
+.playing .notice{margin-bottom:6px}
+#game[hidden],#setup[hidden]{display:none!important}
+@media(max-width:540px){.playing .masthead .brand img{width:115px;max-height:58px}.playing .masthead .tag,.playing .masthead .eyebrow{font-size:8px;padding:4px 7px}.playing .brand-meta{gap:4px}.world .section-head h2{font-size:18px}.world .section-head span{font-size:10px}#minimap{width:60px;height:60px}.map-stage{margin:6px 0}.game-tabs button{min-height:48px}}

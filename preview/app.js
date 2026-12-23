@@ -1,15 +1,16 @@
 import {loadCommunityArt} from './modules/community-art.js';
-import {cameraFor,routeTile,propAt,tileNoise} from './modules/map-preview.js';
+import {cameraFor,routeTile,propAt,tileNoise,motionBetween,motionAt} from './modules/map-preview.js';
 import {validateVisualCatalog,frameRect} from './modules/visual-catalog.js';
 import {createPreview} from './modules/web-preview.js';
 const $=id=>document.getElementById(id), layout=await fetch('./world-layout.json').then(r=>{if(!r.ok)throw Error('Mapa indisponível');return r.json()});
 const visuals=validateVisualCatalog(await fetch('./visual-catalog.json').then(r=>r.json()));
 const images=new Map();
 await Promise.all([...visuals].map(async ([id,a])=>{try{const im=new Image();im.src=a.src;await im.decode();if(im.naturalWidth===a.frameWidth*a.frames&&im.naturalHeight===a.frameHeight*a.rows)images.set(id,im);}catch{}}));
-const community=await loadCommunityArt().catch(()=>null);
+const community=await loadCommunityArt().catch(e=>{console.error('Arte comunitária indisponível',e);return null;});
+$('art-status').textContent=community?'Sprites OpenTibia ativas':'Gráficos de reserva';
 if(community)for(const [id,im] of community.sheets)images.set(id,im);
 const defaults=new Map(images);
-let model=null,vocation='knight',tab='hunt',logical=0,timer=null,lastPosition=null,direction=0,selectedVisual='item-fireblade',zoom=1,showRoute=false,panelSignature='',selectedItem=null;
+let model=null,vocation='knight',tab='hunt',logical=0,timer=null,lastPosition=null,direction=0,selectedVisual='item-fireblade',zoom=1,showRoute=false,panelSignature='',selectedItem=null,motion=null,visualState=null,animationId=0,lastDraw=0;
 function sprite(ctx,id,x,y,size,frame=0,dir=0,anchor=true){const a=visuals.get(id),im=images.get(id);if(!a||!im)return false;const r=frameRect(a,frame,dir);ctx.imageSmoothingEnabled=false;ctx.drawImage(im,r.sx,r.sy,r.sw,r.sh,x-(anchor?a.anchorX/32*size:0),y-(anchor?a.anchorY/32*size:0),size,size);return true;}
 const names={knight:'Knight',paladin:'Paladin',sorcerer:'Sorcerer',druid:'Druid'},items={leaf:'Folha da floresta',stone:'Fragmento de pedra',potion:'Poção de teste'};
 const serviceNames={temple:'Templo',bank:'Banco',depot:'Depot',merchant:'Comércio',forge:'Forja',training:'Treino',guild:'Guild',adventures:'Hunts'};
@@ -23,16 +24,27 @@ for(const [id,name] of Object.entries(names)){
  const copy=create('span',undefined,'vocation-copy');copy.append(create('strong',name),create('small',vocationDetails[id]));b.append(art,copy);$('vocations').append(b);
 }
 
-$('enter').onclick=()=>{model=createPreview(layout,{vocation,now:0});logical=0;$('setup').hidden=true;$('game').hidden=false;document.body.classList.add('playing');lastPosition=null;direction=0;zoom=1;showRoute=false;panelSignature='';selectedItem=null;$('route-toggle').setAttribute('aria-pressed','false');render();timer=setInterval(()=>{if(document.hidden||!model)return;try{logical+=1000;model.tick(logical);render();}catch(e){clearInterval(timer);$('log').prepend(create('p','Prévia interrompida: '+e.message));}},1000);};
-$('reset').onclick=()=>{clearInterval(timer);model=null;tab='hunt';$('game').hidden=true;$('setup').hidden=false;document.body.classList.remove('playing');};
+$('enter').onclick=()=>{model=createPreview(layout,{vocation,now:0});logical=0;$('setup').hidden=true;$('game').hidden=false;document.body.classList.add('playing');lastPosition=null;motion=null;visualState=null;direction=0;zoom=1;showRoute=false;panelSignature='';selectedItem=null;$('route-toggle').setAttribute('aria-pressed','false');render();cancelAnimationFrame(animationId);animationId=requestAnimationFrame(animate);timer=setInterval(()=>{if(document.hidden||!model)return;try{logical+=1000;model.tick(logical);render();}catch(e){clearInterval(timer);$('log').prepend(create('p','Prévia interrompida: '+e.message));}},1000);};
+$('reset').onclick=()=>{clearInterval(timer);cancelAnimationFrame(animationId);visualState=null;model=null;tab='hunt';$('game').hidden=true;$('setup').hidden=false;document.body.classList.remove('playing');};
 for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{tab=b.dataset.tab;panelSignature='';render();};
 
 $('zoom-out').onclick=()=>{zoom=Math.max(1,zoom-.5);render();};
 $('zoom-in').onclick=()=>{zoom=Math.min(2,zoom+.5);render();};
 $('route-toggle').onclick=()=>{showRoute=!showRoute;$('route-toggle').setAttribute('aria-pressed',String(showRoute));render();};
-function draw(s){
+function animate(now){
+ if(!model)return;
+ if(!document.hidden&&visualState&&now-lastDraw>=50){draw(visualState,now);lastDraw=now;}
+ animationId=requestAnimationFrame(animate);
+}
+function draw(s,now=performance.now()){
  const c=$('map'),ctx=c.getContext('2d'),a=s.adventure.hunt?layout.hunts.find(h=>h.id===s.adventure.hunt):layout.city;
- const p=s.adventure.position,cam=cameraFor(a,p,c.width,c.height,zoom),scale=cam.scale;
+ const p=s.adventure.position,target={...p,area:a.id};
+ if(!motion||motion.to.x!==target.x||motion.to.y!==target.y||motion.to.area!==target.area){
+  const prior=motion?.to;
+  motion=motionBetween(prior,target,now);
+  if(motion.duration){const dx=target.x-prior.x,dy=target.y-prior.y;direction=Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?0:2);}
+ }
+ const visual=motionAt(motion,now),cam=cameraFor(a,visual,c.width,c.height,zoom),scale=cam.scale;
  const point=(x,y)=>[(x-cam.left)*scale,(y-cam.top)*scale];
  const fill=(color,x,y,w,h)=>{ctx.fillStyle=color;ctx.fillRect(x,y,w,h);};
  ctx.clearRect(0,0,c.width,c.height);ctx.imageSmoothingEnabled=false;fill('#0b1010',0,0,c.width,c.height);
@@ -54,24 +66,23 @@ function draw(s){
  for(let y=cam.firstY;y<cam.lastY;y++)for(let x=cam.firstX;x<cam.lastX;x++){
   const kind=propAt(a,x,y);if(kind)objects.push({x:x+.5,y:y+.85,kind});
  }
- if(!a.route){for(const [id,[x,y]] of Object.entries(a.services))objects.push({x:x+.5,y:y+.5,kind:'building',id});}
- objects.push({x:p.x-a.origin[0]+.5,y:p.y-a.origin[1]+.5,kind:'player'});
+ if(!a.route){for(const [id,[x,y]] of Object.entries(a.services))objects.push({x:x+.5,y:y-.5,kind:'building',id});}
+ objects.push({x:visual.x-a.origin[0]+.5,y:visual.y-a.origin[1]+.5,kind:'player'});
  if(s.fight)objects.push({x:p.x-a.origin[0]+1.5,y:p.y-a.origin[1]+.5,kind:'monster'});
- const moved=lastPosition&&(lastPosition.x!==p.x||lastPosition.y!==p.y);
- if(moved){const dx=p.x-lastPosition.x,dy=p.y-lastPosition.y;direction=Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?0:2);}
- lastPosition={...p};
  objects.sort((a,b)=>a.y-b.y);
  for(const o of objects){
   const [x,y]=point(o.x,o.y),size=scale;
   if(o.kind==='player'||o.kind==='monster'){
    const id=o.kind==='player'?'outfit-'+s.vocation:'monster-'+({floresta:'mossling',cavernas:'stone-guard',ruinas:'sentinel'}[a.id]);
-   const frame=o.kind==='player'?(moved?Math.floor(logical/1000)%2:0):Math.floor(logical/1000)%2;
+   const frame=o.kind==='player'?(visual.moving?Math.floor(now/110)%2:0):Math.floor(now/350)%2;
    ctx.fillStyle='#0005';ctx.beginPath();ctx.ellipse(x,y,size*.38,size*.15,0,0,Math.PI*2);ctx.fill();
    if(!sprite(ctx,id,x,y,size*1.3,frame,o.kind==='player'?direction:0)){fill('#deb97b',x-5,y-10,10,10);}
    if(o.kind==='monster'){fill('#171219',x-size*.43,y-size*1.2,size*.86,5);fill('#b94a47',x-size*.43,y-size*1.2,size*.86*s.fight.hp/s.fight.maxHp,5);}
    continue;
   }
   if(o.kind==='building'){
+   const service=community?.services.get(o.id);
+   if(service){const ratio=service.width/service.height,h=size*(o.id==='temple'?2.7:1.9),w=h*ratio;ctx.drawImage(service,x-w*.60,y-h,w,h);ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='#111319';ctx.strokeText(serviceNames[o.id],x,y+13);ctx.fillStyle='#efd6a0';ctx.fillText(serviceNames[o.id],x,y+13);continue;}
    const w=size*2.7,h=size*2.2;fill('#13161999',x-w*.5+6,y-h*.1,w,h*.3);
    fill('#38332d',x-w*.5,y-h*.8,w,h*.8);fill('#6e6553',x-w*.47,y-h*.77,w*.94,h*.73);
    ctx.fillStyle='#513a31';ctx.beginPath();ctx.moveTo(x-w*.62,y-h*.72);ctx.lineTo(x,y-h*1.35);ctx.lineTo(x+w*.62,y-h*.72);ctx.closePath();ctx.fill();ctx.strokeStyle='#9a7853';ctx.lineWidth=2;ctx.stroke();
@@ -99,14 +110,14 @@ function render(){
  $('avatar').src='./assets/portrait-'+s.vocation+'.svg';$('identity').textContent=names[s.vocation]+' · Nível '+s.level;$('gold').textContent=s.inventory.gold+' GP';
  $('bars').replaceChildren();for(const [label,value,max,txt,cls] of [['Vida',s.hp,100,s.hp+'/100','hp'],['Mana',s.mana,100,s.mana+'/100','mp'],['XP',s.xp%100,100,s.xp+' XP','xp'],['Stamina',s.stamina.remainingMs,43200000,Math.floor(s.stamina.remainingMs/3600000)+'h '+Math.floor(s.stamina.remainingMs/60000)%60+'m','stamina']]){let row=create('div',undefined,'bar'),p=create('progress');p.max=max;p.value=value;p.className=cls;p.setAttribute('aria-label',label);row.append(create('span',label),p,create('span',txt));$('bars').append(row);}
  $('place').textContent=hunting?layout.hunts.find(h=>h.id===s.adventure.hunt).name:'Cidade de Ilhama';$('phase').textContent=hunting?'Caçando automaticamente':city?'Área segura':'Aventura encerrada';
- $('encounter').textContent=s.fight?s.fight.name+' · HP '+s.fight.hp+'/'+s.fight.maxHp:hunting?'Percorrendo a rota…':'Selecione uma atividade.';
- draw(s);$('combat-status').hidden=!s.fight;$('combat-status').textContent=s.fight?'Combate automático ativo':'';for(const b of document.querySelectorAll('[data-tab]')){b.classList.toggle('selected',b.dataset.tab===tab);b.setAttribute('aria-pressed',String(b.dataset.tab===tab));}
+ $('encounter').textContent=s.fight?s.fight.name+' · HP '+s.fight.hp+'/'+s.fight.maxHp:hunting?'Percorrendo a rota…':city?'Selecione uma aventura para começar.':'Aventura encerrada. Reinicie a prévia.';
+ visualState=s;draw(s);$('combat-status').hidden=!s.fight;$('combat-status').textContent=s.fight?'Combate automático ativo':'';for(const b of document.querySelectorAll('[data-tab]')){b.classList.toggle('selected',b.dataset.tab===tab);b.setAttribute('aria-pressed',String(b.dataset.tab===tab));}
  $('log').replaceChildren(...s.log.map(x=>create('p',x)));
- const signature=JSON.stringify([tab,s.adventure.phase,tab==='bag'?s.inventory:tab==='keys'?s.heal:tab==='stats'?s.analyzer:tab==='visual'?selectedVisual:null]);
+ const signature=JSON.stringify([tab,s.adventure.phase,tab==='bag'?s.inventory:tab==='keys'?s.heal:tab==='stats'?s.analyzer:tab==='visual'?selectedVisual:null,tab==='bag'?selectedItem:null]);
  if(signature===panelSignature)return;panelSignature=signature;
  const panel=$('panel');panel.replaceChildren();
  if(tab==='hunt'){panel.append(create('h2','Aventuras'));if(hunting)panel.append(button('Encerrar hunt e retornar',()=>model.stop(logical),'primary'));else for(const h of layout.hunts){let row=create('div',undefined,'hunt'),desc=create('div');const icon=create('img');icon.src='./assets/hunt-'+h.id+'.svg';icon.alt='';icon.className='hunt-icon';desc.append(create('h3',h.name),create('small','Solo · aventura de teste'));row.append(icon);const b=button('Iniciar',()=>{model.start(h.id,logical);});b.disabled=!city;row.append(desc,b);panel.append(row);}}
- else if(tab==='bag'){panel.append(create('h2','Mochila · '+s.inventory.bag.length+'/'+s.inventory.bagSlots));bagGrid(panel,s);panel.append(create('p','Capacidade: '+s.inventory.weight+' / '+s.inventory.capacity+' unidades de peso'));panel.append(create('h3','Depot'));for(const it of s.inventory.depot)panel.append(itemRow(it));if(hunting)panel.append(button('Despachar itens',()=>model.dispatch(logical)));if(city){panel.append(button('Comprar poção · 5 GP',()=>model.trade('buy',logical)),button('Vender material',()=>model.trade('sell',logical)));}}
+ else if(tab==='bag'){panel.append(create('h2','Mochila · '+s.inventory.bag.length+'/'+s.inventory.bagSlots));bagGrid(panel,s);panel.append(create('p','Capacidade: '+s.inventory.weight+' / '+s.inventory.capacity+' unidades de peso'));panel.append(create('h3','Depot'));for(const it of s.inventory.depot)panel.append(itemRow(it));if(!s.inventory.depot.length)panel.append(create('p','Nenhum item no depot.'));if(hunting)panel.append(button('Despachar itens',()=>model.dispatch(logical)));if(city){panel.append(button('Comprar poção · 5 GP',()=>model.trade('buy',logical)),button('Vender material',()=>model.trade('sell',logical)));}}
  else if(tab==='visual'){visualPanel(panel);}
  else if(tab==='keys'){panel.append(create('h2','Hotkeys'),create('p','Cura automática: HP ≤ 70%, custa 20 mana. Valores de laboratório.'),button(s.heal?'Desativar cura':'Ativar cura',()=>model.toggleHeal()));}
  else{panel.append(create('h2','Analisador de Hunt'));const r=s.analyzer;if(!r)panel.append(create('p','Inicie uma hunt para ver os resultados.'));else{const grid=create('div',undefined,'metrics');for(const [k,v] of [['Duração',Math.floor(r.durationMs/1000)+' s'],['Abates',r.kills],['Experiência',r.xp],['XP/h',r.xpPerHour??'—'],['Loot estimado',r.estimatedLootValue+' GP'],['Lucro estimado',r.estimatedNet+' GP']]){let d=create('div',undefined,'metric');d.append(create('small',k),create('b',v));grid.append(d);}panel.append(grid,create('p','Taxas por hora aparecem após 60 segundos.'));}}

@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'server/**'
+      - 'preview/**'
+      - 'scripts/**'
       - 'test/**'
       - 'engine/runtime/world-layout.json'
       - 'package.json'
@@ -14,10 +16,14 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-22.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: npm test
+      - run: node scripts/build-preview.mjs
+      - run: npm install --no-save --package-lock=false playwright@1.51.1
+      - run: npx playwright install chromium --with-deps
+      - run: node scripts/browser-smoke.mjs
