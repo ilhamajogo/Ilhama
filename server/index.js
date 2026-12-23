@@ -23,4 +23,4 @@ const server=http.createServer(async(req,res)=>{
   }catch{if(!res.headersSent)json(res,500,{error:'internal_error'});else res.end();}
 });
 server.requestTimeout=10000;server.headersTimeout=5000;
-server.listen(Number(process.env.PORT||3000),'0.0.0.0',()=>console.log('Ilhama Web 0.1.0'));
+server.listen(Number(process.env.PORT||3000),'0.0.0.0',()=>console.log('VorviK Web 0.1.0'));
