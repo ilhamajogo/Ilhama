@@ -1,0 +1,8 @@
+{
+  "name": "vorvik-global-web",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "sql.js": "1.13.0"
+  }
+}
