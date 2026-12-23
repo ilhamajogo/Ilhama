@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {spriteIndex,parseDat,spriteReader,visualIds} from '../server/otsp.js';import {townCell} from '../server/town-visual.js';
+test('DAT rejects invalid header and sprite reader rejects invalid signature',()=>{assert.throws(()=>parseDat(new Uint8Array(12)));assert.throws(()=>spriteReader(new Uint8Array(8)));});
+test('sprite indexing respects size, layers, direction and phase',()=>{const d={w:2,h:2,layers:2,px:4,py:1,pz:1,phases:3};assert.equal(spriteIndex(d,0,0,0,0,0),0);assert.equal(spriteIndex(d,1,1,1,3,2),95);});
+test('temple spawn is a floor with no blocking visual object',()=>{const a={services:{temple:[24,24]}};assert.deepEqual(townCell(a,24,24),{floor:174,objects:[]});assert.ok(townCell(a,20,20).objects.length);assert.equal(townCell(a,0,0),null);assert.equal(visualIds.outfits.knight,17);});
