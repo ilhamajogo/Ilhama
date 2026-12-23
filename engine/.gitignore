@@ -1,5 +1,0 @@
-tfs-source/
-*.sql
-.env
-*.pem
-__pycache__/

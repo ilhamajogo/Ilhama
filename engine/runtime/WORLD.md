@@ -1,5 +1,0 @@
-# Mundo original de teste
-
-O gerador generate_world.py usa as rotinas OTBM do laboratório e o catálogo de terreno compatível para produzir um mapa vazio. world-layout.json é o contrato espacial para futuras APIs de aventura. A cidade tem 2.304 tiles protegidos (48×48), três hunts têm 576 tiles cada (24×24), total 4.032. O templo é o ponto da cidade 1. Os pontos de serviços são coordenadas reservadas, não NPCs funcionais. As rotas são propostas para o futuro movimento automático, não bots ou scripts já ativos.
-
-Testar com python3 engine/runtime/test_world.py; gerar com python3 engine/runtime/generate_world.py CAMINHO_ITEMS_OTB PASTA_SAIDA. O smoke de CI usa o catálogo do TFS de referência já fixado e um banco descartável. Não usa o mapa global fornecido. A separação espacial não constitui instanciamento por jogador/party. Ainda são necessários transferência autoritativa, alocação de instância, spawns, combate, retorno, persistência e integração web. Não publicar o resultado com ativos sem licença.
