@@ -7,6 +7,7 @@ import {resolve,join} from 'node:path';
 import {setTimeout as sleep} from 'node:timers/promises';
 import {createAdventureController} from '../../server/adventures.js';
 import {createHotkeyEngine} from '../../server/hotkeys.js';
+import {createHuntAnalyzer} from '../../server/hunt-analyzer.js';
 
 const directory=resolve(process.argv[2]);
 const layout=JSON.parse(await readFile(new URL('./world-layout.json',import.meta.url),'utf8'));
@@ -45,24 +46,25 @@ async function dispatch(command){
 
 async function readFight(){
   const raw=await readFile(join(directory,'ilhama-lab-fight.txt'),'utf8');
-  const m=/^(busy|done) (\d+) (\d+) (\d+) (\d+) (\d+)\s*$/.exec(raw);
+  const m=/^(busy|done) (\d+) (\d+) (\d+) (\d+) (\d+) (\d+) (\d+)\s*$/.exec(raw);
   assert.ok(m,'invalid combat report');
-  return {status:m[1],hp:Number(m[2]),mana:Number(m[3]),xp:Number(m[4]),gold:Number(m[5]),collected:Number(m[6])};
+  return {status:m[1],encounter:Number(m[2]),stamina:Number(m[3]),hp:Number(m[4]),mana:Number(m[5]),xp:Number(m[6]),gold:Number(m[7]),collected:Number(m[8])};
 }
-async function awaitFight(){
-  let report=await readFight();
-  assert.equal(report.status,'busy','native combat must start');
-  assert.equal(controller.tick(++time,{combatBusy:report.status==='busy'}).pending,null);
+async function awaitFight(encounter,analyzer){
   const deadline=Date.now()+45000;
   while(Date.now()<deadline){
     if(ended)throw Error('Fixture connection ended during combat');
-    report=await readFight();
-    if(report.status==='done'){
+    const report=await readFight();
+    if(report.encounter===encounter&&report.status==='done'){
       assert.ok(report.hp>0);
-      assert.ok(report.xp>0);
-      assert.equal(report.gold,1);
-      assert.equal(report.collected,1);
-      console.log('PASS: TFS native attack, XP and loot transfer',JSON.stringify(report));
+      assert.equal(report.stamina,encounter===1?720:0);
+      assert.equal(report.gold,encounter===1?1:0);
+      assert.equal(report.collected,report.gold);
+      if(encounter===1)assert.ok(report.xp>0);
+      else assert.equal(report.xp,0);
+      analyzer.record({id:'kill-'+encounter,at:Date.now(),type:'kill',species:'mossling',xp:report.xp,rawXp:null});
+      if(report.gold)analyzer.record({id:'gold-'+encounter,at:Date.now(),type:'gold',amount:report.gold});
+      console.log('PASS: engine stamina reward gate',JSON.stringify(report));
       return report;
     }
     assert.equal(controller.tick(++time,{combatBusy:true}).pending,null);
@@ -70,7 +72,6 @@ async function awaitFight(){
   }
   throw Error('Native encounter did not finish');
 }
-
 
 async function readActionFile(file,parse){
   const deadline=Date.now()+10000;
@@ -128,14 +129,25 @@ try{
   let state=await settle(controller.start(++time));
   assert.equal(state.phase,'hunting');
   assert.deepEqual(state.position,{x:515,y:259,z:7});
+  const analyzer=createHuntAnalyzer({startMs:Date.now()});
   await checkHealing();
   for(let i=0;i<3;i++){
     state=await settle(controller.tick(++time));
     assert.equal(state.position.x,516+i);
   }
-  const report=await awaitFight();
-  state=await settle(controller.tick(++time,{combatBusy:report.status==="busy"}));
-  assert.equal(state.position.x,519);
+  const report=await awaitFight(1,analyzer);
+  for(let i=0;i<4;i++){
+    state=await settle(controller.tick(++time));
+    assert.equal(state.position.x,519+i);
+  }
+  await awaitFight(2,analyzer);
+  state=await settle(controller.tick(++time));
+  assert.equal(state.position.x,523);
+  const totals=analyzer.finish(Date.now());
+  assert.equal(totals.kills,2);
+  assert.equal(totals.xp,report.xp);
+  assert.equal(totals.gold,1);
+  console.log("PASS: analyzer received real encounter results",JSON.stringify(totals));
   state=await settle(controller.stop(++time));
   assert.equal(state.phase,'city');
   assert.deepEqual(state.position,initial.position);

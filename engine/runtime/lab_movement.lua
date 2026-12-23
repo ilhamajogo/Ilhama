@@ -19,6 +19,7 @@ end
 
 -- One encounter in the disposable fixture. All rewards come from TFS.
 local fight = nil
+local encounter = 0
 local deathPosition = nil
 local deathEvent = CreatureEvent("IlhamaLabMosslingDeath")
 function deathEvent.onDeath(creature, corpse, killer, mostDamageKiller)
@@ -32,7 +33,7 @@ deathEvent:register()
 
 local function reportFight(status, p, gold)
     local f = assert(io.open("ilhama-lab-fight.tmp","w"))
-    f:write(string.format("%s %d %d %d %d %d\n",status,
+    f:write(string.format("%s %d %d %d %d %d %d %d\n",status,encounter,p:getStamina(),
         p:getHealth(),p:getMana(),p:getExperience()-fight.xp,
         p:getItemCount(2148)-fight.gold,gold or 0))
     f:close()
@@ -40,11 +41,15 @@ local function reportFight(status, p, gold)
 end
 
 local function startFight(p)
-    if fight then return end
+    if fight and not fight.done then return end
+    encounter=encounter+1
+    assert(encounter<=2)
+    deathPosition=nil
+    if encounter==2 then assert(p:setStamina(0)) end
     local bag = p:getSlotItem(CONST_SLOT_BACKPACK)
     if not bag then bag = p:addItem(1987,1,false,CONST_SLOT_BACKPACK) end
     assert(bag and bag:isContainer(),"fixture backpack unavailable")
-    local m = assert(Game.createMonster("Ilhama Lab Mossling",Position(519,259,7),false,false))
+    local m = assert(Game.createMonster("Ilhama Lab Mossling",Position(encounter==1 and 519 or 523,259,7),false,false))
     fight = {id=m:getId(),playerId=p:getId(),xp=p:getExperience(),
         gold=p:getItemCount(2148),done=false}
     assert(m:registerEvent("IlhamaLabMosslingDeath"))
@@ -78,7 +83,11 @@ local function pollFight(p)
             gold=gold+count
         end
     end
-    assert(gold==1 and p:getExperience()>fight.xp,"native rewards missing")
+    if encounter==1 then
+        assert(p:getStamina()==720 and gold==1 and p:getExperience()>fight.xp,"positive stamina rewards missing")
+    else
+        assert(p:getStamina()==0 and gold==0 and p:getExperience()==fight.xp,"zero stamina granted rewards")
+    end
     assert(p:getItemCount(2148)==fight.gold+gold,"loot not in inventory")
     fight.done=true
     reportFight("done",p,gold)
@@ -161,7 +170,7 @@ function event.onThink(interval)
         end
     end
     local actual = p:getPosition()
-    if allowed and kind=="walk" and same(actual,Position(518,259,7)) then
+    if allowed and kind=="walk" and (same(actual,Position(518,259,7)) or same(actual,Position(522,259,7))) then
         startFight(p)
     end
     ack(id,allowed and same(actual,dest),actual)
