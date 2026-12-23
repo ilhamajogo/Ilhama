@@ -10,9 +10,16 @@ const names={knight:'Knight',paladin:'Paladin',sorcerer:'Sorcerer',druid:'Druid'
 const serviceNames={temple:'Templo',bank:'Banco',depot:'Depot',merchant:'Comércio',forge:'Forja',training:'Treino',guild:'Guild',adventures:'Hunts'};
 const create=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 function button(text,fn,cls=''){let b=create('button',text,cls);b.onclick=()=>{try{fn();render();}catch(e){$('log').prepend(create('p',e.message==='dispatch cooldown'?'Mensageiro em cooldown.':e.message));}};return b;}
-for(const [id,name] of Object.entries(names)){const b=button(name,()=>{vocation=id;for(const x of $('vocations').children)x.classList.toggle('selected',x===b);},id===vocation?'selected':'');$('vocations').append(b);}
-$('enter').onclick=()=>{model=createPreview(layout,{vocation,now:0});logical=0;$('setup').hidden=true;$('game').hidden=false;render();timer=setInterval(()=>{if(document.hidden||!model)return;try{logical+=1000;model.tick(logical);if(tab!=='visual')render();}catch(e){clearInterval(timer);$('log').prepend(create('p','Prévia interrompida: '+e.message));}},1000);};
-$('reset').onclick=()=>{clearInterval(timer);model=null;tab='hunt';$('game').hidden=true;$('setup').hidden=false;};
+const vocationDetails={knight:'Força e resistência',paladin:'Precisão e alcance',sorcerer:'Poder arcano',druid:'Natureza e cura'};
+for(const [id,name] of Object.entries(names)){
+ const b=button(undefined,()=>{vocation=id;for(const x of $('vocations').children){x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b));}},'vocation '+id+(id===vocation?' selected':''));
+ b.setAttribute('aria-pressed',String(id===vocation));
+ const art=create('img');art.src='./assets/portrait-'+id+'.svg';art.alt='';art.setAttribute('aria-hidden','true');
+ const copy=create('span',undefined,'vocation-copy');copy.append(create('strong',name),create('small',vocationDetails[id]));b.append(art,copy);$('vocations').append(b);
+}
+
+$('enter').onclick=()=>{model=createPreview(layout,{vocation,now:0});logical=0;$('setup').hidden=true;$('game').hidden=false;document.body.classList.add('playing');lastPosition=null;direction=0;render();timer=setInterval(()=>{if(document.hidden||!model)return;try{logical+=1000;model.tick(logical);if(tab!=='visual')render();}catch(e){clearInterval(timer);$('log').prepend(create('p','Prévia interrompida: '+e.message));}},1000);};
+$('reset').onclick=()=>{clearInterval(timer);model=null;tab='hunt';$('game').hidden=true;$('setup').hidden=false;document.body.classList.remove('playing');};
 for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{tab=b.dataset.tab;render();};
 function draw(s){
  const c=$('map'),ctx=c.getContext('2d'),a=s.adventure.hunt?layout.hunts.find(h=>h.id===s.adventure.hunt):layout.city;
