@@ -17,6 +17,7 @@ git -C "$work/source" fetch --depth=1 origin "$REV"
 git -C "$work/source" checkout --detach FETCH_HEAD
 test "$(git -C "$work/source" rev-parse HEAD)" = "$REV"
 sed -i 's/-Werror //g; s/INTERPROCEDURAL_OPTIMIZATION True/INTERPROCEDURAL_OPTIMIZATION False/' "$work/source/CMakeLists.txt"
+python3 "$root/engine/runtime/install_lab_depot.py" "$work/source"
 cmake -S "$work/source" -B "$work/build" -DCMAKE_BUILD_TYPE=Release -DUSE_LUAJIT=ON -DSKIP_GIT=ON
 cmake --build "$work/build" --target tfs --parallel 2
 test -x "$work/build/tfs"

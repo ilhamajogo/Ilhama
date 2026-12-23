@@ -12,6 +12,8 @@ export function createInventory(catalog,{bagSlots=20,depotSlots=100,capacity=400
     valid(key(item.id)&&!definitions.has(item.id)&&integer(item.stack,1,10000)&&integer(item.weight,0)&&
       (item.slot===null||key(item.slot))&&(item.sell===null||integer(item.sell))&&integer(item.minLevel,1)&&Array.isArray(item.vocations)&&item.vocations.every(key),"invalid item");
     valid(item.slot===null||item.stack===1,"equipment cannot stack");
+    valid(item.buy===undefined||item.buy===null||integer(item.buy,1),"invalid purchase price");
+    valid(item.buy==null||item.sell===null||item.sell<=item.buy,"invalid price spread");
     definitions.set(item.id,item);
   }
   let s={bag:[],depot:[],equipment:[],gold,nextId:1,lastDispatch:null,policies:[]};
@@ -102,6 +104,31 @@ export function createInventory(catalog,{bagSlots=20,depotSlots=100,capacity=400
         d.bag.push(remove(d.equipment,op.id,1));
         result={unequipped:op.id};break;
       }
+      case "buy":{
+        valid(ctx.phase==="city"&&ctx.merchantAccess===true&&integer(op.quantity,1,1000),"merchant unavailable");
+        const def=definition(op.item);
+        valid(def.buy!=null,"item not sold");
+        valid(op.unitPrice===def.buy,"price changed");
+        const total=def.buy*op.quantity;
+        valid(integer(total)&&d.gold>=total,"insufficient gold");
+        valid(add(d,"bag",op.item,op.quantity)===0,"not enough space");
+        d.gold-=total;
+        result={item:op.item,quantity:op.quantity,unitPrice:def.buy,total,gold:d.gold};
+        break;
+      }
+      case "sell":{
+        valid(ctx.phase==="city"&&ctx.merchantAccess===true&&integer(op.quantity,1,1000),"merchant unavailable");
+        const item=d.bag.find(x=>x.id===op.id);
+        valid(item&&op.quantity<=item.quantity,"item unavailable");
+        const def=definition(item.item);
+        valid(def.sell!==null&&op.unitPrice===def.sell,"not sellable or price changed");
+        const total=def.sell*op.quantity;
+        valid(integer(total),"sale overflow");
+        d.gold=sum(d.gold,total);
+        remove(d.bag,item.id,op.quantity);
+        result={item:item.item,quantity:op.quantity,unitPrice:def.sell,total,gold:d.gold};
+        break;
+      }
       case "dispatch":{
         valid(ctx.phase==="hunt"&&typeof ctx.premium==="boolean"&&integer(ctx.now),"dispatch not available");
         const cooldown=ctx.premium?1800000:3600000;
@@ -134,5 +161,8 @@ export function createInventory(catalog,{bagSlots=20,depotSlots=100,capacity=400
     }
     check(d);s=d;ledger.set(id,{signature,result:copy(result)});return copy(result);
   }
-  return Object.freeze({snapshot,execute});
+  function merchantCatalog(){
+    return [...definitions.values()].filter(d=>d.buy!=null||d.sell!==null).map(d=>({id:d.id,buy:d.buy??null,sell:d.sell,quantity:s.bag.filter(x=>x.item===d.id).reduce((n,x)=>sum(n,x.quantity),0)}));
+  }
+  return Object.freeze({snapshot,execute,merchantCatalog});
 }
