@@ -58,7 +58,7 @@ export function createPreview(layout,{vocation='knight',now=0}={}){
   }
   return snapshot();
  }
- function dispatch(t){advance(t);const result=inventory.execute('send'+(++seq),{type:'dispatch'},{phase:'hunt',premium:false,now:t});note(result.moved.length?'Mensageiro entregou os itens marcados.':'Nenhum item marcado para despacho.');return snapshot();}
+ function dispatch(t){if(adventure.snapshot().phase!=='hunting')throw Error('Despacho disponível apenas durante a hunt.');advance(t);const result=inventory.execute('send'+(++seq),{type:'dispatch'},{phase:'hunt',premium:false,now:t});note(result.moved.length?'Mensageiro entregou os itens marcados.':'Nenhum item marcado para despacho.');return snapshot();}
  function trade(kind,t){
   advance(t);const ctx={phase:adventure.snapshot().phase==='city'?'city':'hunt',merchantAccess:true};
   if(kind==='buy'){inventory.execute('trade'+(++seq),{type:'buy',item:'potion',quantity:1,unitPrice:5},ctx);note('Comprou uma poção de teste.');}
