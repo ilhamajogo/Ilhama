@@ -69,3 +69,35 @@ progress.stamina::-webkit-progress-value{background:linear-gradient(#96b776,#425
 @media(min-width:650px){main{padding:25px 28px}.masthead{padding-top:4px}.vocation{min-height:145px}.vocation-copy strong{font-size:24px}.vocation-copy small{font-size:12px}.ornate-panel{padding:28px 24px 20px}}
 @media(max-width:360px){.vocation{min-height:89px}.vocation-copy small{font-size:9px}.choices{gap:6px}.vocation-copy strong{font-size:13px}.brand img{max-height:180px}}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
+
+/* Alfa 0.5 — compact in-game dashboard. */
+.playing main{max-width:960px}
+.character-head{display:flex;gap:10px;align-items:center}
+#avatar{width:68px;height:86px;object-fit:cover;border:1px solid #b28b55;box-shadow:inset 0 0 8px #000;background:radial-gradient(#59402d,#16141b);flex-shrink:0}
+.character-info{flex:1;min-width:0}
+.identity{font-size:15px}
+.hud{padding:10px}
+.bars{gap:5px}.bar{grid-template-columns:48px 1fr 70px;font-size:11px}
+.map-stage{position:relative;overflow:hidden;border:1px solid #947349;margin:9px 0;box-shadow:0 0 0 2px #100f15;background:#080b0e}
+.world #map{width:100%;height:auto;max-height:none;aspect-ratio:4/3;object-fit:contain;border:0;margin:0;display:block;box-shadow:none}
+.map-tools{position:absolute;right:7px;bottom:7px;display:flex;gap:4px}
+.map-tools button{min-width:34px;min-height:36px;padding:4px 7px;font-size:13px;background:linear-gradient(#3b302aee,#17151bee)}
+#minimap{position:absolute;top:7px;right:7px;width:70px;height:70px;border:1px solid #a17e50;margin:0;box-shadow:0 2px 6px #000a;opacity:.94}
+.combat-status{color:#e3a39a;font-size:11px;letter-spacing:.05em;margin-top:5px}
+.game-tabs{position:sticky;top:0;z-index:4;padding:4px 0;background:#0d0d12d9;gap:4px}
+.game-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:55px;font:600 10px Georgia,serif}
+.game-tabs img{width:24px;height:24px}
+.hunt{display:flex;gap:10px;align-items:center}
+.hunt-icon{width:49px;height:49px;border:1px solid #98784e;border-radius:3px;flex-shrink:0}
+.hunt>div{flex:1;min-width:0}
+.hunt h3{color:#e9c990;font:700 15px Georgia,serif}
+.hunt button{min-width:72px}
+.bag-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:12px 0}
+.bag-slot{position:relative;aspect-ratio:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:3px;background:radial-gradient(#2a2528,#121118);border:1px solid #745e43;box-shadow:inset 0 0 0 2px #111014}
+.bag-slot:disabled{opacity:.8;filter:none;cursor:default}
+.bag-slot canvas{width:80%;height:80%;margin:0;max-height:none;background:none;border:0;object-fit:contain}
+.stack-count{position:absolute;right:5px;bottom:3px;font:700 11px system-ui;color:#f0d7a0;text-shadow:0 1px 2px #000}
+.item-detail{min-height:22px}
+#panel .metric{border:1px solid #6c5236;background:linear-gradient(135deg,#2c2426,#111117);padding:12px}
+#panel .metric b{font-family:Georgia,serif;color:#ebc585}
+@media(min-width:760px){#game{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:9px;align-items:start}#game .hud,#game .game-tabs,#game .activity,#game #reset{grid-column:1/-1}#game .world,#game #panel{margin:0}#game .world{grid-column:1}#game .game-tabs{grid-row:2}#game #panel{grid-column:2}#avatar{height:76px;width:76px}#minimap{width:92px;height:92px}}

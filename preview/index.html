@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>VorviK — Alfa web</title><link rel="stylesheet" href="./style.css"></head>
 <body><main>
-<header class="masthead"><h1 class="brand"><img src="./vorvik-logo.png" alt="VorviK Online" decoding="async"></h1><div class="brand-meta"><span class="eyebrow">ALFA WEB 0.4</span><span class="tag">SIMULAÇÃO LOCAL</span></div></header>
+<header class="masthead"><h1 class="brand"><img src="./vorvik-logo.png" alt="VorviK Online" decoding="async"></h1><div class="brand-meta"><span class="eyebrow">ALFA WEB 0.5</span><span class="tag">SIMULAÇÃO LOCAL</span></div></header>
 <p class="notice">Escolha seu caminho e inicie uma aventura.<br><small>Prévia local sem login real, multiplayer ou progresso permanente. Não insira dados pessoais.</small></p>
 <section id="setup" class="ornate-panel"><div class="panel-jewel" aria-hidden="true"></div><h2>Escolha sua vocação</h2><div class="ornament" aria-hidden="true"><i></i></div><div class="choices" id="vocations"></div><button id="enter" class="primary"><span>Entrar na cidade</span></button></section>
 <div id="game" hidden>
-<section class="hud"><div class="identity"><b id="identity"></b><span id="gold"></span></div><div class="bars" id="bars"></div></section>
-<section class="world"><div class="section-head"><h2 id="place">Cidade de Ilhama</h2><span id="phase"></span></div><canvas id="map" width="480" height="360" aria-label="Mapa esquemático da cidade ou da caçada"></canvas><div id="encounter" class="encounter"></div></section>
-<nav class="tabs" aria-label="Painéis"><button data-tab="hunt">Caçar</button><button data-tab="bag">Inventário</button><button data-tab="keys">Hotkeys</button><button data-tab="stats">Analisador</button><button data-tab="visual">Visual</button></nav>
+<section class="hud"><div class="character-head"><img id="avatar" src="./assets/portrait-knight.svg" alt=""><div class="character-info"><div class="identity"><b id="identity"></b><span id="gold"></span></div><div class="bars" id="bars"></div></div></div></section>
+<section class="world"><div class="section-head"><h2 id="place">Cidade de Ilhama</h2><span id="phase"></span></div><div class="map-stage"><canvas id="map" width="640" height="480" aria-label="Mapa da cidade ou da caçada"></canvas><div class="map-tools"><button id="zoom-out" aria-label="Diminuir zoom">−</button><button id="zoom-in" aria-label="Aumentar zoom">+</button><button id="route-toggle" aria-label="Mostrar ou ocultar rota" aria-pressed="false">Rota</button></div><canvas id="minimap" width="112" height="112" aria-label="Minimapa"></canvas></div><div id="encounter" class="encounter"></div><div id="combat-status" class="combat-status" hidden></div></section>
+<nav class="tabs game-tabs" aria-label="Painéis"><button data-tab="hunt"><img src="./assets/ui-hunt.svg" alt="">Caçar</button><button data-tab="bag"><img src="./assets/ui-bag.svg" alt="">Inventário</button><button data-tab="keys"><img src="./assets/ui-keys.svg" alt="">Hotkeys</button><button data-tab="stats"><img src="./assets/ui-stats.svg" alt="">Analisador</button><button data-tab="visual"><img src="./assets/ui-visual.svg" alt="">Visual</button></nav>
 <section id="panel" aria-live="polite"></section><section class="activity"><h2>Atividade</h2><div id="log"></div></section><button id="reset" class="muted">Reiniciar prévia</button>
 </div>
 <footer>Gráficos e números de teste · Sistema real TFS em desenvolvimento</footer>
