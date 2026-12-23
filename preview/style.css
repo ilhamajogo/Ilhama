@@ -101,3 +101,5 @@ progress.stamina::-webkit-progress-value{background:linear-gradient(#96b776,#425
 #panel .metric{border:1px solid #6c5236;background:linear-gradient(135deg,#2c2426,#111117);padding:12px}
 #panel .metric b{font-family:Georgia,serif;color:#ebc585}
 @media(min-width:760px){#game{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:9px;align-items:start}#game .hud,#game .game-tabs,#game .activity,#game #reset{grid-column:1/-1}#game .world,#game #panel{margin:0}#game .world{grid-column:1}#game .game-tabs{grid-row:2}#game #panel{grid-column:2}#avatar{height:76px;width:76px}#minimap{width:92px;height:92px}}
+
+footer a{color:#e2c083;text-decoration:underline}

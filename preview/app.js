@@ -1,3 +1,4 @@
+import {loadCommunityArt} from './modules/community-art.js';
 import {cameraFor,routeTile,propAt,tileNoise} from './modules/map-preview.js';
 import {validateVisualCatalog,frameRect} from './modules/visual-catalog.js';
 import {createPreview} from './modules/web-preview.js';
@@ -5,6 +6,9 @@ const $=id=>document.getElementById(id), layout=await fetch('./world-layout.json
 const visuals=validateVisualCatalog(await fetch('./visual-catalog.json').then(r=>r.json()));
 const images=new Map();
 await Promise.all([...visuals].map(async ([id,a])=>{try{const im=new Image();im.src=a.src;await im.decode();if(im.naturalWidth===a.frameWidth*a.frames&&im.naturalHeight===a.frameHeight*a.rows)images.set(id,im);}catch{}}));
+const community=await loadCommunityArt().catch(()=>null);
+if(community)for(const [id,im] of community.sheets)images.set(id,im);
+const defaults=new Map(images);
 let model=null,vocation='knight',tab='hunt',logical=0,timer=null,lastPosition=null,direction=0,selectedVisual='item-fireblade',zoom=1,showRoute=false,panelSignature='',selectedItem=null;
 function sprite(ctx,id,x,y,size,frame=0,dir=0,anchor=true){const a=visuals.get(id),im=images.get(id);if(!a||!im)return false;const r=frameRect(a,frame,dir);ctx.imageSmoothingEnabled=false;ctx.drawImage(im,r.sx,r.sy,r.sw,r.sh,x-(anchor?a.anchorX/32*size:0),y-(anchor?a.anchorY/32*size:0),size,size);return true;}
 const names={knight:'Knight',paladin:'Paladin',sorcerer:'Sorcerer',druid:'Druid'},items={leaf:'Folha da floresta',stone:'Fragmento de pedra',potion:'Poção de teste'};
@@ -40,6 +44,7 @@ function draw(s){
   if(!road){sprite(ctx,'tile-'+a.id,px,py,scale+.5,n%2,0,false);}
   else{
    fill(colors[2],px,py,scale+.5,scale+.5);
+   const texture=community?.roads.get(a.id);if(texture){ctx.drawImage(texture,(n%2)*32,0,32,32,px,py,scale+.5,scale+.5);continue;}
    if(!a.route||a.id==='ruinas'){ctx.strokeStyle='#3d3b3470';ctx.lineWidth=1;ctx.strokeRect(px+.5,py+.5,scale-1,scale-1);fill('#d3c4a322',px+2,py+2,scale*.55,2);}
    else{fill('#c6b18a22',px+scale*.12,py+scale*.25,scale*.18,2);fill('#302e2a44',px+scale*.7,py+scale*.65,3,3);}
   }
@@ -73,8 +78,8 @@ function draw(s){
    fill('#27231f',x-w*.11,y-h*.42,w*.22,h*.42);fill('#c4a46b',x-w*.37,y-h*.53,w*.16,h*.15);fill('#c4a46b',x+w*.2,y-h*.53,w*.16,h*.15);
    ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='#111319';ctx.strokeText(serviceNames[o.id],x,y+13);ctx.fillStyle='#efd6a0';ctx.fillText(serviceNames[o.id],x,y+13);continue;
   }
-  const art=props.get(o.kind);
-  if(art&&art.complete&&art.naturalWidth)ctx.drawImage(art,x-size*.55,y-size*1.35,size*1.1,size*1.4);
+  const art=community?.decor.get(o.kind)||props.get(o.kind);
+  if(art&&(art.width&&(!('complete' in art)||art.complete))){const d=o.kind==='tree'?1.8:1.1;ctx.drawImage(art,x-size*d*.62,y-size*d,size*d,size*d);}
  }
  const mm=$('minimap'),m=mm.getContext('2d'),sx=mm.width/a.size[0],sy=mm.height/a.size[1];
  m.fillStyle=colors[0];m.fillRect(0,0,mm.width,mm.height);
@@ -86,7 +91,7 @@ function draw(s){
 const props=new Map();
 for(const id of ['tree','rock','grass','pillar','crystal']){const im=new Image();im.src='./assets/prop-'+id+'.svg';props.set(id,im);}
 function itemRow(it){const row=create('div',undefined,'item-row'),im=images.get('item-'+it.item);if(im){const cv=create('canvas');cv.width=32;cv.height=32;sprite(cv.getContext('2d'),'item-'+it.item,0,0,32,0,0,false);row.append(cv);}row.append(create('span',(items[it.item]||it.item)+' × '+it.quantity));return row;}
-function visualPanel(panel){panel.append(create('h2','Catálogo visual'),create('p','IDs fixos. Substituição apenas nesta sessão, sem alterar atributos. Use PNG próprio ou licenciado.'));const select=create('select');for(const [id,a] of visuals){const option=create('option',id);option.value=id;select.append(option);}select.value=selectedVisual;select.onchange=()=>{selectedVisual=select.value;panelSignature='';render();};panel.append(select);const a=visuals.get(selectedVisual),cv=create('canvas');cv.width=a.frameWidth*a.frames;cv.height=a.frameHeight*a.rows;cv.className='sheet';const im=images.get(a.id);if(im)cv.getContext('2d').drawImage(im,0,0);panel.append(cv,create('p','Folha: '+cv.width+' × '+cv.height+' px · '+a.frames+' quadro(s) × '+a.rows+' direção(ões)'));const input=create('input');input.type='file';input.accept='image/png';input.onchange=async()=>{const file=input.files?.[0];if(!file)return;if(file.type!=='image/png'||file.size>2*1024*1024){alert('Selecione um PNG de até 2 MB.');return;}const url=URL.createObjectURL(file);try{const replacement=new Image();replacement.src=url;await replacement.decode();if(replacement.naturalWidth!==a.frameWidth*a.frames||replacement.naturalHeight!==a.frameHeight*a.rows)throw Error('Dimensões incorretas.');images.set(a.id,replacement);panelSignature='';render();}catch(e){alert(e.message);}finally{URL.revokeObjectURL(url);}};panel.append(input,button('Restaurar original',async()=>{const im=new Image();im.src=a.src;await im.decode();images.set(a.id,im);panelSignature='';render();}));}
+function visualPanel(panel){panel.append(create('h2','Catálogo visual'),create('p','IDs fixos. Substituição apenas nesta sessão, sem alterar atributos. Use PNG próprio ou licenciado.'));const select=create('select');for(const [id,a] of visuals){const option=create('option',id);option.value=id;select.append(option);}select.value=selectedVisual;select.onchange=()=>{selectedVisual=select.value;panelSignature='';render();};panel.append(select);const a=visuals.get(selectedVisual),cv=create('canvas');cv.width=a.frameWidth*a.frames;cv.height=a.frameHeight*a.rows;cv.className='sheet';const im=images.get(a.id);if(im)cv.getContext('2d').drawImage(im,0,0);panel.append(cv,create('p','Folha: '+cv.width+' × '+cv.height+' px · '+a.frames+' quadro(s) × '+a.rows+' direção(ões)'));const input=create('input');input.type='file';input.accept='image/png';input.onchange=async()=>{const file=input.files?.[0];if(!file)return;if(file.type!=='image/png'||file.size>2*1024*1024){alert('Selecione um PNG de até 2 MB.');return;}const url=URL.createObjectURL(file);try{const replacement=new Image();replacement.src=url;await replacement.decode();if(replacement.naturalWidth!==a.frameWidth*a.frames||replacement.naturalHeight!==a.frameHeight*a.rows)throw Error('Dimensões incorretas.');images.set(a.id,replacement);panelSignature='';render();}catch(e){alert(e.message);}finally{URL.revokeObjectURL(url);}};panel.append(input,button('Restaurar original',async()=>{const im=defaults.get(a.id);if(im){images.set(a.id,im);panelSignature='';render();}}));}
 function bagGrid(panel,s){const grid=create('div',undefined,'bag-grid');for(let i=0;i<s.inventory.bagSlots;i++){const it=s.inventory.bag[i],slot=create('button',undefined,'bag-slot');slot.type='button';if(!it){slot.disabled=true;slot.setAttribute('aria-label','Espaço vazio');}else{slot.setAttribute('aria-label',items[it.item]+' '+it.quantity);slot.classList.toggle('selected',selectedItem===it.id);const cv=create('canvas');cv.width=32;cv.height=32;sprite(cv.getContext('2d'),'item-'+it.item,0,0,32,0,0,false);slot.append(cv,create('span',String(it.quantity),'stack-count'));slot.onclick=()=>{selectedItem=it.id;panelSignature='';render();};}grid.append(slot);}panel.append(grid);const chosen=s.inventory.bag.find(x=>x.id===selectedItem);panel.append(create('p',chosen?(items[chosen.item]||chosen.item)+' · quantidade '+chosen.quantity:'Toque em um item para ver os detalhes.','item-detail'));}
 function render(){
  if(!model)return;

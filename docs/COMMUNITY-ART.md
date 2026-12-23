@@ -1,0 +1,2 @@
+# Arte comunitária provisória
+Fonte: https://github.com/peonso/opentibia_sprite_pack/tree/ae88e1828671b349e729dd21177dde15ea41e123 — CC BY 4.0. Folhas preservadas; recortes, remoção do fundo magenta e adaptação de quadros no navegador. Créditos e licença disponíveis no rodapé. Nenhuma sprite proprietária do Tibia. A base de outfit é compartilhada pelas vocações nesta etapa; orientação e animações ainda precisam de revisão visual. Construções e ícones permanecem provisórios. Sem conexão TFS real; nenhuma alteração de gameplay.
