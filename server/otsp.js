@@ -8,7 +8,7 @@ export function parseDat(bytes,count=7691){
  for(let cat=0;cat<4;cat++)for(let id=cat===0?100:1;id<=max[cat];id++){
   let attrs=[],displace=[0,0],a,steps=0;
   while((a=u8())!==255){
-   if(++steps>64||a>38)throw Error('DAT attribute');
+   if(++steps>64||(a>38&&a!==254))throw Error('DAT attribute');
    attrs.push(a);a=a>16?a-1:a===16?253:a;
    if(a===24)displace=[u16(),u16()];
    else if(a===21){u16();u16();}
