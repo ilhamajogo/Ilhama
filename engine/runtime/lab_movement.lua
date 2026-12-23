@@ -134,11 +134,67 @@ local function pollAction(p)
     publishActionState(p)
 end
 
+
+-- CI-only messenger/depot fixture. Transfers one genuine earned coin.
+-- No browser input, arbitrary item IDs, SQL writes or production entry point.
+local storageId = 0
+local dispatched = false
+local function pollStorage(p)
+    if not fight or not fight.done then return end
+    local f=io.open("ilhama-lab-storage.txt","r")
+    if not f then return end
+    local line=f:read("*l") or ""
+    f:close()
+    local id,kind=line:match("^(%d+) (%a+)$")
+    id=tonumber(id)
+    if not id or id<=storageId then return end
+    storageId=id
+    local bag=assert(p:getSlotItem(CONST_SLOT_BACKPACK))
+    local depot=assert(p:getDepotChest(1,true))
+    local position=p:getPosition()
+    local beforeBag=bag:getItemCountById(2148)
+    local beforeDepot=depot:getItemCountById(2148)
+    local accepted=false
+    local source,dest
+    if kind=="dispatch" and not dispatched and inForest(position) and encounter==1 then
+        source,dest=bag,depot
+    elseif kind=="deposit" and same(position,town) then
+        source,dest=bag,depot
+    elseif kind=="withdraw" and same(position,town) then
+        source,dest=depot,bag
+    end
+    if source then
+        for _,item in ipairs(source:getItems()) do
+            if item:getId()==2148 and item:getCount()==1 then
+                accepted=item:moveTo(dest,0)
+                break
+            end
+        end
+    end
+    local afterBag=bag:getItemCountById(2148)
+    local afterDepot=depot:getItemCountById(2148)
+    assert(beforeBag+beforeDepot==afterBag+afterDepot,"coin conservation failed")
+    if accepted then
+        local delta=kind=="withdraw" and 1 or -1
+        assert(afterBag==beforeBag+delta and afterDepot==beforeDepot-delta,
+            "unexpected item transfer")
+        if kind=="dispatch" then dispatched=true end
+    else
+        assert(afterBag==beforeBag and afterDepot==beforeDepot,"rejected transfer changed items")
+    end
+    assert(p:save(),"native player save failed")
+    local out=assert(io.open("ilhama-lab-storage-ack.tmp","w"))
+    out:write(string.format("%d %d %d %d\n",id,accepted and 1 or 0,afterBag,afterDepot))
+    out:close()
+    assert(os.rename("ilhama-lab-storage-ack.tmp","ilhama-lab-storage-ack.txt"))
+end
+
 function event.onThink(interval)
     local p = Player("Ilhama Lab Adventurer")
     if not p or p:getGuid() ~= 1 then return true end
     pollFight(p)
     pollAction(p)
+    pollStorage(p)
     local f = io.open("ilhama-lab-command.txt","r")
     if not f then return true end
     local line = f:read("*l") or ""

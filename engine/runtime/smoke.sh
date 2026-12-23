@@ -86,3 +86,9 @@ export ILHAMA_LAB_PASSWORD="$(openssl rand -hex 16)"
 "${sql[@]}" -e "INSERT INTO accounts (id,name,password) VALUES (1,'ilhama_lab',SHA1('$ILHAMA_LAB_PASSWORD')); INSERT INTO players (id,name,account_id,level,vocation,experience,health,healthmax,mana,manamax,posx,posy,posz,town_id,stamina,lastlogin,skill_fist) VALUES (1,'Ilhama Lab Adventurer',1,8,4,4200,100,185,35,35,280,280,7,1,720,1,75);"
 node "$root/engine/runtime/test-player.mjs" "$work/source" || { tail -n 100 "$work/tfs.log"; exit 1; }
 unset ILHAMA_LAB_PASSWORD
+
+# Verify native persistence after the final deposit. The only earned coin must
+# exist in depot rows, never simultaneously in the player's inventory.
+test "$("${sql[@]}" -e 'SELECT COALESCE(SUM(count),0) FROM player_depotitems WHERE player_id=1 AND itemtype=2148')" = 1
+test "$("${sql[@]}" -e 'SELECT COALESCE(SUM(count),0) FROM player_items WHERE player_id=1 AND itemtype=2148')" = 0
+echo "PASS: earned coin saved once in native MariaDB depot."

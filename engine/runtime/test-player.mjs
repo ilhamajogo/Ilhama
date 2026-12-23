@@ -118,6 +118,21 @@ async function checkHealing(){
   console.log('PASS: hotkey selected from real player state, TFS healing and mana cost confirmed.');
 }
 
+
+let storageSequence=0;
+async function storage(kind,accepted,bag,depot){
+  const id=++storageSequence;
+  const file=join(directory,'ilhama-lab-storage.txt');
+  await writeFile(file+'.tmp',id+' '+kind+'\n',{mode:0o600});
+  await rename(file+'.tmp',file);
+  const result=await readActionFile('ilhama-lab-storage-ack.txt',raw=>{
+    const m=/^(\d+) ([01]) (\d+) (\d+)$/.exec(raw);
+    return m&&Number(m[1])===id?m.slice(1).map(Number):null;
+  });
+  assert.deepEqual(result,[id,accepted?1:0,bag,depot]);
+  console.log('PASS: native storage '+kind,JSON.stringify({accepted,bag,depot}));
+}
+
 async function settle(state){
   const p=state.pending;
   return controller.acknowledge(p.id,await dispatch(p),++time);
@@ -136,6 +151,9 @@ try{
     assert.equal(state.position.x,516+i);
   }
   const report=await awaitFight(1,analyzer);
+  await storage('dispatch',true,0,1);
+  await storage('dispatch',false,0,1);
+  await storage('withdraw',false,0,1);
   for(let i=0;i<4;i++){
     state=await settle(controller.tick(++time));
     assert.equal(state.position.x,519+i);
@@ -151,6 +169,8 @@ try{
   state=await settle(controller.stop(++time));
   assert.equal(state.phase,'city');
   assert.deepEqual(state.position,initial.position);
+  await storage('withdraw',true,1,0);
+  await storage('deposit',true,0,1);
   console.log('PASS: authenticated TFS Player -> transfer -> movement -> native encounter -> loot -> resume -> return.');
 }finally{
   client.kill();
