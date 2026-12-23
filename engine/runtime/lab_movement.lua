@@ -84,10 +84,52 @@ local function pollFight(p)
     reportFight("done",p,gold)
 end
 
+
+-- Single original, fixed-cost healing action for CI only. Not a spell API.
+local actionId = 0
+local actionReady = 0
+local function publishActionState(p)
+    local f=assert(io.open("ilhama-lab-action-state.tmp","w"))
+    f:write(string.format("%d %d %d %d %d %d\n",p:getHealth(),
+        p:getMaxHealth(),p:getMana(),p:getMaxMana(),p:getLevel(),p:getMagicLevel()))
+    f:close()
+    assert(os.rename("ilhama-lab-action-state.tmp","ilhama-lab-action-state.txt"))
+end
+local function pollAction(p)
+    local position=p:getPosition()
+    if not same(position,entry) or fight then return end
+    publishActionState(p)
+    local f=io.open("ilhama-lab-action.txt","r")
+    if not f then return end
+    local line=f:read("*l") or ""
+    f:close()
+    local id,kind=line:match("^(%d+) (%a+)$")
+    id=tonumber(id)
+    if not id or id<=actionId then return end
+    actionId=id
+    local hp,mana=p:getHealth(),p:getMana()
+    local accepted=false
+    if kind=="heal" and hp>0 and hp*100<=p:getMaxHealth()*75 and
+       p:getLevel()>=8 and mana>=20 and os.time()>=actionReady then
+        if p:addHealth(30) and p:getHealth()>hp then
+            p:addMana(-20)
+            actionReady=os.time()+2
+            accepted=true
+        end
+    end
+    local result=assert(io.open("ilhama-lab-action-ack.tmp","w"))
+    result:write(string.format("%d %d %d %d %d %d\n",id,accepted and 1 or 0,
+        hp,p:getHealth(),mana,p:getMana()))
+    result:close()
+    assert(os.rename("ilhama-lab-action-ack.tmp","ilhama-lab-action-ack.txt"))
+    publishActionState(p)
+end
+
 function event.onThink(interval)
     local p = Player("Ilhama Lab Adventurer")
     if not p or p:getGuid() ~= 1 then return true end
     pollFight(p)
+    pollAction(p)
     local f = io.open("ilhama-lab-command.txt","r")
     if not f then return true end
     local line = f:read("*l") or ""

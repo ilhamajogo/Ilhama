@@ -6,6 +6,7 @@ import {readFile,writeFile,rename} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {setTimeout as sleep} from 'node:timers/promises';
 import {createAdventureController} from '../../server/adventures.js';
+import {createHotkeyEngine} from '../../server/hotkeys.js';
 
 const directory=resolve(process.argv[2]);
 const layout=JSON.parse(await readFile(new URL('./world-layout.json',import.meta.url),'utf8'));
@@ -70,6 +71,52 @@ async function awaitFight(){
   throw Error('Native encounter did not finish');
 }
 
+
+async function readActionFile(file,parse){
+  const deadline=Date.now()+10000;
+  while(Date.now()<deadline){
+    if(ended)throw Error('Fixture connection ended');
+    try{
+      const raw=await readFile(join(directory,file),'utf8');
+      const value=parse(raw.trim());
+      if(value!==null)return value;
+    }catch(e){if(e.code!=='ENOENT')throw e;}
+    await sleep(50);
+  }
+  throw Error('Missing action state or acknowledgement: '+file);
+}
+async function checkHealing(){
+  const data=await readActionFile('ilhama-lab-action-state.txt',raw=>{
+    const m=/^(\d+) (\d+) (\d+) (\d+) (\d+) (\d+)$/.exec(raw);
+    return m?m.slice(1).map(Number):null;
+  });
+  const [hp,maxHp,mana,maxMana,level,magicLevel]=data;
+  const engine=createHotkeyEngine([{
+    id:'lab_heal',kind:'magic',target:'self',minLevel:8,minMagicLevel:0,
+    vocations:[],mana:20,gold:0,cooldownMs:2000,group:'healing',groupCooldownMs:1000,range:0
+  }],[{slot:1,actionId:'lab_heal',enabled:true,priority:1,ignore:[],
+    conditions:[{field:'self.hp',op:'<=',unit:'percent',value:75}]}]);
+  const state={active:true,hp,maxHp,mana,maxMana,level,magicLevel,vocation:'knight',
+    gold:0,inventory:{},trapped:false,paralyzed:false,magicShield:false,enemies:[]};
+  const cmd=engine.choose(state,0);
+  assert.ok(cmd,'real HP and mana should trigger healing');
+  assert.equal(cmd.actionId,'lab_heal');
+  const file=join(directory,'ilhama-lab-action.txt');
+  await writeFile(file+'.tmp',cmd.id+' heal\n',{mode:0o600});
+  await rename(file+'.tmp',file);
+  const ack=await readActionFile('ilhama-lab-action-ack.txt',raw=>{
+    const m=/^(\d+) ([01]) (\d+) (\d+) (\d+) (\d+)$/.exec(raw);
+    return m&&Number(m[1])===cmd.id?m.slice(1).map(Number):null;
+  });
+  const [,accepted,beforeHp,afterHp,beforeMana,afterMana]=ack;
+  assert.equal(accepted,1);
+  assert.equal(afterHp,Math.min(maxHp,beforeHp+30));
+  assert.equal(beforeMana-afterMana,20);
+  engine.settle(cmd.id,true,100);
+  assert.equal(engine.choose({...state,hp:afterHp,mana:afterMana},101),null);
+  console.log('PASS: hotkey selected from real player state, TFS healing and mana cost confirmed.');
+}
+
 async function settle(state){
   const p=state.pending;
   return controller.acknowledge(p.id,await dispatch(p),++time);
@@ -81,6 +128,7 @@ try{
   let state=await settle(controller.start(++time));
   assert.equal(state.phase,'hunting');
   assert.deepEqual(state.position,{x:515,y:259,z:7});
+  await checkHealing();
   for(let i=0;i<3;i++){
     state=await settle(controller.tick(++time));
     assert.equal(state.position.x,516+i);
