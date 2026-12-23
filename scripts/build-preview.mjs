@@ -7,4 +7,5 @@ for(const f of ['web-preview.js','adventures.js','stamina.js','hunt-analyzer.js'
 await copyFile(new URL('engine/runtime/world-layout.json',root),new URL('world-layout.json',out));
 await cp(new URL('preview/assets/',root),new URL('assets/',out),{recursive:true});
 await copyFile(new URL('preview/visual-catalog.json',root),new URL('visual-catalog.json',out));
+await copyFile(new URL('90d31c60-fe96-11f1-b874-7b151f5ce02b.png',root),new URL('vorvik-logo.png',out));
 console.log('Built isolated static VorviK preview.');
