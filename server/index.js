@@ -48,7 +48,7 @@ function parseSpellMetadata(source){
   const type=body.match(/\btype\s*=\s*['"]([^'"]+)['"]/),voc=body.match(/\bvocations\s*=\s*\{([^}]*)\}/);
   if(!type||!voc||!['Instant','Conjure'].includes(type[1]))continue;
   const id=num('id'),index=num('clientId'),level=num('level'),mana=num('mana'),cooldown_ms=num('exhaustion'),magic_level=num('maglevel'),vocation_ids=[...new Set((voc[1].match(/\d+/g)||[]).map(Number))];
-  if(!name||name.length>100||[id,level,mana,cooldown_ms].some(v=>!Number.isSafeInteger(v)||v<0||v>1000000)||!vocation_ids.length||vocation_ids.some(v=>v<0||v>10))throw Error('Invalid spell metadata');
+  if(!name||name.length>100||([id,level,mana].some(v=>!Number.isSafeInteger(v)||v<0||v>1000000)||!Number.isSafeInteger(cooldown_ms)||cooldown_ms<0||cooldown_ms>86400000)||!vocation_ids.length||vocation_ids.some(v=>v<0||v>10))throw Error('Invalid spell metadata');
   const row={name,id,icon_index:Number.isInteger(index)&&index>=0&&index<187?index:null,level,mana,cooldown_ms,magic_level,category:'Magias',spell_type:type[1],vocation_ids,source:'OTClient Android / SpellInfo',version:'Android (Canary; versão exata não confirmada)',match:'reference_only'};
   const key=type[1]+'|'+name.toLowerCase(),previous=seen.get(key);
   if(previous===undefined){seen.set(key,result.length);result.push(row)}
