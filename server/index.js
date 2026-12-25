@@ -49,7 +49,10 @@ function parseSpellMetadata(source){
   if(!type||!voc||!['Instant','Conjure'].includes(type[1]))continue;
   const id=num('id'),index=num('clientId'),level=num('level'),mana=num('mana'),cooldown_ms=num('exhaustion'),magic_level=num('maglevel'),vocation_ids=[...new Set((voc[1].match(/\d+/g)||[]).map(Number))];
   if(!name||name.length>100||([id,level,mana].some(v=>!Number.isSafeInteger(v)||v<0||v>1000000)||!Number.isSafeInteger(cooldown_ms)||cooldown_ms<0||cooldown_ms>86400000)||!vocation_ids.length||vocation_ids.some(v=>v<0||v>10))throw Error('Invalid spell metadata');
-  const row={name,id,icon_index:Number.isInteger(index)&&index>=0&&index<187?index:null,level,mana,cooldown_ms,magic_level,category:'Magias',spell_type:type[1],vocation_ids,source:'OTClient Android / SpellInfo',version:'Android (Canary; versão exata não confirmada)',match:'reference_only'};
+  const groupMatch=body.match(/\bgroup\s*=\s*\{([^}]*)\}/),groups=groupMatch?[...groupMatch[1].matchAll(/\[(\d+)\]\s*=\s*(\d+)/g)].map(m=>({id:Number(m[1]),cooldown_ms:Number(m[2])})):[];
+  if(!groups.length||groups.some(g=>g.id<1||g.id>11||g.cooldown_ms>86400000))throw Error('Invalid group metadata');
+  const flag=k=>{const m=body.match(new RegExp('\\b'+k+'\\s*=\\s*(true|false)'));return m?m[1]==='true':null};
+  const row={groups,soul:num('soul'),premium:flag('premium'),needs_target:flag('needTarget'),parameter:flag('parameter'),range:num('range'),name,id,icon_index:Number.isInteger(index)&&index>=0&&index<187?index:null,level,mana,cooldown_ms,magic_level,category:'Magias',spell_type:type[1],vocation_ids,source:'OTClient Android / SpellInfo',version:'Android (Canary; versão exata não confirmada)',match:'reference_only'};
   const key=type[1]+'|'+name.toLowerCase(),previous=seen.get(key);
   if(previous===undefined){seen.set(key,result.length);result.push(row)}
   else if(result[previous].icon_index===null&&row.icon_index!==null)result[previous]=row;
