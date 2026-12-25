@@ -36,6 +36,27 @@ async function zipMember(buf,wanted,maxBytes){
  if(result.length!==found.length)throw Error('ZIP member length mismatch');
  return result;
 }
+
+const SPELL_META_HASH='292c5754a6917ad20e67f16450056acfa8a9491ae973a4542189ceb0b6aff484';
+function parseSpellMetadata(source){
+ const start=source.indexOf('SpellInfo ='),end=source.indexOf('VocationNames =',start);
+ if(start<0||end<=start)throw Error('SpellInfo missing');
+ const result=[],seen=new Map();
+ for(const line of source.slice(start,end).split('\n')){
+  const m=line.match(/^\s*\[(['"])(.*?)\1\]\s*=\s*\{(.*)\},?\s*$/);if(!m)continue;
+  const name=m[2],body=m[3],num=k=>{const n=body.match(new RegExp('\\b'+k+'\\s*=\\s*(-?\\d+)'));return n?Number(n[1]):null};
+  const type=body.match(/\btype\s*=\s*['"]([^'"]+)['"]/),voc=body.match(/\bvocations\s*=\s*\{([^}]*)\}/);
+  if(!type||!voc||!['Instant','Conjure'].includes(type[1]))continue;
+  const id=num('id'),index=num('clientId'),level=num('level'),mana=num('mana'),cooldown_ms=num('exhaustion'),magic_level=num('maglevel'),vocation_ids=[...new Set((voc[1].match(/\d+/g)||[]).map(Number))];
+  if(!name||name.length>100||[id,level,mana,cooldown_ms].some(v=>!Number.isSafeInteger(v)||v<0||v>1000000)||!vocation_ids.length||vocation_ids.some(v=>v<0||v>10))throw Error('Invalid spell metadata');
+  const row={name,id,icon_index:Number.isInteger(index)&&index>=0&&index<187?index:null,level,mana,cooldown_ms,magic_level,category:'Magias',spell_type:type[1],vocation_ids,source:'OTClient Android / SpellInfo',version:'Android (Canary; versão exata não confirmada)',match:'reference_only'};
+  const key=type[1]+'|'+name.toLowerCase(),previous=seen.get(key);
+  if(previous===undefined){seen.set(key,result.length);result.push(row)}
+  else if(result[previous].icon_index===null&&row.icon_index!==null)result[previous]=row;
+ }
+ return result;
+}
+
 async function loadSpellSheet(){
  const root=path.resolve(__dirname,'..'),parts=['otclient-android-release.zip.001','otclient-android-release.zip.002'].map(x=>path.join(root,x));
  for(const part of parts){const st=await fs.promises.stat(part);if(!st.isFile()||st.size!==ASSET_PART_BYTES)throw Error('Asset part missing or wrong size')}
@@ -43,23 +64,33 @@ async function loadSpellSheet(){
  if(sha256(zip)!==ASSET_ZIP_HASH)throw Error('Split archive hash mismatch');
  let apk=await zipMember(zip,'app-release.apk',80*1024*1024);zip=null;
  let data=await zipMember(apk,'assets/data.zip',64*1024*1024);apk=null;
- const img=await zipMember(data,'data/images/game/spells/spell-icons-32x32.png',1024*1024);data=null;
+ const img=await zipMember(data,'data/images/game/spells/spell-icons-32x32.png',1024*1024);
+ let records=null;try{const lua=await zipMember(data,'modules/gamelib/spells.lua',256*1024);if(sha256(lua)!==SPELL_META_HASH)throw Error('Spell metadata hash mismatch');const parsed=parseSpellMetadata(lua.toString('utf8'));if(parsed.length!==186||parsed.filter(x=>x.spell_type==='Instant').length!==140)throw Error('Unexpected spell count');records=parsed}catch(e){console.warn('VorviK spell metadata unavailable:',e.message)}data=null;
  if(img.length!==405408||sha256(img)!==SPELL_PNG_HASH||img.readUInt32BE(16)!==5984||img.readUInt32BE(20)!==32)throw Error('Spell sheet does not match reference');
- return Buffer.from(img);
+ return {png:Buffer.from(img),records};
 }
 async function spellSheet(req,res){
  try{
   if(!spellSheetPromise)spellSheetPromise=loadSpellSheet().catch(e=>{spellSheetPromise=null;throw e});
-  const png=await spellSheetPromise,etag='"'+SPELL_PNG_HASH+'"',headers={'Content-Type':'image/png','Cache-Control':'public, max-age=86400','ETag':etag,'X-Content-Type-Options':'nosniff'};
+  const {png}=await spellSheetPromise,etag='"'+SPELL_PNG_HASH+'"',headers={'Content-Type':'image/png','Cache-Control':'public, max-age=86400','ETag':etag,'X-Content-Type-Options':'nosniff'};
   if(req.headers['if-none-match']===etag){res.writeHead(304,headers);return res.end()}
   res.writeHead(200,{...headers,'Content-Length':png.length});return res.end(req.method==='HEAD'?undefined:png);
  }catch(e){console.warn('VorviK spell sheet unavailable:',e.message);return json(res,503,{error:'Folha gráfica indisponível'})}
 }
 
+async function spellReference(req,res){
+ try{
+ if(!spellSheetPromise)spellSheetPromise=loadSpellSheet().catch(e=>{spellSheetPromise=null;throw e});
+ const {records}=await spellSheetPromise;if(!records)return json(res,503,{error:'Catálogo indisponível'});
+ const body=Buffer.from(JSON.stringify({schema:'vorvik-spells-reference-v2',records})),etag='"'+sha256(body)+'"',headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'public, max-age=3600','ETag':etag,'X-Content-Type-Options':'nosniff'};
+ if(req.headers['if-none-match']===etag){res.writeHead(304,headers);return res.end()}
+ res.writeHead(200,{...headers,'Content-Length':body.length});return res.end(req.method==='HEAD'?undefined:body);
+ }catch(e){console.warn('VorviK spell reference unavailable:',e.message);return json(res,503,{error:'Catálogo indisponível'})}
+}
 const app=http.createServer(async(req,res)=>{try{const url=new URL(req.url,'http://localhost');
 if(url.pathname==='/api/account/config'&&req.method==='GET'){const url=process.env.VORVIK_SUPABASE_URL,key=process.env.VORVIK_SUPABASE_PUBLISHABLE_KEY;if(!url||!key||!key.startsWith('sb_publishable_'))return json(res,503,{error:'Conta indisponível'});return json(res,200,{url,key})}
 if(url.pathname.startsWith('/api/chat')){if(req.method==='POST'&&req.headers.origin){let same=false;try{same=new URL(req.headers.origin).host===req.headers.host}catch{}if(!same)return json(res,403,{error:'Origem inválida.'})}
 if(url.pathname==='/api/chat/session'&&req.method==='POST'){const ip=req.socket.remoteAddress||'unknown',now=Date.now(),rate=limits.get(ip)||{count:0,at:now};if(now-rate.at>60000){rate.count=0;rate.at=now}if(rate.count>=30)return json(res,429,{error:'Limite de sessões.'});rate.count++;limits.set(ip,rate);for(const [k,v] of sessions)if(now-v.last>1800000)sessions.delete(k);if(sessions.size>=300)return json(res,503,{error:'Chat de teste cheio.'});const token=crypto.randomBytes(24).toString('hex'),name='Aventureiro '+crypto.randomBytes(3).toString('hex').toUpperCase();sessions.set(token,{name,last:now,sent:0});return json(res,200,{token,name})}
 const s=guest(req);if(!s)return json(res,401,{error:'Sessão expirada.'});if(url.pathname==='/api/chat'&&req.method==='GET'){const after=Number(url.searchParams.get('after'))||0;return json(res,200,{messages:messages.filter(m=>m.id>after).slice(-60)})}
 if(url.pathname==='/api/chat'&&req.method==='POST'){const now=Date.now();if(now-s.sent<1800)return json(res,429,{error:'Aguarde antes de enviar outra mensagem.'});const body=await readBody(req),text=typeof body.text==='string'?body.text.trim():'';if(!text||text.length>160||/[\u0000-\u001f]/.test(text))return json(res,400,{error:'Mensagem inválida.'});if(/https?:\/\/|www\.|@|(?:\d[\s().+-]*){8,}/i.test(text))return json(res,400,{error:'Não envie links ou dados de contato.'});s.sent=now;messages.push({id:++seq,name:s.name,text});if(messages.length>120)messages.shift();return json(res,200,{ok:true})}return json(res,404,{error:'Não encontrado.'})}
-if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405);return res.end()}if(url.pathname==='/vorvik-logo.png'){const logo=path.resolve(__dirname,'../90d31c60-fe96-11f1-b874-7b151f5ce02b.png');return fs.stat(logo,(err,st)=>{if(err||!st.isFile()){res.writeHead(404);res.end();return}res.writeHead(200,{'Content-Type':'image/png','Content-Length':st.size,'Cache-Control':'public, max-age=86400','X-Content-Type-Options':'nosniff'});if(req.method==='HEAD')res.end();else fs.createReadStream(logo).on('error',()=>res.destroy()).pipe(res)})}if(url.pathname==='/assets/spells-32x32.png')return spellSheet(req,res);if(url.pathname==='/health')return json(res,200,{ok:true,app:'vorvik',stage:6});if(!['/','/vorvik','/vorvik/','/index.html'].includes(url.pathname)){res.writeHead(404);return res.end('Not found')}fs.readFile(file,(err,data)=>{if(err){res.writeHead(500);return res.end('Application unavailable')}res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'});res.end(req.method==='HEAD'?undefined:data)})}catch(e){if(!res.headersSent&&!res.destroyed)json(res,400,{error:'Requisição inválida.'})}});app.listen(Number(process.env.PORT)||10000,'0.0.0.0',()=>console.log('VorviK menus ready'));
+if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405);return res.end()}if(url.pathname==='/vorvik-logo.png'){const logo=path.resolve(__dirname,'../90d31c60-fe96-11f1-b874-7b151f5ce02b.png');return fs.stat(logo,(err,st)=>{if(err||!st.isFile()){res.writeHead(404);res.end();return}res.writeHead(200,{'Content-Type':'image/png','Content-Length':st.size,'Cache-Control':'public, max-age=86400','X-Content-Type-Options':'nosniff'});if(req.method==='HEAD')res.end();else fs.createReadStream(logo).on('error',()=>res.destroy()).pipe(res)})}if(url.pathname==='/assets/spells-32x32.png')return spellSheet(req,res);if(url.pathname==='/assets/spell-reference.json')return spellReference(req,res);if(url.pathname==='/health')return json(res,200,{ok:true,app:'vorvik',stage:6});if(!['/','/vorvik','/vorvik/','/index.html'].includes(url.pathname)){res.writeHead(404);return res.end('Not found')}fs.readFile(file,(err,data)=>{if(err){res.writeHead(500);return res.end('Application unavailable')}res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'});res.end(req.method==='HEAD'?undefined:data)})}catch(e){if(!res.headersSent&&!res.destroyed)json(res,400,{error:'Requisição inválida.'})}});app.listen(Number(process.env.PORT)||10000,'0.0.0.0',()=>console.log('VorviK menus ready'));
