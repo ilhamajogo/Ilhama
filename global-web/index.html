@@ -699,7 +699,37 @@ async function thaisInteriorPreview(h){
  b.append(c,controls,arrows,el('p',g.clipped?'Recorte incompleto: alcança a borda do mapa.':'Área conectada à entrada verificada na fonte; outros cômodos ou andares podem estar ausentes.','notice'));
  notice.textContent='Entrada externa. Porta fechada.';redraw();
 }
-let thaisHousingBusy=false,thaisGuestBusy=false;
+let thaisHousingBusy=false,thaisGuestBusy=false,thaisStorageBusy=false;
+async function thaisStorageRead(node,house=0,action='status',item=0,quantity=1){
+ if(!thaisHousingAllowed())return null;const login=accountSession;
+ try{const d=await sbRequest('/rest/v1/rpc/vorvik_thais_house_storage','POST',{p_action:action,p_house:house,p_item:item,p_quantity:quantity});if(login!==accountSession||!node.isConnected)return null;
+ if(!d||!Array.isArray(d.catalog)||!Array.isArray(d.recovery)||!d.house_storage||typeof d.house_storage!=='object')throw Error('Resposta do baú inválida');
+ if(action!=='status')rememberHudEquipment(d);return d;
+ }catch(e){if(node.isConnected)node.textContent=e.message||'Não foi possível consultar o baú.';return null;}
+}
+async function thaisStoragePanel(h,action='status',item=0,quantity=1){
+ if(thaisStorageBusy)return;
+ const b=openModal(h.name+' · Baú','Armazenamento pessoal da propriedade.'),note=el('p','Consultando servidor…','notice');b.append(note,btn('Voltar à propriedade',()=>thaisPropertyDetails(h)),btn('Recuperar pertences de contratos anteriores',thaisStorageRecovery));
+ if(!thaisHousingAllowed()){note.textContent='Entre no modo online para consultar seu baú.';return;}
+ thaisStorageBusy=true;let d=null;try{d=await thaisStorageRead(note,h.id,action,item,quantity);}finally{thaisStorageBusy=false;}if(!d||!note.isConnected)return;
+ const bag=d.bag||{},stored=d.house_storage,items=new Map(d.catalog.map(i=>[Number(i.id),i]));
+ note.textContent=(action!=='status'?'Operação concluída · ':'')+Object.keys(stored).length+'/'+d.capacity_types+' tipos de item · '+(d.owner?'Proprietário':'Recuperação pessoal');
+ b.append(el('p',d.deposit_enabled?'Deposite itens da mochila. Os convidados não têm acesso ao seu baú.':'Depósitos fechados. Seus itens já guardados podem ser retirados mesmo após o vencimento.','notice'));
+ const search=el('input');search.type='search';search.placeholder='Pesquisar item';const list=el('div');let tab='stored';
+ const controls=el('div',undefined,'modalgrid'),st=btn('Baú',()=>{tab='stored';render()}),bg=btn('Mochila',()=>{tab='bag';render()});controls.append(st,bg);b.append(controls,search,list);
+ function render(){st.disabled=tab==='stored';bg.disabled=tab==='bag';list.replaceChildren();const source=tab==='stored'?stored:bag;
+ for(const [key,value] of Object.entries(source)){const id=Number(key),count=Number(value),i=items.get(id);if(!i||!Number.isFinite(count)||count<1||!String(i.name).toLowerCase().includes(search.value.trim().toLowerCase()))continue;
+ const c=el('div',undefined,'gearcard'),head=el('div',undefined,'modalrow');head.append(icon(id),el('b',i.name));c.append(head,el('small','Quantidade: '+count));
+ const withdraw=tab==='stored',allowed=!d.active&&(withdraw||d.deposit_enabled&&![25760,3321].includes(id)),n=el('input');n.type='number';n.min='1';n.max=String(Math.min(count,1000000));n.value='1';n.inputMode='numeric';n.setAttribute('aria-label','Quantidade de '+i.name);
+ c.append(n,btn(withdraw?'Retirar':'Depositar',()=>{const q=Number(n.value);if(!Number.isSafeInteger(q)||q<1||q>count||q>1000000){note.textContent='Quantidade inválida.';return;}if(confirm((withdraw?'Retirar ':'Depositar ')+q+' × '+i.name+'?'))thaisStoragePanel(h,withdraw?'withdraw':'deposit',id,q);},!allowed));list.append(c);
+ }if(!list.children.length)list.append(el('p','Nenhum item disponível.'));}search.oninput=render;render();b.append(btn('Atualizar baú',()=>thaisStoragePanel(h)));
+}
+async function thaisStorageRecovery(){
+ if(thaisStorageBusy)return;const b=openModal('Recuperação de pertences','Itens pessoais guardados em casas, inclusive após o vencimento do aluguel.'),note=el('p','Consultando servidor…','notice');b.append(note,btn('Voltar às casas',()=>thaisPropertiesMenu()));
+ if(!thaisHousingAllowed()){note.textContent='Entre no modo online.';return;}
+ thaisStorageBusy=true;let d=null;try{d=await thaisStorageRead(note);}finally{thaisStorageBusy=false;}if(!d||!note.isConnected)return;
+ note.textContent=d.recovery.length+' propriedade(s) com pertences.';for(const a of d.recovery){const h=THAIS_PROPERTIES.get(Number(a.id));if(!h)continue;const c=el('div',undefined,'gearcard');c.append(el('b',h.name),el('small',a.types+' tipos de itens guardados'),btn('Abrir baú pessoal',()=>thaisStoragePanel(h)));b.append(c);}if(!d.recovery.length)b.append(el('p','Nenhum item guardado em propriedades.'));
+}
 async function thaisAccessRead(node,house=0,action='status',friend=null){
  if(!thaisHousingAllowed())return null;
  const login=accountSession;try{const d=await sbRequest('/rest/v1/rpc/vorvik_thais_house_access','POST',{p_action:action,p_house:house,p_friend:friend});
@@ -758,7 +788,7 @@ async function thaisPropertyPanel(h,action='status'){
  if(!row.enabled)actions.append(el('p','Aluguel bloqueado até validar acesso físico. Nenhuma VorviK Coin será descontada.','notice'));
  if(row.mine){actions.append(btn('Renovar contrato',()=>{if(confirm('Renovar '+h.name+' por '+rent+' VC?'))thaisPropertyPanel(h,'renew')},!row.enabled||d.vc<rent||!row.expires_at||Date.parse(row.expires_at)>Date.now()+7*86400000),btn('Encerrar contrato',()=>{if(confirm('Encerrar o contrato de '+h.name+' sem reembolso?'))thaisPropertyPanel(h,'release')}));}
  else actions.append(btn('Alugar por '+rent+' VC',()=>{if(confirm('Alugar '+h.name+' por 30 dias, por '+rent+' VC?'))thaisPropertyPanel(h,'rent')},!row.enabled||row.occupied||!!mine||d.vc<rent));
- actions.append(btn('Permissões de entrada',()=>thaisGuestPanel(h)),el('small','Permissões registradas no servidor; entrada física e armazenamento ainda não liberados.'));
+ actions.append(btn('Permissões de entrada',()=>thaisGuestPanel(h)),btn('Baú pessoal',()=>thaisStoragePanel(h)),el('small','Permissões e baú registrados no servidor; entrada física ainda não liberada.'));
 }
 async function thaisPropertiesMenu(){
  const b=openModal('Casas de Thais','38 propriedades identificadas no arquivo Global 8.0.'),notice=el('p','Consulta de propriedades.','notice'),search=el('input');search.type='search';search.placeholder='Nome da propriedade';
@@ -767,7 +797,7 @@ async function thaisPropertiesMenu(){
  const list=el('div');let rows=new Map();
  const render=()=>{list.replaceChildren();for(const h of THAIS_PROPERTIES.values()){const r=rows.get(h.id);if(floor.value!=='all'&&Number(floor.value)!==h.z||!h.name.toLowerCase().includes(search.value.trim().toLowerCase()))continue;if(filter.value==='mine'&&!r?.mine||filter.value==='available'&&!(r?.enabled&&!r.occupied)||filter.value==='pending'&&(!r||r.enabled))continue;
  const c=el('div',undefined,'gearcard');c.append(el('b',h.name),el('small',thaisPropertyType(h)+' · '+h.size+' SQM · Z '+h.z+' · '+(r?.rent_vc!=null?r.rent_vc+' VC':'aluguel em VC · consulte online')),el('small',thaisHouseStatus(h,r)),btn('Detalhes',()=>thaisPropertyDetails(h)));list.append(c);}if(!list.children.length)list.append(el('p','Nenhuma propriedade encontrada.'));};
- search.oninput=render;floor.onchange=render;filter.onchange=render;b.append(notice,btn('Minhas permissões de entrada',thaisAccessibleHouses,!thaisHousingAllowed()),search,floor,filter,list,btn('Atualizar cadastro',()=>thaisPropertiesMenu()),btn('Voltar ao mapa',()=>minimap()));render();
+ search.oninput=render;floor.onchange=render;filter.onchange=render;b.append(notice,btn('Minhas permissões de entrada',thaisAccessibleHouses,!thaisHousingAllowed()),btn('Recuperar pertences',thaisStorageRecovery,!thaisHousingAllowed()),search,floor,filter,list,btn('Atualizar cadastro',()=>thaisPropertiesMenu()),btn('Voltar ao mapa',()=>minimap()));render();
  if(!thaisHousingAllowed()){notice.textContent='Consulta local. Valores de aluguel em VC disponíveis online.';return;}
  notice.textContent='Consultando disponibilidade no servidor…';const d=await thaisHousingRead(notice);if(!d||!notice.isConnected)return;rows=new Map(d.houses.map(r=>[Number(r.id),r]));notice.textContent='VorviK Coins: '+Number(d.vc).toLocaleString('pt-BR')+' · '+d.houses.filter(r=>r.enabled&&!r.occupied).length+' disponíveis · '+d.houses.filter(r=>r.mine).length+' sua(s)';render();
 }
