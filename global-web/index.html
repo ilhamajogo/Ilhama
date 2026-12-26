@@ -642,7 +642,63 @@ async function loadThaisProperties(){
 }
 function thaisHouseAt(x,y,z=worldFloor){if(x<0||y<0||x>=65||y>=65)return null;return THAIS_PROPERTIES.get(THAIS_PROPERTY_TILES.get(z)?.[y*65+x])||null;}
 function thaisPropertyType(h){return /guildhall/i.test(h.name)?'Guildhall':/shop/i.test(h.name)?'Loja':/flat/i.test(h.name)?'Apartamento':'Casa';}
-function thaisPropertyPath(h){if(!onThaisMap()||h.z!==worldFloor||h.x<0||h.y<0||h.x>=W||h.y>=H)return null;const candidates=[[h.x,h.y],...DX.map((dx,i)=>[h.x+dx,h.y+DY[i]])];let best=null;for(const [x,y] of candidates){if(!walkable(x,y)||thaisHouseAt(x,y)||thaisTransitionAt(x,y))continue;if(actor.x===x&&actor.y===y)return [];const p=pathTo(x,y);if(p.length&&(!best||p.length<best.length))best=p;}return best;}
+function thaisPropertyPath(h){if(!onThaisMap()||h.z!==worldFloor||h.x<0||h.y<0||h.x>=W||h.y>=H)return null;const geometry=thaisHouseGeometry(h);const candidates=geometry?[[geometry.x,geometry.y]]:[[h.x,h.y],...DX.map((dx,i)=>[h.x+dx,h.y+DY[i]])];let best=null;for(const [x,y] of candidates){if(!walkable(x,y)||thaisHouseAt(x,y)||thaisTransitionAt(x,y))continue;if(actor.x===x&&actor.y===y)return [];const p=pathTo(x,y);if(p.length&&(!best||p.length<best.length))best=p;}return best;}
+// Entry and collision data from Global 8.0 house tiles, OTB blocking flags and floor-change attributes.
+const THAIS_HOUSE_GEOMETRY=new Map([[64,7,40,47,40,48,40,49,1640,1641,[3225,3226,3227,3290,3291,3292,3354,3355,3356,3357,3419,3420,3421],false],[65,7,45,47,45,48,45,49,1640,1641,[3230,3231,3232,3295,3296,3297,3359,3360,3361,3362,3424,3425,3426],false],[66,7,37,55,38,55,39,55,1638,1639,[3549,3550,3551,3614,3615,3616,3679,3680,3681,3682,3744,3745,3746],false],[67,7,49,52,50,52,51,52,1638,1639,[3237,3238,3239,3302,3303,3304,3366,3367,3368,3369,3431,3432,3433],false],[68,7,49,59,50,59,51,59,1638,1639,[3562,3563,3564,3626,3627,3628,3629,3691,3692,3693,3694,3756,3757,3758,3759,3821,3822,3886,3887],false],[69,7,49,59,49,60,49,61,1640,1641,[4014,4016,4017,4079,4080,4081,4082,4144,4145,4146,4147,4148,4149,4209,4210,4211,4212,4213],true],[70,7,45,59,45,60,45,61,1640,1641,[4010,4011,4012,4075,4076,4077,4139,4140,4141,4142,4204,4205,4206],true],[71,7,40,59,40,60,40,61,1640,1641,[4005,4006,4007,4070,4071,4072,4134,4135,4136,4137,4199,4200,4201],true],[72,6,45,47,45,48,45,49,1640,1641,[3230,3231,3232,3295,3296,3297,3359,3360,3361,3362,3424,3425,3426],false],[73,6,40,47,40,48,40,49,1640,1641,[3225,3226,3227,3290,3291,3292,3354,3355,3356,3357,3419,3420,3421],false],[74,6,40,59,40,58,40,57,1640,1641,[3550,3551,3552,3615,3616,3617,3679,3680,3681,3682,3744,3745,3746],false],[75,6,49,52,50,52,51,52,1638,1639,[3237,3238,3239,3302,3303,3304,3366,3367,3368,3369,3431,3432,3433],false],[76,6,49,59,50,59,51,59,1638,1639,[3562,3626,3627,3631,3691,3692,3693,3694,3695,3696,3756,3757,3758,3759,3761,3821,3822,3823,3824,3826,3886,3887,3888],false],[77,6,49,59,49,60,49,61,1640,1641,[4014,4016,4017,4079,4080,4081,4082,4144,4145,4146,4147,4148,4149,4209,4210,4211,4212,4213],true],[78,6,45,59,45,60,45,61,1640,1641,[4010,4011,4012,4075,4076,4077,4139,4140,4141,4142,4204,4205,4206],true],[79,6,40,59,40,60,40,61,1640,1641,[4005,4006,4007,4070,4071,4072,4134,4135,4136,4137,4199,4200,4201],true],[104,7,45,23,44,23,43,23,1638,1639,[1405,1406,1408,1470,1471,1473,1535,1536,1537,1538,1600,1601,1603,1665,1666,1668],false],[105,6,45,24,44,24,43,24,1638,1639,[1405,1406,1408,1470,1471,1473,1535,1536,1537,1538,1600,1601,1603,1665,1666,1668],false],[106,8,45,22,44,22,43,22,1638,1639,[1405,1406,1408,1470,1471,1473,1535,1536,1537,1538,1600,1601,1603,1665,1666,1668],false],[131,7,19,53,19,54,19,55,1640,1641,[3593,3594,3658,3659],false],[132,7,31,53,31,54,31,55,1640,1641,[3605,3606,3670,3671],false],[133,7,40,15,41,15,42,15,1638,1639,[952,953,1017,1018,1019,1020],false],[134,6,40,13,41,13,42,13,1638,1639,[887,888,889],false],[135,6,40,15,41,15,42,15,1638,1639,[1017,1018,1019,1084,1147,1148,1149,1150,1212,1213,1214,1215,1277,1278,1279,1280],false],[153,7,64,45,64,44,64,43,1640,1641,[2663,2664,2728,2729,2793,2794,2858,2859],true],[189,7,11,43,11,44,11,45,1640,1641,[2935,2936,3000,3001],false],[190,7,23,43,23,44,23,45,1640,1641,[2947,2948,3012,3013],false],[191,7,61,47,61,48,61,49,1640,1641,[3246,3247,3311,3312,3375,3376,3377],false],[192,7,11,4,11,3,11,2,1640,1641,[9,10,11,12,13,74,75,76,77,78,139,140,141,142,143],true]].map(([id,z,x,y,dx,dy,ix,iy,closed,opened,cells,clipped])=>[id,{id,z,x,y,dx,dy,ix,iy,closed,opened,cells:new Set(cells),clipped}]));
+function thaisHouseGeometry(h){
+ const g=THAIS_HOUSE_GEOMETRY.get(h.id);if(!g||!THAIS_PROPERTY_TILES.has(g.z))return null;
+ const stacks=thaisLevelStacks(g.z),index=(x,y)=>y*65+x;
+ if(!stacks||h.z!==g.z||h.x!==g.x||h.y!==g.y||thaisHouseAt(g.x,g.y,g.z)||thaisHouseAt(g.dx,g.dy,g.z)?.id!==h.id||!stacks[index(g.dx,g.dy)]?.includes(g.closed)||!g.cells.has(index(g.ix,g.iy)))return null;
+ for(const i of g.cells)if(thaisHouseAt(i%65,Math.floor(i/65),g.z)?.id!==h.id||!stacks[i]?.length)return null;
+ return g;
+}
+function thaisPreviewPath(g,from,to,doorOpen){
+ const outside=g.y*65+g.x,door=g.dy*65+g.dx;
+ const allowed=i=>Number.isInteger(i)&&i>=0&&i<4225&&(i===outside||g.cells.has(i)||doorOpen&&i===door);
+ if(!allowed(from)||!allowed(to))return null;
+ const queue=[from],prev=new Map([[from,-1]]);
+ for(let k=0;k<queue.length;k++){const i=queue[k];if(i===to)break;const x=i%65,y=Math.floor(i/65);for(let d=0;d<4;d++){const a=x+DX[d],b=y+DY[d],j=b*65+a;if(a<0||b<0||a>=65||b>=65||!allowed(j)||prev.has(j))continue;
+ // Even an adjacent exterior square must be separated from interior by the door.
+ if((i===outside&&j!==door)||(j===outside&&i!==door))continue;
+ prev.set(j,i);queue.push(j);}}
+ if(!prev.has(to))return null;const path=[];for(let i=to;i!==from;i=prev.get(i))path.unshift(i);return path;
+}
+async function thaisInteriorPreview(h){
+ const g=thaisHouseGeometry(h);if(!g)return;
+ const b=openModal(h.name+' · Visita de teste','Prévia isolada da propriedade · Z '+g.z),notice=el('p','Carregando porta e interior…','notice');
+ b.append(notice,el('small','Toque em um SQM livre ou use as setas. O personagem real, inventário e saldo não são alterados.'),btn('Voltar à propriedade',()=>thaisPropertyDetails(h)));
+ const index=(x,y)=>y*65+x,door=index(g.dx,g.dy),outside=index(g.x,g.y),interior=index(g.ix,g.iy),all=[...g.cells,door,outside],xx=all.map(i=>i%65),yy=all.map(i=>Math.floor(i/65));
+ const left=Math.max(0,Math.min(...xx)-1),right=Math.min(64,Math.max(...xx)+1),top=Math.max(0,Math.min(...yy)-1),bottom=Math.min(64,Math.max(...yy)+1),tile=32;
+ const c=document.createElement('canvas');c.width=(right-left+1)*tile;c.height=(bottom-top+1)*tile;c.style.width='100%';c.style.maxWidth=c.width*1.3+'px';c.style.height='auto';c.style.margin='0 auto';c.style.display='block';c.style.imageRendering='pixelated';c.style.touchAction='manipulation';c.setAttribute('aria-label','Prévia da planta com porta e quadrados acessíveis');
+ const k=c.getContext('2d'),stacks=thaisLevelStacks(g.z),defs=catalog.assetDefinitions.items;
+ const controls=el('div',undefined,'modalgrid');let position=outside,open=false,busy=false,dir=2,alive=true;
+ const def=defs.get(g.opened)?.frames[0];let openImage=null;
+ try{if(def)openImage=await composeThais(def,0,(THAIS_ORIGIN_X+g.dx)%def.x,(THAIS_ORIGIN_Y+g.dy)%def.y,g.z%def.z);}catch{}
+ if(!notice.isConnected)return;
+ if(!openImage){notice.textContent='Sprite da porta aberta indisponível. A visita não pode ser iniciada.';return;}
+ function frame(id,x,y){const d=defs.get(id)?.frames[0];return d?drawables.get(thaisKey(id,x,y,0,g.z)):null;}
+ function draw(im,x,y){if(im)k.drawImage(im,(x-left+1)*tile-im.width,(y-top+1)*tile-im.height);}
+ function redraw(){
+ k.imageSmoothingEnabled=false;k.fillStyle='#10130f';k.fillRect(0,0,c.width,c.height);const above=[];
+ for(let y=top;y<=bottom;y++)for(let x=left;x<=right;x++){const i=index(x,y);for(const id of stacks[i]||[]){const a=defs.get(id)?.attributes||[];const im=i===door&&open&&id===g.closed?openImage:frame(id,x,y);if(a.includes(0)||a.includes(1))draw(im,x,y);else above.push({x,y,im});}
+ if(i!==outside&&i!==door&&!g.cells.has(i)){k.fillStyle='#0007';k.fillRect((x-left)*tile,(y-top)*tile,tile,tile);}}
+ const x=position%65,y=Math.floor(position/65);const group=catalog.outfits.get(actor.outfit)?.frames?.[0],im=group&&drawables.get('o'+actor.outfit+':'+group.type+':'+dir+':0');
+ above.push({x,y,im,player:true});above.sort((a,b)=>a.y-b.y||a.x-b.x||Number(a.player)-Number(b.player));for(const p of above){draw(p.im,p.x,p.y);if(p.player&&!p.im){k.fillStyle='#ffe3a3';k.beginPath();k.arc((p.x-left+.5)*tile,(p.y-top+.5)*tile,7,0,Math.PI*2);k.fill();}}
+ k.strokeStyle='#eac66d';k.lineWidth=1.5;k.strokeRect((x-left)*tile+2,(y-top)*tile+2,tile-4,tile-4);
+ doorBtn.textContent=open?'Fechar porta':'Abrir porta';doorBtn.disabled=busy||position===door||Math.abs(x-g.dx)+Math.abs(y-g.dy)!==1;
+ resetBtn.disabled=busy;enterBtn.disabled=busy||position!==outside;exitBtn.disabled=busy||position===outside;
+ }
+ async function travel(to){if(busy||!alive||!c.isConnected)return;const path=thaisPreviewPath(g,position,to,open);
+ if(!path){notice.textContent='Passagem bloqueada neste recorte.';return;}busy=true;redraw();
+ for(const next of path){if(!c.isConnected){alive=false;return;}const dx=next%65-position%65,dy=Math.floor(next/65)-Math.floor(position/65);dir=DX.findIndex((v,i)=>v===dx&&DY[i]===dy);position=next;redraw();await new Promise(resolve=>setTimeout(resolve,110));}
+ busy=false;if(c.isConnected){redraw();notice.textContent=position===outside?'Entrada externa.':position===door?'Na porta.':'Interior · '+g.cells.size+' SQM acessíveis no recorte.';}}
+ function toggle(){if(doorBtn.disabled)return;open=!open;redraw();notice.textContent=open?'Porta aberta na prévia.':'Porta fechada na prévia.';}
+ const doorBtn=btn('Abrir porta',toggle),resetBtn=btn('Reiniciar visita',()=>{position=outside;open=false;dir=2;notice.textContent='Entrada externa.';redraw();}),enterBtn=btn('Entrar na prévia',()=>{open=true;travel(interior);}),exitBtn=btn('Sair da prévia',()=>{open=true;travel(outside);});
+ controls.append(doorBtn,enterBtn,exitBtn,resetBtn);const arrows=el('div',undefined,'modalgrid');for(let i=0;i<4;i++){const d=i;arrows.append(btn(['↑','→','↓','←'][d],()=>{const x=position%65+DX[d],y=Math.floor(position/65)+DY[d];if(x>=0&&y>=0&&x<65&&y<65)travel(index(x,y));}));}
+ c.onclick=e=>{const r=c.getBoundingClientRect(),x=left+Math.floor((e.clientX-r.left)*c.width/r.width/tile),y=top+Math.floor((e.clientY-r.top)*c.height/r.height/tile);if(x>=left&&x<=right&&y>=top&&y<=bottom)travel(index(x,y));};
+ b.append(c,controls,arrows,el('p',g.clipped?'Recorte incompleto: alcança a borda do mapa.':'Área conectada à entrada verificada na fonte; outros cômodos ou andares podem estar ausentes.','notice'));
+ notice.textContent='Entrada externa. Porta fechada.';redraw();
+}
 let thaisHousingBusy=false,thaisGuestBusy=false;
 async function thaisAccessRead(node,house=0,action='status',friend=null){
  if(!thaisHousingAllowed())return null;
@@ -688,6 +744,7 @@ async function thaisPropertyPanel(h,action='status'){
  const b=openModal(h.name,'Propriedade original de Thais'),notice=el('p','Consultando cadastro…','notice'),actions=el('div',undefined,'modalgrid');
  b.append(el('h3',thaisPropertyType(h)),el('p','ID '+h.id+' · '+h.size+' SQM · Z '+h.z),el('p','Entrada: '+(THAIS_ORIGIN_X+h.x)+', '+(THAIS_ORIGIN_Y+h.y)+', '+h.z),el('p','Moeda do aluguel: VorviK Coins (VC)'),notice,actions);
  const p=thaisPropertyPath(h);b.append(btn('Caminhar até a entrada',()=>{const path=thaisPropertyPath(h);if(path===null)return;$('cityPanel').close();releaseMovement();pendingNpc=null;route=path;$('gameStatus').textContent=path.length?'Indo até '+h.name:'Você está na entrada de '+h.name;},p===null),btn('Voltar às propriedades',()=>thaisPropertiesMenu()));
+ const geometry=thaisHouseGeometry(h);if(geometry)b.append(btn('Visitar interior · teste',()=>thaisInteriorPreview(h)),el('small',geometry.cells.size+' SQM acessíveis nesta prévia'+(geometry.clipped?' · recorte incompleto':'')));else b.append(el('small','Entrada não validada neste recorte.'));
  if(!thaisHousingAllowed()){notice.textContent='Consulta local. Entre no modo online para consultar disponibilidade.';return;}
  thaisHousingBusy=true;let d=null;
  try{d=await thaisHousingRead(notice,action,h.id);}finally{thaisHousingBusy=false;}
