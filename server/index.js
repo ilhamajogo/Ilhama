@@ -103,4 +103,10 @@ if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405);return res.end()}
  const etag='"'+(single?'79691efa940f02134ef6054747e414a8f5eb690e':'ae64e95b87c2f42de23763f4c1ef15e04b180459')+'"',headers={'Content-Type':'image/png','Cache-Control':'public, max-age=31536000, immutable','ETag':etag,'X-Content-Type-Options':'nosniff'};
  if(req.headers['if-none-match']===etag){res.writeHead(304,headers);return res.end()}
  res.writeHead(200,{...headers,'Content-Length':st.size});if(req.method==='HEAD')return res.end();return fs.createReadStream(asset).on('error',()=>res.destroy()).pipe(res);
+} if(url.pathname==='/assets/vorvik-premium-v1.webp'){
+ const asset=path.resolve(__dirname,'..','01483eb0-0150-11f2-9711-1329311b8f82.webp'),st=await fs.promises.stat(asset).catch(()=>null);
+ if(!st||!st.isFile()){res.writeHead(404);return res.end()}
+ const etag='"73745b15482ccd2d5669b8e580830edf489d1e35"',headers={'Content-Type':'image/webp','Cache-Control':'public, max-age=31536000, immutable','ETag':etag,'X-Content-Type-Options':'nosniff'};
+ if(req.headers['if-none-match']===etag){res.writeHead(304,headers);return res.end()}
+ res.writeHead(200,{...headers,'Content-Length':st.size});if(req.method==='HEAD')return res.end();return fs.createReadStream(asset).on('error',()=>res.destroy()).pipe(res);
 } if(url.pathname==='/assets/spells-32x32.png')return spellSheet(req,res);if(url.pathname==='/assets/spell-reference.json')return spellReference(req,res);if(url.pathname==='/health')return json(res,200,{ok:true,app:'vorvik',stage:6});if(!['/','/vorvik','/vorvik/','/index.html'].includes(url.pathname)){res.writeHead(404);return res.end('Not found')}fs.readFile(file,(err,data)=>{if(err){res.writeHead(500);return res.end('Application unavailable')}res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'});res.end(req.method==='HEAD'?undefined:data)})}catch(e){if(!res.headersSent&&!res.destroyed)json(res,400,{error:'Requisição inválida.'})}});app.listen(Number(process.env.PORT)||10000,'0.0.0.0',()=>console.log('VorviK menus ready'));
