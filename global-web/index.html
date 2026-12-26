@@ -1384,13 +1384,14 @@ function renderCompactInventory(b,d,cat,bag,eq,locked,change){
  function allowed(source,target){const from=source.dataset.vkDrag,group=target.dataset.vkGroup,slot=target.dataset.vkEquip;
  if(from==='bag'&&group)return true;
  if(locked)return false;
- if(from==='equip'&&group)return !layout[group][Number(target.dataset.vkIndex)]&&source.dataset.vkEquip!=='Munição';
+ if(from==='equip'&&group)return source.dataset.vkEquip==='Munição'||!layout[group][Number(target.dataset.vkIndex)];
  if(from==='bag'&&slot){const v=byKey.get(source.dataset.vkKey);if(!v)return false;if(slot==='Munição')return !v.m&&PALADIN_AMMO_IDS.has(Number(v.i.id))&&!ammoItemState(v.i,bag,d.selected_ammo,locked).disabled;return v.i.slot===slot&&equipmentCanUse(v.i);}
  return false;}
  function applyDrop(source,target){if(!allowed(source,target)){flash('Item incompatível com este espaço ou troca bloqueada.');return;}const from=source.dataset.vkDrag,group=target.dataset.vkGroup,slot=target.dataset.vkEquip;
  if(from==='bag'&&group){const sg=source.dataset.vkGroup,si=Number(source.dataset.vkIndex),ti=Number(target.dataset.vkIndex);[layout[sg][si],layout[group][ti]]=[layout[group][ti],layout[sg][si]];persist();drawBags();return;}
  if(from==='bag'&&slot){const v=byKey.get(source.dataset.vkKey);if(slot==='Munição'){change('ammo_select',v.i.id);return;}if(v.m){void vkEquipModifiedFromDrag(v.m.id);return;}change('equip',v.i.id);return;}
  if(from==='equip'&&group){const id=Number(source.dataset.vkItem),key=source.dataset.vkMod?'m:'+source.dataset.vkMod:'i:'+id;
+ if(source.dataset.vkEquip==='Munição'){const dest=Number(target.dataset.vkIndex);for(const sg of ['quick','normal']){const si=layout[sg].indexOf(key);if(si>=0){[layout[sg][si],layout[group][dest]]=[layout[group][dest],layout[sg][si]];persist();break;}}change('ammo_select',0);return;}
  // Existing stacks remain together; place the returning item in the chosen slot when it has no existing stack.
  if(!layout.quick.includes(key)&&!layout.normal.includes(key)){layout[group][Number(target.dataset.vkIndex)]=key;persist();}
  change('unequip',id);}
@@ -1631,7 +1632,7 @@ function renderCompactDepot(b,d,run){
   if(depotView==='warehouse'){
    const strip=el('div',undefined,'vkDepotFilters');for(const [key,label,id] of categories){const t=btn(id?'':label,()=>{depotCategory=key;draw()});t.title=label;t.setAttribute('aria-label',label);t.setAttribute('aria-pressed',String(depotCategory===key));if(id)t.append(art(id));if(depotCategory===key)t.className='vkSelected';strip.append(t);}
    const tools=el('div',undefined,'vkDepotTools'),search=el('input'),sort=btn('↕ Ordenar',()=>{depotOrder=depotOrder==='name'?'quantity':depotOrder==='quantity'?'id':'name';draw()});search.type='search';search.placeholder='Buscar itens…';search.value=depotQuery;search.setAttribute('aria-label','Buscar itens no armazém');sort.title='Ordenação: '+(depotOrder==='name'?'Nome':depotOrder==='quantity'?'Quantidade':'ID');const grid=el('div',undefined,'vkBagGrid vkDepotGrid');
-   function drawGrid(){grid.replaceChildren();const list=storedItems();for(const v of list)grid.append(tile(v.id,v.n,locked?null:()=>choose(v.id,v.n,'withdraw')));while(grid.children.length<36)grid.append(tile(0,0,null));}
+   function drawGrid(){grid.replaceChildren();const list=storedItems();for(const v of list){const t=tile(v.id,v.n,locked?null:()=>choose(v.id,v.n,'withdraw'));t.dataset.vkDepotArea='warehouse';t.dataset.vkItem=String(v.id);t.dataset.vkCount=String(v.n);if(!locked)t.dataset.vkDrag='warehouse';grid.append(t);}while(grid.children.length<36){const t=tile(0,0,null);t.disabled=false;t.onclick=null;t.tabIndex=-1;t.dataset.vkDepotArea='warehouse';grid.append(t);}}
    search.oninput=()=>{depotQuery=search.value;drawGrid()};tools.append(search,sort);content.append(strip,tools,grid);drawGrid();
   }else{
    const bank=el('div',undefined,'vkDepotBank'),money=el('div',undefined,'vkDepotBankBalance');money.append(el('span','Gold'),el('strong',Number(d.bank||0).toLocaleString('pt-BR')));
@@ -1641,10 +1642,12 @@ function renderCompactDepot(b,d,run){
  }
  const owned=Object.entries(bag).map(([id,n])=>({id:Number(id),n:Number(n),i:cat.get(Number(id))})).filter(v=>v.n>0),quick=owned.filter(v=>['consumables','Munição'].includes(depotItemCategory(v.i))),normal=owned.filter(v=>!['consumables','Munição'].includes(depotItemCategory(v.i))),mods=(d.upgrades||[]).filter(m=>!m.slot);
  function section(label,arr,min,enhanced=[]){const title=el('div',undefined,'vkInvSectionTitle');title.append(el('span',label));const grid=el('div',undefined,'vkBagGrid');
- for(const v of arr)grid.append(tile(v.id,v.n,locked?null:()=>{if(depotView==='account'){feedback.replaceChildren(el('small','Use a aba Armazém para guardar itens.','vkInvNotice'));return;}if([25760,3321].includes(v.id)){feedback.replaceChildren(el('small','Este item não pode ser armazenado.','vkInvNotice'));return;}choose(v.id,v.n,'deposit');}));
+ for(const v of arr){const t=tile(v.id,v.n,locked?null:()=>{if(depotView==='account'){feedback.replaceChildren(el('small','Use a aba Armazém para guardar itens.','vkInvNotice'));return;}if([25760,3321].includes(v.id)){feedback.replaceChildren(el('small','Este item não pode ser armazenado.','vkInvNotice'));return;}choose(v.id,v.n,'deposit');});t.dataset.vkDepotArea='bag';t.dataset.vkItem=String(v.id);t.dataset.vkCount=String(v.n);if(!locked&&![25760,3321].includes(v.id))t.dataset.vkDrag='bag';grid.append(t);}
  for(const m of enhanced){const t=tile(Number(m.item_id),1,()=>{feedback.replaceChildren(el('small','Itens aprimorados não podem ser transferidos ao Depot nesta versão.','vkInvNotice'));},m);grid.append(t);}
- while(grid.children.length<min)grid.append(tile(0,0,null));items.append(title,grid);}
+ while(grid.children.length<min){const t=tile(0,0,null);t.disabled=false;t.onclick=null;t.tabIndex=-1;t.dataset.vkDepotArea='bag';grid.append(t);}items.append(title,grid);}
  section('Bolsa',quick,10);section('Mochila',normal,20,mods);draw();
+ const accepts=(source,target)=>!locked&&depotView==='warehouse'&&((source.dataset.vkDrag==='bag'&&target.dataset.vkDepotArea==='warehouse')||(source.dataset.vkDrag==='warehouse'&&target.dataset.vkDepotArea==='bag'));
+ vkBindSlotDrag(root,accepts,(source,target)=>{if(!accepts(source,target)){feedback.replaceChildren(el('small','Arraste entre a mochila e o armazém.','vkInvNotice'));return;}choose(Number(source.dataset.vkItem),Number(source.dataset.vkCount),source.dataset.vkDrag==='bag'?'deposit':'withdraw');});
 }
 function renderOnlineServices(b,tab,d){b.replaceChildren();const locked=!!d.active,cat=new Map((d.catalog||[]).map(i=>[Number(i.id),i]));const run=(a,args)=>onlineServicesMenu(tab,a,args);if(tab==='bless'){renderBlessPanel(b,d,run);return}if(tab==='depot'){rememberHudEquipment(d);renderCompactDepot(b,d,run);return}b.append(el('p','Gold disponível: '+d.gold,'notice'));function num(max){const n=document.createElement('input');n.type='number';n.min=1;n.max=Math.min(max,1000000);n.step=1;n.value=String(Math.min(max,1));return n}function amount(root,label,max,act){if(max<=0)return;const n=num(max);root.append(n,btn(label,()=>{const v=Number(n.value);if(Number.isInteger(v)&&v>=1&&v<=Math.min(max,1000000))act(v)},locked))}function itemHeader(card,id,desc){const i=cat.get(Number(id));card.append(i?.id===900001?el('span','R','runeIcon'):icon(Number(id)),el('b',i?.name||'Item '+id),el('p',desc))}
 if(tab==='deaths'){if(!d.deaths?.length)b.append(el('p','Nenhuma derrota registrada desde a ativação do sistema.'));for(const x of d.deaths||[]){const r=REGIONS.find(q=>q.id===x.region);b.append(el('p',(r?.name||x.region)+' · Perda '+x.lost_xp+' XP · '+(x.blessed?'Protegido':'Sem proteção')+' · '+new Date(x.created_at).toLocaleString('pt-BR'),'notice'))}}
