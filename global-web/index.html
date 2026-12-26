@@ -651,12 +651,12 @@ async function thaisHousingRead(node,action='status',id=0){
  if(!thaisHousingAllowed())return null;
  const login=accountSession;
  try{const d=await sbRequest('/rest/v1/rpc/vorvik_thais_houses','POST',{p_action:action,p_house:id});if(accountSession!==login||!node.isConnected)return null;
- if(!Array.isArray(d?.houses))throw Error('Resposta do cadastro inválida');return d;}catch(e){if(node.isConnected)node.textContent=e.message||'Não foi possível consultar o cadastro.';return null;}
+ if(d?.currency!=='VC'||!Number.isFinite(Number(d.vc))||!Array.isArray(d.houses))throw Error('Resposta do cadastro inválida');return d;}catch(e){if(node.isConnected)node.textContent=e.message||'Não foi possível consultar o cadastro.';return null;}
 }
 async function thaisPropertyPanel(h,action='status'){
  if(thaisHousingBusy)return;
  const b=openModal(h.name,'Propriedade original de Thais'),notice=el('p','Consultando cadastro…','notice'),actions=el('div',undefined,'modalgrid');
- b.append(el('h3',thaisPropertyType(h)),el('p','ID '+h.id+' · '+h.size+' SQM · Z '+h.z),el('p','Entrada: '+(THAIS_ORIGIN_X+h.x)+', '+(THAIS_ORIGIN_Y+h.y)+', '+h.z),el('p','Aluguel de referência: '+h.rent.toLocaleString('pt-BR')+' Gold'),notice,actions);
+ b.append(el('h3',thaisPropertyType(h)),el('p','ID '+h.id+' · '+h.size+' SQM · Z '+h.z),el('p','Entrada: '+(THAIS_ORIGIN_X+h.x)+', '+(THAIS_ORIGIN_Y+h.y)+', '+h.z),el('p','Moeda do aluguel: VorviK Coins (VC)'),notice,actions);
  const p=thaisPropertyPath(h);b.append(btn('Caminhar até a entrada',()=>{const path=thaisPropertyPath(h);if(path===null)return;$('cityPanel').close();releaseMovement();pendingNpc=null;route=path;$('gameStatus').textContent=path.length?'Indo até '+h.name:'Você está na entrada de '+h.name;},p===null),btn('Voltar às propriedades',()=>thaisPropertiesMenu()));
  if(!thaisHousingAllowed()){notice.textContent='Consulta local. Entre no modo online para consultar disponibilidade.';return;}
  thaisHousingBusy=true;let d=null;
@@ -664,13 +664,13 @@ async function thaisPropertyPanel(h,action='status'){
  if(!d||!notice.isConnected)return;
  const row=d.houses.find(v=>Number(v.id)===h.id);
  if(!row){notice.textContent='Propriedade não cadastrada no servidor.';return;}
- const rent=Number(row.rent),mine=d.houses.find(v=>v.mine);
- notice.textContent=thaisHouseStatus(h,row)+' · Gold disponível: '+Number(d.gold).toLocaleString('pt-BR');
- actions.append(el('p','Contrato de '+d.duration_days+' dias · '+rent.toLocaleString('pt-BR')+' Gold do jogo. Sem renovação automática.'));
+ const rent=Number(row.rent_vc),mine=d.houses.find(v=>v.mine);
+ notice.textContent=thaisHouseStatus(h,row)+' · VorviK Coins disponíveis: '+Number(d.vc).toLocaleString('pt-BR');
+ actions.append(el('p','Contrato de '+d.duration_days+' dias · '+rent.toLocaleString('pt-BR')+' VC. Sem renovação automática.'));
  if(row.mine&&row.expires_at)actions.append(el('p','Vencimento: '+new Date(row.expires_at).toLocaleString('pt-BR')));
- if(!row.enabled)actions.append(el('p','Aluguel bloqueado até validar acesso físico. Nenhum Gold será descontado.','notice'));
- if(row.mine){actions.append(btn('Renovar contrato',()=>{if(confirm('Renovar '+h.name+' por '+rent+' Gold do jogo?'))thaisPropertyPanel(h,'renew')},!row.enabled||d.gold<rent||!row.expires_at||Date.parse(row.expires_at)>Date.now()+7*86400000),btn('Encerrar contrato',()=>{if(confirm('Encerrar o contrato de '+h.name+' sem reembolso?'))thaisPropertyPanel(h,'release')}));}
- else actions.append(btn('Alugar por '+rent+' Gold',()=>{if(confirm('Alugar '+h.name+' por 30 dias, por '+rent+' Gold do jogo?'))thaisPropertyPanel(h,'rent')},!row.enabled||row.occupied||!!mine||d.gold<rent));
+ if(!row.enabled)actions.append(el('p','Aluguel bloqueado até validar acesso físico. Nenhuma VorviK Coin será descontada.','notice'));
+ if(row.mine){actions.append(btn('Renovar contrato',()=>{if(confirm('Renovar '+h.name+' por '+rent+' VC?'))thaisPropertyPanel(h,'renew')},!row.enabled||d.vc<rent||!row.expires_at||Date.parse(row.expires_at)>Date.now()+7*86400000),btn('Encerrar contrato',()=>{if(confirm('Encerrar o contrato de '+h.name+' sem reembolso?'))thaisPropertyPanel(h,'release')}));}
+ else actions.append(btn('Alugar por '+rent+' VC',()=>{if(confirm('Alugar '+h.name+' por 30 dias, por '+rent+' VC?'))thaisPropertyPanel(h,'rent')},!row.enabled||row.occupied||!!mine||d.vc<rent));
  actions.append(el('small','Entrada exclusiva, convidados e armazenamento físico ainda não liberados.'));
 }
 async function thaisPropertiesMenu(){
@@ -679,10 +679,10 @@ async function thaisPropertiesMenu(){
  const filter=el('select');for(const [v,l] of [['all','Todas as propriedades'],['mine','Minha propriedade'],['available','Disponíveis'],['pending','Aguardando liberação']]){const o=el('option',l);o.value=v;filter.append(o);}
  const list=el('div');let rows=new Map();
  const render=()=>{list.replaceChildren();for(const h of THAIS_PROPERTIES.values()){const r=rows.get(h.id);if(floor.value!=='all'&&Number(floor.value)!==h.z||!h.name.toLowerCase().includes(search.value.trim().toLowerCase()))continue;if(filter.value==='mine'&&!r?.mine||filter.value==='available'&&!(r?.enabled&&!r.occupied)||filter.value==='pending'&&(!r||r.enabled))continue;
- const c=el('div',undefined,'gearcard');c.append(el('b',h.name),el('small',thaisPropertyType(h)+' · '+h.size+' SQM · Z '+h.z+' · '+(r?.rent??h.rent)+' G'),el('small',thaisHouseStatus(h,r)),btn('Detalhes',()=>thaisPropertyDetails(h)));list.append(c);}if(!list.children.length)list.append(el('p','Nenhuma propriedade encontrada.'));};
+ const c=el('div',undefined,'gearcard');c.append(el('b',h.name),el('small',thaisPropertyType(h)+' · '+h.size+' SQM · Z '+h.z+' · '+(r?.rent_vc!=null?r.rent_vc+' VC':'aluguel em VC · consulte online')),el('small',thaisHouseStatus(h,r)),btn('Detalhes',()=>thaisPropertyDetails(h)));list.append(c);}if(!list.children.length)list.append(el('p','Nenhuma propriedade encontrada.'));};
  search.oninput=render;floor.onchange=render;filter.onchange=render;b.append(notice,search,floor,filter,list,btn('Atualizar cadastro',()=>thaisPropertiesMenu()),btn('Voltar ao mapa',()=>minimap()));render();
- if(!thaisHousingAllowed()){notice.textContent='Consulta local. Preços do arquivo original.';return;}
- notice.textContent='Consultando disponibilidade no servidor…';const d=await thaisHousingRead(notice);if(!d||!notice.isConnected)return;rows=new Map(d.houses.map(r=>[Number(r.id),r]));notice.textContent='Gold: '+Number(d.gold).toLocaleString('pt-BR')+' · '+d.houses.filter(r=>r.enabled&&!r.occupied).length+' disponíveis · '+d.houses.filter(r=>r.mine).length+' sua(s)';render();
+ if(!thaisHousingAllowed()){notice.textContent='Consulta local. Valores de aluguel em VC disponíveis online.';return;}
+ notice.textContent='Consultando disponibilidade no servidor…';const d=await thaisHousingRead(notice);if(!d||!notice.isConnected)return;rows=new Map(d.houses.map(r=>[Number(r.id),r]));notice.textContent='VorviK Coins: '+Number(d.vc).toLocaleString('pt-BR')+' · '+d.houses.filter(r=>r.enabled&&!r.occupied).length+' disponíveis · '+d.houses.filter(r=>r.mine).length+' sua(s)';render();
 }
 function thaisNpcDirectory(){const b=openModal('NPCs de Thais','Posições registradas no arquivo de spawns do recorte.');for(const [name,x,y,z] of THAIS_NPC_DIRECTORY){const c=el('div',undefined,'gearcard'),active=z===7&&services.find(n=>n.name===name&&n.x===x&&n.y===y);c.append(el('b',name),el('small',(THAIS_ORIGIN_X+x)+', '+(THAIS_ORIGIN_Y+y)+', '+z+' · '+(active?'NPC integrado':'Localização de referência')));if(active)c.append(btn('Caminhar até NPC',()=>{$('cityPanel').close();goNpc(active)},!onThaisMap()||worldFloor!==z));b.append(c);}b.append(btn('Voltar ao mapa',()=>minimap()));}
 function thaisPostOffice(){const b=openModal('Benjamin · Correio','Catálogo de referência do NPC original.');for(const [name,price] of [['Label',1],['Parcel',15],['Letter',8]]){const c=el('div',undefined,'gearcard');c.append(el('b',name),el('small',price+' Gold · preço da fonte'));b.append(c);}b.append(el('p','Envio, recebimento e compra de materiais ainda não integrados. Nenhuma transação será realizada.','notice'),btn('Depot / Banco',()=>{const l=nearestThaisLocker();if(l){$('cityPanel').close();goNpc(l);}},!onThaisMap()||worldFloor!==7));}
