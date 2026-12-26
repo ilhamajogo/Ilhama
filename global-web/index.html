@@ -720,6 +720,26 @@ function thaisPreviewPath(g,from,to,doorOpen){
  prev.set(j,i);queue.push(j);}}
  if(!prev.has(to))return null;const path=[];for(let i=to;i!==from;i=prev.get(i))path.unshift(i);return path;
 }
+let thaisFurnitureBusy=false;
+async function thaisDecorRead(note,house=0,action='status',layout=[],revision=0,item=0,quantity=1){
+ if(!thaisHousingAllowed())return null;const login=accountSession;
+ try{const d=await sbRequest('/rest/v1/rpc/vorvik_thais_decor','POST',{p_action:action,p_house:house,p_layout:layout,p_revision:revision,p_item:item,p_quantity:quantity});
+ if(login!==accountSession||!note.isConnected)return null;
+ if(d?.mode!=='private_draft'||!Array.isArray(d.catalog)||!Array.isArray(d.layout)||!Number.isSafeInteger(Number(d.revision)))throw Error('Resposta de decoração inválida');return d;
+ }catch(e){if(note.isConnected)note.textContent=e.message||'Não foi possível consultar a decoração.';return null;}
+}
+async function thaisFurnitureShop(h=null,action='status',item=0,quantity=1){
+ if(thaisFurnitureBusy)return;const b=openModal('Loja de móveis','Catálogo de decoração de Thais'),note=el('p','Consultando servidor…','notice');
+ b.append(note,btn(h?'Voltar à propriedade':'Voltar às casas',()=>h?thaisPropertyDetails(h):thaisPropertiesMenu()));
+ if(!thaisHousingAllowed()){note.textContent='Entre no modo online para consultar a coleção de móveis.';return;}
+ thaisFurnitureBusy=true;let d=null;try{d=await thaisDecorRead(note,0,action,[],0,item,quantity);}finally{thaisFurnitureBusy=false;}if(!d||!note.isConnected)return;
+ note.textContent='Gold do jogo: '+Number(d.gold).toLocaleString('pt-BR')+' · '+d.catalog.length+' modelos';
+ b.append(el('p','Preços provisórios em Gold. A venda fica fechada até a validação da decoração permanente. A coleção de móveis é independente da mochila.','notice'));
+ for(const f of d.catalog){const card=el('div',undefined,'gearcard'),head=el('div',undefined,'modalrow'),id=Number(f.id),count=Number(d.owned?.[id]||0),price=Number(f.price_gold);
+ head.append(thaisMerchantSprite(id),el('b',f.name));card.append(head,el('small',price+' Gold · '+count+' na coleção · '+f.variants.length+' orientação(ões)'));
+ card.append(btn(f.enabled?'Comprar 1':'Venda indisponível',()=>{if(confirm('Comprar '+f.name+' por '+price+' Gold do jogo?'))thaisFurnitureShop(h,'buy',id,1)},!f.enabled||Number(d.gold)<price||count>=1000));b.append(card);}
+ b.append(btn('Atualizar coleção',()=>thaisFurnitureShop(h)));
+}
 async function thaisInteriorPreview(h){
  const g=thaisHouseGeometry(h);if(!g)return;
  const b=openModal(h.name+' · Visita de teste','Prévia isolada da propriedade · Z '+g.z),notice=el('p','Carregando porta e interior…','notice');
@@ -730,6 +750,7 @@ async function thaisInteriorPreview(h){
  const k=c.getContext('2d'),stacks=thaisLevelStacks(g.z),defs=catalog.assetDefinitions.items;
  const controls=el('div',undefined,'modalgrid');let position=outside,open=false,busy=false,dir=2,alive=true;
  const furniture=[['Wooden Chair',[2358,2359,2360,2361]],['Sofa Chair',[2366,2367,2368,2369]],['Small Table',[2319]],['Chest',[2472]],['Table Lamp',[2934]],['Potted Flower',[2985]],['Candelabrum',[2911]]],decorImages=new Map(),decor=new Map();let decorMode=false,selected=0,rotation=0,removeMode=false;
+ let draftRevision=0,draftLoaded=false,draftBusy=false,draftDirty=false;const draftLogin=accountSession;
  const def=defs.get(g.opened)?.frames[0];let openImage=null;
  try{if(def)openImage=await composeThais(def,0,(THAIS_ORIGIN_X+g.dx)%def.x,(THAIS_ORIGIN_Y+g.dy)%def.y,g.z%def.z);}catch{}
  if(!notice.isConnected)return;
@@ -747,18 +768,24 @@ async function thaisInteriorPreview(h){
  k.strokeStyle='#eac66d';k.lineWidth=1.5;k.strokeRect((x-left)*tile+2,(y-top)*tile+2,tile-4,tile-4);
  doorBtn.textContent=open?'Fechar porta':'Abrir porta';doorBtn.disabled=busy||position===door||Math.abs(x-g.dx)+Math.abs(y-g.dy)!==1;
  resetBtn.disabled=busy;enterBtn.disabled=busy||position!==outside;exitBtn.disabled=busy||position===outside;
+ saveDraft.disabled=busy||draftBusy||!draftLoaded||!draftDirty||accountSession!==draftLogin;loadDraft.disabled=busy||draftBusy||!thaisHousingAllowed()||accountSession!==draftLogin;
  }
- async function travel(to){if(busy||!alive||!c.isConnected)return;const path=thaisPreviewPath(g,position,to,open);
+ async function travel(to){if(busy||draftBusy||!alive||!c.isConnected)return;const path=thaisPreviewPath(g,position,to,open);
  if(!path){notice.textContent='Passagem bloqueada neste recorte.';return;}busy=true;redraw();
  for(const next of path){if(!c.isConnected){alive=false;return;}const dx=next%65-position%65,dy=Math.floor(next/65)-Math.floor(position/65);dir=DX.findIndex((v,i)=>v===dx&&DY[i]===dy);position=next;redraw();await new Promise(resolve=>setTimeout(resolve,110));}
  busy=false;if(c.isConnected){redraw();notice.textContent=position===outside?'Entrada externa.':position===door?'Na porta.':'Interior · '+g.cells.size+' SQM acessíveis no recorte.';}}
  function toggle(){if(doorBtn.disabled)return;open=!open;redraw();notice.textContent=open?'Porta aberta na prévia.':'Porta fechada na prévia.';}
  const doorBtn=btn('Abrir porta',toggle),resetBtn=btn('Reiniciar visita',()=>{position=outside;open=false;dir=2;notice.textContent='Entrada externa.';redraw();}),enterBtn=btn('Entrar na prévia',()=>{open=true;travel(interior);}),exitBtn=btn('Sair da prévia',()=>{open=true;travel(outside);});
  controls.append(doorBtn,enterBtn,exitBtn,resetBtn);const arrows=el('div',undefined,'modalgrid');for(let i=0;i<4;i++){const d=i;arrows.append(btn(['↑','→','↓','←'][d],()=>{const x=position%65+DX[d],y=Math.floor(position/65)+DY[d];if(x>=0&&y>=0&&x<65&&y<65)travel(index(x,y));}));}
- c.onclick=e=>{const r=c.getBoundingClientRect(),x=left+Math.floor((e.clientX-r.left)*c.width/r.width/tile),y=top+Math.floor((e.clientY-r.top)*c.height/r.height/tile);if(x<left||x>right||y<top||y>bottom)return;const i=index(x,y);if(!decorMode){travel(i);return;}if(busy)return;if(!g.cells.has(i)||i===interior||i===position){notice.textContent='Escolha um SQM interno livre, fora da entrada e do personagem.';return;}if(removeMode){decor.delete(i);redraw();return;}const ids=furniture[selected][1],id=ids[rotation%ids.length];if(!decorImages.has(id)){notice.textContent='Sprite indisponível.';return;}decor.set(i,id);redraw();notice.textContent=furniture[selected][0]+' posicionado na prévia.';};
- const palette=el('div',undefined,'modalgrid'),picker=el('select');picker.setAttribute('aria-label','Móvel da prévia');for(let i=0;i<furniture.length;i++){const o=el('option',furniture[i][0]);o.value=String(i);picker.append(o);}picker.onchange=()=>{selected=Number(picker.value);rotation=0;removeMode=false;};const rotate=btn('Girar móvel',()=>{rotation=(rotation+1)%furniture[selected][1].length;removeMode=false;notice.textContent='Orientação '+(rotation+1);}),mode=btn('Modo decoração',()=>{decorMode=!decorMode;removeMode=false;mode.textContent=decorMode?'Voltar a caminhar':'Modo decoração';notice.textContent=decorMode?'Selecione um móvel e toque no interior.':'Modo caminhada.';}),erase=btn('Remover móvel',()=>{decorMode=true;removeMode=true;mode.textContent='Voltar a caminhar';notice.textContent='Toque no móvel para remover.';});palette.append(mode,picker,rotate,erase,btn('Limpar decoração',()=>{decor.clear();redraw();}));
- b.append(c,controls,arrows,el('h3','Decoração de teste'),el('small','7 modelos originais. Layout apenas nesta prévia, sem compra, persistência ou alteração de inventário.'),palette,el('p',g.clipped?'Recorte incompleto: alcança a borda do mapa.':'Área conectada à entrada verificada na fonte; outros cômodos ou andares podem estar ausentes.','notice'));
- notice.textContent='Entrada externa. Porta fechada.';redraw();
+ c.onclick=e=>{const r=c.getBoundingClientRect(),x=left+Math.floor((e.clientX-r.left)*c.width/r.width/tile),y=top+Math.floor((e.clientY-r.top)*c.height/r.height/tile);if(x<left||x>right||y<top||y>bottom)return;const i=index(x,y);if(!decorMode){travel(i);return;}if(busy||draftBusy)return;if(!g.cells.has(i)||i===interior||i===position){notice.textContent='Escolha um SQM interno livre, fora da entrada e do personagem.';return;}if(removeMode){if(decor.delete(i))draftDirty=true;redraw();return;}const ids=furniture[selected][1],id=ids[rotation%ids.length];if(!decorImages.has(id)){notice.textContent='Sprite indisponível.';return;}if(decor.get(i)!==id){decor.set(i,id);draftDirty=true;}redraw();notice.textContent=furniture[selected][0]+' posicionado no projeto.';};
+ const palette=el('div',undefined,'modalgrid'),picker=el('select');picker.setAttribute('aria-label','Móvel da prévia');for(let i=0;i<furniture.length;i++){const o=el('option',furniture[i][0]);o.value=String(i);picker.append(o);}picker.onchange=()=>{selected=Number(picker.value);rotation=0;removeMode=false;};const rotate=btn('Girar móvel',()=>{rotation=(rotation+1)%furniture[selected][1].length;removeMode=false;notice.textContent='Orientação '+(rotation+1);}),mode=btn('Modo decoração',()=>{decorMode=!decorMode;removeMode=false;mode.textContent=decorMode?'Voltar a caminhar':'Modo decoração';notice.textContent=decorMode?'Selecione um móvel e toque no interior.':'Modo caminhada.';}),erase=btn('Remover móvel',()=>{decorMode=true;removeMode=true;mode.textContent='Voltar a caminhar';notice.textContent='Toque no móvel para remover.';});palette.append(mode,picker,rotate,erase,btn('Limpar decoração',()=>{if(draftBusy||busy)return;if(decor.size){decor.clear();draftDirty=true;}redraw();}));
+ const draftNote=el('p','Projeto particular · nenhum custo.','notice');
+ async function syncDraft(action){if(draftBusy||busy||!thaisHousingAllowed()||accountSession!==draftLogin)return;if(action==='status'&&draftDirty&&!confirm('Descartar alterações locais e carregar o projeto salvo?'))return;
+ draftBusy=true;redraw();draftNote.textContent=action==='save'?'Salvando projeto…':'Carregando projeto salvo…';const snapshot=[...decor].map(([cell,sprite])=>({cell,sprite}));try{const d=await thaisDecorRead(draftNote,h.id,action,snapshot,draftRevision);if(!d||!draftNote.isConnected)return;const allowed=new Set(furniture.flatMap(([,ids])=>ids));if(d.layout.some(v=>!g.cells.has(Number(v.cell))||Number(v.cell)===interior||!allowed.has(Number(v.sprite)))){draftNote.textContent='Projeto incompatível com esta planta.';draftLoaded=false;return;}
+ decor.clear();for(const v of d.layout)decor.set(Number(v.cell),Number(v.sprite));draftRevision=Number(d.revision);draftDirty=false;draftLoaded=true;draftNote.textContent=action==='save'?'Projeto salvo no servidor · revisão '+draftRevision:draftRevision?'Projeto recuperado · revisão '+draftRevision:'Novo projeto particular.';}finally{draftBusy=false;if(draftNote.isConnected)redraw();}}
+ const saveDraft=btn('Salvar projeto',()=>syncDraft('save'),true),loadDraft=btn('Carregar projeto',()=>syncDraft('status'),!thaisHousingAllowed());palette.append(saveDraft,loadDraft,btn('Loja de móveis',()=>{if(!draftDirty||confirm('Sair sem salvar as alterações do projeto?'))thaisFurnitureShop(h)}));
+ b.append(c,controls,arrows,el('h3','Projeto de decoração'),el('small','7 modelos originais. Salve um projeto privado, sem compra nem alteração do inventário. A decoração ainda não aparece no mapa compartilhado.'),palette,draftNote,el('p',g.clipped?'Recorte incompleto: alcança a borda do mapa.':'Área conectada à entrada verificada na fonte; outros cômodos ou andares podem estar ausentes.','notice'));
+ notice.textContent='Entrada externa. Porta fechada.';redraw();if(thaisHousingAllowed())await syncDraft('status');else draftNote.textContent='Entre no modo online para salvar o projeto.';
 }
 let thaisHousingBusy=false,thaisGuestBusy=false,thaisStorageBusy=false;
 async function thaisStorageRead(node,house=0,action='status',item=0,quantity=1){
@@ -859,7 +886,7 @@ async function thaisPropertiesMenu(){
  const list=el('div');let rows=new Map();
  const render=()=>{list.replaceChildren();for(const h of THAIS_PROPERTIES.values()){const r=rows.get(h.id);if(floor.value!=='all'&&Number(floor.value)!==h.z||!h.name.toLowerCase().includes(search.value.trim().toLowerCase()))continue;if(filter.value==='mine'&&!r?.mine||filter.value==='available'&&!(r?.enabled&&!r.occupied)||filter.value==='pending'&&(!r||r.enabled))continue;
  const c=el('div',undefined,'gearcard');c.append(el('b',h.name),el('small',thaisPropertyType(h)+' · '+h.size+' SQM · Z '+h.z+' · '+(r?.rent_vc!=null?r.rent_vc+' VC':'aluguel em VC · consulte online')),el('small',thaisHouseStatus(h,r)),btn('Detalhes',()=>thaisPropertyDetails(h)));list.append(c);}if(!list.children.length)list.append(el('p','Nenhuma propriedade encontrada.'));};
- search.oninput=render;floor.onchange=render;filter.onchange=render;b.append(notice,btn('Minhas permissões de entrada',thaisAccessibleHouses,!thaisHousingAllowed()),btn('Recuperar pertences',thaisStorageRecovery,!thaisHousingAllowed()),search,floor,filter,list,btn('Atualizar cadastro',()=>thaisPropertiesMenu()),btn('Voltar ao mapa',()=>minimap()));render();
+ search.oninput=render;floor.onchange=render;filter.onchange=render;b.append(notice,btn('Minhas permissões de entrada',thaisAccessibleHouses,!thaisHousingAllowed()),btn('Recuperar pertences',thaisStorageRecovery,!thaisHousingAllowed()),btn('Loja de móveis',()=>thaisFurnitureShop(),!thaisHousingAllowed()),search,floor,filter,list,btn('Atualizar cadastro',()=>thaisPropertiesMenu()),btn('Voltar ao mapa',()=>minimap()));render();
  if(!thaisHousingAllowed()){notice.textContent='Consulta local. Valores de aluguel em VC disponíveis online.';return;}
  notice.textContent='Consultando disponibilidade no servidor…';const d=await thaisHousingRead(notice);if(!d||!notice.isConnected)return;rows=new Map(d.houses.map(r=>[Number(r.id),r]));notice.textContent='VorviK Coins: '+Number(d.vc).toLocaleString('pt-BR')+' · '+d.houses.filter(r=>r.enabled&&!r.occupied).length+' disponíveis · '+d.houses.filter(r=>r.mine).length+' sua(s)';render();
 }
