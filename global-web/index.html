@@ -643,7 +643,37 @@ async function loadThaisProperties(){
 function thaisHouseAt(x,y,z=worldFloor){if(x<0||y<0||x>=65||y>=65)return null;return THAIS_PROPERTIES.get(THAIS_PROPERTY_TILES.get(z)?.[y*65+x])||null;}
 function thaisPropertyType(h){return /guildhall/i.test(h.name)?'Guildhall':/shop/i.test(h.name)?'Loja':/flat/i.test(h.name)?'Apartamento':'Casa';}
 function thaisPropertyPath(h){if(!onThaisMap()||h.z!==worldFloor||h.x<0||h.y<0||h.x>=W||h.y>=H)return null;const candidates=[[h.x,h.y],...DX.map((dx,i)=>[h.x+dx,h.y+DY[i]])];let best=null;for(const [x,y] of candidates){if(!walkable(x,y)||thaisHouseAt(x,y)||thaisTransitionAt(x,y))continue;if(actor.x===x&&actor.y===y)return [];const p=pathTo(x,y);if(p.length&&(!best||p.length<best.length))best=p;}return best;}
-let thaisHousingBusy=false;
+let thaisHousingBusy=false,thaisGuestBusy=false;
+async function thaisAccessRead(node,house=0,action='status',friend=null){
+ if(!thaisHousingAllowed())return null;
+ const login=accountSession;try{const d=await sbRequest('/rest/v1/rpc/vorvik_thais_house_access','POST',{p_action:action,p_house:house,p_friend:friend});
+ if(login!==accountSession||!node.isConnected)return null;
+ if(!d||!Array.isArray(d.access)||!Array.isArray(d.friends)||!Array.isArray(d.guests))throw Error('Resposta de acesso inválida');
+ return d;}catch(e){if(node.isConnected)node.textContent=e.message||'Não foi possível consultar acesso.';return null;}
+}
+async function thaisGuestPanel(h,action='status',friend=null){
+ if(thaisGuestBusy)return;const b=openModal(h.name+' · Acesso','Permissões da propriedade registradas no servidor.'),note=el('p','Consultando permissões…','notice');
+ b.append(note,btn('Voltar à propriedade',()=>thaisPropertyDetails(h)));
+ if(!thaisHousingAllowed()){note.textContent='Entre no modo online para consultar permissões.';return;}
+ thaisGuestBusy=true;let d=null;try{d=await thaisAccessRead(note,h.id,action,friend);}finally{thaisGuestBusy=false;}if(!d||!note.isConnected)return;
+ note.textContent=d.role==='owner'?'Proprietário · '+d.guests.length+'/'+d.max_guests+' convidados':d.role==='guest'?'Convidado autorizado':'Sem autorização para esta casa';
+ b.append(el('p','A autorização não libera a movimentação física nesta alfa. Portas e armazenamento permanecem fechados.','notice'));
+ if(d.role!=='owner')return;
+ b.append(el('h3','Convidados'));
+ for(const g of d.guests){const c=el('div',undefined,'gearcard');c.append(el('b',g.name),el('small',g.valid?'Autorização válida':'Autorização inválida · amizade removida ou bloqueio'),btn('Remover acesso',()=>{if(confirm('Remover a permissão deste personagem?'))thaisGuestPanel(h,'revoke',g.id)}));b.append(c);}
+ if(!d.guests.length)b.append(el('p','Nenhum convidado cadastrado.'));
+ b.append(el('h3','Amizades confirmadas'));
+ for(const f of d.friends){const c=el('div',undefined,'gearcard');c.append(el('b',f.name),btn('Autorizar entrada',()=>{if(confirm('Autorizar este personagem a entrar na casa durante o contrato?'))thaisGuestPanel(h,'grant',f.link)},d.guests.length>=d.max_guests));b.append(c);}
+ if(!d.friends.length)b.append(el('p','Nenhuma amizade elegível para convidar.'));
+ b.append(el('small','As permissões vencem junto com o contrato. Convidados não podem administrar a casa.'),btn('Atualizar permissões',()=>thaisGuestPanel(h)));
+}
+async function thaisAccessibleHouses(){
+ const b=openModal('Minhas permissões de entrada','Propriedades autorizadas para o personagem atual.'),note=el('p','Consultando servidor…','notice');b.append(note,btn('Voltar às casas',()=>thaisPropertiesMenu()));
+ if(!thaisHousingAllowed()){note.textContent='Entre no modo online.';return;}
+ const d=await thaisAccessRead(note);if(!d||!note.isConnected)return;note.textContent=d.access.length+' propriedade(s) autorizada(s) · entrada física em desenvolvimento.';
+ for(const a of d.access){const h=THAIS_PROPERTIES.get(Number(a.id));if(!h)continue;const c=el('div',undefined,'gearcard');c.append(el('b',h.name),el('small',(a.role==='owner'?'Proprietário':'Convidado')+' · até '+new Date(a.expires_at).toLocaleDateString('pt-BR')),btn('Detalhes',()=>thaisPropertyDetails(h)));b.append(c);}
+ if(!d.access.length)b.append(el('p','Nenhuma autorização vigente.'));
+}
 function thaisHousingAllowed(){return !!(onlineMode&&accountSession&&cloudProfile);}
 function thaisHouseStatus(h,row){return !row?'Sem consulta ao servidor':row.mine?'Minha propriedade':row.occupied?'Ocupada':row.enabled?'Disponível para aluguel':'Aguardando liberação';}
 function thaisPropertyDetails(h){return thaisPropertyPanel(h);}
@@ -671,7 +701,7 @@ async function thaisPropertyPanel(h,action='status'){
  if(!row.enabled)actions.append(el('p','Aluguel bloqueado até validar acesso físico. Nenhuma VorviK Coin será descontada.','notice'));
  if(row.mine){actions.append(btn('Renovar contrato',()=>{if(confirm('Renovar '+h.name+' por '+rent+' VC?'))thaisPropertyPanel(h,'renew')},!row.enabled||d.vc<rent||!row.expires_at||Date.parse(row.expires_at)>Date.now()+7*86400000),btn('Encerrar contrato',()=>{if(confirm('Encerrar o contrato de '+h.name+' sem reembolso?'))thaisPropertyPanel(h,'release')}));}
  else actions.append(btn('Alugar por '+rent+' VC',()=>{if(confirm('Alugar '+h.name+' por 30 dias, por '+rent+' VC?'))thaisPropertyPanel(h,'rent')},!row.enabled||row.occupied||!!mine||d.vc<rent));
- actions.append(el('small','Entrada exclusiva, convidados e armazenamento físico ainda não liberados.'));
+ actions.append(btn('Permissões de entrada',()=>thaisGuestPanel(h)),el('small','Permissões registradas no servidor; entrada física e armazenamento ainda não liberados.'));
 }
 async function thaisPropertiesMenu(){
  const b=openModal('Casas de Thais','38 propriedades identificadas no arquivo Global 8.0.'),notice=el('p','Consulta de propriedades.','notice'),search=el('input');search.type='search';search.placeholder='Nome da propriedade';
@@ -680,7 +710,7 @@ async function thaisPropertiesMenu(){
  const list=el('div');let rows=new Map();
  const render=()=>{list.replaceChildren();for(const h of THAIS_PROPERTIES.values()){const r=rows.get(h.id);if(floor.value!=='all'&&Number(floor.value)!==h.z||!h.name.toLowerCase().includes(search.value.trim().toLowerCase()))continue;if(filter.value==='mine'&&!r?.mine||filter.value==='available'&&!(r?.enabled&&!r.occupied)||filter.value==='pending'&&(!r||r.enabled))continue;
  const c=el('div',undefined,'gearcard');c.append(el('b',h.name),el('small',thaisPropertyType(h)+' · '+h.size+' SQM · Z '+h.z+' · '+(r?.rent_vc!=null?r.rent_vc+' VC':'aluguel em VC · consulte online')),el('small',thaisHouseStatus(h,r)),btn('Detalhes',()=>thaisPropertyDetails(h)));list.append(c);}if(!list.children.length)list.append(el('p','Nenhuma propriedade encontrada.'));};
- search.oninput=render;floor.onchange=render;filter.onchange=render;b.append(notice,search,floor,filter,list,btn('Atualizar cadastro',()=>thaisPropertiesMenu()),btn('Voltar ao mapa',()=>minimap()));render();
+ search.oninput=render;floor.onchange=render;filter.onchange=render;b.append(notice,btn('Minhas permissões de entrada',thaisAccessibleHouses,!thaisHousingAllowed()),search,floor,filter,list,btn('Atualizar cadastro',()=>thaisPropertiesMenu()),btn('Voltar ao mapa',()=>minimap()));render();
  if(!thaisHousingAllowed()){notice.textContent='Consulta local. Valores de aluguel em VC disponíveis online.';return;}
  notice.textContent='Consultando disponibilidade no servidor…';const d=await thaisHousingRead(notice);if(!d||!notice.isConnected)return;rows=new Map(d.houses.map(r=>[Number(r.id),r]));notice.textContent='VorviK Coins: '+Number(d.vc).toLocaleString('pt-BR')+' · '+d.houses.filter(r=>r.enabled&&!r.occupied).length+' disponíveis · '+d.houses.filter(r=>r.mine).length+' sua(s)';render();
 }
