@@ -11,7 +11,7 @@ Este repo é o servidor **Canary (OpenTibiaBR)** em C++. O arquivo `render.yaml`
 | `ilhama-login` | private service | `docker.io/opentibiabr/login-server:latest` | 0.5 CPU / 512 MB | — |
 | `ilhama-site` | web service | `docker/quickstart/myaac/Dockerfile` do repo | 0.5 CPU / 512 MB | — |
 
-Todos na região **Oregon** — a rede privada do Render só conecta serviços da mesma região/workspace.
+Todos na região **Ohio** — a rede privada do Render só conecta serviços da mesma região/workspace.
 
 ## Como aplicar (workspace pago)
 

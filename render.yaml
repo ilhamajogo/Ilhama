@@ -22,7 +22,7 @@ services:
     runtime: image
     image:
       url: docker.io/library/mariadb:11.4
-    region: oregon
+    region: ohio
     plan: 1c-2g
     disk:
       name: ilhama-db-data
@@ -44,7 +44,7 @@ services:
     runtime: image
     image:
       url: ghcr.io/opentibiabr/canary:latest
-    region: oregon
+    region: ohio
     plan: 2c-8g
     disk:
       name: ilhama-game-data
@@ -84,7 +84,7 @@ services:
     runtime: image
     image:
       url: docker.io/opentibiabr/login-server:latest
-    region: oregon
+    region: ohio
     plan: 0.5c-512mb
     envVars:
       - key: LOGIN_HTTP_PORT
@@ -123,7 +123,7 @@ services:
     rootDir: docker/quickstart/myaac
     dockerfilePath: ./Dockerfile
     dockerContext: .
-    region: oregon
+    region: ohio
     plan: 0.5c-512mb
     envVars:
       - key: CANARY_DB_HOST
