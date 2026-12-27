@@ -120,8 +120,7 @@ services:
     runtime: docker
     repo: https://github.com/ilhamajogo/Ilhama.git
     branch: main
-    rootDir: docker/quickstart/myaac
-    dockerfilePath: ./Dockerfile
+    dockerfilePath: ./docker/quickstart/myaac/Dockerfile
     dockerContext: .
     region: ohio
     plan: 0.5c-512mb
