@@ -52,7 +52,7 @@ services:
       sizeGB: 20
     envVars:
       - key: CANARY_DB_HOST
-        value: ilhama-db
+        value: ilhama-db-7hwa
       - key: CANARY_DB_PORT
         value: "3306"
       - key: CANARY_DB_NAME
@@ -92,7 +92,7 @@ services:
       - key: LOGIN_GRPC_PORT
         value: "9090"
       - key: MYSQL_HOST
-        value: ilhama-db
+        value: ilhama-db-7hwa
       - key: MYSQL_PORT
         value: "3306"
       - key: MYSQL_DBNAME
@@ -120,13 +120,13 @@ services:
     runtime: docker
     repo: https://github.com/ilhamajogo/Ilhama.git
     branch: main
-    dockerfilePath: ./quickstart/myaac/Dockerfile
+    dockerfilePath: ./docker/quickstart/myaac/Dockerfile
     dockerContext: ./docker
     region: ohio
     plan: 0.5c-512mb
     envVars:
       - key: CANARY_DB_HOST
-        value: ilhama-db
+        value: ilhama-db-7hwa
       - key: CANARY_DB_PORT
         value: "3306"
       - key: CANARY_DB_NAME
