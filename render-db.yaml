@@ -1,0 +1,33 @@
+# Blueprint separado: MariaDB de teste com senhas conhecidas.
+#
+# Por que um servico novo? A imagem oficial do MariaDB so le as variaveis
+# MARIADB_* na PRIMEIRA inicializacao do disco. O servico ilhama-db-7hwa ja
+# foi inicializado com senhas geradas automaticamente (desconhecidas), e
+# trocar as variaveis dele nao redefine as senhas do volume existente.
+# Este servico novo nasce com disco vazio e com as senhas de teste
+# informadas manualmente na aprovacao do sync (sync: false abaixo).
+#
+# Apos aplicar, aponte CANARY_DB_HOST / MYSQL_HOST do jogo, do login-server
+# e do site MyAAC para o nome real deste servico (o Render adiciona um
+# sufixo aleatorio ao nome) e use a mesma senha de teste nos tres.
+services:
+  - type: pserv
+    name: ilhama-dbtest
+    runtime: image
+    image:
+      url: docker.io/library/mariadb:11.4
+    region: ohio
+    plan: 1c-2g
+    disk:
+      name: ilhama-dbtest-data
+      mountPath: /var/lib/mysql
+      sizeGB: 10
+    envVars:
+      - key: MARIADB_DATABASE
+        value: canary
+      - key: MARIADB_USER
+        value: canary
+      - key: MARIADB_PASSWORD
+        sync: false
+      - key: MARIADB_ROOT_PASSWORD
+        sync: false
