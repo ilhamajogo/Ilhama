@@ -1,0 +1,168 @@
+# Blueprint do servidor Canary (OpenTibiaBR) no Render - stack completa.
+#
+# Servicos (todos na MESMA regiao - rede privada so existe dentro da mesma regiao):
+#   ilhama-db       MariaDB 11.4      private service + disco 10 GB  (porta 3306, so rede privada)
+#   ilhama-game     Canary C++       private service + disco 20 GB  (7171/7172/7173, so rede privada)
+#   ilhama-login    login-server     private service                (8088/9090, so rede privada)
+#   ilhama-site     site MyAAC       web service (UNICO publico)    (HTTP via *.onrender.com)
+#
+# LIMITACAO DO RENDER: servico web so expoe HTTP/HTTPS pela internet e servico
+# privado so e acessivel de dentro da rede privada do Render. As portas TCP do
+# jogo (7171/7172) NAO ficam acessiveis para jogadores fora do Render.
+# Este Blueprint sobe o stack completo para teste/admin interno; para jogadores
+# externos o mesmo stack roda numa VPS com o docker/docker-compose.yml do repo.
+#
+# Senhas: MARIADB_PASSWORD e MARIADB_ROOT_PASSWORD sao geradas automaticamente.
+# CANARY_DB_PASSWORD usa sync:false - na hora de aplicar o sync, cole a MESMA
+# senha gerada para o ilhama-db (os tres servicos precisam da mesma senha).
+services:
+  # --- Banco de dados MariaDB ---
+  - type: pserv
+    name: ilhama-db
+    runtime: image
+    image:
+      url: docker.io/library/mariadb:11.4
+    region: oregon
+    plan: 1c-2g
+    disk:
+      name: ilhama-db-data
+      mountPath: /var/lib/mysql
+      sizeGB: 10
+    envVars:
+      - key: MARIADB_DATABASE
+        value: canary
+      - key: MARIADB_USER
+        value: canary
+      - key: MARIADB_PASSWORD
+        generateValue: true
+      - key: MARIADB_ROOT_PASSWORD
+        generateValue: true
+
+  # --- Servidor do jogo Canary em C++ (imagem pronta oficial) ---
+  - type: pserv
+    name: ilhama-game
+    runtime: image
+    image:
+      url: ghcr.io/opentibiabr/canary:latest
+    region: oregon
+    plan: 2c-8g
+    disk:
+      name: ilhama-game-data
+      mountPath: /data
+      sizeGB: 20
+    envVars:
+      - key: CANARY_DB_HOST
+        value: ilhama-db
+      - key: CANARY_DB_PORT
+        value: "3306"
+      - key: CANARY_DB_NAME
+        value: canary
+      - key: CANARY_DB_USER
+        value: canary
+      - key: CANARY_DB_PASSWORD
+        sync: false
+      - key: CANARY_SERVER_NAME
+        value: Ilhama
+      - key: CANARY_SERVER_IP
+        value: 127.0.0.1
+      - key: CANARY_LOGIN_PORT
+        value: "7171"
+      - key: CANARY_GAME_PORT
+        value: "7172"
+      - key: CANARY_STATUS_PORT
+        value: "7173"
+      - key: CANARY_TEST_ACCOUNTS
+        value: "true"
+      - key: CANARY_DATA_PACK
+        value: data-otservbr-global
+      - key: CANARY_MAP_URL
+        value: https://github.com/opentibiabr/canary/releases/download/v3.6.1/otservbr.otbm
+
+  # --- Login-server (clientes 12.x+) ---
+  - type: pserv
+    name: ilhama-login
+    runtime: image
+    image:
+      url: docker.io/opentibiabr/login-server:latest
+    region: oregon
+    plan: 0.5c-512mb
+    envVars:
+      - key: LOGIN_HTTP_PORT
+        value: "8088"
+      - key: LOGIN_GRPC_PORT
+        value: "9090"
+      - key: MYSQL_HOST
+        value: ilhama-db
+      - key: MYSQL_PORT
+        value: "3306"
+      - key: MYSQL_DBNAME
+        value: canary
+      - key: MYSQL_USER
+        value: canary
+      - key: MYSQL_PASS
+        sync: false
+      - key: SERVER_NAME
+        value: Ilhama
+      - key: SERVER_IP
+        value: 127.0.0.1
+      - key: SERVER_PORT
+        value: "7172"
+      - key: SERVER_LOCATION
+        value: BRA
+      - key: RATE_LIMITER_RATE
+        value: "2"
+      - key: RATE_LIMITER_BURST
+        value: "5"
+
+  # --- Site MyAAC (web publico, builda do Dockerfile que ja vem no repo) ---
+  - type: web
+    name: ilhama-site
+    runtime: docker
+    repo: https://github.com/ilhamajogo/Ilhama.git
+    branch: main
+    rootDir: docker/quickstart/myaac
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    region: oregon
+    plan: 0.5c-512mb
+    envVars:
+      - key: CANARY_DB_HOST
+        value: ilhama-db
+      - key: CANARY_DB_PORT
+        value: "3306"
+      - key: CANARY_DB_NAME
+        value: canary
+      - key: CANARY_DB_USER
+        value: canary
+      - key: CANARY_DB_PASSWORD
+        sync: false
+      - key: CANARY_SERVER_NAME
+        value: Ilhama
+      - key: CANARY_SERVER_IP
+        value: 127.0.0.1
+      - key: CANARY_SERVER_LOCATION
+        value: BRA
+      - key: CANARY_LOGIN_PORT
+        value: "7171"
+      - key: CANARY_GAME_PORT
+        value: "7172"
+      - key: CANARY_STATUS_PORT
+        value: "7173"
+      - key: CANARY_STATUS_TIMEOUT
+        value: "5000"
+      - key: CANARY_DATA_PACK
+        value: data-otservbr-global
+      - key: MYAAC_SITE_URL
+        value: https://ilhama-site.onrender.com
+      - key: MYAAC_ADMIN_ACCOUNT
+        value: myaacadmin
+      - key: MYAAC_ADMIN_EMAIL
+        value: admin@localhost.local
+      - key: MYAAC_ADMIN_PASSWORD
+        sync: false
+      - key: MYAAC_ADMIN_PLAYER
+        value: ADM1
+      - key: MYAAC_CLIENT_VERSION
+        value: "1513"
+      - key: MYAAC_TIMEZONE
+        value: America/Fortaleza
