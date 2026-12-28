@@ -1,0 +1,63 @@
+name: Ilhama browser test release
+on:
+  push:
+    branches: ['test/ilhama-gateway']
+    paths: ['.github/workflows/ilhama-browser-release.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    env:
+      BUILD_RUN: '52199819992'
+      SOURCE_COMMIT: 'c5b22d0334061850b211feef795823de313c2319'
+      UPSTREAM_COMMIT: 'bce8cd213cf2e309137f3be5d4431a562626971c'
+    steps:
+      - name: Check out upstream license and provenance
+        uses: actions/checkout@v4
+        with:
+          repository: opentibiabr/otclient
+          ref: bce8cd213cf2e309137f3be5d4431a562626971c
+          persist-credentials: false
+          path: upstream
+          sparse-checkout: |
+            LICENSE
+      - name: Require successful configured build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run watch "$BUILD_RUN" --repo "$GITHUB_REPOSITORY" --exit-status --interval 30
+          test "$(gh run view "$BUILD_RUN" --repo "$GITHUB_REPOSITORY" --json headSha --jq .headSha)" = "$SOURCE_COMMIT"
+          gh run download "$BUILD_RUN" --repo "$GITHUB_REPOSITORY" --name ilhama-otclient-browser-1525-configured --dir artifact
+      - name: Package and verify browser files
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib, zipfile, hashlib, shutil
+          root = pathlib.Path("artifact")
+          entries = [p for p in root.rglob("*.html") if p.name in ("otclient.html","index.html") and any(p.parent.glob("*.wasm")) and any(p.parent.glob("*.js"))]
+          assert len(entries) == 1, entries
+          bundle = entries[0].parent
+          assert any(bundle.glob("*.data"))
+          assert all(p.stat().st_size > 0 for p in bundle.glob("*.wasm"))
+          shutil.copyfile("upstream/LICENSE", bundle / "LICENSE-OTClient.txt")
+          (bundle / "PROVENANCE.txt").write_text("Source: https://github.com/opentibiabr/otclient\nCommit: bce8cd213cf2e309137f3be5d4431a562626971c\nIlhama configuration: c5b22d0334061850b211feef795823de313c2319\nNo additional 15.25 client asset pack included.\n")
+          out = pathlib.Path("ilhama-browser-test.zip")
+          with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+              for p in sorted(bundle.rglob("*")):
+                  if p.is_file():
+                      z.write(p, p.relative_to(bundle))
+          digest = hashlib.file_digest(out.open("rb"), "sha256").hexdigest()
+          pathlib.Path("ilhama-browser-test.zip.sha256").write_text(digest + "  " + out.name + "\n")
+          print(digest)
+          PY
+      - name: Publish versioned source-derived test bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG=browser-test-1525-c5b22d0
+          gh release create "$TAG" ilhama-browser-test.zip ilhama-browser-test.zip.sha256 --repo "$GITHUB_REPOSITORY" --target "$SOURCE_COMMIT" --prerelease --title "Ilhama browser test 15.25" --notes "Configured OTClient Redemption WebAssembly test bundle. Not a playable release; additional authorized 15.25 game assets and private access configuration are required."
