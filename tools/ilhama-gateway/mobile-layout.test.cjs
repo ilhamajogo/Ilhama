@@ -26,7 +26,15 @@ test("mobile layout preserves underlying game calls and applies once",()=>{
   assert.match(once[1],/gameMapPanel:setDrawLights\(false\)/);
   assert.match(once[1],/gameMapPanel:setAntiAliasingMode\(0\)/);
   assert.match(once[1],/g_map.getTile\(player:getPosition\(\)\)/);
-  assert.match(once[1],/setupViewMode\(2\)/);
+  assert.match(once[1],/setupViewMode\(1\)/);
+  assert.doesNotMatch(once[1],/setupViewMode\(2\)/);
+  assert.match(once[1],/gameMapPanel:breakAnchors\(\)/);
+  assert.match(once[1],/gameMapPanel:fill\('parent'\)/);
+  assert.match(once[1],/gameMapPanel:setZoom\(11\)/);
+  assert.match(once[1],/gameBottomActionPanel:breakAnchors\(\)/);
+  assert.match(once[1],/gameTopPanel:breakAnchors\(\)/);
+  assert.match(once[1],/step\('viewport'/);
+  assert.match(once[1],/ILHAMA-M4/);
   assert.match(once[1],/ilhamaMobileBar/);
   assert.match(once[1],/gameBottomPanel:hide\(\)/);
   f.apply();

@@ -58,27 +58,35 @@ function applyIlhamaMobileLayout(fs){
         self.ilhamaCompact = nil
     end`);
   b=replaceOnce(b,"function onGameStart()",`    -- ILHAMA_WEB_LAYOUT_V1
-    print('[ILHAMA-M3] login:ok')
+    print('[ILHAMA-M4] login:ok')
     scheduleEvent(function()
         if not g_game.isOnline() then return end
         local function step(name, callback)
             local ok, err = pcall(callback)
-            print('[ILHAMA-M3] ' .. name .. ':' .. (ok and 'ok' or 'erro'))
+            print('[ILHAMA-M4] ' .. name .. ':' .. (ok and 'ok' or 'erro'))
             if not ok then print('[Ilhama layout] ' .. tostring(err)) end
             return ok
         end
         -- Do not let a saved desktop option or a missing optional module
         -- prevent the core map and menu from being laid out.
         step('expandir', function()
+            -- Mode 2 reopens desktop panels and queues extended-view callbacks.
             setupViewMode(1)
-            setupViewMode(2)
         end)
         step('mapa', function()
+            gameRootPanel:breakAnchors()
             gameRootPanel:fill('parent')
-            gameMapPanel:setKeepAspectRatio(false)
+            gameMapPanel:breakAnchors()
             gameMapPanel:fill('parent')
-            gameMapPanel:followCreature(g_game.getLocalPlayer())
+            gameMapPanel:setMarginTop(0)
+            gameMapPanel:setMarginBottom(0)
             gameMapPanel:setOn(true)
+            gameMapPanel:show()
+            gameMapPanel:lower()
+            gameMapPanel:setKeepAspectRatio(false)
+            gameMapPanel:setLimitVisibleRange(true)
+            gameMapPanel:setZoom(11)
+            gameMapPanel:followCreature(g_game.getLocalPlayer())
         end)
         step('graficos', function()
             gameMapPanel:setDrawLights(false)
@@ -91,6 +99,21 @@ function applyIlhamaMobileLayout(fs){
             gameRightPanel:hide()
             gameMainRightPanel:hide()
             gameBottomPanel:hide()
+            local root = gameRootPanel
+            local hiddenIds = {'bottomSplitter', 'gameBottomStatsBarPanel',
+                'gameBottomCooldownPanel', 'gameLeftActionPanel', 'gameRightActionPanel',
+                'lockLeftPanel', 'lockRightPanel', 'lockPanel', 'leftIncreaseSidePanels',
+                'leftDecreaseSidePanels', 'rightIncreaseSidePanels', 'rightDecreaseSidePanels',
+                'gameSelectLeftColumn', 'gameSelectRightColumn',
+                'gameSelectLeftExtraColumn', 'gameSelectRightExtraColumn'}
+            for _, id in ipairs(hiddenIds) do
+                local widget = root:getChildById(id)
+                if widget then widget:hide() end
+            end
+            gameTopPanel:breakAnchors()
+            gameTopPanel:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+            gameTopPanel:addAnchor(AnchorRight, 'parent', AnchorRight)
+            gameTopPanel:addAnchor(AnchorTop, 'parent', AnchorTop)
             gameTopPanel:raise()
             gameBottomActionPanel:raise()
         end)
@@ -131,13 +154,24 @@ function applyIlhamaMobileLayout(fs){
                 gameBottomPanel:show()
                 gameBottomPanel:raise()
             elseif which == 'inventory' or which == 'battle' or which == 'vip' or which == 'skills' then
-                gameRightPanel:show()
-                gameRightPanel:raise()
-                -- The original module windows keep their server-backed contents.
+                -- Anchor drawers to the viewport, not the desktop splitter.
+                local width = math.min(260, math.floor(gameRootPanel:getWidth() * 0.78))
+                gameRightPanel:breakAnchors()
+                gameRightPanel:addAnchor(AnchorRight, 'parent', AnchorRight)
+                gameRightPanel:addAnchor(AnchorTop, 'gameTopPanel', AnchorBottom)
+                gameRightPanel:addAnchor(AnchorBottom, 'ilhamaMobileBar', AnchorTop)
+                gameRightPanel:setWidth(width)
                 if which == 'inventory' then
-                    gameMainRightPanel:setHeight(200)
+                    gameMainRightPanel:breakAnchors()
+                    gameMainRightPanel:addAnchor(AnchorRight, 'parent', AnchorRight)
+                    gameMainRightPanel:addAnchor(AnchorTop, 'gameTopPanel', AnchorBottom)
+                    gameMainRightPanel:setWidth(width)
+                    gameMainRightPanel:setHeight(math.min(240, math.floor(gameRootPanel:getHeight() * 0.55)))
                     gameMainRightPanel:show()
                     gameMainRightPanel:raise()
+                else
+                    gameRightPanel:show()
+                    gameRightPanel:raise()
                 end
                 local module = modules[({inventory='game_inventory',battle='game_battle',vip='game_viplist',skills='game_skills'})[which]]
                 if module and module.ilhamaShowWindow then module.ilhamaShowWindow() end
@@ -196,11 +230,27 @@ function applyIlhamaMobileLayout(fs){
             window:raise()
         end)
         fitBar()
+        gameBottomActionPanel:breakAnchors()
+        gameBottomActionPanel:setMarginRight(0)
+        gameBottomActionPanel:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+        gameBottomActionPanel:addAnchor(AnchorRight, 'parent', AnchorRight)
         gameBottomActionPanel:addAnchor(AnchorBottom, 'ilhamaMobileBar', AnchorTop)
+        gameBottomActionPanel:raise()
         bar:raise()
         end)
         scheduleEvent(function()
             if not g_game.isOnline() then return end
+            -- Refresh the viewport after the native layout has settled.
+            step('viewport', function()
+                gameMapPanel:breakAnchors()
+                gameMapPanel:fill('parent')
+                gameMapPanel:setKeepAspectRatio(false)
+                gameMapPanel:setZoom(11)
+                gameMapPanel:followCreature(g_game.getLocalPlayer())
+                if gameMapPanel:getWidth() < gameRootPanel:getWidth() - 4 then
+                    error('Map viewport is narrower than game root')
+                end
+            end)
             step('tiles', function()
                 local player = g_game.getLocalPlayer()
                 local tile = player and g_map.getTile(player:getPosition())
@@ -240,21 +290,21 @@ document.addEventListener("DOMContentLoaded",()=>{
     // Local diagnostics only. No account details or runtime logs are uploaded.
     const indicator=document.createElement("div");
     indicator.style.cssText="position:fixed;top:4px;left:4px;z-index:13;max-width:82vw;background:#171b25d9;color:#fff;padding:4px 6px;font:10px sans-serif;pointer-events:none";
-    indicator.textContent="M3 · aguardando login";
+    indicator.textContent="M4 · aguardando login";
     document.body.append(indicator);
     const stages=new Map();
     const report=(args)=>{
-      const m=args.map(String).join(" ").match(/\[ILHAMA-M3\] (login|expandir|mapa|graficos|paineis|menu|tiles):(ok|erro)/);
+      const m=args.map(String).join(" ").match(/\[ILHAMA-M4\] (login|expandir|mapa|graficos|paineis|menu|viewport|tiles):(ok|erro)/);
       if(!m)return;
       stages.set(m[1],m[2]);
-      indicator.textContent="M3 · "+Array.from(stages,([k,v])=>k+":"+v).join(" · ");
+      indicator.textContent="M4 · "+Array.from(stages,([k,v])=>k+":"+v).join(" · ");
     };
     for(const name of ["log","info","warn","error"]){
       const originalLog=console[name].bind(console);
       console[name]=(...args)=>{originalLog(...args);try{report(args);}catch{}};
     }
     document.getElementById("canvas")?.addEventListener("webglcontextlost",()=>{
-      indicator.textContent="M3 · contexto WebGL perdido";
+      indicator.textContent="M4 · contexto WebGL perdido";
     });
     const fit=document.createElement("button");
     fit.type="button";
