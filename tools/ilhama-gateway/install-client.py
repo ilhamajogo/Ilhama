@@ -80,10 +80,12 @@ with tempfile.TemporaryDirectory(dir=root.parent) as temp:
     # Keep the byte length unchanged so that package file offsets remain valid.
     client_origin = os.environ.get("ILHAMA_CLIENT_ORIGIN", "")
     if client_origin:
-        if client_origin != "https://ilhama.onrender.com":
+        if client_origin not in ("https://ilhama.onrender.com", "https://ilhama-native-test.onrender.com"):
             raise ValueError("Unsupported Ilhama client origin")
         old = b'["https://ilhama-gateway-test.onrender.com/login"]'
-        new = b'["https://ilhama.onrender.com/login"]'
+        new = ('["' + client_origin + '/login"]').encode("ascii")
+        if len(new) > len(old):
+            raise ValueError("New endpoint would change preloaded data offsets")
         replacement = new + b" " * (len(old) - len(new))
         candidates_data = []
         for data_file in root.glob("*.data"):
@@ -96,7 +98,7 @@ with tempfile.TemporaryDirectory(dir=root.parent) as temp:
         modified = data.replace(old, replacement, 1)
         assert len(modified) == len(data)
         data_file.write_bytes(modified)
-        print("Client login endpoint configured for the paid Ilhama domain.")
+        print("Client login endpoint configured for the selected Ilhama domain.")
     entry = root / candidates[0].name
     html = entry.read_text(encoding="utf-8")
     class ShellParser(HTMLParser):

@@ -50,3 +50,7 @@ A nova compilação expõe os efeitos ativos de cada tile, a fase e o padrão ob
 ## Fase 3C — números de combate nativos
 
 O adaptador lê exclusivamente os textos numéricos existentes na coleção AnimatedText do OTClient, com sua posição, RGB e progressão do relógio nativo. O helper C++ usa os parâmetros originais de deslocamento e fade; não altera o caminho de desenho original. Não deduz dano ou cura de diferenças de HP e não envia comandos ao Canary. A fonte e o posicionamento no Canvas são diagnósticos; a amostragem de 100 ms pode omitir textos breves. A validação inclui fixtures Lua/JS, mas compilação WASM, teste com recursos reais e sessão multiplayer continuam necessários.
+
+## Teste privado antecipado
+
+O serviço separado ilhama-native-test usa o pacote WebAssembly anterior verificado, com o bridge de diagnóstico atualizado. O endereço de login é reescrito sem alterar offsets do arquivo .data. Sem a nova compilação não há suporte aos bindings novos de animação/efeitos/textos. O teste serve para comprovar login, tiles e exportação das sprites estáticas no Android. O gateway está separado; o Canary e login existentes são compartilhados, portanto usar personagem de teste. A chave privada deve ficar apenas no ambiente Render, nunca no Git. Não promover para main nem declarar jogabilidade validada a partir do healthcheck.

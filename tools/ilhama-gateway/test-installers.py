@@ -33,7 +33,7 @@ class InstallerTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        for name in ("install-client.py", "install-assets.py", "central-assets.js"):
+        for name in ("install-client.py", "install-assets.py", "central-assets.js", "native-world.js"):
             shutil.copyfile(HERE / name, self.root / name)
         self.client = zip_bytes({
             "otclient.html": '<html><head></head><body><button id="start">Start</button></body></html>',
