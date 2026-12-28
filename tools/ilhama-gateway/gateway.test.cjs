@@ -11,7 +11,13 @@ const auth={Authorization:"Bearer "+token};
 test("gateway readiness, access control, HTTP and binary relay", {timeout:15000},async t=>{
   const login=http.createServer((req,res)=>{
     assert.equal(req.url,"/login");
-    req.pipe(res);
+    const parts=[];
+    req.on("data",c=>parts.push(c));
+    req.on("end",()=>{
+      const body=Buffer.concat(parts).toString();
+      if(body==='{"world":true}')res.end(JSON.stringify({session:{},playdata:{characters:[],worlds:[{id:1,externaladdressprotected:"internal",externalportprotected:7172}]}}));
+      else res.end(body);
+    });
   });
   const game=net.createServer(socket=>socket.pipe(socket));
   login.listen(8088,"127.0.0.1");game.listen(7172,"127.0.0.1");
@@ -31,6 +37,25 @@ test("gateway readiness, access control, HTTP and binary relay", {timeout:15000}
   assert.equal(response.status,200);
   assert.equal(await response.text(),'{"mock":true}');
   assert.equal((await fetch(base+"/unknown")).status,404);
+  const origin="https://ilhama-gateway-test.onrender.com";
+  const access=await fetch(base+"/access",{method:"POST",headers:{Origin:origin},body:new URLSearchParams({key:token}),redirect:"manual"});
+  assert.equal(access.status,303);
+  const cookie=access.headers.get("set-cookie").split(";")[0];
+  assert.match(access.headers.get("set-cookie"),/Secure; HttpOnly; SameSite=Strict/);
+  const worlds=await fetch(base+"/login",{method:"POST",headers:{Cookie:cookie,Origin:origin},body:'{"world":true}'});
+  assert.equal(worlds.status,200);
+  const world=(await worlds.json()).playdata.worlds[0];
+  assert.equal(world.externaladdressprotected,"ilhama-gateway-test.onrender.com");
+  assert.equal(world.externalportprotected,443);
+  assert.equal((await fetch(base+"/login",{method:"POST",headers:{Cookie:cookie,Origin:"https://other.invalid"},body:"{}"})).status,403);
+  const browserWs=new WebSocket("ws://127.0.0.1:19090/","binary",{headers:{Cookie:cookie,Origin:origin}});
+  t.after(()=>browserWs.terminate());
+  await once(browserWs,"open");
+  const browserEcho=once(browserWs,"message");
+  browserWs.send(Buffer.from([1,2,3]));
+  assert.deepEqual((await browserEcho)[0],Buffer.from([1,2,3]));
+  browserWs.close();
+  await once(browserWs,"close");
   const unauthorized=new WebSocket("ws://127.0.0.1:19090/game");
   const denied=await once(unauthorized,"error");
   assert.match(denied[0].message,/403/);
