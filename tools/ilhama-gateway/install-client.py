@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Install a verified, authorized client bundle during the Render build."""
 import hashlib
+from html.parser import HTMLParser
 import os
 from pathlib import Path, PurePosixPath
 import re
@@ -77,9 +78,23 @@ with tempfile.TemporaryDirectory(dir=root.parent) as temp:
     shutil.copytree(candidate, root)
     entry = root / candidates[0].name
     html = entry.read_text(encoding="utf-8")
-    if "</head>" not in html or 'id="start"' not in html:
-        raise ValueError("Unexpected upstream browser shell")
-    html = html.replace("</head>", '<script defer src="ilhama-central-assets.js"></script></head>', 1)
+    class ShellParser(HTMLParser):
+        start_found = False
+        def handle_starttag(self, tag, attrs):
+            if dict(attrs).get("id") == "start":
+                self.start_found = True
+    parser = ShellParser()
+    parser.feed(html)
+    if not parser.start_found:
+        raise ValueError("Unexpected upstream browser shell: missing start control")
+    script = '<script defer src="ilhama-central-assets.js"></script>'
+    # Emscripten's minifier may omit closing head tags and attribute quotes.
+    if re.search(r"</head\s*>", html, re.I):
+        html = re.sub(r"</head\s*>", lambda m: script + m.group(), html, count=1, flags=re.I)
+    elif re.search(r"<body(?:\s[^>]*)?>", html, re.I):
+        html = re.sub(r"<body(?:\s[^>]*)?>", lambda m: m.group() + script, html, count=1, flags=re.I)
+    else:
+        html += script
     entry.write_text(html, encoding="utf-8")
     shutil.copyfile(Path(__file__).with_name("central-assets.js"), root / "ilhama-central-assets.js")
 subprocess.run([sys.executable, str(Path(__file__).with_name("install-assets.py"))], check=True)
