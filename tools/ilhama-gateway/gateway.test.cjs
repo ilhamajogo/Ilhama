@@ -18,6 +18,10 @@ test("gateway readiness, access control, HTTP and binary relay", {timeout:15000}
     req.on("data",c=>parts.push(c));
     req.on("end",()=>{
       const body=Buffer.concat(parts).toString();
+      if(body==='{"type":"cacheinfo"}'){
+        res.writeHead(501,{"Content-Type":"application/json"});
+        return res.end(JSON.stringify({status:"not implemented"}));
+      }
       if(body==='{"world":true}')res.end(JSON.stringify({session:{},playdata:{characters:[],worlds:[{id:1,externaladdressprotected:"internal",externalportprotected:7172}]}}));
       else res.end(body);
     });

@@ -76,7 +76,11 @@ function probeLoginHttp(){
       res.on("end",()=>{
         try{
           const payload=JSON.parse(Buffer.concat(chunks).toString("utf8"));
-          finish(res.statusCode===200&&payload!==null&&typeof payload==="object"&&!Array.isArray(payload));
+          // Older login-server releases return a structured 501 for cacheinfo.
+          // This proves HTTP route reachability, not successful authentication.
+          const object=payload!==null&&typeof payload==="object"&&!Array.isArray(payload);
+          const unsupported=object&&res.statusCode===501&&payload.status==="not implemented";
+          finish(object&&(res.statusCode===200||unsupported));
         }catch{finish(false);}
       });
     });
