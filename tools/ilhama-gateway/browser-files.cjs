@@ -28,13 +28,13 @@ function serve(req,res,authorized){
   if(!["GET","HEAD"].includes(req.method))return false;
   const url=new URL(req.url,"http://localhost");
   const preview=url.pathname==="/preview"||url.pathname==="/preview/"||url.pathname.startsWith("/preview/");
-  if(!preview&&url.pathname!=="/"&&!url.pathname.startsWith("/client/"))return false;
+  if(!preview&&url.pathname!=="/play"&&!url.pathname.startsWith("/client/"))return false;
   isolation(res);
   if(preview&&!previewAvailable()){res.writeHead(404);res.end();return true;}
   if(!preview&&!authorized(req)){
     res.writeHead(303,{Location:"/access"});res.end();return true;
   }
-  if(url.pathname==="/"||url.pathname==="/preview"||url.pathname==="/preview/"){
+  if(url.pathname==="/play"||url.pathname==="/preview"||url.pathname==="/preview/"){
     const name=entry();
     if(name){res.writeHead(302,{Location:(preview?"/preview/":"/client/")+name});res.end();}
     else{res.writeHead(503,{"Content-Type":"text/html; charset=utf-8"});res.end('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ilhama</title><h1>Ilhama — ambiente de teste</h1><p>Cliente WebAssembly ainda não publicado.</p><p><a href="/readyz">Estado dos serviços</a></p></html>');}

@@ -109,6 +109,10 @@ const server=http.createServer((req,res)=>{
     res.writeHead(302,{Location:pagePath.slice(0,-1),"Cache-Control":"no-store"});return res.end();
   }
   if(req.method==="GET" && ["/","/access","/status","/diagnostics","/readyz","/healthz"].includes(pagePath)) req.url=pagePath;
+  if(req.method==="GET" && pagePath==="/") {
+    res.writeHead(200,{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","Content-Security-Policy":"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'","X-Content-Type-Options":"nosniff"});
+    return res.end("<!doctype html><html lang=\"pt-BR\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Ilhama | MMORPG</title><style>\n*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;color:#efe8d7;background:radial-gradient(ellipse at 50% 15%,#304056,#10151f 65%);font:16px system-ui,sans-serif}main{width:min(100%,420px);text-align:center;padding:36px 24px;border:1px solid #9a8053;background:#192331;border-radius:16px;box-shadow:0 16px 64px #0006}small{color:#cbb98d;letter-spacing:3px}h1{font:bold clamp(42px,11vw,72px) Georgia,serif;letter-spacing:4px;color:#f0d294;margin:18px 0 4px;text-shadow:0 3px 0 #795b35}p{color:#b8c3d1;line-height:1.55;margin:14px 0 26px}a.button{display:block;margin:12px 0;padding:16px;text-decoration:none;border:1px solid #ab9260;border-radius:8px;background:linear-gradient(#344b68,#25344c);color:#fff3d6;font-weight:700}a.primary{background:linear-gradient(#d8b978,#a78343);color:#171d27}a:focus-visible{outline:3px solid #fff;outline-offset:3px}footer{margin-top:25px;font-size:12px;color:#a7b1bf}footer a{color:#d4bf91}</style></head><body><main><small>MMORPG ONLINE</small><h1>ILHAMA</h1><p>Seu personagem. Seu caminho.<br>Um mundo de aventuras em tempo real.</p><a class=\"button primary\" href=\"/play\">Entrar no jogo</a><a class=\"button\" href=\"/register\">Criar conta</a><footer>Ambiente de desenvolvimento · <a href=\"/status\">Estado dos servidores</a></footer></main></body></html>");
+  }
   if(req.method==="GET" && req.url==="/healthz") return json(res,200,{gateway:true});
   if(req.method==="GET" && req.url==="/diagnostics") return json(res,200,{gateway:true,gameTcp:readiness.game,loginTcp:readiness.login,loginHttp:loginHttpReady,clientInstalled:!!browserFiles.entry(),graphicsInstalled:browserFiles.graphicsReady(),protectedAccessConfigured:token.length>=32,gameplayVerified:false});
   if(req.method==="GET" && req.url==="/readyz") return json(res,readiness.game&&readiness.login?200:503,{gateway:true,...readiness,protectedAccessConfigured:token.length>=32});
@@ -129,7 +133,7 @@ const server=http.createServer((req,res)=>{
     req.on("end",()=>{
       if(size>2048)return;
       if(!equal(new URLSearchParams(Buffer.concat(parts).toString()).get("key")||"",token))return json(res,403,{error:"access_denied"});
-      res.writeHead(303,{"Set-Cookie":cookieName+"="+sessionValue()+"; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=86400","Location":"/","Cache-Control":"no-store"});
+      res.writeHead(303,{"Set-Cookie":cookieName+"="+sessionValue()+"; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=86400","Location":"/play","Cache-Control":"no-store"});
       res.end();
     });
     return;
