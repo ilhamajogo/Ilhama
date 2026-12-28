@@ -74,6 +74,6 @@ with tempfile.TemporaryDirectory(dir=root.parent) as temp:
         raise ValueError("Unexpected upstream browser shell")
     html = html.replace("</head>", '<script defer src="ilhama-central-assets.js"></script></head>', 1)
     entry.write_text(html, encoding="utf-8")
-    shutil.copyfile(Path(__file__).with_name("central-assets.js"), root / "ilhama-local-assets.js")
+    shutil.copyfile(Path(__file__).with_name("central-assets.js"), root / "ilhama-central-assets.js")
 subprocess.run([sys.executable, str(Path(__file__).with_name("install-assets.py"))], check=True)
 print("Verified browser bundle installed.")
