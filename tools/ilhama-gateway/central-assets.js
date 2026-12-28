@@ -290,7 +290,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     // Local diagnostics only. No account details or runtime logs are uploaded.
     const indicator=document.createElement("div");
     indicator.style.cssText="position:fixed;top:4px;left:4px;z-index:13;max-width:82vw;background:#171b25d9;color:#fff;padding:4px 6px;font:10px sans-serif;pointer-events:none";
-    indicator.textContent="Ilhama Web · prévia nativa";
+    indicator.textContent="Ilhama Web · interface compacta";
     document.body.append(indicator);
     const stages=new Map();
     const report=(args)=>{

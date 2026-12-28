@@ -112,3 +112,14 @@ test("native numeric combat texts preserve exact value, color and visibility",()
   assert.equal(validWorld({...world,texts:[{...txt,x:999}]}),false);
   assert.equal(validWorld({...world,texts:[{...txt,color:[0,256,0]}]}),false);
 });
+
+test("compact interface activates after native show and keeps the recovery path unmodified",()=>{
+  const source="function onGameStart()\n    show()\n    updateSidePanelButtons()\n    applyMobileMargins()\nend\nfunction onGameEnd()\n    hide()\nend\nfunction updateStretchShrink()\nend\nfunction setupViewMode(mode)\nend";
+  const compact=patch(source,true);
+  assert.match(compact,/scheduleEvent\(ilhamaEnterCompact, 350\)/);
+  assert.match(compact,/gameMapPanel:fill\('parent'\)/);
+  assert.match(compact,/function setupViewMode\(mode\)\n    if ilhamaCompactActive/);
+  assert.match(compact,/gameBottomActionPanel:addAnchor\(AnchorBottom,'ilhamaCompactMenu',AnchorTop\)/);
+  assert.doesNotMatch(patch(source,false),/ILHAMA_COMPACT_UI_V1/);
+  assert.throws(()=>patch(native,true),/incompatible native source/);
+});
