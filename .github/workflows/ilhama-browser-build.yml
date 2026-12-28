@@ -11,15 +11,25 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
+      - name: Check out Ilhama integration
+        uses: actions/checkout@v4
+        with:
+          path: ilhama-integration
+          persist-credentials: false
       - name: Check out pinned upstream source
         uses: actions/checkout@v4
         with:
           repository: opentibiabr/otclient
           ref: bce8cd213cf2e309137f3be5d4431a562626971c
           persist-credentials: false
-      - name: Build upstream browser bundle
+          path: otclient-source
+      - name: Apply Ilhama browser configuration
+        run: python3 ilhama-integration/tools/ilhama-gateway/configure-client.py otclient-source
+      - name: Build configured browser bundle
+        working-directory: otclient-source
         run: bash Dockerfile.browser.sh
       - name: Validate bundle
+        working-directory: otclient-source
         run: |
           test -d build-emscripten-web
           find build-emscripten-web -name '*.wasm' -size +0c | grep .
@@ -27,9 +37,9 @@ jobs:
       - name: Store build for integration testing
         uses: actions/upload-artifact@v4
         with:
-          name: ilhama-otclient-browser-1525
+          name: ilhama-otclient-browser-1525-configured
           path: |
-            build-emscripten-web
-            docker-browser-build.log
+            otclient-source/build-emscripten-web
+            otclient-source/docker-browser-build.log
           retention-days: 14
           if-no-files-found: error
