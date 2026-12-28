@@ -1,0 +1,97 @@
+name: Ilhama browser runtime smoke
+on:
+  push:
+    branches: ['test/ilhama-gateway']
+    paths: ['.github/workflows/ilhama-browser-smoke.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Download previously successful baseline build
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          repository: ilhamajogo/Ilhama
+          run-id: 52197534664
+          name: ilhama-otclient-browser-1525
+          path: /tmp/ilhama-baseline
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare isolated gateway and Chromium
+        working-directory: tools/ilhama-gateway
+        run: |
+          set -euo pipefail
+          npm install --ignore-scripts --no-audit --no-fund
+          npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.58.2
+          npx playwright install --with-deps chromium
+          python3 - <<'PY'
+          import pathlib, shutil
+          root=pathlib.Path("/tmp/ilhama-baseline")
+          entries=[p for p in root.rglob("otclient.html") if any(p.parent.glob("*.wasm"))]
+          assert len(entries)==1,entries
+          shutil.copytree(entries[0].parent,"client-dist")
+          PY
+      - name: Smoke test real browser bundle
+        working-directory: tools/ilhama-gateway
+        run: |
+          set -euo pipefail
+          export GATEWAY_TOKEN="$(openssl rand -hex 32)"
+          export PUBLIC_ORIGIN=http://127.0.0.1:19090
+          export PORT=19090
+          export GAME_HOST=127.0.0.1
+          export LOGIN_HOST=127.0.0.1
+          node server.cjs >/tmp/ilhama-gateway-smoke.log 2>&1 &
+          gateway_pid=$!
+          trap 'kill "$gateway_pid" || true' EXIT
+          for i in {1..30}; do
+            if curl -fsS "$PUBLIC_ORIGIN/healthz" >/dev/null; then break; fi
+            sleep 1
+          done
+          node <<'JS'
+          const {chromium}=require("playwright");
+          const assert=require("node:assert/strict");
+          (async()=>{
+            const browser=await chromium.launch({headless:true,args:["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
+            try{
+              const context=await browser.newContext({extraHTTPHeaders:{Authorization:"Bearer "+process.env.GATEWAY_TOKEN}});
+              const page=await context.newPage();
+              const responses=[];
+              const runtimeErrors=[];
+              page.on("response",r=>{if(/\.(wasm|data|js)(\?|$)/.test(r.url())) responses.push({path:new URL(r.url()).pathname,status:r.status()});});
+              page.on("pageerror",e=>runtimeErrors.push(e.message));
+              page.on("console",m=>{if(m.type()==="error")console.log("browser:",m.text().slice(0,500));});
+              const response=await page.goto(process.env.PUBLIC_ORIGIN+"/",{waitUntil:"domcontentloaded",timeout:60000});
+              assert.equal(response.status(),200);
+              assert.equal(await page.evaluate(()=>crossOriginIsolated),true);
+              await page.locator("#start").waitFor({state:"visible",timeout:180000});
+              assert.ok(responses.some(r=>r.path.endsWith(".wasm")&&r.status===200),JSON.stringify(responses));
+              assert.ok(responses.some(r=>r.path.endsWith(".data")&&r.status===200),JSON.stringify(responses));
+              assert.deepEqual(runtimeErrors,[]);
+              await page.screenshot({path:"browser-before-start.png"});
+              await page.locator("#start").click();
+              await page.waitForTimeout(10000);
+              await page.screenshot({path:"browser-after-start.png"});
+              console.log(JSON.stringify({crossOriginIsolated:true,assets:responses,runtimeErrors,canvas:await page.locator("canvas").count(),scope:"WASM boot only; no login or gameplay"}));
+              assert.deepEqual(runtimeErrors,[]);
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+      - name: Save screenshots and gateway diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ilhama-browser-smoke-diagnostics
+          path: |
+            tools/ilhama-gateway/browser-before-start.png
+            tools/ilhama-gateway/browser-after-start.png
+            /tmp/ilhama-gateway-smoke.log
+          if-no-files-found: warn
+          retention-days: 7
