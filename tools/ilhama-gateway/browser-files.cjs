@@ -33,7 +33,8 @@ function serve(req,res,authorized){
   let rel;
   try{rel=decodeURIComponent(url.pathname.slice("/client/".length));}catch{res.writeHead(400);res.end();return true;}
   const ext=path.extname(rel).toLowerCase();
-  if(!mime[ext] || rel.includes("\\") || rel.split("/").some(x=>!x||x==="."||x==="..")||rel.includes("\0")){
+  const isAsset=/^assets-1525\/[A-Za-z0-9_.-]+$/.test(rel);
+  if((!mime[ext] && !isAsset) || rel.includes("\\") || rel.split("/").some(x=>!x||x==="."||x==="..")||rel.includes("\0")){
     res.writeHead(404);res.end();return true;
   }
   const filename=path.resolve(root,rel);
@@ -43,7 +44,7 @@ function serve(req,res,authorized){
     if(!actual.startsWith(actualRoot+path.sep))throw Error("outside bundle");
     const stat=fs.statSync(actual);
     if(!stat.isFile())throw Error("not a file");
-    res.writeHead(200,{"Content-Type":mime[ext],"Content-Length":stat.size});
+    res.writeHead(200,{"Content-Type":isAsset?"application/octet-stream":mime[ext],"Content-Length":stat.size});
     if(req.method==="HEAD"){res.end();return true;}
     const stream=fs.createReadStream(actual);
     stream.on("error",()=>res.destroy());
