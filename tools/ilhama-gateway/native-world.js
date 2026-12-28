@@ -39,7 +39,12 @@ local function ilhamaFrames(info, x, y, z, phase)
 end
 local function ilhamaStaticSprite(thing)
     local typeInfo = g_things.getThingType(thing:getId(), 0)
-    if not typeInfo or typeInfo:getAnimationPhases() ~= 1 then return nil end
+    if not typeInfo then return nil end
+    -- New WASM exports the exact patterns and phase used by Item::draw.
+    if thing.ilhamaItemPhase then
+        return ilhamaFrames(typeInfo,thing:ilhamaPatternX(),thing:ilhamaPatternY(),thing:ilhamaPatternZ(),thing:ilhamaItemPhase())
+    end
+    if typeInfo:getAnimationPhases() ~= 1 then return nil end
     local nx, ny, nz = typeInfo:getNumPatternX(), typeInfo:getNumPatternY(), typeInfo:getNumPatternZ()
     if nx < 1 or ny < 1 or nz < 1 then return nil end
     local x,y,z = 0,0,0
@@ -59,29 +64,34 @@ local function ilhamaDirection(thing, info)
     return x
 end
 local function ilhamaCreatureSprite(thing, outfit)
-    -- A stationary phase-0 preview, not the native live animation phase.
+    -- The updated WASM exposes the real phase selected by Creature::internalDraw.
+    -- The older bundle remains a stationary phase-0 diagnostic only.
     if not outfit.type or outfit.type <= 0 or (outfit.auxType or 0) > 0
         or (outfit.wings or 0) > 0 or (outfit.effects or 0) > 0
-        or (outfit.aura or 0) > 0 or (outfit.familiar or 0) > 0
-        or thing:isWalking() then return nil end
+        or (outfit.aura or 0) > 0 or (outfit.familiar or 0) > 0 then return nil end
+    local live = thing.ilhamaCreaturePhase ~= nil
+    if not live and thing:isWalking() then return nil end
+    local phase = live and thing:ilhamaCreaturePhase(false) or 0
     local info = g_things.getThingType(outfit.type,1)
     if not info or info:getLayers() < 1 or info:getLayers() > 2
         or info:getNumPatternY() < 1 or info:getNumPatternY() > 8
         or info:getNumPatternZ() < 1 or info:getAnimationPhases() < 1 then return nil end
     local parts = {}
-    local x = ilhamaDirection(thing,info)
+    local x = live and thing:ilhamaPatternX() or ilhamaDirection(thing,info)
     local z, mountDx, mountDy = 0,0,0
     if (outfit.mount or 0) > 0 then
         local mount = g_things.getThingType(outfit.mount,1)
         if not mount or mount:getLayers() ~= 1 then return nil end
-        local mountPart = ilhamaFrames(mount,ilhamaDirection(thing,mount),0,0,0)
+        local mountPhase = live and thing:ilhamaCreaturePhase(true) or 0
+        local mountX = live and x or ilhamaDirection(thing,mount)
+        local mountPart = ilhamaFrames(mount,mountX,0,0,mountPhase)
         if not mountPart then return nil end
         -- Creature::internalDraw subtracts the mount displacement before
         -- ThingType::draw applies its displacement; rider uses mounted z.
         mountDx,mountDy = mountPart.dx,mountPart.dy
         mountPart.dx,mountPart.dy = mountDx*2,mountDy*2
         parts[#parts+1] = mountPart
-        z = math.min(1,info:getNumPatternZ()-1)
+        z = live and thing:ilhamaPatternZ() or math.min(1,info:getNumPatternZ()-1)
     end
     local palette = nil
     if info:getLayers() == 2 then
@@ -95,7 +105,7 @@ local function ilhamaCreatureSprite(thing, outfit)
     local addons = outfit.addons or 0
     for y=0,info:getNumPatternY()-1 do
         if y == 0 or math.floor(addons / 2^(y-1)) % 2 == 1 then
-            local part = ilhamaFrames(info,x,y,z,0)
+            local part = ilhamaFrames(info,x,y,z,phase)
             if not part then return nil end
             if (outfit.mount or 0) > 0 then
                 part.dx,part.dy = mountDx,mountDy
@@ -104,7 +114,8 @@ local function ilhamaCreatureSprite(thing, outfit)
             parts[#parts+1] = part
         end
     end
-    return {parts=parts,pose='stationary-phase0'}
+    local offset = live and thing:ilhamaDrawOffset() or {x=0,y=0}
+    return {parts=parts,pose=live and 'native-phase' or 'stationary-phase0',ox=offset.x,oy=offset.y}
 end
 local function ilhamaExportSprites()
     local attempted = 0
@@ -140,6 +151,27 @@ local function ilhamaSnapshot()
     local p = player:getPosition()
     if not p or p.x == 65535 or p.z > 15 then return end
     local tiles = {}
+    local seen = {}
+    local function creatureSnapshot(thing)
+        if seen[thing:getId()] then return nil end
+        local pos = thing:getPosition()
+        if pos.z ~= p.z or math.abs(pos.x-p.x)>4 or math.abs(pos.y-p.y)>4 then return nil end
+        if thing.canBeSeen and not thing:canBeSeen() then return nil end
+        seen[thing:getId()] = true
+        local outfit = thing:getOutfit()
+        local appearance = {}
+        if type(outfit) == 'table' then
+            for k,v in pairs(outfit) do
+                if type(k) == 'string' and type(v) == 'number' then appearance[k] = v end
+            end
+        end
+        local creature = {kind='creature',id=thing:getId(),outfit=appearance,
+            direction=thing:getDirection(),health=thing:getHealthPercent(),
+            self=thing:getId()==player:getId(),x=pos.x,y=pos.y}
+        local ok, visual = pcall(ilhamaCreatureSprite,thing,appearance)
+        if ok and visual then creature.visual = visual end
+        return creature
+    end
     for dy = -4, 4 do
         for dx = -4, 4 do
             local x, y = p.x + dx, p.y + dy
@@ -149,24 +181,8 @@ local function ilhamaSnapshot()
                     local stack = {}
                     for _, thing in ipairs(tile:getThings()) do
                         if thing:isCreature() then
-                            local outfit = thing:getOutfit()
-                            local appearance = {}
-                            if type(outfit) == 'table' then
-                                for k,v in pairs(outfit) do
-                                    if type(k) == 'string' and type(v) == 'number' then
-                                        appearance[k] = v
-                                    end
-                                end
-                            end
-                            local creature = {
-                                kind='creature', id=thing:getId(),
-                                outfit=appearance, direction=thing:getDirection(),
-                                health=thing:getHealthPercent(),
-                                self=thing:getId()==player:getId()
-                            }
-                            local ok, visual = pcall(ilhamaCreatureSprite, thing, appearance)
-                            if ok and visual then creature.visual = visual end
-                            stack[#stack+1] = creature
+                            local creature = creatureSnapshot(thing)
+                            if creature then stack[#stack+1] = creature end
                         elseif thing:isItem() then
                             local order = 'common'
                             if thing:isGround() or thing:isGroundBorder() then order='ground'
@@ -185,7 +201,18 @@ local function ilhamaSnapshot()
             end
         end
     end
-    local world = {player={x=p.x,y=p.y,z=p.z,id=player:getId()},tiles=tiles}
+    -- The local player can be absent from a tile stack during pre-walk.
+    if not seen[player:getId()] then
+        local creature = creatureSnapshot(player)
+        if creature then
+            local center = nil
+            for _,tile in ipairs(tiles) do if tile.x==p.x and tile.y==p.y then center=tile;break end end
+            if not center then center={x=p.x,y=p.y,stack={}};tiles[#tiles+1]=center end
+            center.stack[#center.stack+1]=creature
+        end
+    end
+    local camera = player.ilhamaWalkOffset and player:ilhamaWalkOffset() or {x=0,y=0}
+    local world = {player={x=p.x,y=p.y,z=p.z,id=player:getId(),ox=camera.x,oy=camera.y},tiles=tiles}
     local encoded = json.encode(world)
     if encoded ~= ilhamaLastWorld then
         ilhamaLastWorld = encoded
@@ -210,7 +237,7 @@ local function ilhamaStartWorld()
             ilhamaEmit({kind='error',message=tostring(err):sub(1,200)})
             return
         end
-        scheduleEvent(tick, 250)
+        scheduleEvent(tick, 100)
     end
     scheduleEvent(tick, 500)
 end
@@ -230,8 +257,9 @@ end
   }
   function validVisual(v) {
     return v===undefined || validPart(v) ||
-      (!!v && v.pose==="stationary-phase0"&&Array.isArray(v.parts)&&
-        v.parts.length>=1&&v.parts.length<=9&&v.parts.every(validPart));
+      (!!v && ["stationary-phase0","native-phase"].includes(v.pose)&&Array.isArray(v.parts)&&
+        v.parts.length>=1&&v.parts.length<=9&&v.parts.every(validPart)&&
+        (v.ox===undefined||integer(v.ox,-512,512))&&(v.oy===undefined||integer(v.oy,-512,512)));
   }
   // Native outfit masks: yellow=head, red=body, green=legs, blue=feet.
   // Exact opaque mask colors only, matching Image::overwriteMask.
@@ -264,6 +292,7 @@ end
     const p=w?.player;
     return !!p && integer(p.x,0,65534) && integer(p.y,0,65534) &&
       integer(p.z,0,15) && integer(p.id,1,4294967295) &&
+      (p.ox===undefined||integer(p.ox,-512,512))&&(p.oy===undefined||integer(p.oy,-512,512)) &&
       Array.isArray(w.tiles) && w.tiles.length<=81 &&
       w.tiles.every(t=>integer(t.x,0,65534)&&integer(t.y,0,65534)&&
         Math.abs(t.x-p.x)<=4&&Math.abs(t.y-p.y)<=4&&Array.isArray(t.stack)&&
@@ -273,6 +302,8 @@ end
             (s.order===undefined||["ground","bottom","common","top"].includes(s.order))&&
             (s.ground===undefined||typeof s.ground==="boolean"))||(s.kind==="creature"&&typeof s.self==="boolean"&&
             integer(s.direction,0,8)&&integer(s.health,0,255)&&
+            (s.x===undefined||integer(s.x,0,65534)&&Math.abs(s.x-p.x)<=4)&&
+            (s.y===undefined||integer(s.y,0,65534)&&Math.abs(s.y-p.y)<=4)&&
             s.outfit&&typeof s.outfit==="object"))));
   }
   function parse(line) {
@@ -333,7 +364,7 @@ end
     panel.style.cssText="position:fixed;inset:8px 8px 56px;z-index:29;background:#12191f;color:#f0f4f6;padding:12px;overflow:auto;font:14px system-ui;box-sizing:border-box";
     const title=doc.createElement("h2");title.textContent="Mapa de diagnóstico — estado nativo";
     const status=doc.createElement("p");status.textContent="Entre no jogo pelo cliente nativo.";
-    const hint=doc.createElement("p");hint.textContent="Prévia parcial: sprites, cores e addons nativos, montarias simples e pose inicial parada. IDs/marcadores indicam conteúdo não suportado. Ainda sem animações reais, efeitos ou pisos sobrepostos.";
+    const hint=doc.createElement("p");hint.textContent="Prévia parcial. A nova compilação WASM fornece as fases e offsets reais; a antiga só exibe poses paradas. Efeitos, pisos e oclusão completa ainda pendentes.";
     const canvas=doc.createElement("canvas");canvas.width=540;canvas.height=540;
     canvas.style.cssText="display:block;width:min(100%,540px);height:auto;image-rendering:pixelated";
     panel.append(title,status,hint,canvas);doc.body.append(panel,button);
@@ -375,7 +406,7 @@ end
       if(!ctx)return;
       clear();ctx.fillStyle="#202a32";ctx.fillRect(0,0,540,540);
       const ordered=tiles.slice().sort((a,b)=>a.y-b.y||a.x-b.x);
-      const at=t=>[(t.x-p.x+4)*60,(t.y-p.y+4)*60];
+      const at=t=>[(t.x-p.x+4)*60-(p.ox||0)*60/32,(t.y-p.y+4)*60-(p.oy||0)*60/32];
       for(const t of ordered){
         const [x,y]=at(t);
         ctx.fillStyle="#40515c";ctx.fillRect(x+1,y+1,58,58);
@@ -386,13 +417,15 @@ end
         const missing=[];
         for(const thing of orderedStack(t.stack)){
           const visual=thing.visual||(thing.sprite?{frames:[thing.sprite],dx:0,dy:0}:null);
+          const [tx,ty]=thing.kind==="creature"&&thing.x!==undefined&&thing.y!==undefined?at(thing):[x,y];
+          const vx=tx+(visual?.ox||0)*60/32,vy=ty+(visual?.oy||0)*60/32;
           const parts=visual?(visual.parts||[visual]):[];
           const ready=parts.map(part=>({part,images:drawable(part)}));
           if(ready.length&&ready.every(p=>p.images?.length)){
             for(const {part,images:frames} of ready)
-              for(const img of frames)ctx.drawImage(img,...spriteRect(x,y,img.width,img.height,part.dx,part.dy));
+              for(const img of frames)ctx.drawImage(img,...spriteRect(vx,vy,img.width,img.height,part.dx,part.dy));
           }else if(thing.kind==="creature"){
-            ctx.fillStyle=thing.self?"#79cf9a":"#e2b86f";ctx.beginPath();ctx.arc(x+30,y+34,9,0,Math.PI*2);ctx.fill();
+            ctx.fillStyle=thing.self?"#79cf9a":"#e2b86f";ctx.beginPath();ctx.arc(vx+30,vy+34,9,0,Math.PI*2);ctx.fill();
           }else missing.push(thing.id);
         }
         ctx.fillStyle="#eef2f4";ctx.font="11px monospace";

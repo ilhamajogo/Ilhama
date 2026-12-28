@@ -1,0 +1,47 @@
+name: Ilhama native visual-state WASM build
+on:
+  push:
+    branches: [ilhama-web-native]
+    paths:
+      - 'tools/ilhama-gateway/native-visual-bindings.py'
+      - '.github/workflows/ilhama-native-wasm.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ilhama-integration
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: opentibiabr/otclient
+          ref: bce8cd213cf2e309137f3be5d4431a562626971c
+          path: otclient-source
+          persist-credentials: false
+      - name: Apply existing login configuration and native visual-state bindings
+        run: |
+          python3 ilhama-integration/tools/ilhama-gateway/configure-client.py otclient-source
+          python3 ilhama-integration/tools/ilhama-gateway/native-visual-bindings.py otclient-source
+      - name: Compile original engine for browser
+        working-directory: otclient-source
+        run: bash Dockerfile.browser.sh
+      - name: Verify build outputs
+        working-directory: otclient-source
+        run: |
+          test -d build-emscripten-web
+          find build-emscripten-web -name '*.wasm' -size +0c | grep .
+          find build-emscripten-web -name '*.js' -size +0c | grep .
+          find build-emscripten-web -name '*.data' -size +0c | grep .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ilhama-native-visual-wasm
+          path: |
+            otclient-source/build-emscripten-web
+            otclient-source/docker-browser-build.log
+          if-no-files-found: error
+          retention-days: 14

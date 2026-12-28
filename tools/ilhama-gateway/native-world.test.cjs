@@ -82,3 +82,12 @@ test("mounted and colored visuals validate each layer and reject invalid palette
   assert.equal(validWorld(make({parts:[part],pose:"invented"})),false);
   assert.match(patch(native),/getOutfitColor\(outfit\[key\] or 0\)/);
 });
+
+test("native moving visual accepts exact offsets and phase marker",()=>{
+  const tile=world.tiles[0],c=tile.stack[1];
+  const part={frames:[8],dx:0,dy:0};
+  const visual={pose:"native-phase",parts:[part],ox:-12,oy:4};
+  const make=v=>({...world,player:{...world.player,ox:-10,oy:0},tiles:[{...tile,stack:[{...c,x:100,y:200,visual:v}]}]});
+  assert.equal(validWorld(make(visual)),true);
+  assert.equal(validWorld(make({...visual,ox:600})),false);
+});

@@ -32,3 +32,19 @@ assert(ilhamaSpriteQueue[901] and ilhamaSpriteQueue[143])
 creature.isWalking=function() return true end
 assert(ilhamaCreatureSprite(creature,{type=128})==nil)
 print('Native appearance fixture passed')
+
+-- Real-phase API fixture: verify distinct native rider/mount phase and offset.
+creature.ilhamaCreaturePhase=function(self,mounted) return mounted and 2 or 1 end
+creature.ilhamaPatternX=function() return 1 end
+creature.ilhamaPatternZ=function() return 1 end
+creature.ilhamaDrawOffset=function() return {x=-12,y=4} end
+local moving=ilhamaCreatureSprite(creature,{type=128,mount=9,addons=2,head=21,body=22,legs=23,feet=24})
+assert(moving.pose=='native-phase' and moving.ox==-12 and moving.oy==4)
+assert(moving.parts[1].frames[1]==909)
+assert(moving.parts[2].frames[1]==174 and moving.parts[2].frames[2]==175)
+assert(moving.parts[3].frames[1]==190 and moving.parts[3].frames[2]==191)
+g_things.getThingType=function(id,cat) assert(cat==0);return typeInfo(2,2,1,1,3,500,0,0) end
+local item={getId=function() return 101 end,ilhamaItemPhase=function() return 2 end,
+    ilhamaPatternX=function() return 1 end,ilhamaPatternY=function() return 1 end,ilhamaPatternZ=function() return 0 end}
+assert(ilhamaStaticSprite(item).frames[1]==511)
+print('Native movement and item phase fixture passed')
