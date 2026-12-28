@@ -1,0 +1,35 @@
+name: Ilhama browser client build
+on:
+  push:
+    branches: ['test/ilhama-gateway']
+    paths: ['.github/workflows/ilhama-browser-build.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out pinned upstream source
+        uses: actions/checkout@v4
+        with:
+          repository: opentibiabr/otclient
+          ref: bce8cd213cf2e309137f3be5d4431a562626971c
+          persist-credentials: false
+      - name: Build upstream browser bundle
+        run: bash Dockerfile.browser.sh
+      - name: Validate bundle
+        run: |
+          test -d build-emscripten-web
+          find build-emscripten-web -name '*.wasm' -size +0c | grep .
+          find build-emscripten-web -name '*.js' -size +0c | grep .
+      - name: Store build for integration testing
+        uses: actions/upload-artifact@v4
+        with:
+          name: ilhama-otclient-browser-1525
+          path: |
+            build-emscripten-web
+            docker-browser-build.log
+          retention-days: 14
+          if-no-files-found: error
