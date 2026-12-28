@@ -81,7 +81,11 @@ with tempfile.TemporaryDirectory(dir=root.parent) as temp:
     client_origin = os.environ.get("ILHAMA_CLIENT_ORIGIN", "")
     if client_origin:
         if client_origin not in ("https://ilhama.onrender.com", "https://ilhama-native-test.onrender.com"):
-            raise ValueError("Unsupported Ilhama client origin")
+            if os.environ.get("ILHAMA_VPS_MODE") != "1" or not re.fullmatch(r"https://[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?", client_origin):
+                raise ValueError("Unsupported Ilhama client origin")
+            labels = client_origin[len("https://"):].split(".")
+            if len(labels) < 2 or any(not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", label) for label in labels):
+                raise ValueError("Invalid VPS HTTPS hostname")
         old = b'["https://ilhama-gateway-test.onrender.com/login"]'
         new = ('["' + client_origin + '/login"]').encode("ascii")
         if len(new) > len(old):

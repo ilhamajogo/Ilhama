@@ -159,6 +159,21 @@ class InstallerTests(unittest.TestCase):
         self.assertNotIn(b"ilhama-gateway-test",data)
         self.assertEqual(data.index(b"suffix"),original.index(b"suffix"))
 
+    def test_explicit_vps_origin(self):
+        original = b'prefix\n["https://ilhama-gateway-test.onrender.com/login"] = {}\nsuffix'
+        client = zip_bytes({
+            "otclient.html": '<html><head></head><body><button id="start">Start</button></body></html>',
+            "otclient.js": "fixture", "otclient.wasm": b"fixture", "otclient.data": original,
+        })
+        env={"CLIENT_BUNDLE_SHA256":checksum(client),"ILHAMA_CLIENT_ORIGIN":"https://game.example.org"}
+        with self.assertRaisesRegex(ValueError,"Unsupported Ilhama client origin"):
+            self.run_client(client=client,env=env)
+        self.run_client(client=client,env={**env,"ILHAMA_VPS_MODE":"1"})
+        data=(self.root / "client-dist" / "otclient.data").read_bytes()
+        self.assertEqual(len(data),len(original))
+        self.assertIn(b'["https://game.example.org/login"]',data)
+        self.assertEqual(data.index(b"suffix"),original.index(b"suffix"))
+
     def test_bad_client_digest(self):
         with self.assertRaisesRegex(ValueError,"SHA-256 mismatch"):
             self.run_client(env={"CLIENT_BUNDLE_SHA256":"0"*64})

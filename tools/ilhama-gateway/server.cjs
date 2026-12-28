@@ -11,7 +11,9 @@ const gamePort = 7172, loginPort = 8088;
 const token = process.env.GATEWAY_TOKEN || "";
 const publicOrigin = process.env.PUBLIC_ORIGIN || "https://ilhama-gateway-test.onrender.com";
 const publicUrl = new URL(publicOrigin);
-const accountSite = "https://ilhama-site-7hwa.onrender.com";
+const vpsMode=process.env.ILHAMA_VPS_MODE==="1";
+// The private VPS must never silently register players in the Render database.
+const accountSite = vpsMode ? null : "https://ilhama-site-7hwa.onrender.com";
 const cookieName = "__Host-ilhama-test";
 const maxClients = 12;
 let accessAttempts = 0;
@@ -103,6 +105,7 @@ setInterval(refresh,30000).unref();
 const server=http.createServer((req,res)=>{
   const pagePath = req.url.split("?")[0];
   if(req.method==="GET" && ["/register","/register/","/account/create","/createaccount"].includes(pagePath)) {
+    if(!accountSite)return json(res,503,{error:"local_registration_not_ready"});
     res.writeHead(302,{Location:accountSite+"/index.php/account/create","Cache-Control":"no-store"});return res.end();
   }
   if(req.method==="GET" && ["/access/","/status/"].includes(pagePath)) {
