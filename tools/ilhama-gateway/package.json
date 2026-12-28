@@ -8,7 +8,7 @@
   "scripts": {
     "start": "node server.cjs",
     "build": "node --check server.cjs && node --check browser-files.cjs && node --check central-assets.js && node install-client.cjs",
-    "test": "node --test gateway.test.cjs"
+    "test": "node --test gateway.test.cjs mobile-layout.test.cjs"
   },
   "dependencies": {
     "ws": "^8.18.3"
