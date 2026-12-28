@@ -1,0 +1,24 @@
+name: Ilhama gateway test
+on:
+  push:
+    branches: ['test/ilhama-gateway']
+    paths:
+      - 'tools/ilhama-gateway/**'
+      - '.github/workflows/ilhama-gateway-test.yml'
+permissions:
+  contents: read
+jobs:
+  gateway:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: tools/ilhama-gateway
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npm run build
+      - run: npm test
