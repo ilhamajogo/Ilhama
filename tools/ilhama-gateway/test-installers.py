@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Test the production installers with synthetic archives, without network or game assets."""
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import runpy
+import shutil
+import tempfile
+import unittest
+from unittest.mock import patch
+import zipfile
+
+HERE = Path(__file__).resolve().parent
+
+def zip_bytes(files):
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        for name, data in files.items():
+            archive.writestr(name, data)
+    return buffer.getvalue()
+
+def checksum(data):
+    return hashlib.sha256(data).hexdigest()
+
+class Response(io.BytesIO):
+    def geturl(self):
+        return "https://release-assets.githubusercontent.com/test.zip"
+
+class InstallerTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        for name in ("install-client.py", "install-assets.py", "central-assets.js"):
+            shutil.copyfile(HERE / name, self.root / name)
+        self.client = zip_bytes({
+            "otclient.html": '<html><head></head><body><button id="start">Start</button></body></html>',
+            "otclient.js": "/* synthetic */",
+            "otclient.wasm": b"\0asm\x01\0\0\0",
+            "otclient.data": b"synthetic client data",
+        })
+        self.catalog = [
+            {"type":"appearances","file":"appearances.bin"},
+            {"type":"staticdata","file":"static.bin"},
+            {"type":"sprite","file":"sprite.lzma"}
+        ]
+        self.assets = zip_bytes({
+            "assets/catalog-content.json": json.dumps(self.catalog),
+            "assets/assets.json.sha256": "fixture",
+            "assets/appearances.bin": b"fixture-a",
+            "assets/static.bin": b"fixture-b",
+            "assets/sprite.lzma": b"fixture-c"
+        })
+        self.env = {
+            "CLIENT_BUNDLE_URL":"https://github.com/ilhamajogo/Ilhama/releases/download/test/client.zip",
+            "CLIENT_BUNDLE_SHA256":checksum(self.client),
+            "CLIENT_ASSETS_URL":"https://github.com/ilhamajogo/Ilhama/releases/download/test/assets.zip",
+            "CLIENT_ASSETS_SHA256":checksum(self.assets),
+        }
+
+    def run_client(self, client=None, assets=None, env=None):
+        client = self.client if client is None else client
+        assets = self.assets if assets is None else assets
+        config = self.env | (env or {})
+        def download(url, **kwargs):
+            return Response(assets if url.endswith("/assets.zip") else client)
+        def execute(args, **kwargs):
+            try:
+                runpy.run_path(args[1],run_name="__main__")
+            except SystemExit as exc:
+                if exc.code not in (0,None):
+                    raise
+        with patch.dict(os.environ,config,clear=True), patch("urllib.request.urlopen",side_effect=download), patch("subprocess.run",side_effect=execute):
+            runpy.run_path(str(self.root / "install-client.py"),run_name="__main__")
+
+    def test_complete_install(self):
+        self.run_client()
+        dist = self.root / "client-dist"
+        self.assertIn("ilhama-central-assets.js",(dist / "otclient.html").read_text())
+        self.assertTrue((dist / "ilhama-central-assets.js").is_file())
+        self.assertEqual((dist / "otclient.wasm").read_bytes(),b"\0asm\x01\0\0\0")
+        manifest = json.loads((dist / "ilhama-assets-manifest.json").read_text())
+        self.assertTrue(manifest["ready"])
+        self.assertEqual(manifest["version"],1525)
+        self.assertEqual(len(manifest["files"]),5)
+        for item in manifest["files"]:
+            data=(dist / "assets-1525" / item["name"]).read_bytes()
+            self.assertEqual(len(data),item["bytes"])
+            self.assertEqual(checksum(data),item["sha256"])
+
+    def test_shell_only(self):
+        self.run_client(env={"CLIENT_ASSETS_URL":"","CLIENT_ASSETS_SHA256":""})
+        manifest=json.loads((self.root / "client-dist" / "ilhama-assets-manifest.json").read_text())
+        self.assertFalse(manifest["ready"])
+
+    def test_bad_client_digest(self):
+        with self.assertRaisesRegex(ValueError,"SHA-256 mismatch"):
+            self.run_client(env={"CLIENT_BUNDLE_SHA256":"0"*64})
+        self.assertFalse((self.root / "client-dist").exists())
+
+    def test_traversal_rejected(self):
+        invalid=zip_bytes({"../escape.txt":"invalid"})
+        with self.assertRaisesRegex(ValueError,"Unsafe archive entry"):
+            self.run_client(client=invalid,env={"CLIENT_BUNDLE_SHA256":checksum(invalid)})
+        self.assertFalse((self.root.parent / "escape.txt").exists())
+
+    def test_incomplete_catalog_rejected(self):
+        incomplete=zip_bytes({
+            "catalog-content.json":json.dumps(self.catalog),
+            "assets.json.sha256":"fixture",
+            "appearances.bin":b"a",
+            "static.bin":b"b"
+        })
+        with self.assertRaisesRegex(ValueError,"Missing catalog"):
+            self.run_client(assets=incomplete,env={"CLIENT_ASSETS_SHA256":checksum(incomplete)})
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
