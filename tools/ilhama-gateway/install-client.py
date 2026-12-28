@@ -80,10 +80,12 @@ with tempfile.TemporaryDirectory(dir=root.parent) as temp:
     # Keep the byte length unchanged so that package file offsets remain valid.
     client_origin = os.environ.get("ILHAMA_CLIENT_ORIGIN", "")
     if client_origin:
-        if client_origin != "https://ilhama.onrender.com":
+        if client_origin not in ("https://ilhama.onrender.com", "https://ilhama-native-test.onrender.com"):
             raise ValueError("Unsupported Ilhama client origin")
         old = b'["https://ilhama-gateway-test.onrender.com/login"]'
-        new = b'["https://ilhama.onrender.com/login"]'
+        new = ('["' + client_origin + '/login"]').encode("ascii")
+        if len(new) > len(old):
+            raise ValueError("New endpoint would change preloaded data offsets")
         replacement = new + b" " * (len(old) - len(new))
         candidates_data = []
         for data_file in root.glob("*.data"):
@@ -96,7 +98,7 @@ with tempfile.TemporaryDirectory(dir=root.parent) as temp:
         modified = data.replace(old, replacement, 1)
         assert len(modified) == len(data)
         data_file.write_bytes(modified)
-        print("Client login endpoint configured for the paid Ilhama domain.")
+        print("Client login endpoint configured for the selected Ilhama domain.")
     entry = root / candidates[0].name
     html = entry.read_text(encoding="utf-8")
     class ShellParser(HTMLParser):
@@ -108,7 +110,7 @@ with tempfile.TemporaryDirectory(dir=root.parent) as temp:
     parser.feed(html)
     if not parser.start_found:
         raise ValueError("Unexpected upstream browser shell: missing start control")
-    script = '<script defer src="ilhama-central-assets.js"></script>'
+    script = '<script defer src="ilhama-native-world.js"></script><script defer src="ilhama-central-assets.js"></script>'
     # Emscripten's minifier may omit closing head tags and attribute quotes.
     if re.search(r"</head\s*>", html, re.I):
         html = re.sub(r"</head\s*>", lambda m: script + m.group(), html, count=1, flags=re.I)
@@ -118,5 +120,6 @@ with tempfile.TemporaryDirectory(dir=root.parent) as temp:
         html += script
     entry.write_text(html, encoding="utf-8")
     shutil.copyfile(Path(__file__).with_name("central-assets.js"), root / "ilhama-central-assets.js")
+    shutil.copyfile(Path(__file__).with_name("native-world.js"), root / "ilhama-native-world.js")
 subprocess.run([sys.executable, str(Path(__file__).with_name("install-assets.py"))], check=True)
 print("Verified browser bundle installed.")

@@ -290,7 +290,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     // Local diagnostics only. No account details or runtime logs are uploaded.
     const indicator=document.createElement("div");
     indicator.style.cssText="position:fixed;top:4px;left:4px;z-index:13;max-width:82vw;background:#171b25d9;color:#fff;padding:4px 6px;font:10px sans-serif;pointer-events:none";
-    indicator.textContent="M4 · aguardando login";
+    indicator.textContent="Ilhama Web · prévia nativa";
     document.body.append(indicator);
     const stages=new Map();
     const report=(args)=>{
@@ -304,7 +304,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       console[name]=(...args)=>{originalLog(...args);try{report(args);}catch{}};
     }
     document.getElementById("canvas")?.addEventListener("webglcontextlost",()=>{
-      indicator.textContent="M4 · contexto WebGL perdido";
+      indicator.textContent="Ilhama Web · contexto WebGL perdido";
     });
     const fit=document.createElement("button");
     fit.type="button";
@@ -360,7 +360,9 @@ document.addEventListener("DOMContentLoaded",()=>{
         }
       }
       if(count!==manifest.files.length)throw Error("Recursos incompletos.");
-      if(mobile)applyIlhamaMobileLayout(fs);
+      // Experimental branch: preserve the native login, protocol and input stack.
+      // The new web renderer consumes native world state, not a simulated server.
+      globalThis.IlhamaNativeWorld.install(fs);
       loaded=true;note.remove();start.disabled=false;start.click();
     }catch(error){note.textContent=String(error.message||error);}
     finally{busy=false;start.disabled=false;}
