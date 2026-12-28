@@ -7,7 +7,7 @@
   },
   "scripts": {
     "start": "node server.cjs",
-    "build": "node --check server.cjs && node --check browser-files.cjs && node --check local-assets.js && node install-client.cjs",
+    "build": "node --check server.cjs && node --check browser-files.cjs && node --check central-assets.js && node install-client.cjs",
     "test": "node --test gateway.test.cjs"
   },
   "dependencies": {
