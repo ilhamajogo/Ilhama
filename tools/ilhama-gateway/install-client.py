@@ -66,4 +66,11 @@ with tempfile.TemporaryDirectory(dir=root.parent) as temp:
     if root.exists():
         shutil.rmtree(root)
     shutil.copytree(candidate, root)
+    entry = root / candidates[0].name
+    html = entry.read_text(encoding="utf-8")
+    if "</head>" not in html or 'id="start"' not in html:
+        raise ValueError("Unexpected upstream browser shell")
+    html = html.replace("</head>", '<script defer src="ilhama-local-assets.js"></script></head>', 1)
+    entry.write_text(html, encoding="utf-8")
+    shutil.copyfile(Path(__file__).with_name("local-assets.js"), root / "ilhama-local-assets.js")
 print("Verified browser bundle installed.")
