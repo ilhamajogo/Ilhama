@@ -91,3 +91,15 @@ test("native moving visual accepts exact offsets and phase marker",()=>{
   assert.equal(validWorld(make(visual)),true);
   assert.equal(validWorld(make({...visual,ox:600})),false);
 });
+
+test("native effect order and missile state are validated",()=>{
+  const part={frames:[80],dx:0,dy:0};
+  const effect={kind:"effect",id:5,visual:part};
+  const tile=world.tiles[0];
+  const w={...world,tiles:[{...tile,stack:[{kind:"item",id:2,order:"top"},effect,...tile.stack]}],
+    missiles:[{id:9,x:100,y:200,ox:40.5,oy:-16,visual:part}]};
+  assert.equal(validWorld(w),true);
+  assert.deepEqual(orderedStack(w.tiles[0].stack).map(x=>x.kind),["item","creature","effect","item"]);
+  assert.equal(validWorld({...w,missiles:[{...w.missiles[0],ox:99999}]}),false);
+  assert.equal(validWorld({...w,tiles:[{...tile,stack:[{kind:"effect",id:1}]}]}),false);
+});

@@ -117,6 +117,26 @@ local function ilhamaCreatureSprite(thing, outfit)
     local offset = live and thing:ilhamaDrawOffset() or {x=0,y=0}
     return {parts=parts,pose=live and 'native-phase' or 'stationary-phase0',ox=offset.x,oy=offset.y}
 end
+-- Effects are taken from native tile collections; no hit/damage simulation.
+local function ilhamaEffectSprite(effect)
+    if not effect.ilhamaEffectFrame then return nil end
+    local frame = effect:ilhamaEffectFrame()
+    if #frame ~= 3 then return nil end
+    local info = g_things.getThingType(effect:getId(),2)
+    if not info or info:getAnimationPhases()<1 then return nil end
+    return ilhamaFrames(info,frame[1],frame[2],0,frame[3]%info:getAnimationPhases())
+end
+local function ilhamaMissileSprite(missile)
+    if not missile.ilhamaMissileOffset then return nil end
+    local offset = missile:ilhamaMissileOffset()
+    if #offset ~= 2 then return nil end
+    local info = g_things.getThingType(missile:getId(),3)
+    if not info then return nil end
+    local visual = ilhamaFrames(info,missile:ilhamaPatternX(),missile:ilhamaPatternY(),0,0)
+    if not visual then return nil end
+    local pos = missile:getPosition()
+    return {id=missile:getId(),x=pos.x,y=pos.y,ox=offset[1],oy=offset[2],visual=visual}
+end
 local function ilhamaExportSprites()
     local attempted = 0
     for id, _ in pairs(ilhamaSpriteQueue) do
@@ -194,6 +214,14 @@ local function ilhamaSnapshot()
                             stack[#stack+1] = item
                         end
                     end
+                    if tile.ilhamaEffects then
+                        for _,effect in ipairs(tile:ilhamaEffects()) do
+                            local ok,visual = pcall(ilhamaEffectSprite,effect)
+                            if ok and visual and #stack < 512 then
+                                stack[#stack+1]={kind='effect',id=effect:getId(),visual=visual}
+                            end
+                        end
+                    end
                     if #stack > 0 then
                         tiles[#tiles+1] = {x=x,y=y,stack=stack}
                     end
@@ -212,7 +240,18 @@ local function ilhamaSnapshot()
         end
     end
     local camera = player.ilhamaWalkOffset and player:ilhamaWalkOffset() or {x=0,y=0}
+    local missiles = {}
+    if g_map.ilhamaFloorMissiles then
+        for _,missile in ipairs(g_map.ilhamaFloorMissiles(p.z)) do
+            local ok,m = pcall(ilhamaMissileSprite,missile)
+            if ok and m and math.abs(m.x+m.ox/32-p.x)<=6 and math.abs(m.y+m.oy/32-p.y)<=6 then
+                missiles[#missiles+1]=m
+                if #missiles>=128 then break end
+            end
+        end
+    end
     local world = {player={x=p.x,y=p.y,z=p.z,id=player:getId(),ox=camera.x,oy=camera.y},tiles=tiles}
+    if #missiles>0 then world.missiles=missiles end
     local encoded = json.encode(world)
     if encoded ~= ilhamaLastWorld then
         ilhamaLastWorld = encoded
@@ -280,9 +319,9 @@ end
     return result;
   }
   function orderedStack(stack) {
-    const category=s=>s.kind==="creature"?"creature":s.order||(s.ground?"ground":"common");
+    const category=s=>s.kind==="creature"?"creature":s.kind==="effect"?"effect":s.order||(s.ground?"ground":"common");
     const group=k=>stack.filter(s=>category(s)===k);
-    return [...group("ground"),...group("bottom"),...group("common").reverse(),...group("creature"),...group("top")];
+    return [...group("ground"),...group("bottom"),...group("common").reverse(),...group("creature"),...group("effect"),...group("top")];
   }
   function spriteRect(x,y,width,height,dx=0,dy=0,cell=60) {
     const scale=cell/32;
@@ -293,6 +332,10 @@ end
     return !!p && integer(p.x,0,65534) && integer(p.y,0,65534) &&
       integer(p.z,0,15) && integer(p.id,1,4294967295) &&
       (p.ox===undefined||integer(p.ox,-512,512))&&(p.oy===undefined||integer(p.oy,-512,512)) &&
+      (w.missiles===undefined||(Array.isArray(w.missiles)&&w.missiles.length<=128&&
+        w.missiles.every(m=>integer(m.id,1,4294967295)&&integer(m.x,0,65534)&&integer(m.y,0,65534)&&
+          Number.isFinite(m.ox)&&Number.isFinite(m.oy)&&Math.abs(m.ox)<=8192&&Math.abs(m.oy)<=8192&&
+          Math.abs(m.x+m.ox/32-p.x)<=6&&Math.abs(m.y+m.oy/32-p.y)<=6&&validPart(m.visual)))) &&
       Array.isArray(w.tiles) && w.tiles.length<=81 &&
       w.tiles.every(t=>integer(t.x,0,65534)&&integer(t.y,0,65534)&&
         Math.abs(t.x-p.x)<=4&&Math.abs(t.y-p.y)<=4&&Array.isArray(t.stack)&&
@@ -304,7 +347,7 @@ end
             integer(s.direction,0,8)&&integer(s.health,0,255)&&
             (s.x===undefined||integer(s.x,0,65534)&&Math.abs(s.x-p.x)<=4)&&
             (s.y===undefined||integer(s.y,0,65534)&&Math.abs(s.y-p.y)<=4)&&
-            s.outfit&&typeof s.outfit==="object"))));
+            s.outfit&&typeof s.outfit==="object")||(s.kind==="effect"&&validPart(s.visual)))));
   }
   function parse(line) {
     if(typeof line!=="string"||line.length>1000000)return null;
@@ -364,7 +407,7 @@ end
     panel.style.cssText="position:fixed;inset:8px 8px 56px;z-index:29;background:#12191f;color:#f0f4f6;padding:12px;overflow:auto;font:14px system-ui;box-sizing:border-box";
     const title=doc.createElement("h2");title.textContent="Mapa de diagnóstico — estado nativo";
     const status=doc.createElement("p");status.textContent="Entre no jogo pelo cliente nativo.";
-    const hint=doc.createElement("p");hint.textContent="Prévia parcial. A nova compilação WASM fornece as fases e offsets reais; a antiga só exibe poses paradas. Efeitos, pisos e oclusão completa ainda pendentes.";
+    const hint=doc.createElement("p");hint.textContent="Prévia parcial. A nova compilação WASM fornece as fases e offsets reais; a antiga só exibe poses paradas. Efeitos e projéteis usam dados nativos quando disponíveis; pisos, textos de dano e oclusão completa ainda pendentes.";
     const canvas=doc.createElement("canvas");canvas.width=540;canvas.height=540;
     canvas.style.cssText="display:block;width:min(100%,540px);height:auto;image-rendering:pixelated";
     panel.append(title,status,hint,canvas);doc.body.append(panel,button);
@@ -426,10 +469,17 @@ end
               for(const img of frames)ctx.drawImage(img,...spriteRect(vx,vy,img.width,img.height,part.dx,part.dy));
           }else if(thing.kind==="creature"){
             ctx.fillStyle=thing.self?"#79cf9a":"#e2b86f";ctx.beginPath();ctx.arc(vx+30,vy+34,9,0,Math.PI*2);ctx.fill();
-          }else missing.push(thing.id);
+          }else if(thing.kind!=="effect")missing.push(thing.id);
         }
         ctx.fillStyle="#eef2f4";ctx.font="11px monospace";
         if(missing.length)ctx.fillText(missing.slice(0,2).join(","),x+4,y+15,52);
+      }
+      // Native map draws floor missiles after tiles.
+      for(const m of current.missiles||[]){
+        const [x,y]=at(m);
+        const frames=drawable(m.visual);
+        if(frames)for(const img of frames)
+          ctx.drawImage(img,...spriteRect(x+m.ox*60/32,y+m.oy*60/32,img.width,img.height,m.visual.dx,m.visual.dy));
       }
     }
     return m=>{

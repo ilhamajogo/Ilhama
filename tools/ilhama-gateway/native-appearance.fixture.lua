@@ -48,3 +48,19 @@ local item={getId=function() return 101 end,ilhamaItemPhase=function() return 2 
     ilhamaPatternX=function() return 1 end,ilhamaPatternY=function() return 1 end,ilhamaPatternZ=function() return 0 end}
 assert(ilhamaStaticSprite(item).frames[1]==511)
 print('Native movement and item phase fixture passed')
+
+-- Native effect frame and projectile offset fixtures; never synthesize damage.
+g_things.getThingType=function(id,cat)
+    if cat==2 then return typeInfo(2,2,1,1,3,600,0,0) end
+    assert(cat==3);return typeInfo(3,3,1,1,1,700,0,0)
+end
+local effect={getId=function() return 5 end,ilhamaEffectFrame=function() return {1,0,2} end}
+assert(ilhamaEffectSprite(effect).frames[1]==609)
+effect.ilhamaEffectFrame=function() return {} end
+assert(ilhamaEffectSprite(effect)==nil)
+local missile={getId=function() return 9 end,ilhamaMissileOffset=function() return {40.5,-16} end,
+    ilhamaPatternX=function() return 2 end,ilhamaPatternY=function() return 1 end,
+    getPosition=function() return {x=100,y=200,z=7} end}
+local m=ilhamaMissileSprite(missile)
+assert(m.visual.frames[1]==705 and m.ox==40.5 and m.oy==-16 and m.x==100)
+print('Native combat appearance fixture passed')
