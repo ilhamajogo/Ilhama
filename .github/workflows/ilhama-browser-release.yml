@@ -5,7 +5,7 @@ on:
     paths: ['.github/workflows/ilhama-browser-release.yml']
 permissions:
   actions: read
-  contents: write
+  contents: read
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -54,10 +54,12 @@ jobs:
           pathlib.Path("ilhama-browser-test.zip.sha256").write_text(digest + "  " + out.name + "\n")
           print(digest)
           PY
-      - name: Publish versioned source-derived test bundle
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          TAG=browser-test-1525-c5b22d0
-          gh release create "$TAG" ilhama-browser-test.zip ilhama-browser-test.zip.sha256 --repo "$GITHUB_REPOSITORY" --target "$SOURCE_COMMIT" --prerelease --title "Ilhama browser test 15.25" --notes "Configured OTClient Redemption WebAssembly test bundle. Not a playable release; additional authorized 15.25 game assets and private access configuration are required."
+      - name: Save verified package for authorized manual release
+        uses: actions/upload-artifact@v4
+        with:
+          name: ilhama-browser-ready-for-release
+          path: |
+            ilhama-browser-test.zip
+            ilhama-browser-test.zip.sha256
+          if-no-files-found: error
+          retention-days: 14
