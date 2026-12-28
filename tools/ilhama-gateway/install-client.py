@@ -15,10 +15,17 @@ import zipfile
 url = os.environ.get("CLIENT_BUNDLE_URL", "")
 digest = os.environ.get("CLIENT_BUNDLE_SHA256", "")
 root = Path(__file__).resolve().parent / "client-dist"
+local = root.parent / "bundle" / "ilhama-browser-test.zip"
+local_digest = local.with_suffix(".zip.sha256")
+use_local = not url and not digest and (local.exists() or local_digest.exists())
+if use_local:
+    if not local.is_file() or not local_digest.is_file():
+        raise ValueError("Incomplete repository browser package")
+    digest = local_digest.read_text(encoding="utf-8").split()[0]
 if not url and not digest:
     print("No client bundle configured; gateway-only build.")
     raise SystemExit(0)
-if not re.fullmatch(r"https://github\.com/ilhamajogo/Ilhama/releases/download/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\.zip", url):
+if not use_local and not re.fullmatch(r"https://github\.com/ilhamajogo/Ilhama/releases/download/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\.zip", url):
     raise SystemExit("Expected an Ilhama GitHub release ZIP URL.")
 if not re.fullmatch(r"[0-9a-fA-F]{64}", digest):
     raise SystemExit("Expected a SHA-256 digest.")
@@ -29,8 +36,8 @@ with tempfile.TemporaryDirectory(dir=root.parent) as temp:
     unpack.mkdir()
     sha = hashlib.sha256()
     size = 0
-    with urllib.request.urlopen(url, timeout=90) as response, archive.open("wb") as output:
-        if not response.geturl().startswith("https://"):
+    with (local.open("rb") if use_local else urllib.request.urlopen(url, timeout=90)) as response, archive.open("wb") as output:
+        if not use_local and not response.geturl().startswith("https://"):
             raise ValueError("Unexpected insecure download redirect")
         while chunk := response.read(1024 * 1024):
             size += len(chunk)
