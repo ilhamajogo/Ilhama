@@ -360,7 +360,9 @@ document.addEventListener("DOMContentLoaded",()=>{
         }
       }
       if(count!==manifest.files.length)throw Error("Recursos incompletos.");
-      if(mobile)applyIlhamaMobileLayout(fs);
+      // Experimental branch: preserve the native login, protocol and input stack.
+      // The new web renderer consumes native world state, not a simulated server.
+      globalThis.IlhamaNativeWorld.install(fs);
       loaded=true;note.remove();start.disabled=false;start.click();
     }catch(error){note.textContent=String(error.message||error);}
     finally{busy=false;start.disabled=false;}

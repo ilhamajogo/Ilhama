@@ -1,0 +1,35 @@
+name: Ilhama native web foundation
+on:
+  push:
+    branches: [ilhama-web-native]
+    paths:
+      - 'tools/ilhama-gateway/**'
+      - 'docs/ilhama-web-native.md'
+      - '.github/workflows/ilhama-native-web.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax and native snapshot contract
+        run: |
+          node --check tools/ilhama-gateway/native-world.js
+          node --check tools/ilhama-gateway/central-assets.js
+          node --test tools/ilhama-gateway/native-world.test.cjs
+          python3 -m py_compile tools/ilhama-gateway/install-client.py
+      - name: Verify Lua injection against pinned OTClient
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/opentibiabr/otclient/bce8cd213cf2e309137f3be5d4431a562626971c/modules/game_interface/gameinterface.lua -o /tmp/native-interface.lua
+          node -e 'const fs=require("node:fs");const bridge=require("./tools/ilhama-gateway/native-world.js");fs.writeFileSync("/tmp/native-patched.lua",bridge.patch(fs.readFileSync("/tmp/native-interface.lua","utf8")))'
+          sudo apt-get update -qq
+          sudo apt-get install -y lua5.1
+          luac5.1 -p /tmp/native-patched.lua

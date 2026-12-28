@@ -1,0 +1,27 @@
+# Ilhama Web Native — fase 1
+
+Branch experimental. Não promover ao serviço principal até cumprir os critérios abaixo.
+
+## Arquitetura
+
+- Canary C++/Lua e MariaDB permanecem as autoridades de mundo, combate, movimento, IA, respawn, magias, quests, inventário, loot, progressão e persistência. Nada disso será recriado em JavaScript.
+- O OTClient WebAssembly existente continua responsável por autenticação, protocolo 15.25, criptografia, decodificação, recursos de aparência e modelo de mundo. Referência upstream da compilação existente: opentibiabr/otclient@bce8cd213cf2e309137f3be5d4431a562626971c.
+- O gateway existente mantém a conexão WebSocket/TCP e o controle de acesso, sem um protocolo de combate paralelo.
+- O novo frontend web consome os dados decodificados pelo cliente nativo. O adaptador de fase 1 é somente leitura, local ao navegador, com amostras de 250 ms. Não envia logs, não executa comandos de combate e não substitui o loop do jogo. Não expõe credenciais, nomes de personagens ou mensagens de chat.
+- A primeira visualização Canvas 2D é exclusivamente diagnóstica: IDs de objetos e marcadores de criaturas reais em 9x9 tiles no piso atual. Não é a renderização final, não inventa tiles nem representa aparência completa. PixiJS e a composição de sprites, montarias, camadas, efeitos e animação serão integrados após validar os dados reais e a compatibilidade da GPU. O renderer original será preservado como referência.
+
+## Critérios de avanço
+
+1. Build e testes do contrato; conferir que o Lua nativo é sintaticamente válido.
+2. Entrar com conta de teste autorizada em ambiente isolado; confirmar tiles não vazios, posição, IDs de objetos e outfits correspondentes ao cliente original. Comparar movimento em tempo real com outro cliente conectado. Sem credenciais de produção em CI.
+3. Investigar mapa preto: se tiles reais chegam mas framebuffer nativo permanece preto, isolar renderização; se tiles estão ausentes, investigar protocolo/decodificação antes da interface.
+4. Extrair recursos autorizados e validar composição visual de um tile, personagem, roupa, montaria, monstro e efeito com referência nativa. Nenhum conteúdo de jogo gerado artificialmente.
+5. Conectar controles HTML a uma interface nativa restrita, encaminhando intenções ao OTClient e ao Canary (sem simular dano, colisão ou cooldowns). Interpolação visual não altera estado de jogo. O servidor determina ataques, cadência, movimento, magias e resultados em tempo real, nunca por turnos.
+6. HUD responsivo e menus sobrepostos; validar Android real, teclado e desktop. Teste multiplayer, reconexão, inventário, combate, quests e persistência.
+7. Só promover a versão quando os testes de jogabilidade forem aprovados.
+
+## Teste local
+
+`node --test tools/ilhama-gateway/native-world.test.cjs`
+
+Instalar o gateway conforme sua documentação, mantendo a proteção de acesso e apontando para um ambiente de teste. No navegador, o botão "Mundo nativo" é disponibilizado após instalar os recursos e iniciar o cliente. O cliente original ainda é usado para entrar e mover. A interface de diagnóstico não é o novo jogo pronto.

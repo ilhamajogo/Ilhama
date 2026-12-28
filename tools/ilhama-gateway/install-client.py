@@ -108,7 +108,7 @@ with tempfile.TemporaryDirectory(dir=root.parent) as temp:
     parser.feed(html)
     if not parser.start_found:
         raise ValueError("Unexpected upstream browser shell: missing start control")
-    script = '<script defer src="ilhama-central-assets.js"></script>'
+    script = '<script defer src="ilhama-native-world.js"></script><script defer src="ilhama-central-assets.js"></script>'
     # Emscripten's minifier may omit closing head tags and attribute quotes.
     if re.search(r"</head\s*>", html, re.I):
         html = re.sub(r"</head\s*>", lambda m: script + m.group(), html, count=1, flags=re.I)
@@ -118,5 +118,6 @@ with tempfile.TemporaryDirectory(dir=root.parent) as temp:
         html += script
     entry.write_text(html, encoding="utf-8")
     shutil.copyfile(Path(__file__).with_name("central-assets.js"), root / "ilhama-central-assets.js")
+    shutil.copyfile(Path(__file__).with_name("native-world.js"), root / "ilhama-native-world.js")
 subprocess.run([sys.executable, str(Path(__file__).with_name("install-assets.py"))], check=True)
 print("Verified browser bundle installed.")
