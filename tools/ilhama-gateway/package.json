@@ -7,7 +7,8 @@
   },
   "scripts": {
     "start": "node server.cjs",
-    "build": "node --check server.cjs"
+    "build": "node --check server.cjs",
+    "test": "node --test gateway.test.cjs"
   },
   "dependencies": {
     "ws": "^8.18.3"
