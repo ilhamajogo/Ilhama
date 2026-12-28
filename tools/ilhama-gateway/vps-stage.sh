@@ -18,6 +18,8 @@ if ! docker container inspect ilhama-web-stage >/dev/null 2>&1; then
   TEMP=$(mktemp -d)
   trap 'rm -rf "$TEMP"' EXIT HUP INT TERM
   cp "$GATEWAY/VpsStage.Dockerfile" "$GATEWAY/package.json" "$GATEWAY/server.cjs" "$GATEWAY/browser-files.cjs" "$TEMP/"
+  # The temporary directory remains private; only non-secret build inputs are readable.
+  chmod 0644 "$TEMP/VpsStage.Dockerfile" "$TEMP/package.json" "$TEMP/server.cjs" "$TEMP/browser-files.cjs"
   docker build -t ilhama-web-stage:local -f "$TEMP/VpsStage.Dockerfile" "$TEMP"
   docker run -d --name ilhama-web-stage --restart unless-stopped --network ilhama-net \
     --env-file "$ROOT/web-stage.env" --memory=192m --memory-swap=256m \
