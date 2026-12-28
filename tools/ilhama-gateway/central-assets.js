@@ -1,4 +1,281 @@
 "use strict";
+
+function applyIlhamaMobileLayout(fs){
+  const tutorial="/modules/game_tutorial/controller/tutorial_controller.lua";
+  const iface="/modules/game_interface/gameinterface.lua";
+  const marker="-- ILHAMA_WEB_LAYOUT_V1";
+  const replaceOnce=(text,anchor,addition)=>{
+    if(text.split(anchor).length!==2)throw Error("Interface mobile incompatível com o cliente.");
+    return text.replace(anchor,()=>anchor+"\n"+addition);
+  };
+  let a=fs.readFile(tutorial,{encoding:"utf8"}), b=fs.readFile(iface,{encoding:"utf8"});
+  if(a.includes(marker)&&b.includes(marker))return;
+  if(a.includes(marker)||b.includes(marker))throw Error("Atualização de interface incompleta.");
+  a=replaceOnce(a,"function TutorialController:show()",`    -- ILHAMA_WEB_LAYOUT_V1
+    if self.ilhamaCompact then
+        self.ilhamaCompact:raise()
+        self.ilhamaCompact:focus()
+        return
+    end
+    local root = g_ui.getRootWidget()
+    local width = math.min(420, root:getWidth() - 16)
+    local row = math.max(25, math.min(38, math.floor((root:getHeight() - 112) / 6)))
+    local window = g_ui.createWidget('MainWindow', root)
+    self.ilhamaCompact = window
+    window:setText('Escolha sua vocação')
+    window:setWidth(width)
+    window:setHeight(70 + (#self.vocations + 1) * (row + 4))
+    local confirm = g_ui.createWidget('Button', window)
+    confirm:setText('Selecione uma vocação')
+    confirm:setEnabled(false)
+    confirm:setHeight(row)
+    confirm:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+    confirm:addAnchor(AnchorRight, 'parent', AnchorRight)
+    confirm:addAnchor(AnchorBottom, 'parent', AnchorBottom)
+    confirm.onClick = function()
+        if self.selectedVocation then self:confirmVocation() end
+    end
+    for i, vocation in ipairs(self.vocations) do
+        local choice = vocation
+        local button = g_ui.createWidget('Button', window)
+        button:setText(choice.name)
+        button:setHeight(row)
+        button:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+        button:addAnchor(AnchorRight, 'parent', AnchorRight)
+        button:addAnchor(AnchorTop, 'parent', AnchorTop)
+        button:setMarginTop((i - 1) * (row + 4))
+        button.onClick = function()
+            self.selectedVocation = choice
+            confirm:setText('Confirmar ' .. choice.name)
+            confirm:setEnabled(true)
+        end
+    end
+    window:raise()
+    window:focus()
+    do return end`);
+  a=replaceOnce(a,"function TutorialController:hide()",`    if self.ilhamaCompact then
+        self.ilhamaCompact:destroy()
+        self.ilhamaCompact = nil
+    end`);
+  b=replaceOnce(b,"function onGameStart()",`    -- ILHAMA_WEB_LAYOUT_V1
+    print('[ILHAMA-M4] login:ok')
+    scheduleEvent(function()
+        if not g_game.isOnline() then return end
+        local function step(name, callback)
+            local ok, err = pcall(callback)
+            print('[ILHAMA-M4] ' .. name .. ':' .. (ok and 'ok' or 'erro'))
+            if not ok then print('[Ilhama layout] ' .. tostring(err)) end
+            return ok
+        end
+        -- Do not let a saved desktop option or a missing optional module
+        -- prevent the core map and menu from being laid out.
+        step('expandir', function()
+            -- Mode 2 reopens desktop panels and queues extended-view callbacks.
+            setupViewMode(1)
+        end)
+        step('mapa', function()
+            gameRootPanel:breakAnchors()
+            gameRootPanel:fill('parent')
+            gameMapPanel:breakAnchors()
+            gameMapPanel:fill('parent')
+            gameMapPanel:setMarginTop(0)
+            gameMapPanel:setMarginBottom(0)
+            gameMapPanel:setOn(true)
+            gameMapPanel:show()
+            gameMapPanel:lower()
+            gameMapPanel:setKeepAspectRatio(false)
+            gameMapPanel:setLimitVisibleRange(true)
+            gameMapPanel:setZoom(11)
+            gameMapPanel:followCreature(g_game.getLocalPlayer())
+        end)
+        step('graficos', function()
+            gameMapPanel:setDrawLights(false)
+            gameMapPanel:setAntiAliasingMode(0)
+        end)
+        step('paineis', function()
+            gameLeftPanel:hide()
+            gameLeftExtraPanel:hide()
+            gameRightExtraPanel:hide()
+            gameRightPanel:hide()
+            gameMainRightPanel:hide()
+            gameBottomPanel:hide()
+            local root = gameRootPanel
+            local hiddenIds = {'bottomSplitter', 'gameBottomStatsBarPanel',
+                'gameBottomCooldownPanel', 'gameLeftActionPanel', 'gameRightActionPanel',
+                'lockLeftPanel', 'lockRightPanel', 'lockPanel', 'leftIncreaseSidePanels',
+                'leftDecreaseSidePanels', 'rightIncreaseSidePanels', 'rightDecreaseSidePanels',
+                'gameSelectLeftColumn', 'gameSelectRightColumn',
+                'gameSelectLeftExtraColumn', 'gameSelectRightExtraColumn'}
+            for _, id in ipairs(hiddenIds) do
+                local widget = root:getChildById(id)
+                if widget then widget:hide() end
+            end
+            gameTopPanel:breakAnchors()
+            gameTopPanel:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+            gameTopPanel:addAnchor(AnchorRight, 'parent', AnchorRight)
+            gameTopPanel:addAnchor(AnchorTop, 'parent', AnchorTop)
+            gameTopPanel:raise()
+            gameBottomActionPanel:raise()
+        end)
+        step('menu', function()
+        local previous = gameRootPanel:getChildById('ilhamaMobileBar')
+        if previous then previous:destroy() end
+        local bar = g_ui.createWidget('Panel', gameRootPanel)
+        bar:setId('ilhamaMobileBar')
+        bar:setHeight(54)
+        bar:setBackgroundColor('#171b25ee')
+        bar:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+        bar:addAnchor(AnchorRight, 'parent', AnchorRight)
+        bar:addAnchor(AnchorBottom, 'parent', AnchorBottom)
+        local function fitBar()
+            local width = math.floor(bar:getWidth() / 4)
+            for _, button in ipairs(bar:getChildren()) do
+                button:setWidth(width)
+            end
+        end
+        bar.onGeometryChange = fitBar
+        local active = nil
+        local function closeDrawer()
+            gameRightPanel:hide()
+            gameMainRightPanel:hide()
+            gameBottomPanel:hide()
+            active = nil
+        end
+        local function openDrawer(which)
+            if active == which then closeDrawer() return end
+            closeDrawer()
+            active = which
+            if which == 'chat' then
+                gameBottomPanel:breakAnchors()
+                gameBottomPanel:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+                gameBottomPanel:addAnchor(AnchorRight, 'parent', AnchorRight)
+                gameBottomPanel:addAnchor(AnchorBottom, 'ilhamaMobileBar', AnchorTop)
+                gameBottomPanel:setHeight(150)
+                gameBottomPanel:show()
+                gameBottomPanel:raise()
+            elseif which == 'inventory' or which == 'battle' or which == 'vip' or which == 'skills' then
+                -- Anchor drawers to the viewport, not the desktop splitter.
+                local width = math.min(260, math.floor(gameRootPanel:getWidth() * 0.78))
+                gameRightPanel:breakAnchors()
+                gameRightPanel:addAnchor(AnchorRight, 'parent', AnchorRight)
+                gameRightPanel:addAnchor(AnchorTop, 'gameTopPanel', AnchorBottom)
+                gameRightPanel:addAnchor(AnchorBottom, 'ilhamaMobileBar', AnchorTop)
+                gameRightPanel:setWidth(width)
+                if which == 'inventory' then
+                    gameMainRightPanel:breakAnchors()
+                    gameMainRightPanel:addAnchor(AnchorRight, 'parent', AnchorRight)
+                    gameMainRightPanel:addAnchor(AnchorTop, 'gameTopPanel', AnchorBottom)
+                    gameMainRightPanel:setWidth(width)
+                    gameMainRightPanel:setHeight(math.min(240, math.floor(gameRootPanel:getHeight() * 0.55)))
+                    gameMainRightPanel:show()
+                    gameMainRightPanel:raise()
+                else
+                    gameRightPanel:show()
+                    gameRightPanel:raise()
+                end
+                local module = modules[({inventory='game_inventory',battle='game_battle',vip='game_viplist',skills='game_skills'})[which]]
+                if module and module.ilhamaShowWindow then module.ilhamaShowWindow() end
+            end
+            bar:raise()
+        end
+        local function addButton(label, callback)
+            local button = g_ui.createWidget('Button', bar)
+            button:setText(label)
+            button:setHeight(46)
+            button:addAnchor(AnchorTop, 'parent', AnchorTop)
+            button:setMarginTop(4)
+            if #bar:getChildren() == 1 then
+                button:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+            else
+                button:addAnchor(AnchorLeft, 'prev', AnchorRight)
+            end
+            button.onClick = callback
+        end
+        addButton('Inventário', function() openDrawer('inventory') end)
+        addButton('Monstros', function() openDrawer('battle') end)
+        addButton('Chat', function() openDrawer('chat') end)
+        addButton('Mais', function()
+            if ilhamaMoreWindow then
+                ilhamaMoreWindow:destroy()
+                ilhamaMoreWindow = nil
+                return
+            end
+            local window = g_ui.createWidget('MainWindow', gameRootPanel)
+            ilhamaMoreWindow = window
+            window:setText('Menu Ilhama')
+            window:setWidth(math.min(300, gameRootPanel:getWidth() - 16))
+            window:setHeight(232)
+            local entries = {
+                {'Amigos', function() openDrawer('vip') end},
+                {'Skills', function() openDrawer('skills') end},
+                {'Loja', function() modules.game_store.toggle() end},
+                {'Missões', function() modules.game_questlog.toggle() end},
+                {'Fechar menus', closeDrawer}
+            }
+            for i, entry in ipairs(entries) do
+                local action = entry[2]
+                local button = g_ui.createWidget('Button', window)
+                button:setText(entry[1])
+                button:setHeight(30)
+                button:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+                button:addAnchor(AnchorRight, 'parent', AnchorRight)
+                button:addAnchor(AnchorTop, 'parent', AnchorTop)
+                button:setMarginTop((i - 1) * 34)
+                button.onClick = function()
+                    window:destroy()
+                    ilhamaMoreWindow = nil
+                    action()
+                end
+            end
+            window:raise()
+        end)
+        fitBar()
+        gameBottomActionPanel:breakAnchors()
+        gameBottomActionPanel:setMarginRight(0)
+        gameBottomActionPanel:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+        gameBottomActionPanel:addAnchor(AnchorRight, 'parent', AnchorRight)
+        gameBottomActionPanel:addAnchor(AnchorBottom, 'ilhamaMobileBar', AnchorTop)
+        gameBottomActionPanel:raise()
+        bar:raise()
+        end)
+        scheduleEvent(function()
+            if not g_game.isOnline() then return end
+            -- Refresh the viewport after the native layout has settled.
+            step('viewport', function()
+                gameMapPanel:breakAnchors()
+                gameMapPanel:fill('parent')
+                gameMapPanel:setKeepAspectRatio(false)
+                gameMapPanel:setZoom(11)
+                gameMapPanel:followCreature(g_game.getLocalPlayer())
+                if gameMapPanel:getWidth() < gameRootPanel:getWidth() - 4 then
+                    error('Map viewport is narrower than game root')
+                end
+            end)
+            step('tiles', function()
+                local player = g_game.getLocalPlayer()
+                local tile = player and g_map.getTile(player:getPosition())
+                if not tile or #tile:getThings() == 0 then error('No local map tile') end
+            end)
+        end, 2000)
+    end, 500)`);
+  b=replaceOnce(b,"function onGameEnd()",`    if ilhamaMoreWindow then
+        ilhamaMoreWindow:destroy()
+        ilhamaMoreWindow = nil
+    end
+    local bar = gameRootPanel:getChildById('ilhamaMobileBar')
+    if bar then bar:destroy() end`);
+  const windows=[
+    {path:"/modules/game_inventory/inventory.lua",code:"function ilhamaShowWindow()\n    if iconTopMenu and not iconTopMenu:isOn() then toggle() end\n    inventoryController.ui:show()\nend"},
+    {path:"/modules/game_battle/battle.lua",code:"function ilhamaShowWindow()\n    if battleButton and not battleButton:isOn() then toggle() end\nend"},
+    {path:"/modules/game_viplist/viplist.lua",code:"function ilhamaShowWindow()\n    if vipButton and not vipButton:isOn() then toggle() end\nend"},
+    {path:"/modules/game_skills/skills.lua",code:"function ilhamaShowWindow()\n    if skillsButton and not skillsButton:isOn() then toggle() end\nend"}
+  ].map(w=>({path:w.path,source:fs.readFile(w.path,{encoding:"utf8"})+"\n"+w.code+"\n"}));
+  for(const w of windows)fs.writeFile(w.path,w.source);
+  fs.writeFile(tutorial,a);
+  fs.writeFile(iface,b);
+  console.info("Ilhama mobile layout applied");
+}
+
 document.addEventListener("DOMContentLoaded",()=>{
   const start=document.getElementById("start");
   if(!start)return;
@@ -8,8 +285,27 @@ document.addEventListener("DOMContentLoaded",()=>{
   note.style.cssText="position:fixed;bottom:16px;left:12px;right:12px;z-index:10;color:white;background:#191919;padding:12px;font:14px sans-serif";
   note.textContent=location.pathname.startsWith("/preview/")?"Ilhama — prévia técnica, sem acesso ao jogo. Não informe dados de login.":"Ilhama — recursos gráficos gerenciados pelo servidor.";
   document.body.append(note);
-  const mobile = matchMedia("(pointer: coarse)").matches;
+  const mobile = matchMedia("(pointer: coarse)").matches || (navigator.maxTouchPoints > 0 && innerWidth < 1100);
   if(mobile){
+    // Local diagnostics only. No account details or runtime logs are uploaded.
+    const indicator=document.createElement("div");
+    indicator.style.cssText="position:fixed;top:4px;left:4px;z-index:13;max-width:82vw;background:#171b25d9;color:#fff;padding:4px 6px;font:10px sans-serif;pointer-events:none";
+    indicator.textContent="Ilhama Web · prévia nativa";
+    document.body.append(indicator);
+    const stages=new Map();
+    const report=(args)=>{
+      const m=args.map(String).join(" ").match(/\[ILHAMA-M4\] (login|expandir|mapa|graficos|paineis|menu|viewport|tiles):(ok|erro)/);
+      if(!m)return;
+      stages.set(m[1],m[2]);
+      indicator.textContent="M4 · "+Array.from(stages,([k,v])=>k+":"+v).join(" · ");
+    };
+    for(const name of ["log","info","warn","error"]){
+      const originalLog=console[name].bind(console);
+      console[name]=(...args)=>{originalLog(...args);try{report(args);}catch{}};
+    }
+    document.getElementById("canvas")?.addEventListener("webglcontextlost",()=>{
+      indicator.textContent="Ilhama Web · contexto WebGL perdido";
+    });
     const fit=document.createElement("button");
     fit.type="button";
     fit.textContent="Tela cheia / modo paisagem";
@@ -20,11 +316,11 @@ document.addEventListener("DOMContentLoaded",()=>{
       try{
         if(!document.fullscreenElement && document.documentElement.requestFullscreen)
           await document.documentElement.requestFullscreen();
-        if(screen.orientation?.lock) await screen.orientation.lock("landscape");
+        // Portrait is the primary layout; respect the player\u0027s chosen orientation.
       }catch{}
-      if(innerWidth<innerHeight)note.textContent="Gire o celular para a horizontal para visualizar melhor. Prévia sem acesso ao jogo.";
+      if(note.isConnected)note.textContent="Ilhama — layout vertical ou horizontal."
     });
-    start.addEventListener("click",()=>{fit.remove();},{once:true,capture:true});
+    start.addEventListener("click",()=>{fit.textContent="⛶";fit.setAttribute("aria-label","Tela cheia / modo paisagem");fit.style.cssText="position:fixed;top:4px;right:4px;z-index:12;width:38px;height:38px;color:white;background:#252b24b8;border:1px solid #99896c;border-radius:6px;font:22px sans-serif";},{once:true,capture:true});
   }
   start.addEventListener("click",async event=>{
     if(loaded)return;
@@ -64,6 +360,9 @@ document.addEventListener("DOMContentLoaded",()=>{
         }
       }
       if(count!==manifest.files.length)throw Error("Recursos incompletos.");
+      // Experimental branch: preserve the native login, protocol and input stack.
+      // The new web renderer consumes native world state, not a simulated server.
+      globalThis.IlhamaNativeWorld.install(fs);
       loaded=true;note.remove();start.disabled=false;start.click();
     }catch(error){note.textContent=String(error.message||error);}
     finally{busy=false;start.disabled=false;}
