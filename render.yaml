@@ -44,6 +44,13 @@ services:
     runtime: image
     image:
       url: ghcr.io/opentibiabr/canary:latest
+    # GAMBIARRA DE TESTE (so para testar pelo celular): o Render nao expoe as
+    # portas TCP do jogo na internet, entao o comando sobe um tunel TCP
+    # publico (bore.pub) em segundo plano, com portas publicas fixas
+    # 7171 (login) e 7172 (gameplay), e em seguida executa o start.sh oficial
+    # da imagem, que termina em "exec canary". Para desfazer, remova esta
+    # linha dockerCommand e volte CANARY_SERVER_IP para 127.0.0.1.
+    dockerCommand: bash -c 'mkdir -p /data/tunnel && cd /data/tunnel && if [ ! -x bore ]; then curl -fsSL -o bore.tar.gz https://github.com/ekzhang/bore/releases/download/v0.6.0/bore-v0.6.0-x86_64-unknown-linux-musl.tar.gz && tar xzf bore.tar.gz; fi; (./bore local 7171 --to bore.pub --port 7171 --local-host 127.0.0.1 > bore-7171.log 2>&1 &); (./bore local 7172 --to bore.pub --port 7172 --local-host 127.0.0.1 > bore-7172.log 2>&1 &); sleep 3; cat bore-7171.log bore-7172.log; exec /canary/start.sh'
     region: ohio
     plan: 2c-8g
     disk:
@@ -52,7 +59,7 @@ services:
       sizeGB: 20
     envVars:
       - key: CANARY_DB_HOST
-        value: ilhama-db-7hwa
+        value: ilhama-dbtest-c61t
       - key: CANARY_DB_PORT
         value: "3306"
       - key: CANARY_DB_NAME
@@ -64,7 +71,7 @@ services:
       - key: CANARY_SERVER_NAME
         value: Ilhama
       - key: CANARY_SERVER_IP
-        value: 127.0.0.1
+        value: bore.pub
       - key: CANARY_LOGIN_PORT
         value: "7171"
       - key: CANARY_GAME_PORT
@@ -92,7 +99,7 @@ services:
       - key: LOGIN_GRPC_PORT
         value: "9090"
       - key: MYSQL_HOST
-        value: ilhama-db-7hwa
+        value: ilhama-dbtest-c61t
       - key: MYSQL_PORT
         value: "3306"
       - key: MYSQL_DBNAME
@@ -104,7 +111,7 @@ services:
       - key: SERVER_NAME
         value: Ilhama
       - key: SERVER_IP
-        value: 127.0.0.1
+        value: bore.pub
       - key: SERVER_PORT
         value: "7172"
       - key: SERVER_LOCATION
@@ -126,7 +133,7 @@ services:
     plan: 0.5c-512mb
     envVars:
       - key: CANARY_DB_HOST
-        value: ilhama-db-7hwa
+        value: ilhama-dbtest-c61t
       - key: CANARY_DB_PORT
         value: "3306"
       - key: CANARY_DB_NAME
