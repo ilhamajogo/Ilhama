@@ -76,6 +76,27 @@ with tempfile.TemporaryDirectory(dir=root.parent) as temp:
     if root.exists():
         shutil.rmtree(root)
     shutil.copytree(candidate, root)
+    # The Emscripten file packager stores init.lua in the preloaded data.
+    # Keep the byte length unchanged so that package file offsets remain valid.
+    client_origin = os.environ.get("ILHAMA_CLIENT_ORIGIN", "")
+    if client_origin:
+        if client_origin != "https://ilhama.onrender.com":
+            raise ValueError("Unsupported Ilhama client origin")
+        old = b'["https://ilhama-gateway-test.onrender.com/login"]'
+        new = b'["https://ilhama.onrender.com/login"]'
+        replacement = new + b" " * (len(old) - len(new))
+        candidates_data = []
+        for data_file in root.glob("*.data"):
+            data = data_file.read_bytes()
+            if old in data:
+                candidates_data.append((data_file, data))
+        if len(candidates_data) != 1 or candidates_data[0][1].count(old) != 1:
+            raise ValueError("Expected exactly one preloaded Ilhama login endpoint")
+        data_file, data = candidates_data[0]
+        modified = data.replace(old, replacement, 1)
+        assert len(modified) == len(data)
+        data_file.write_bytes(modified)
+        print("Client login endpoint configured for the paid Ilhama domain.")
     entry = root / candidates[0].name
     html = entry.read_text(encoding="utf-8")
     class ShellParser(HTMLParser):

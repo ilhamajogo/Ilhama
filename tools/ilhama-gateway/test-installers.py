@@ -144,6 +144,21 @@ class InstallerTests(unittest.TestCase):
         self.assertTrue(manifest["ready"])
         self.assertEqual(len(manifest["files"]),5)
 
+    def test_paid_origin_preserves_data_offsets(self):
+        original = b'prefix\n["https://ilhama-gateway-test.onrender.com/login"] = {}\nsuffix'
+        client = zip_bytes({
+            "otclient.html": '<html><head></head><body><button id="start">Start</button></body></html>',
+            "otclient.js": "fixture",
+            "otclient.wasm": b"fixture",
+            "otclient.data": original,
+        })
+        self.run_client(client=client,env={"CLIENT_BUNDLE_SHA256":checksum(client),"ILHAMA_CLIENT_ORIGIN":"https://ilhama.onrender.com"})
+        data=(self.root / "client-dist" / "otclient.data").read_bytes()
+        self.assertEqual(len(data),len(original))
+        self.assertIn(b'["https://ilhama.onrender.com/login"]',data)
+        self.assertNotIn(b"ilhama-gateway-test",data)
+        self.assertEqual(data.index(b"suffix"),original.index(b"suffix"))
+
     def test_bad_client_digest(self):
         with self.assertRaisesRegex(ValueError,"SHA-256 mismatch"):
             self.run_client(env={"CLIENT_BUNDLE_SHA256":"0"*64})

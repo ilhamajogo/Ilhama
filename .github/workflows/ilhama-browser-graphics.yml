@@ -11,6 +11,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
+      ILHAMA_CLIENT_ORIGIN: https://ilhama.onrender.com
       CLIENT_ASSETS_URL: https://github.com/dudantas/tibia-client/releases/download/15.25.0a00a0/tibia-client-15.25.0a00a0.zip
       CLIENT_ASSETS_SHA256: 264361a161a7f7261fa08c4c3558939d209ae0cf14c860d456a4b90d4c49c943
     steps:
@@ -69,6 +70,11 @@ jobs:
               assert.ok(responses.some(r=>r.path.endsWith("/ilhama-central-assets.js")&&r.status===200),JSON.stringify(responses));
               const manifest=await page.evaluate(async()=>await (await fetch("ilhama-assets-manifest.json")).json());
               assert.equal(manifest.ready,true);
+              const configured=await page.evaluate(()=>{
+                const fs=typeof FS!=="undefined"?FS:globalThis.Module?.FS;
+                return fs.readFile("/init.lua",{encoding:"utf8"}).includes('["https://ilhama.onrender.com/login"]');
+              });
+              assert.equal(configured,true,"Expected paid-domain login endpoint in preloaded Lua");
               assert.equal(manifest.version,1525);
               assert.equal(manifest.files.length,4935);
               assert.equal(manifest.packs.length,13);
