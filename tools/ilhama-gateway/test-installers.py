@@ -109,6 +109,25 @@ class InstallerTests(unittest.TestCase):
         self.run_client(env={"CLIENT_BUNDLE_URL":"","CLIENT_BUNDLE_SHA256":"","CLIENT_ASSETS_URL":"","CLIENT_ASSETS_SHA256":""})
         self.assertIn("ilhama-central-assets.js", (self.root / "client-dist" / "otclient.html").read_text())
 
+    def test_local_assets_package(self):
+        bundle = self.root / "bundle"
+        bundle.mkdir()
+        (bundle / "ilhama-assets-1525.zip").write_bytes(self.assets)
+        (bundle / "ilhama-assets-1525.zip.sha256").write_text(checksum(self.assets))
+        self.run_client(env={"CLIENT_ASSETS_URL":"","CLIENT_ASSETS_SHA256":""})
+        manifest=json.loads((self.root / "client-dist" / "ilhama-assets-manifest.json").read_text())
+        self.assertTrue(manifest["ready"])
+
+    def test_catalog_without_sprites_rejected(self):
+        assets = zip_bytes({
+            "catalog-content.json":json.dumps(self.catalog[:2]),
+            "assets.json.sha256":"fixture",
+            "appearances.bin":b"a",
+            "static.bin":b"b"
+        })
+        with self.assertRaisesRegex(ValueError,"Missing appearances/staticdata/sprite"):
+            self.run_client(assets=assets,env={"CLIENT_ASSETS_SHA256":checksum(assets)})
+
     def test_bad_client_digest(self):
         with self.assertRaisesRegex(ValueError,"SHA-256 mismatch"):
             self.run_client(env={"CLIENT_BUNDLE_SHA256":"0"*64})

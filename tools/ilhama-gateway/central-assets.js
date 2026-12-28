@@ -8,6 +8,24 @@ document.addEventListener("DOMContentLoaded",()=>{
   note.style.cssText="position:fixed;bottom:16px;left:12px;right:12px;z-index:10;color:white;background:#191919;padding:12px;font:14px sans-serif";
   note.textContent=location.pathname.startsWith("/preview/")?"Ilhama — prévia técnica, sem acesso ao jogo. Não informe dados de login.":"Ilhama — recursos gráficos gerenciados pelo servidor.";
   document.body.append(note);
+  const mobile = matchMedia("(pointer: coarse)").matches;
+  if(mobile){
+    const fit=document.createElement("button");
+    fit.type="button";
+    fit.textContent="Tela cheia / modo paisagem";
+    fit.style.cssText="position:fixed;top:12px;right:12px;z-index:12;padding:10px;color:white;background:#252b24;border:1px solid #99896c;border-radius:6px;font:14px sans-serif";
+    document.body.append(fit);
+    fit.addEventListener("click",async event=>{
+      event.stopPropagation();
+      try{
+        if(!document.fullscreenElement && document.documentElement.requestFullscreen)
+          await document.documentElement.requestFullscreen();
+        if(screen.orientation?.lock) await screen.orientation.lock("landscape");
+      }catch{}
+      if(innerWidth<innerHeight)note.textContent="Gire o celular para a horizontal para visualizar melhor. Prévia sem acesso ao jogo.";
+    });
+    start.addEventListener("click",()=>{fit.remove();},{once:true,capture:true});
+  }
   start.addEventListener("click",async event=>{
     if(loaded)return;
     event.preventDefault();event.stopImmediatePropagation();

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install an explicitly authorized 15.25 assets ZIP from Ilhama Releases."""
+"""Install an authorized 15.25 assets ZIP from the repository or Releases."""
 import hashlib
 import json
 import os
@@ -15,11 +15,18 @@ root = Path(__file__).resolve().parent / "client-dist"
 url = os.environ.get("CLIENT_ASSETS_URL", "")
 digest = os.environ.get("CLIENT_ASSETS_SHA256", "")
 target = root / "assets-1525"
+local = root.parent / "bundle" / "ilhama-assets-1525.zip"
+local_digest = local.with_suffix(".zip.sha256")
+use_local = not url and not digest and (local.exists() or local_digest.exists())
+if use_local:
+    if not local.is_file() or not local_digest.is_file():
+        raise ValueError("Incomplete repository asset package")
+    digest = local_digest.read_text(encoding="utf-8").split()[0]
 if not url and not digest:
     print("No central assets configured; client shell only.")
     (root / "ilhama-assets-manifest.json").write_text('{"ready":false,"files":[]}')
     raise SystemExit(0)
-if not re.fullmatch(r"https://github\.com/ilhamajogo/Ilhama/releases/download/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\.zip", url):
+if not use_local and not re.fullmatch(r"https://github\.com/ilhamajogo/Ilhama/releases/download/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\.zip", url):
     raise ValueError("Expected an explicitly authorized Ilhama asset release ZIP.")
 if not re.fullmatch(r"[0-9a-fA-F]{64}", digest):
     raise ValueError("Expected an assets SHA-256 digest.")
@@ -28,8 +35,8 @@ with tempfile.TemporaryDirectory(dir=root.parent) as temp:
     archive = Path(temp) / "assets.zip"
     sha = hashlib.sha256()
     size = 0
-    with urllib.request.urlopen(url, timeout=90) as response, archive.open("wb") as output:
-        if not response.geturl().startswith("https://"):
+    with (local.open("rb") if use_local else urllib.request.urlopen(url, timeout=90)) as response, archive.open("wb") as output:
+        if not use_local and not response.geturl().startswith("https://"):
             raise ValueError("Insecure redirect")
         while chunk := response.read(1024 * 1024):
             size += len(chunk)
@@ -64,11 +71,15 @@ with tempfile.TemporaryDirectory(dir=root.parent) as temp:
         if not isinstance(catalog,list) or not all(isinstance(e,dict) for e in catalog):
             raise ValueError("Invalid catalog")
         types = {e.get("type") for e in catalog}
-        if not {"appearances","staticdata"}.issubset(types):
-            raise ValueError("Missing appearances/staticdata")
+        if not {"appearances","staticdata","sprite"}.issubset(types):
+            raise ValueError("Missing appearances/staticdata/sprite entries")
+        if any(not isinstance(e.get("file"),str) or not e["file"] for e in catalog if e.get("type") in {"appearances","staticdata","sprite"}):
+            raise ValueError("Missing catalog file name")
         names = {e["file"] for e in catalog if isinstance(e.get("file"),str)}
         if not names.issubset(selected) or "assets.json.sha256" not in selected:
             raise ValueError("Missing catalog files or asset manifest")
+        if any(selected[name].file_size == 0 for name in names):
+            raise ValueError("Empty catalog resource")
         names.update(("catalog-content.json","assets.json.sha256"))
         target.mkdir()
         manifest = []

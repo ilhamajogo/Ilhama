@@ -40,7 +40,14 @@ jobs:
               page.on("response",r=>{if(/\.(wasm|data|js)(\?|$)/.test(r.url())) responses.push({path:new URL(r.url()).pathname,status:r.status()});});
               page.on("pageerror",e=>runtimeErrors.push(e.message));
               page.on("console",m=>{if(m.type()==="error")console.log("browser:",m.text().slice(0,500));});
-              const response=await page.goto(process.env.PUBLIC_ORIGIN+"/preview",{waitUntil:"domcontentloaded",timeout:60000});
+              let response;
+              for(let i=0;i<6;i++){
+                response=await page.goto(process.env.PUBLIC_ORIGIN+"/preview",{waitUntil:"domcontentloaded",timeout:90000});
+                if(response.status()===200)break;
+                if(![502,503,504].includes(response.status()))break;
+                console.log("Render returned "+response.status()+"; retry "+(i+1));
+                await page.waitForTimeout(12000);
+              }
               assert.equal(response.status(),200);
               assert.ok(new URL(page.url()).pathname.startsWith("/preview/"));
               const protectedLogin=await context.request.post(process.env.PUBLIC_ORIGIN+"/login",{data:{}});
