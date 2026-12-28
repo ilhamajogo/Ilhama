@@ -95,6 +95,20 @@ class InstallerTests(unittest.TestCase):
         manifest=json.loads((self.root / "client-dist" / "ilhama-assets-manifest.json").read_text())
         self.assertFalse(manifest["ready"])
 
+    def test_minified_shell_in_repository(self):
+        client = zip_bytes({
+            "otclient.html": "<!doctype html><html><head><title>Test</title><body><button id=start>Start</button>",
+            "otclient.js": "/* synthetic */",
+            "otclient.wasm": b"\0asm\x01\0\0\0",
+            "otclient.data": b"fixture",
+        })
+        bundle = self.root / "bundle"
+        bundle.mkdir()
+        (bundle / "ilhama-browser-test.zip").write_bytes(client)
+        (bundle / "ilhama-browser-test.zip.sha256").write_text(checksum(client))
+        self.run_client(env={"CLIENT_BUNDLE_URL":"","CLIENT_BUNDLE_SHA256":"","CLIENT_ASSETS_URL":"","CLIENT_ASSETS_SHA256":""})
+        self.assertIn("ilhama-central-assets.js", (self.root / "client-dist" / "otclient.html").read_text())
+
     def test_bad_client_digest(self):
         with self.assertRaisesRegex(ValueError,"SHA-256 mismatch"):
             self.run_client(env={"CLIENT_BUNDLE_SHA256":"0"*64})
