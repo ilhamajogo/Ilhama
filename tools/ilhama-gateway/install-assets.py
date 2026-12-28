@@ -26,7 +26,11 @@ if not url and not digest:
     print("No central assets configured; client shell only.")
     (root / "ilhama-assets-manifest.json").write_text('{"ready":false,"files":[]}')
     raise SystemExit(0)
-if not use_local and not re.fullmatch(r"https://github\.com/ilhamajogo/Ilhama/releases/download/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\.zip", url):
+upstream = "https://github.com/dudantas/tibia-client/releases/download/15.25.0a00a0/tibia-client-15.25.0a00a0.zip"
+upstream_digest = "264361a161a7f7261fa08c4c3558939d209ae0cf14c860d456a4b90d4c49c943"
+if url == upstream and digest.lower() != upstream_digest:
+    raise ValueError("Pinned upstream archive checksum mismatch")
+if not use_local and url != upstream and not re.fullmatch(r"https://github\.com/ilhamajogo/Ilhama/releases/download/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\.zip", url):
     raise ValueError("Expected an explicitly authorized Ilhama asset release ZIP.")
 if not re.fullmatch(r"[0-9a-fA-F]{64}", digest):
     raise ValueError("Expected an assets SHA-256 digest.")
@@ -76,6 +80,12 @@ with tempfile.TemporaryDirectory(dir=root.parent) as temp:
         if any(not isinstance(e.get("file"),str) or not e["file"] for e in catalog if e.get("type") in {"appearances","staticdata","sprite"}):
             raise ValueError("Missing catalog file name")
         names = {e["file"] for e in catalog if isinstance(e.get("file"),str)}
+        # The upstream release places the manifest hash beside the assets directory.
+        if "assets.json.sha256" not in selected:
+            parent_prefix = prefix.rstrip("/").rsplit("/",1)[0] + "/" if "/" in prefix.rstrip("/") else ""
+            candidates = [e for e in entries if e.filename == parent_prefix + "assets.json.sha256" and not e.is_dir()]
+            if len(candidates) == 1 and not stat.S_ISLNK(candidates[0].external_attr >> 16):
+                selected["assets.json.sha256"] = candidates[0]
         if not names.issubset(selected) or "assets.json.sha256" not in selected:
             raise ValueError("Missing catalog files or asset manifest")
         if any(selected[name].file_size == 0 for name in names):
@@ -83,12 +93,25 @@ with tempfile.TemporaryDirectory(dir=root.parent) as temp:
         names.update(("catalog-content.json","assets.json.sha256"))
         target.mkdir()
         manifest = []
+        packs = []
+        packed = bytearray()
+        pack_limit = 8 * 1024 * 1024
+        def flush_pack():
+            if not packed:
+                return
+            name = f"ilhama-pack-{len(packs):03d}.bin"
+            (target / name).write_bytes(packed)
+            packs.append({"name":name,"bytes":len(packed),"sha256":hashlib.sha256(packed).hexdigest()})
+            packed.clear()
         for name in sorted(names):
-            path = target / name
-            with bundle.open(selected[name]) as source, path.open("xb") as output:
-                shutil.copyfileobj(source,output)
-            with path.open("rb") as file:
-                checksum = hashlib.file_digest(file,"sha256").hexdigest()
-            manifest.append({"name":name,"bytes":path.stat().st_size,"sha256":checksum})
-        (root / "ilhama-assets-manifest.json").write_text(json.dumps({"ready":True,"version":1525,"files":manifest}))
+            if selected[name].file_size > pack_limit:
+                raise ValueError("Resource exceeds browser pack limit")
+            data = bundle.read(selected[name])
+            if len(packed) + len(data) > pack_limit:
+                flush_pack()
+            manifest.append({"name":name,"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest(),"pack":len(packs),"offset":len(packed)})
+            packed.extend(data)
+        flush_pack()
+        (root / "ilhama-assets-manifest.json").write_text(json.dumps({"ready":True,"version":1525,"files":manifest,"packs":packs}))
+        print(f"Prepared {len(manifest)} files in {len(packs)} browser packs ({sum(p['bytes'] for p in packs)} bytes).")
 print("Verified central 15.25 assets installed.")

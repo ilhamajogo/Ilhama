@@ -44,19 +44,26 @@ document.addEventListener("DOMContentLoaded",()=>{
       if(!fs)throw Error("Cliente não inicializado.");
       const root="/data/things/1525";
       fs.mkdirTree(root);
-      const files=manifest.files.slice().sort((a,b)=>Number(a.name==="catalog-content.json")-Number(b.name==="catalog-content.json"));
+      const safeName=name=>typeof name==="string"&&/^[A-Za-z0-9_.-]+$/.test(name)&&![".",".."].includes(name);
+      if(!Array.isArray(manifest.packs)||!manifest.packs.length)throw Error("Pacotes de recursos ausentes.");
       let count=0;
-      for(const file of files){
-        if(!/^[A-Za-z0-9_.-]+$/.test(file.name)||[".",".."].includes(file.name))throw Error("Nome inválido.");
-        const r=await fetch("assets-1525/"+encodeURIComponent(file.name),{credentials:"same-origin"});
-        if(!r.ok)throw Error("Falha ao receber "+file.name);
+      for(let i=0;i<manifest.packs.length;i++){
+        const pack=manifest.packs[i];
+        if(!safeName(pack.name)||!Number.isSafeInteger(pack.bytes)||pack.bytes<1||pack.bytes>8388608)throw Error("Bloco inválido.");
+        note.textContent="Baixando gráficos: "+(i+1)+"/"+manifest.packs.length;
+        const r=await fetch("assets-1525/"+encodeURIComponent(pack.name),{credentials:"same-origin"});
+        if(!r.ok)throw Error("Falha ao receber bloco "+(i+1));
         const bytes=await r.arrayBuffer();
-        if(bytes.byteLength!==file.bytes)throw Error("Tamanho incorreto.");
+        if(bytes.byteLength!==pack.bytes)throw Error("Tamanho incorreto.");
         const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");
-        if(digest!==file.sha256)throw Error("Integridade inválida.");
-        fs.writeFile(root+"/"+file.name,new Uint8Array(bytes));
-        note.textContent="Preparando recursos: "+(++count)+"/"+files.length;
+        if(digest!==pack.sha256)throw Error("Integridade inválida.");
+        for(const file of manifest.files.filter(f=>f.pack===i)){
+          if(!safeName(file.name)||!Number.isSafeInteger(file.offset)||!Number.isSafeInteger(file.bytes)||file.offset<0||file.bytes<1||file.offset+file.bytes>bytes.byteLength)throw Error("Recurso inválido.");
+          fs.writeFile(root+"/"+file.name,new Uint8Array(bytes,file.offset,file.bytes));
+          count++;
+        }
       }
+      if(count!==manifest.files.length)throw Error("Recursos incompletos.");
       loaded=true;note.remove();start.disabled=false;start.click();
     }catch(error){note.textContent=String(error.message||error);}
     finally{busy=false;start.disabled=false;}

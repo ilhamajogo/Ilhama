@@ -86,7 +86,10 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual(manifest["version"],1525)
         self.assertEqual(len(manifest["files"]),5)
         for item in manifest["files"]:
-            data=(dist / "assets-1525" / item["name"]).read_bytes()
+            pack = manifest["packs"][item["pack"]]
+            contents=(dist / "assets-1525" / pack["name"]).read_bytes()
+            self.assertEqual(checksum(contents),pack["sha256"])
+            data=contents[item["offset"]:item["offset"]+item["bytes"]]
             self.assertEqual(len(data),item["bytes"])
             self.assertEqual(checksum(data),item["sha256"])
 
@@ -127,6 +130,19 @@ class InstallerTests(unittest.TestCase):
         })
         with self.assertRaisesRegex(ValueError,"Missing appearances/staticdata/sprite"):
             self.run_client(assets=assets,env={"CLIENT_ASSETS_SHA256":checksum(assets)})
+
+    def test_parent_hash_manifest(self):
+        assets = zip_bytes({
+            "client/assets/catalog-content.json":json.dumps(self.catalog),
+            "client/assets.json.sha256":"fixture",
+            "client/assets/appearances.bin":b"a",
+            "client/assets/static.bin":b"b",
+            "client/assets/sprite.lzma":b"c",
+        })
+        self.run_client(assets=assets,env={"CLIENT_ASSETS_SHA256":checksum(assets)})
+        manifest=json.loads((self.root / "client-dist" / "ilhama-assets-manifest.json").read_text())
+        self.assertTrue(manifest["ready"])
+        self.assertEqual(len(manifest["files"]),5)
 
     def test_bad_client_digest(self):
         with self.assertRaisesRegex(ValueError,"SHA-256 mismatch"):
