@@ -103,3 +103,12 @@ test("native effect order and missile state are validated",()=>{
   assert.equal(validWorld({...w,missiles:[{...w.missiles[0],ox:99999}]}),false);
   assert.equal(validWorld({...w,tiles:[{...tile,stack:[{kind:"effect",id:1}]}]}),false);
 });
+
+test("native numeric combat texts preserve exact value, color and visibility",()=>{
+  const txt={x:100,y:200,text:"+42",color:[0,255,0],ox:24,oy:-12,alpha:0.75};
+  assert.equal(validWorld({...world,texts:[txt]}),true);
+  assert.equal(validWorld({...world,texts:[{...txt,text:"invalid"}]}),false);
+  assert.equal(validWorld({...world,texts:[{...txt,alpha:1.2}]}),false);
+  assert.equal(validWorld({...world,texts:[{...txt,x:999}]}),false);
+  assert.equal(validWorld({...world,texts:[{...txt,color:[0,256,0]}]}),false);
+});

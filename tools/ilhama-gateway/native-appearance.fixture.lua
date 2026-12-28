@@ -64,3 +64,18 @@ local missile={getId=function() return 9 end,ilhamaMissileOffset=function() retu
 local m=ilhamaMissileSprite(missile)
 assert(m.visual.frames[1]==705 and m.ox==40.5 and m.oy==-16 and m.x==100)
 print('Native combat appearance fixture passed')
+
+-- Combat text values, RGB and motion are native, never derived from a health delta.
+local text={getText=function() return '125' end,
+    getColor=function() return {r=255,g=0,b=0} end,
+    ilhamaTextPosition=function() return {x=100,y=200,z=7} end,
+    ilhamaTextMotion=function() return {24,-12,0.75} end}
+local p={x=100,y=200,z=7}
+local result=ilhamaCombatText(text,p)
+assert(result.text=='125' and result.color[1]==255 and result.oy==-12 and result.alpha==0.75)
+text.getText=function() return '+42' end
+assert(ilhamaCombatText(text,p).text=='+42')
+assert(ilhamaCombatText(text,{x=100,y=200,z=8})==nil)
+text.getText=function() return 'not combat text' end
+assert(ilhamaCombatText(text,p)==nil)
+print('Native combat text fixture passed')

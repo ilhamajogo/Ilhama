@@ -82,4 +82,40 @@ insert("src/client/luafunctions.cpp",
 insert("src/client/luafunctions.cpp",
        '    g_lua.bindSingletonFunction("g_map", "getTile", &Map::getTile, &g_map);',
        '    g_lua.bindSingletonFunction("g_map", "ilhamaFloorMissiles", &Map::getFloorMissiles, &g_map);')
-print("Native visual-state and combat-appearance bindings added.")
+# Read motion and opacity from the original animated text timer.
+# The native draw path stays untouched; this returns a diagnostic center anchor
+# (rather than measuring the native glyphs) and the same fade progression.
+insert("src/client/animatedtext.h",
+       "    Position getPosition() const { return m_position; }",
+       "    std::vector<float> ilhamaTextMotion();")
+animated_path = root / "src/client/animatedtext.cpp"
+animated = animated_path.read_text(encoding="utf-8")
+anchor = "void AnimatedText::drawText(const Point& dest, const Rect& visibleRect)"
+if animated.count(anchor) != 1:
+    raise RuntimeError("Unexpected animated text renderer")
+helper = """std::vector<float> AnimatedText::ilhamaTextMotion()
+{
+    const float tf = g_gameConfig.getAnimatedTextDuration();
+    const float scale = g_app.getAnimatedTextScale();
+    if (tf <= 0 || scale <= 0) return {};
+    const float t = m_animationTimer.ticksElapsed();
+    if (t >= tf) return {};
+    float x = 24.f / scale + m_offset.x;
+    if (g_game.getFeature(Otc::GameDiagonalAnimatedText))
+        x -= 4.f * scale * t / tf + 8.f * scale * t * t / (tf * tf);
+    const float y = 8.f / scale - 48.f * scale * t / tf + m_offset.y;
+    const float t0 = tf / 1.2f;
+    const float alpha = t > t0 ? 1.f - (t - t0) / (tf - t0) : 1.f;
+    return {x, y, alpha};
+}
+
+"""
+animated_path.write_text(animated.replace(anchor, helper + anchor, 1), encoding="utf-8")
+insert("src/client/luafunctions.cpp",
+       '    g_lua.bindClassMemberFunction<AnimatedText>("getText", &AnimatedText::getText);',
+       '''    g_lua.bindClassMemberFunction<AnimatedText>("ilhamaTextPosition", &AnimatedText::getPosition);
+    g_lua.bindClassMemberFunction<AnimatedText>("ilhamaTextMotion", &AnimatedText::ilhamaTextMotion);''')
+insert("src/client/luafunctions.cpp",
+       '    g_lua.bindSingletonFunction("g_map", "addAnimatedText", &Map::addAnimatedText, &g_map);',
+       '    g_lua.bindSingletonFunction("g_map", "ilhamaAnimatedTexts", &Map::getAnimatedTexts, &g_map);')
+print("Native visual-state, combat appearance and text bindings added.")

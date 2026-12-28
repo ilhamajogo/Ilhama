@@ -137,6 +137,18 @@ local function ilhamaMissileSprite(missile)
     local pos = missile:getPosition()
     return {id=missile:getId(),x=pos.x,y=pos.y,ox=offset[1],oy=offset[2],visual=visual}
 end
+-- Read only numeric combat texts that the native client already displays.
+local function ilhamaCombatText(text, p)
+    if not text.ilhamaTextMotion then return nil end
+    local pos = text:ilhamaTextPosition()
+    if not pos or pos.z ~= p.z or math.abs(pos.x-p.x)>4 or math.abs(pos.y-p.y)>4 then return nil end
+    local value = text:getText()
+    if type(value)~='string' or #value>24 or not value:match('^[+-]?%d+$') then return nil end
+    local color = text:getColor()
+    local motion = text:ilhamaTextMotion()
+    if type(color)~='table' or #motion~=3 then return nil end
+    return {x=pos.x,y=pos.y,text=value,color={color.r,color.g,color.b},ox=motion[1],oy=motion[2],alpha=motion[3]}
+end
 local function ilhamaExportSprites()
     local attempted = 0
     for id, _ in pairs(ilhamaSpriteQueue) do
@@ -252,6 +264,17 @@ local function ilhamaSnapshot()
     end
     local world = {player={x=p.x,y=p.y,z=p.z,id=player:getId(),ox=camera.x,oy=camera.y},tiles=tiles}
     if #missiles>0 then world.missiles=missiles end
+    local texts = {}
+    if g_map.ilhamaAnimatedTexts then
+        for _,entry in ipairs(g_map.ilhamaAnimatedTexts()) do
+            local ok,txt = pcall(ilhamaCombatText,entry,p)
+            if ok and txt then
+                texts[#texts+1]=txt
+                if #texts>=128 then break end
+            end
+        end
+    end
+    if #texts>0 then world.texts=texts end
     local encoded = json.encode(world)
     if encoded ~= ilhamaLastWorld then
         ilhamaLastWorld = encoded
@@ -336,6 +359,12 @@ end
         w.missiles.every(m=>integer(m.id,1,4294967295)&&integer(m.x,0,65534)&&integer(m.y,0,65534)&&
           Number.isFinite(m.ox)&&Number.isFinite(m.oy)&&Math.abs(m.ox)<=8192&&Math.abs(m.oy)<=8192&&
           Math.abs(m.x+m.ox/32-p.x)<=6&&Math.abs(m.y+m.oy/32-p.y)<=6&&validPart(m.visual)))) &&
+      (w.texts===undefined||(Array.isArray(w.texts)&&w.texts.length<=128&&w.texts.every(t=>
+        integer(t.x,0,65534)&&integer(t.y,0,65534)&&Math.abs(t.x-p.x)<=4&&Math.abs(t.y-p.y)<=4&&
+        typeof t.text==="string"&&t.text.length<=24&&/^[+-]?\d+$/.test(t.text)&&
+        Array.isArray(t.color)&&t.color.length===3&&t.color.every(c=>integer(c,0,255))&&
+        Number.isFinite(t.ox)&&Math.abs(t.ox)<=512&&Number.isFinite(t.oy)&&Math.abs(t.oy)<=512&&
+        Number.isFinite(t.alpha)&&t.alpha>=0&&t.alpha<=1))) &&
       Array.isArray(w.tiles) && w.tiles.length<=81 &&
       w.tiles.every(t=>integer(t.x,0,65534)&&integer(t.y,0,65534)&&
         Math.abs(t.x-p.x)<=4&&Math.abs(t.y-p.y)<=4&&Array.isArray(t.stack)&&
@@ -407,7 +436,7 @@ end
     panel.style.cssText="position:fixed;inset:8px 8px 56px;z-index:29;background:#12191f;color:#f0f4f6;padding:12px;overflow:auto;font:14px system-ui;box-sizing:border-box";
     const title=doc.createElement("h2");title.textContent="Mapa de diagnóstico — estado nativo";
     const status=doc.createElement("p");status.textContent="Entre no jogo pelo cliente nativo.";
-    const hint=doc.createElement("p");hint.textContent="Prévia parcial. A nova compilação WASM fornece as fases e offsets reais; a antiga só exibe poses paradas. Efeitos e projéteis usam dados nativos quando disponíveis; pisos, textos de dano e oclusão completa ainda pendentes.";
+    const hint=doc.createElement("p");hint.textContent="Prévia parcial. A nova compilação WASM fornece as fases e offsets reais; a antiga só exibe poses paradas. Efeitos e projéteis usam dados nativos quando disponíveis; pisos, oclusão completa ainda pendente; textos numéricos nativos em prova visual.";
     const canvas=doc.createElement("canvas");canvas.width=540;canvas.height=540;
     canvas.style.cssText="display:block;width:min(100%,540px);height:auto;image-rendering:pixelated";
     panel.append(title,status,hint,canvas);doc.body.append(panel,button);
@@ -481,6 +510,17 @@ end
         if(frames)for(const img of frames)
           ctx.drawImage(img,...spriteRect(x+m.ox*60/32,y+m.oy*60/32,img.width,img.height,m.visual.dx,m.visual.dy));
       }
+      // Text values, color and motion come from the native animated-text objects.
+      // Canvas font is diagnostic, not pixel-equivalent to the original font.
+      ctx.save();
+      ctx.textAlign="center";ctx.font="bold 18px monospace";ctx.lineWidth=3;
+      for(const t of current.texts||[]){
+        const [x,y]=at(t),tx=x+t.ox*60/32,ty=y+t.oy*60/32;
+        ctx.globalAlpha=t.alpha;
+        ctx.strokeStyle="#101010";ctx.fillStyle="rgb("+t.color.join(",")+")";
+        ctx.strokeText(t.text,tx,ty);ctx.fillText(t.text,tx,ty);
+      }
+      ctx.restore();
     }
     return m=>{
       if(m.kind==="online"){reset();status.textContent="Conectado; aguardando dados reais do mapa.";return;}

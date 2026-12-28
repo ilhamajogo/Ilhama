@@ -45,3 +45,8 @@ A compilação experimental aplica um patch mínimo ao upstream fixado: reutiliz
 ## Fase 3B — efeitos e projéteis nativos
 
 A nova compilação expõe os efeitos ativos de cada tile, a fase e o padrão obtidos do próprio Effect::draw (extraídos para um helper compartilhado) e os projéteis ativos do piso com deslocamento baseado no mesmo relógio usado por Missile::draw. O Canvas compõe os efeitos após criaturas e antes dos objetos superiores e os projéteis após os tiles. Nenhum cálculo de ataque, dano, alcance, cadência ou loot é feito pelo frontend. Limitações: leitura diagnóstica de 100 ms pode perder efeitos curtos, ainda não há textos de dano, iluminação, opacidade/shaders ou múltiplos pisos; o patch C++ precisa compilar e ser validado no cliente real. A nova build é isolada e não substitui a produção.
+
+
+## Fase 3C — números de combate nativos
+
+O adaptador lê exclusivamente os textos numéricos existentes na coleção AnimatedText do OTClient, com sua posição, RGB e progressão do relógio nativo. O helper C++ usa os parâmetros originais de deslocamento e fade; não altera o caminho de desenho original. Não deduz dano ou cura de diferenças de HP e não envia comandos ao Canary. A fonte e o posicionamento no Canvas são diagnósticos; a amostragem de 100 ms pode omitir textos breves. A validação inclui fixtures Lua/JS, mas compilação WASM, teste com recursos reais e sessão multiplayer continuam necessários.
