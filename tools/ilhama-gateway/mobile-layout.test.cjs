@@ -21,7 +21,11 @@ test("mobile layout preserves underlying game calls and applies once",()=>{
   const once=[...f.files.values()];
   assert.match(once[0],/self:confirmVocation\(\)/);
   assert.match(once[0],/self:loadHtml\('desktop'\)/);
-  assert.match(once[1],/showLeftPanel', false, true/);
+  assert.match(once[1],/gameLeftPanel:hide\(\)/);
+  assert.match(once[1],/pcall\(callback\)/);
+  assert.match(once[1],/gameMapPanel:setDrawLights\(false\)/);
+  assert.match(once[1],/gameMapPanel:setAntiAliasingMode\(0\)/);
+  assert.match(once[1],/g_map.getTile\(player:getPosition\(\)\)/);
   assert.match(once[1],/setupViewMode\(2\)/);
   assert.match(once[1],/ilhamaMobileBar/);
   assert.match(once[1],/gameBottomPanel:hide\(\)/);

@@ -58,27 +58,45 @@ function applyIlhamaMobileLayout(fs){
         self.ilhamaCompact = nil
     end`);
   b=replaceOnce(b,"function onGameStart()",`    -- ILHAMA_WEB_LAYOUT_V1
+    print('[ILHAMA-M3] login:ok')
     scheduleEvent(function()
         if not g_game.isOnline() then return end
-        local options = modules.client_options
-        options.setOption('showLeftExtraPanel', false, true)
-        options.setOption('showLeftPanel', false, true)
-        options.setOption('showRightExtraPanel', false, true)
-        options.setOption('dontStretchShrink', false, true)
-        options.setOption('hudScale', 0, true)
-        setupViewMode(1)
-        setupViewMode(2)
-        gameMapPanel:setKeepAspectRatio(false)
-        gameMapPanel:fill('parent')
-        gameRootPanel:fill('parent')
-        gameLeftPanel:hide()
-        gameLeftExtraPanel:hide()
-        gameRightExtraPanel:hide()
-        gameRightPanel:hide()
-        gameMainRightPanel:hide()
-        gameBottomPanel:hide()
-        gameTopPanel:raise()
-        gameBottomActionPanel:raise()
+        local function step(name, callback)
+            local ok, err = pcall(callback)
+            print('[ILHAMA-M3] ' .. name .. ':' .. (ok and 'ok' or 'erro'))
+            if not ok then print('[Ilhama layout] ' .. tostring(err)) end
+            return ok
+        end
+        -- Do not let a saved desktop option or a missing optional module
+        -- prevent the core map and menu from being laid out.
+        step('expandir', function()
+            setupViewMode(1)
+            setupViewMode(2)
+        end)
+        step('mapa', function()
+            gameRootPanel:fill('parent')
+            gameMapPanel:setKeepAspectRatio(false)
+            gameMapPanel:fill('parent')
+            gameMapPanel:followCreature(g_game.getLocalPlayer())
+            gameMapPanel:setOn(true)
+        end)
+        step('graficos', function()
+            gameMapPanel:setDrawLights(false)
+            gameMapPanel:setAntiAliasingMode(0)
+        end)
+        step('paineis', function()
+            gameLeftPanel:hide()
+            gameLeftExtraPanel:hide()
+            gameRightExtraPanel:hide()
+            gameRightPanel:hide()
+            gameMainRightPanel:hide()
+            gameBottomPanel:hide()
+            gameTopPanel:raise()
+            gameBottomActionPanel:raise()
+        end)
+        step('menu', function()
+        local previous = gameRootPanel:getChildById('ilhamaMobileBar')
+        if previous then previous:destroy() end
         local bar = g_ui.createWidget('Panel', gameRootPanel)
         bar:setId('ilhamaMobileBar')
         bar:setHeight(54)
@@ -180,6 +198,15 @@ function applyIlhamaMobileLayout(fs){
         fitBar()
         gameBottomActionPanel:addAnchor(AnchorBottom, 'ilhamaMobileBar', AnchorTop)
         bar:raise()
+        end)
+        scheduleEvent(function()
+            if not g_game.isOnline() then return end
+            step('tiles', function()
+                local player = g_game.getLocalPlayer()
+                local tile = player and g_map.getTile(player:getPosition())
+                if not tile or #tile:getThings() == 0 then error('No local map tile') end
+            end)
+        end, 2000)
     end, 500)`);
   b=replaceOnce(b,"function onGameEnd()",`    if ilhamaMoreWindow then
         ilhamaMoreWindow:destroy()
@@ -210,6 +237,25 @@ document.addEventListener("DOMContentLoaded",()=>{
   document.body.append(note);
   const mobile = matchMedia("(pointer: coarse)").matches || (navigator.maxTouchPoints > 0 && innerWidth < 1100);
   if(mobile){
+    // Local diagnostics only. No account details or runtime logs are uploaded.
+    const indicator=document.createElement("div");
+    indicator.style.cssText="position:fixed;top:4px;left:4px;z-index:13;max-width:82vw;background:#171b25d9;color:#fff;padding:4px 6px;font:10px sans-serif;pointer-events:none";
+    indicator.textContent="M3 · aguardando login";
+    document.body.append(indicator);
+    const stages=new Map();
+    const report=(args)=>{
+      const m=args.map(String).join(" ").match(/\[ILHAMA-M3\] (login|expandir|mapa|graficos|paineis|menu|tiles):(ok|erro)/);
+      if(!m)return;
+      stages.set(m[1],m[2]);
+      indicator.textContent="M3 · "+Array.from(stages,([k,v])=>k+":"+v).join(" · ");
+    };
+    for(const name of ["log","info","warn","error"]){
+      const originalLog=console[name].bind(console);
+      console[name]=(...args)=>{originalLog(...args);try{report(args);}catch{}};
+    }
+    document.getElementById("canvas")?.addEventListener("webglcontextlost",()=>{
+      indicator.textContent="M3 · contexto WebGL perdido";
+    });
     const fit=document.createElement("button");
     fit.type="button";
     fit.textContent="Tela cheia / modo paisagem";
@@ -222,7 +268,7 @@ document.addEventListener("DOMContentLoaded",()=>{
           await document.documentElement.requestFullscreen();
         // Portrait is the primary layout; respect the player\u0027s chosen orientation.
       }catch{}
-      if(innerWidth<innerHeight && note.isConnected)note.textContent="Gire o celular para a horizontal para ampliar a área do mapa.";
+      if(note.isConnected)note.textContent="Ilhama — layout vertical ou horizontal."
     });
     start.addEventListener("click",()=>{fit.textContent="⛶";fit.setAttribute("aria-label","Tela cheia / modo paisagem");fit.style.cssText="position:fixed;top:4px;right:4px;z-index:12;width:38px;height:38px;color:white;background:#252b24b8;border:1px solid #99896c;border-radius:6px;font:22px sans-serif";},{once:true,capture:true});
   }
