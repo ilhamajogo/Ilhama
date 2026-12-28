@@ -1,0 +1,15 @@
+{
+  "name": "ilhama-test-gateway",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.cjs",
+    "build": "node --check server.cjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.3"
+  }
+}
