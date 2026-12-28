@@ -9,6 +9,11 @@ function entry(){
   }
   return null;
 }
+function previewAvailable(){
+  try{
+    return !!entry() && JSON.parse(fs.readFileSync(path.join(root,"ilhama-assets-manifest.json"),"utf8")).ready===false;
+  }catch{return false;}
+}
 function isolation(res){
   res.setHeader("Cross-Origin-Opener-Policy","same-origin");
   res.setHeader("Cross-Origin-Embedder-Policy","require-corp");
@@ -19,22 +24,24 @@ function isolation(res){
 function serve(req,res,authorized){
   if(!["GET","HEAD"].includes(req.method))return false;
   const url=new URL(req.url,"http://localhost");
-  if(url.pathname!=="/"&&!url.pathname.startsWith("/client/"))return false;
+  const preview=url.pathname==="/preview"||url.pathname==="/preview/"||url.pathname.startsWith("/preview/");
+  if(!preview&&url.pathname!=="/"&&!url.pathname.startsWith("/client/"))return false;
   isolation(res);
-  if(!authorized(req)){
+  if(preview&&!previewAvailable()){res.writeHead(404);res.end();return true;}
+  if(!preview&&!authorized(req)){
     res.writeHead(303,{Location:"/access"});res.end();return true;
   }
-  if(url.pathname==="/"){
+  if(url.pathname==="/"||url.pathname==="/preview"||url.pathname==="/preview/"){
     const name=entry();
-    if(name){res.writeHead(302,{Location:"/client/"+name});res.end();}
+    if(name){res.writeHead(302,{Location:(preview?"/preview/":"/client/")+name});res.end();}
     else{res.writeHead(503,{"Content-Type":"text/html; charset=utf-8"});res.end('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ilhama</title><h1>Ilhama — ambiente de teste</h1><p>Cliente WebAssembly ainda não publicado.</p><p><a href="/readyz">Estado dos serviços</a></p></html>');}
     return true;
   }
   let rel;
-  try{rel=decodeURIComponent(url.pathname.slice("/client/".length));}catch{res.writeHead(400);res.end();return true;}
+  try{rel=decodeURIComponent(url.pathname.slice((preview?"/preview/":"/client/").length));}catch{res.writeHead(400);res.end();return true;}
   const ext=path.extname(rel).toLowerCase();
   const isAsset=/^assets-1525\/[A-Za-z0-9_.-]+$/.test(rel);
-  if((!mime[ext] && !isAsset) || rel.includes("\\") || rel.split("/").some(x=>!x||x==="."||x==="..")||rel.includes("\0")){
+  if((preview&&(isAsset||rel.includes("/"))) || (!mime[ext] && !isAsset) || rel.includes("\\") || rel.split("/").some(x=>!x||x==="."||x==="..")||rel.includes("\0")){
     res.writeHead(404);res.end();return true;
   }
   const filename=path.resolve(root,rel);
@@ -53,4 +60,4 @@ function serve(req,res,authorized){
   }catch{res.writeHead(404);res.end();}
   return true;
 }
-module.exports={serve,entry};
+module.exports={serve,entry,previewAvailable};

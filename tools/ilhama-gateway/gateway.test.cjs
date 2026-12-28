@@ -28,6 +28,10 @@ test("gateway readiness, access control, HTTP and binary relay", {timeout:15000}
   const clientDir=fs.mkdtempSync(path.join(os.tmpdir(),"ilhama-client-"));
   fs.writeFileSync(path.join(clientDir,"otclient.html"),"<html>test client</html>");
   fs.writeFileSync(path.join(clientDir,"otclient.wasm"),Buffer.from([0,97,115,109]));
+  const manifestPath=path.join(clientDir,"ilhama-assets-manifest.json");
+  fs.writeFileSync(manifestPath,JSON.stringify({ready:false,files:[]}));
+  fs.mkdirSync(path.join(clientDir,"assets-1525"));
+  fs.writeFileSync(path.join(clientDir,"assets-1525","test.lzma"),"not public");
   t.after(()=>fs.rmSync(clientDir,{recursive:true,force:true}));
   const child=spawn(process.execPath,["server.cjs"],{cwd:__dirname,env:{...process.env,PORT:"19090",GAME_HOST:"127.0.0.1",LOGIN_HOST:"127.0.0.1",GATEWAY_TOKEN:token,CLIENT_DIR:clientDir},stdio:"inherit"});
   t.after(()=>{child.kill();login.close();game.close();});
@@ -52,6 +56,13 @@ test("gateway readiness, access control, HTTP and binary relay", {timeout:15000}
   assert.equal((await fetch(base+"/",{redirect:"manual"})).headers.get("location"),"/access");
   const page=await fetch(base+"/",{headers:{Cookie:cookie},redirect:"manual"});
   assert.equal(page.headers.get("location"),"/client/otclient.html");
+  assert.equal((await fetch(base+"/preview",{redirect:"manual"})).headers.get("location"),"/preview/otclient.html");
+  assert.equal((await fetch(base+"/preview/otclient.html")).status,200);
+  assert.equal((await fetch(base+"/preview/otclient.wasm")).status,200);
+  assert.equal((await fetch(base+"/preview/assets-1525/test.lzma")).status,404);
+  fs.writeFileSync(manifestPath,JSON.stringify({ready:true,files:[]}));
+  assert.equal((await fetch(base+"/preview/otclient.html")).status,404);
+  fs.writeFileSync(manifestPath,JSON.stringify({ready:false,files:[]}));
   const html=await fetch(base+"/client/otclient.html",{headers:{Cookie:cookie}});
   assert.equal(html.headers.get("cross-origin-opener-policy"),"same-origin");
   assert.equal(html.headers.get("cross-origin-embedder-policy"),"require-corp");

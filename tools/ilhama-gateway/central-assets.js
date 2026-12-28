@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   const note=document.createElement("p");
   note.setAttribute("role","status");
   note.style.cssText="position:fixed;bottom:16px;left:12px;right:12px;z-index:10;color:white;background:#191919;padding:12px;font:14px sans-serif";
-  note.textContent="Ilhama — recursos gráficos gerenciados pelo servidor.";
+  note.textContent=location.pathname.startsWith("/preview/")?"Ilhama — prévia técnica, sem acesso ao jogo. Não informe dados de login.":"Ilhama — recursos gráficos gerenciados pelo servidor.";
   document.body.append(note);
   start.addEventListener("click",async event=>{
     if(loaded)return;
@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       if(!response.ok)throw Error("Catálogo central indisponível.");
       const manifest=await response.json();
       if(!manifest.ready){
-        loaded=true;note.textContent="Recursos de jogo ainda não publicados. Apenas teste da interface.";
+        loaded=true;note.textContent="Recursos de jogo ainda não publicados. Apenas teste de inicialização; não informe dados de login.";
         start.disabled=false;start.click();return;
       }
       if(manifest.version!==1525||!Array.isArray(manifest.files))throw Error("Versão de recursos incompatível.");
