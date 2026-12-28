@@ -2,6 +2,7 @@
 const http = require("node:http");
 const net = require("node:net");
 const crypto = require("node:crypto");
+const browserFiles = require("./browser-files.cjs");
 const { WebSocketServer, WebSocket } = require("ws");
 
 const gameHost = process.env.GAME_HOST || "ilhama-game-7hwa";
@@ -92,6 +93,7 @@ const server=http.createServer((req,res)=>{
     });
     return;
   }
+  if(browserFiles.serve(req,res,authorized))return;
   if(req.method!=="POST" || req.url!=="/login") return json(res,404,{error:"not_found"});
   if(!authorized(req))return json(res,403,{error:"access_denied"});
   const chunks=[];let size=0;
