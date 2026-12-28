@@ -1,4 +1,4 @@
-name: Ilhama browser client build
+name: Ilhama browser compatibility renderer build
 on:
   push:
     branches: ['test/ilhama-gateway']
@@ -37,7 +37,7 @@ jobs:
       - name: Store build for integration testing
         uses: actions/upload-artifact@v4
         with:
-          name: ilhama-otclient-browser-1525-configured
+          name: ilhama-otclient-browser-1525-compat-renderer
           path: |
             otclient-source/build-emscripten-web
             otclient-source/docker-browser-build.log

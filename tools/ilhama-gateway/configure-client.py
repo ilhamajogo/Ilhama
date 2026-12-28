@@ -31,3 +31,32 @@ old_fallback = """        if (!httpLogin && (!result || result.status != Success
 assert code.count(old_fallback) == 1, "browser login fallback changed"
 login.write_text(code.replace(old_fallback, ""))
 print("Ilhama browser configuration applied; authorized 15.25 assets still required.")
+
+# Mobile WebGL experiment: avoid nested rendering jobs waiting on the same pool.
+# Retain the native renderer for non-browser targets.
+application = root / "src/framework/core/graphicalapplication.cpp"
+code = application.read_text()
+needle = "            } else if (canDrawMap()) {\n"
+assert code.count(needle) == 1
+code = code.replace(needle, needle + """#ifdef __EMSCRIPTEN__
+                if (canDrawForeground)
+                    g_ui.render(DrawPoolType::FOREGROUND);
+                m_drawEvents->draw(DrawPoolType::MAP);
+                for (const auto type : { DrawPoolType::LIGHT, DrawPoolType::FOREGROUND_MAP }) {
+                    if (m_drawEvents->canDraw(type))
+                        m_drawEvents->draw(type);
+                }
+#else
+""")
+needle = "                tasks.wait();\n                tasks.clear();"
+assert code.count(needle) == 1
+code = code.replace(needle, needle + "\n#endif")
+application.write_text(code)
+
+# Map sprites use a separate texture atlas from the desktop UI. Disable the
+# map atlas for the compatibility build; use individual textures instead.
+config = root / "config.ini"
+code = config.read_text()
+assert code.count("mapAtlasSize = 0") == 1
+config.write_text(code.replace("mapAtlasSize = 0", "mapAtlasSize = -1"))
+print("Ilhama experimental browser renderer: sequential draw preparation, map atlas disabled.")
