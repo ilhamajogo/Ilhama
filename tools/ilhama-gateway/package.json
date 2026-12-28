@@ -7,10 +7,11 @@
   },
   "scripts": {
     "start": "node server.cjs",
-    "build": "node --check server.cjs && node --check browser-files.cjs && node --check central-assets.js && node --check native-world.js && node install-client.cjs",
-    "test": "node --test gateway.test.cjs mobile-layout.test.cjs native-world.test.cjs"
+    "build": "node --check server.cjs && node --check browser-files.cjs && node --check central-assets.js && node --check native-world.js && node install-client.cjs && node prepare-ui-assets.cjs",
+    "test": "node --test gateway.test.cjs mobile-layout.test.cjs native-world.test.cjs ui-assets.test.cjs"
   },
   "dependencies": {
-    "ws": "^8.18.3"
+    "ws": "^8.18.3",
+    "pngjs": "^7.0.0"
   }
 }

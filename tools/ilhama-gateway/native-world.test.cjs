@@ -134,3 +134,12 @@ test("HUD uses native character data and the bounded map viewport",()=>{
   assert.match(compactLua,/gameMapPanel:setMarginTop\(headerHeight\)/);
   assert.match(compactLua,/ilhamaChatStrip/);
 });
+
+test("custom sprites and menu preserve native actions",()=>{
+  const {compactLua}=require("./native-world.js");
+  assert.match(compactLua,/\/images\/ilhama-ui\//);
+  assert.match(compactLua,/icon:setImageSource\(file,false\)/);
+  assert.match(compactLua,/local cols=portrait and 2 or 3/);
+  assert.match(compactLua,/nativeMenu\('game_prey','toggle'\)/);
+  assert.match(compactLua,/ilhamaOpenDrawer\('inventory'\)/);
+});

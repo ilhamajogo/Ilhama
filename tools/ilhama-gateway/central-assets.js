@@ -360,6 +360,24 @@ document.addEventListener("DOMContentLoaded",()=>{
         }
       }
       if(count!==manifest.files.length)throw Error("Recursos incompletos.");
+      // Decorative icons are optional; failure cannot block native login.
+      try{
+        const ui=await fetch("ilhama-ui-manifest.json",{credentials:"same-origin"});
+        if(!ui.ok)throw Error("UI manifest unavailable");
+        const art=await ui.json();
+        if(art.version!==1||!Array.isArray(art.files)||art.files.length>32)throw Error("UI manifest invalid");
+        fs.mkdirTree("/data/images/ilhama-ui");
+        for(const file of art.files){
+          if(!/^[a-z]+\.png$/.test(file.name)||!Number.isSafeInteger(file.bytes)||file.bytes<1||file.bytes>131072)throw Error("UI icon invalid");
+          const response=await fetch("ilhama-ui/"+file.name,{credentials:"same-origin"});
+          if(!response.ok)throw Error("UI icon unavailable");
+          const data=await response.arrayBuffer();
+          const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",data)),v=>v.toString(16).padStart(2,"0")).join("");
+          if(data.byteLength!==file.bytes||digest!==file.sha256)throw Error("UI icon integrity");
+          fs.writeFile("/data/images/ilhama-ui/"+file.name,new Uint8Array(data));
+        }
+      }catch(error){console.warn("Ilhama UI icons:",String(error.message||error));}
+
       // Experimental branch: preserve the native login, protocol and input stack.
       // The new web renderer consumes native world state, not a simulated server.
       globalThis.IlhamaNativeWorld.install(fs);

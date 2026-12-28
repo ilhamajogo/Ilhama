@@ -434,6 +434,14 @@ local function ilhamaButton(parent, caption, callback)
     return w
 end
 
+local function ilhamaIcon(parent,name,fallback)
+    local icon=g_ui.createWidget('UIWidget',parent)
+    icon:setPhantom(true)
+    local file='/images/ilhama-ui/'..name..'.png'
+    if not g_resources.fileExists(file) then file=fallback end
+    if file then pcall(function() icon:setImageSource(file,false) end) end
+    return icon
+end
 local function ilhamaCloseDrawer()
     if ilhamaDrawer then ilhamaDrawer:hide() end
     ilhamaDrawer, ilhamaSelectedWindow = nil, nil
@@ -586,7 +594,7 @@ local function ilhamaReflow()
     local header,menu = ilhamaCompactWidgets.header,ilhamaCompactWidgets.menu
     if not header or not menu then return end
     local portrait=h>w
-    local menuHeight=portrait and 64 or 44
+    local menuHeight=portrait and 68 or 50
     local headerHeight=portrait and 108 or 68
     local chatHeight=24
     header:setHeight(headerHeight)
@@ -601,9 +609,29 @@ local function ilhamaReflow()
         button:setHeight(menuHeight)
         local art=ilhamaCompactWidgets.menuArt[i]
         if art then
-            art.icon:setVisible(portrait)
-            art.icon:setWidth(24);art.icon:setHeight(24)
-            art.label:setMarginTop(portrait and 28 or 0)
+            art.icon:setVisible(true)
+            local iconSize=portrait and 36 or 25
+            art.icon:setWidth(iconSize);art.icon:setHeight(iconSize)
+            art.icon:setImageSize({width=iconSize,height=iconSize})
+            art.label:setMarginTop(portrait and 37 or 26)
+        end
+    end
+    local more=ilhamaCompactWidgets.more
+    if more then
+        local panelWidth=math.max(1,math.floor(w*(portrait and 0.88 or 0.72)))
+        local panelHeight=math.max(1,h-menuHeight)
+        more:setWidth(panelWidth);more:setHeight(panelHeight)
+        local cols=portrait and 2 or 3
+        local entries=ilhamaCompactWidgets.moreArt
+        local rows=math.ceil(#entries/cols)
+        local cw=math.max(1,math.floor((panelWidth-24-(cols-1)*8)/cols))
+        local ch=math.max(30,math.min(58,math.floor((panelHeight-60-(rows-1)*8)/rows)))
+        for i,entry in ipairs(entries) do
+            ilhamaPlace(entry.button,12+((i-1)%cols)*(cw+8),52+math.floor((i-1)/cols)*(ch+8),cw,ch)
+            local dim=math.min(34,ch-6,math.floor(cw*0.30))
+            ilhamaPlace(entry.icon,5,math.floor((ch-dim)/2),dim,dim)
+            entry.icon:setImageSize({width=dim,height=dim})
+            ilhamaPlace(entry.label,dim+10,0,cw-dim-14,ch)
         end
     end
     local size = tostring(w)..'x'..tostring(h)
@@ -699,47 +727,67 @@ local function ilhamaEnterCompact()
         chatStrip:addAnchor(AnchorBottom,'ilhamaCompactMenu',AnchorTop)
         local more=g_ui.createWidget('Panel',gameRootPanel)
         ilhamaCompactWidgets.more=more
-        more:setBackgroundColor('#171f27f8')
-        more:setWidth(160)
-        more:setHeight(150)
+        ilhamaCompactWidgets.moreArt={}
+        more:setBackgroundColor('#171c28')
+        more:setBorderWidth(1)
+        more:setBorderColor('#59566a')
+        more:setWidth(320);more:setHeight(400)
         more:addAnchor(AnchorRight,'parent',AnchorRight)
         more:addAnchor(AnchorBottom,'ilhamaCompactMenu',AnchorTop)
         more:hide()
+        local heading=ilhamaHudLabel(more,'MENU','#f0e7d3','sans-bold-16px')
+        heading:addAnchor(AnchorLeft,'parent',AnchorLeft)
+        heading:addAnchor(AnchorTop,'parent',AnchorTop)
+        heading:setMarginLeft(12);heading:setMarginTop(10)
+        heading:setWidth(140);heading:setHeight(30)
+        local close=ilhamaButton(more,'X',function() more:hide() end)
+        close:addAnchor(AnchorRight,'parent',AnchorRight)
+        close:addAnchor(AnchorTop,'parent',AnchorTop)
+        close:setMarginRight(10);close:setMarginTop(8);close:setWidth(34);close:setHeight(34)
+        local function nativeMenu(module,method)
+            ilhamaCloseDrawer()
+            local mod=modules[module]
+            if mod and mod[method] then mod[method]() end
+        end
         local actions={
-            {'Amigos',function() ilhamaOpenDrawer('vip') end},
-            {'Habilidades',function() ilhamaOpenDrawer('skills') end},
-            {'Loja',function() ilhamaCloseDrawer();modules.game_store.toggle() end},
-            {'Missoes',function() ilhamaCloseDrawer();modules.game_questlog.toggle() end},
-            {'Sair',function() tryLogout(true) end}
+            {'Loja','store',function() nativeMenu('game_store','toggle') end},
+            {'Personagem','character',function() ilhamaOpenDrawer('inventory') end},
+            {'Cacar','hunt',function() ilhamaOpenDrawer('battle') end},
+            {'Prey','prey',function() nativeMenu('game_prey','toggle') end},
+            {'Amigos','friends',function() ilhamaOpenDrawer('vip') end},
+            {'Habilidades','skills',function() ilhamaOpenDrawer('skills') end},
+            {'Missoes','quests',function() nativeMenu('game_questlog','show') end},
+            {'Ciclopedia','wiki',function() nativeMenu('game_cyclopedia','toggle') end},
+            {'Opcoes','options',function() nativeMenu('client_options','toggle') end},
+            {'Sair','logout',function() tryLogout(true) end}
         }
         for i,entry in ipairs(actions) do
-            local action=entry[2]
-            local b=ilhamaButton(more,entry[1],function() more:hide();action() end)
-            b:setHeight(30)
-            b:addAnchor(AnchorLeft,'parent',AnchorLeft)
-            b:addAnchor(AnchorRight,'parent',AnchorRight)
-            b:addAnchor(AnchorTop,'parent',AnchorTop)
-            b:setMarginTop((i-1)*30)
+            local action=entry[3]
+            local b=ilhamaButton(more,'',function() more:hide();action() end)
+            b:setImageColor('#46536b')
+            b:setBackgroundColor('#242c3c')
+            b:setBorderColor('#89714b');b:setBorderWidth(1)
+            local icon=ilhamaIcon(b,entry[2],nil)
+            local label=ilhamaHudLabel(b,entry[1],'#f1e8d5','Verdana Bold-13px')
+            ilhamaCompactWidgets.moreArt[i]={button=b,icon=icon,label=label}
         end
         local entries={
-            {'Inventario','/images/topbuttons/inventory',function() ilhamaOpenDrawer('inventory') end},
-            {'Cacar','/images/options/button_battlelist',function() ilhamaOpenDrawer('battle') end},
-            {'Loja','/images/options/store_large',function() ilhamaCloseDrawer();modules.game_store.toggle() end},
-            {'Mais','/images/options/button_questlog',function() more:setVisible(not more:isVisible());more:raise() end}
+            {'Inventario','inventory','/images/topbuttons/inventory',function() ilhamaOpenDrawer('inventory') end},
+            {'Cacar','hunt','/images/options/button_battlelist',function() ilhamaOpenDrawer('battle') end},
+            {'Loja','store','/images/options/store_large',function() nativeMenu('game_store','toggle') end},
+            {'Mais','more','/images/options/button_questlog',function() more:setVisible(not more:isVisible());more:raise() end}
         }
         for i,entry in ipairs(entries) do
-            local b=ilhamaButton(menu,'',entry[3])
+            local b=ilhamaButton(menu,'',entry[4])
             ilhamaCompactWidgets.buttons[i]=b
             b:setImageColor('#3a4558')
             b:setBackgroundColor('#222b39')
             b:addAnchor(AnchorTop,'parent',AnchorTop)
             b:addAnchor(AnchorLeft,i==1 and 'parent' or 'prev',i==1 and AnchorLeft or AnchorRight)
-            local icon=g_ui.createWidget('UIWidget',b)
-            icon:setImageSource(entry[2])
-            icon:setPhantom(true)
+            local icon=ilhamaIcon(b,entry[2],entry[3])
             icon:addAnchor(AnchorHorizontalCenter,'parent',AnchorHorizontalCenter)
             icon:addAnchor(AnchorTop,'parent',AnchorTop)
-            icon:setMarginTop(5)
+            icon:setMarginTop(2)
             local label=ilhamaHudLabel(b,entry[1],'#f2e4ca','Verdana Bold-13px')
             label:setTextAlign(AlignCenter)
             label:addAnchor(AnchorLeft,'parent',AnchorLeft)
