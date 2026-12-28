@@ -16,22 +16,57 @@ local ilhamaSpriteCount = 0
 local function ilhamaEmit(message)
     print('[ILHAMA-WORLD-V1] ' .. json.encode(message))
 end
--- Reuse the native appearances decoder. Only single-layer, single-pattern,
--- static items qualify in this first visual proof; never guess variants.
+-- Native protobuf indexing: phase, z, y, x, layer (ThingType::getSpriteIndex).
+local function ilhamaFrames(info, x, y, z, phase)
+    local nx, ny, nz, layers = info:getNumPatternX(), info:getNumPatternY(), info:getNumPatternZ(), info:getLayers()
+    if nx < 1 or ny < 1 or nz < 1 or layers < 1 or layers > 8
+        or x < 0 or x >= nx or y < 0 or y >= ny or z < 0 or z >= nz
+        or phase < 0 or phase >= info:getAnimationPhases() then return nil end
+    local sprites = info:getSprites()
+    local frames = {}
+    for layer=0,layers-1 do
+        local index = ((((phase*nz+z)*ny+y)*nx+x)*layers+layer)+1
+        local id = sprites[index]
+        if not id or id <= 0 then return nil end
+        frames[#frames+1] = id
+    end
+    for _,id in ipairs(frames) do
+        if not ilhamaSpriteSent[id] and (ilhamaSpriteFailures[id] or 0) < 3 then
+            ilhamaSpriteQueue[id] = true
+        end
+    end
+    return {frames=frames,dx=info:getDisplacementX(),dy=info:getDisplacementY()}
+end
 local function ilhamaStaticSprite(thing)
     local typeInfo = g_things.getThingType(thing:getId(), 0)
-    if not typeInfo or typeInfo:getLayers() ~= 1
-        or typeInfo:getNumPatternX() ~= 1 or typeInfo:getNumPatternY() ~= 1
-        or typeInfo:getNumPatternZ() ~= 1 or typeInfo:getAnimationPhases() ~= 1 then
-        return nil
+    if not typeInfo or typeInfo:getAnimationPhases() ~= 1 then return nil end
+    local nx, ny, nz = typeInfo:getNumPatternX(), typeInfo:getNumPatternY(), typeInfo:getNumPatternZ()
+    if nx < 1 or ny < 1 or nz < 1 then return nil end
+    local x,y,z = 0,0,0
+    if nx ~= 1 or ny ~= 1 or nz ~= 1 then
+        -- Item::updatePatterns uses position modulo patterns for ordinary items.
+        -- Stack, fluids and hangables are not supported until native variant data is exposed.
+        if typeInfo:isStackable() or typeInfo:isHangable() or typeInfo:isSplash() or typeInfo:isFluidContainer() then return nil end
+        local pos = thing:getPosition()
+        x,y,z = pos.x % nx,pos.y % ny,pos.z % nz
     end
-    local sprites = typeInfo:getSprites()
-    if #sprites ~= 1 or sprites[1] <= 0 then return nil end
-    local id = sprites[1]
-    if not ilhamaSpriteSent[id] and (ilhamaSpriteFailures[id] or 0) < 3 then
-        ilhamaSpriteQueue[id] = true
-    end
-    return id
+    return ilhamaFrames(typeInfo,x,y,z,0)
+end
+local function ilhamaCreatureSprite(thing, outfit)
+    -- Unmounted and uncolored single-layer creature preview only.
+    -- Native color masks, addons, mounts, effects and walking phases are not approximated.
+    if not outfit.type or outfit.type <= 0 or (outfit.auxType or 0) > 0
+        or (outfit.mount or 0) > 0 or (outfit.addons or 0) > 0
+        or (outfit.wings or 0) > 0 or (outfit.effects or 0) > 0
+        or (outfit.aura or 0) > 0 or (outfit.familiar or 0) > 0
+        or thing:isWalking() then return nil end
+    local info = g_things.getThingType(outfit.type,1)
+    if not info or info:getLayers() ~= 1 or info:getNumPatternY() ~= 1 or info:getNumPatternZ() ~= 1
+        or info:getAnimationPhases() ~= 1 then return nil end
+    local x = thing:getDirection()
+    if x == 4 or x == 5 then x = 1 elseif x == 6 or x == 7 then x = 3 end
+    if info:getNumPatternX() == 1 and x >= 0 and x <= 3 then x = 0 end
+    return ilhamaFrames(info,x,0,0,0)
 end
 local function ilhamaExportSprites()
     local attempted = 0
@@ -85,16 +120,23 @@ local function ilhamaSnapshot()
                                     end
                                 end
                             end
-                            stack[#stack+1] = {
+                            local creature = {
                                 kind='creature', id=thing:getId(),
                                 outfit=appearance, direction=thing:getDirection(),
                                 health=thing:getHealthPercent(),
                                 self=thing:getId()==player:getId()
                             }
+                            local ok, visual = pcall(ilhamaCreatureSprite, thing, appearance)
+                            if ok and visual then creature.visual = visual end
+                            stack[#stack+1] = creature
                         elseif thing:isItem() then
-                            local item = {kind='item', id=thing:getId(),ground=thing:isGround()}
-                            local ok, sprite = pcall(ilhamaStaticSprite, thing)
-                            if ok and sprite then item.sprite = sprite end
+                            local order = 'common'
+                            if thing:isGround() or thing:isGroundBorder() then order='ground'
+                            elseif thing:isOnBottom() then order='bottom'
+                            elseif thing:isOnTop() then order='top' end
+                            local item = {kind='item', id=thing:getId(),ground=thing:isGround(),order=order}
+                            local ok, visual = pcall(ilhamaStaticSprite, thing)
+                            if ok and visual then item.visual = visual end
                             stack[#stack+1] = item
                         end
                     end
@@ -141,6 +183,20 @@ local function ilhamaStopWorld()
 end
 `;
   const integer = (v,min,max) => Number.isInteger(v) && v>=min && v<=max;
+  function validVisual(v) {
+    return v===undefined || (!!v && Array.isArray(v.frames) && v.frames.length>=1 &&
+      v.frames.length<=8 && v.frames.every(id=>integer(id,1,4294967295)) &&
+      integer(v.dx,-512,512)&&integer(v.dy,-512,512));
+  }
+  function orderedStack(stack) {
+    const category=s=>s.kind==="creature"?"creature":s.order||(s.ground?"ground":"common");
+    const group=k=>stack.filter(s=>category(s)===k);
+    return [...group("ground"),...group("bottom"),...group("common").reverse(),...group("creature"),...group("top")];
+  }
+  function spriteRect(x,y,width,height,dx=0,dy=0,cell=60) {
+    const scale=cell/32;
+    return [x+cell-(width+dx)*scale,y+cell-(height+dy)*scale,width*scale,height*scale];
+  }
   function validWorld(w) {
     const p=w?.player;
     return !!p && integer(p.x,0,65534) && integer(p.y,0,65534) &&
@@ -149,8 +205,9 @@ end
       w.tiles.every(t=>integer(t.x,0,65534)&&integer(t.y,0,65534)&&
         Math.abs(t.x-p.x)<=4&&Math.abs(t.y-p.y)<=4&&Array.isArray(t.stack)&&
         t.stack.length>0&&t.stack.length<=512&&
-        t.stack.every(s=>integer(s.id,1,4294967295)&&
+        t.stack.every(s=>integer(s.id,1,4294967295)&&validVisual(s.visual)&&
           ((s.kind==="item"&&(s.sprite===undefined||integer(s.sprite,1,4294967295))&&
+            (s.order===undefined||["ground","bottom","common","top"].includes(s.order))&&
             (s.ground===undefined||typeof s.ground==="boolean"))||(s.kind==="creature"&&typeof s.self==="boolean"&&
             integer(s.direction,0,8)&&integer(s.health,0,255)&&
             s.outfit&&typeof s.outfit==="object"))));
@@ -213,7 +270,7 @@ end
     panel.style.cssText="position:fixed;inset:8px 8px 56px;z-index:29;background:#12191f;color:#f0f4f6;padding:12px;overflow:auto;font:14px system-ui;box-sizing:border-box";
     const title=doc.createElement("h2");title.textContent="Mapa de diagnóstico — estado nativo";
     const status=doc.createElement("p");status.textContent="Entre no jogo pelo cliente nativo.";
-    const hint=doc.createElement("p");hint.textContent="Prévia parcial: sprites estáticas exportadas pelo OTClient. Objetos ainda não suportados ficam marcados por ID; criaturas são marcadores, não outfits finais.";
+    const hint=doc.createElement("p");hint.textContent="Prévia parcial: camadas e variantes estáticas nativas; criaturas simples paradas. IDs e marcadores indicam conteúdo visual ainda não suportado. Sem máscaras de cores, montarias, animações ou pisos sobrepostos.";
     const canvas=doc.createElement("canvas");canvas.width=540;canvas.height=540;
     canvas.style.cssText="display:block;width:min(100%,540px);height:auto;image-rendering:pixelated";
     panel.append(title,status,hint,canvas);doc.body.append(panel,button);
@@ -230,25 +287,27 @@ end
       status.textContent="Posição "+p.x+", "+p.y+", piso "+p.z+" · "+tiles.length+"/81 tiles · "+creatures+" criaturas · "+images.size+" sprites nativas · atualização "+latest;
       if(!ctx)return;
       clear();ctx.fillStyle="#202a32";ctx.fillRect(0,0,540,540);
-      for(const t of tiles){
-        const x=(t.x-p.x+4)*60,y=(t.y-p.y+4)*60;
-        const items=t.stack.filter(s=>s.kind==="item"),entities=t.stack.filter(s=>s.kind==="creature");
+      const ordered=tiles.slice().sort((a,b)=>a.y-b.y||a.x-b.x);
+      const at=t=>[(t.x-p.x+4)*60,(t.y-p.y+4)*60];
+      for(const t of ordered){
+        const [x,y]=at(t);
         ctx.fillStyle="#40515c";ctx.fillRect(x+1,y+1,58,58);
-        ctx.imageSmoothingEnabled=false;
-        for(const item of items){
-          const sprite=images.get(item.sprite);
-          if(sprite&&sprite.width===32&&sprite.height===32)
-            ctx.drawImage(sprite,x,y,60,60);
+      }
+      ctx.imageSmoothingEnabled=false;
+      for(const t of ordered){
+        const [x,y]=at(t);
+        const missing=[];
+        for(const thing of orderedStack(t.stack)){
+          const visual=thing.visual||(thing.sprite?{frames:[thing.sprite],dx:0,dy:0}:null);
+          const frames=visual?.frames.map(id=>images.get(id));
+          if(frames?.length&&frames.every(Boolean)){
+            for(const img of frames)ctx.drawImage(img,...spriteRect(x,y,img.width,img.height,visual.dx,visual.dy));
+          }else if(thing.kind==="creature"){
+            ctx.fillStyle=thing.self?"#79cf9a":"#e2b86f";ctx.beginPath();ctx.arc(x+30,y+34,9,0,Math.PI*2);ctx.fill();
+          }else missing.push(thing.id);
         }
-        const missing=items.filter(item=>{
-          const sprite=images.get(item.sprite);
-          return !sprite||sprite.width!==32||sprite.height!==32;
-        });
         ctx.fillStyle="#eef2f4";ctx.font="11px monospace";
-        ctx.fillText(missing.slice(0,2).map(s=>s.id).join(","),x+4,y+15,52);
-        for(const e of entities){
-          ctx.fillStyle=e.self?"#79cf9a":"#e2b86f";ctx.beginPath();ctx.arc(x+30,y+34,9,0,Math.PI*2);ctx.fill();
-        }
+        if(missing.length)ctx.fillText(missing.slice(0,2).join(","),x+4,y+15,52);
       }
     }
     return m=>{
@@ -285,7 +344,7 @@ end
       };
     }
   }
-  const api={install,patch,parse,validWorld,createSpriteAssembler,lua};
+  const api={install,patch,parse,validWorld,createSpriteAssembler,orderedStack,spriteRect,lua};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
   else host.IlhamaNativeWorld=api;
 })(globalThis);
