@@ -11,6 +11,7 @@ const gamePort = 7172, loginPort = 8088;
 const token = process.env.GATEWAY_TOKEN || "";
 const publicOrigin = process.env.PUBLIC_ORIGIN || "https://ilhama-gateway-test.onrender.com";
 const publicUrl = new URL(publicOrigin);
+const accountSite = "https://ilhama-site-7hwa.onrender.com";
 const cookieName = "__Host-ilhama-test";
 const maxClients = 12;
 let accessAttempts = 0;
@@ -100,17 +101,25 @@ async function refresh(){
 refresh();
 setInterval(refresh,30000).unref();
 const server=http.createServer((req,res)=>{
+  const pagePath = req.url.split("?")[0];
+  if(req.method==="GET" && ["/register","/register/","/account/create","/createaccount"].includes(pagePath)) {
+    res.writeHead(302,{Location:accountSite+"/index.php/account/create","Cache-Control":"no-store"});return res.end();
+  }
+  if(req.method==="GET" && ["/access/","/status/"].includes(pagePath)) {
+    res.writeHead(302,{Location:pagePath.slice(0,-1),"Cache-Control":"no-store"});return res.end();
+  }
+  if(req.method==="GET" && ["/","/access","/status","/diagnostics","/readyz","/healthz"].includes(pagePath)) req.url=pagePath;
   if(req.method==="GET" && req.url==="/healthz") return json(res,200,{gateway:true});
   if(req.method==="GET" && req.url==="/diagnostics") return json(res,200,{gateway:true,gameTcp:readiness.game,loginTcp:readiness.login,loginHttp:loginHttpReady,clientInstalled:!!browserFiles.entry(),graphicsInstalled:browserFiles.graphicsReady(),protectedAccessConfigured:token.length>=32,gameplayVerified:false});
   if(req.method==="GET" && req.url==="/readyz") return json(res,readiness.game&&readiness.login?200:503,{gateway:true,...readiness,protectedAccessConfigured:token.length>=32});
   if(req.method==="GET" && ["/","/access","/status"].includes(req.url) && (token.length<32 || req.url==="/status")) {
     const state = value => value ? "Conectado" : "Indisponível";
     res.writeHead(200,{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","Content-Security-Policy":"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'","X-Content-Type-Options":"nosniff"});
-    return res.end(`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="30"><title>Ilhama | Teste web</title><style>body{background:#171a16;color:#eee9da;font:16px system-ui;margin:0;padding:24px;min-height:85vh;display:grid;place-items:center}main{width:min(100%,460px);box-sizing:border-box;background:#232820;border:1px solid #867650;border-radius:14px;padding:25px}h1{font: bold 40px Georgia;color:#e1c28a;letter-spacing:4px}p{line-height:1.6}dt{color:#b8b9ae;margin-top:14px}dd{margin:4px 0;color:#e5c98f}a{color:#e5c98f}</style><main><small>AMBIENTE DE TESTE WEB</small><h1>ILHAMA</h1><p>O acesso ao jogo permanece protegido durante a preparação do cliente.</p><dl><dt>Servidor Canary</dt><dd>${state(readiness.game)}</dd><dt>Servidor de login</dt><dd>${state(readiness.login)}</dd><dt>Rota HTTP de login</dt><dd>${state(loginHttpReady)}</dd><dt>Recursos gráficos 15.25</dt><dd>${browserFiles.graphicsReady()?"Instalados":"Pacote pendente"}</dd><dt>Cliente WebAssembly</dt><dd>${browserFiles.entry()?"Instalado — jogabilidade não validada":"Ainda não instalado"}</dd><dt>Acesso ao jogo</dt><dd>${token.length>=32?"Teste privado":"Chave ainda não configurada"}</dd></dl>${browserFiles.previewAvailable()?'<p><a href="/preview">Abrir cliente de teste (sem login e sem gráficos do mundo)</a></p>':""}<p><a href="/diagnostics">Diagnóstico de conexão</a></p></main></html>`);
+    return res.end(`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="30"><title>Ilhama | Teste web</title><style>body{background:#171a16;color:#eee9da;font:16px system-ui;margin:0;padding:24px;min-height:85vh;display:grid;place-items:center}main{width:min(100%,460px);box-sizing:border-box;background:#232820;border:1px solid #867650;border-radius:14px;padding:25px}h1{font: bold 40px Georgia;color:#e1c28a;letter-spacing:4px}p{line-height:1.6}dt{color:#b8b9ae;margin-top:14px}dd{margin:4px 0;color:#e5c98f}a{color:#e5c98f}</style><main><small>AMBIENTE DE TESTE WEB</small><h1>ILHAMA</h1><p>O acesso ao jogo permanece protegido durante a preparação do cliente.</p><dl><dt>Servidor Canary</dt><dd>${state(readiness.game)}</dd><dt>Servidor de login</dt><dd>${state(readiness.login)}</dd><dt>Rota HTTP de login</dt><dd>${state(loginHttpReady)}</dd><dt>Recursos gráficos 15.25</dt><dd>${browserFiles.graphicsReady()?"Instalados":"Pacote pendente"}</dd><dt>Cliente WebAssembly</dt><dd>${browserFiles.entry()?"Instalado — jogabilidade não validada":"Ainda não instalado"}</dd><dt>Acesso ao jogo</dt><dd>${token.length>=32?"Teste privado":"Chave ainda não configurada"}</dd></dl>${browserFiles.previewAvailable()?'<p><a href="/preview">Abrir cliente de teste (sem login e sem gráficos do mundo)</a></p>':""}<p><a href="/register">Criar conta de jogo</a> · <a href="/access">Acessar jogo</a></p><p><a href="/diagnostics">Diagnóstico de conexão</a></p></main></html>`);
   }
   if(req.method==="GET" && req.url==="/access") {
     res.writeHead(200,{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","Content-Security-Policy":"default-src 'none'; form-action 'self'; frame-ancestors 'none'","X-Content-Type-Options":"nosniff"});
-    return res.end('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ilhama — teste privado</title><h1>Ilhama — teste privado</h1><form method="post" action="/access"><label>Chave de teste <input name="key" type="password" required autocomplete="off"></label><button>Autorizar navegador</button></form></html>');
+    return res.end('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ilhama — teste privado</title><h1>Ilhama — teste privado</h1><p>Primeiro acesso? <a href="/register">Crie sua conta de jogo</a>.</p><form method="post" action="/access"><label>Chave de teste <input name="key" type="password" required autocomplete="off"></label><button>Autorizar navegador</button></form></html>');
   }
   if(req.method==="POST" && req.url==="/access") {
     if(req.headers.origin!==publicOrigin || token.length<32 || ++accessAttempts>20) return json(res,403,{error:"access_denied"});
@@ -126,6 +135,10 @@ const server=http.createServer((req,res)=>{
     return;
   }
   if(browserFiles.serve(req,res,authorized))return;
+  if(req.method==="GET") {
+    res.writeHead(404,{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","Content-Security-Policy":"default-src 'none'; frame-ancestors 'none'"});
+    return res.end('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ilhama</title><h1>Página não encontrada</h1><p><a href="/access">Acessar jogo</a> · <a href="/register">Criar conta</a> · <a href="/status">Status</a></p></html>');
+  }
   if(req.method!=="POST" || req.url!=="/login") return json(res,404,{error:"not_found"});
   if(!authorized(req))return json(res,403,{error:"access_denied"});
   const chunks=[];let size=0;

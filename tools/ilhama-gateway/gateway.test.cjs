@@ -50,6 +50,10 @@ test("gateway readiness, access control, HTTP and binary relay", {timeout:15000}
   assert.equal(response.status,200);
   assert.equal(await response.text(),'{"mock":true}');
   assert.equal((await fetch(base+"/unknown")).status,404);
+  assert.equal((await fetch(base+"/register",{redirect:"manual"})).headers.get("location"),"https://ilhama-site-7hwa.onrender.com/index.php/account/create");
+  assert.equal((await fetch(base+"/access/",{redirect:"manual"})).headers.get("location"),"/access");
+  assert.equal((await fetch(base+"/?v=2",{redirect:"manual"})).headers.get("location"),"/access");
+  assert.match(await (await fetch(base+"/unknown")).text(),/Criar conta/);
   const origin="https://ilhama-gateway-test.onrender.com";
   const access=await fetch(base+"/access",{method:"POST",headers:{Origin:origin},body:new URLSearchParams({key:token}),redirect:"manual"});
   assert.equal(access.status,303);

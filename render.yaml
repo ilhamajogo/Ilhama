@@ -140,7 +140,7 @@ services:
       - key: CANARY_SERVER_NAME
         value: Ilhama
       - key: CANARY_SERVER_IP
-        value: 127.0.0.1
+        value: ilhama-game-7hwa
       - key: CANARY_SERVER_LOCATION
         value: BRA
       - key: CANARY_LOGIN_PORT
@@ -154,7 +154,7 @@ services:
       - key: CANARY_DATA_PACK
         value: data-otservbr-global
       - key: MYAAC_SITE_URL
-        value: https://ilhama-site.onrender.com
+        value: https://ilhama-site-7hwa.onrender.com
       - key: MYAAC_ADMIN_ACCOUNT
         value: myaacadmin
       - key: MYAAC_ADMIN_EMAIL
@@ -164,6 +164,6 @@ services:
       - key: MYAAC_ADMIN_PLAYER
         value: ADM1
       - key: MYAAC_CLIENT_VERSION
-        value: "1513"
+        value: "1525"
       - key: MYAAC_TIMEZONE
         value: America/Fortaleza
