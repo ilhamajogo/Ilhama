@@ -8,14 +8,40 @@ const gameHost = process.env.GAME_HOST || "ilhama-game-7hwa";
 const loginHost = process.env.LOGIN_HOST || "ilhama-login-7hwa";
 const gamePort = 7172, loginPort = 8088;
 const token = process.env.GATEWAY_TOKEN || "";
+const publicOrigin = process.env.PUBLIC_ORIGIN || "https://ilhama-gateway-test.onrender.com";
+const publicUrl = new URL(publicOrigin);
+const cookieName = "__Host-ilhama-test";
 const maxClients = 12;
+let accessAttempts = 0;
+setInterval(()=>{accessAttempts=0;},60000).unref();
 let clients = 0;
 const wsServer = new WebSocketServer({noServer:true,maxPayload:65536,perMessageDeflate:false});
+function equal(a,b) {
+  const x=Buffer.from(a),y=Buffer.from(b);
+  return x.length===y.length && crypto.timingSafeEqual(x,y);
+}
+function sessionValue() {
+  return crypto.createHmac("sha256",token).update("ilhama-browser-test-v1").digest("hex");
+}
 function authorized(req) {
   if (token.length < 32) return false;
-  const supplied = Buffer.from(req.headers.authorization || "");
-  const expected = Buffer.from("Bearer " + token);
-  return supplied.length === expected.length && crypto.timingSafeEqual(supplied,expected);
+  if (equal(req.headers.authorization || "", "Bearer "+token)) return true;
+  if (req.headers.origin && req.headers.origin !== publicOrigin) return false;
+  const cookie=(req.headers.cookie || "").split(";").map(s=>s.trim()).find(s=>s.startsWith(cookieName+"="));
+  return !!cookie && equal(cookie.slice(cookieName.length+1),sessionValue());
+}
+function rewriteWorlds(body) {
+  try {
+    const data=JSON.parse(body);
+    if(Array.isArray(data?.playdata?.worlds)) {
+      for(const world of data.playdata.worlds) {
+        for(const key of ["externaladdress","externaladdressprotected","externaladdressunprotected"]) world[key]=publicUrl.hostname;
+        for(const key of ["externalport","externalportprotected","externalportunprotected"]) world[key]=Number(publicUrl.port||443);
+      }
+      return JSON.stringify(data);
+    }
+  } catch {}
+  return body;
 }
 function json(res,status,data) {
   res.writeHead(status,{"Content-Type":"application/json","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"});
@@ -49,6 +75,23 @@ setInterval(refresh,30000).unref();
 const server=http.createServer((req,res)=>{
   if(req.method==="GET" && req.url==="/healthz") return json(res,200,{gateway:true});
   if(req.method==="GET" && req.url==="/readyz") return json(res,readiness.game&&readiness.login?200:503,{gateway:true,...readiness,protectedAccessConfigured:token.length>=32});
+  if(req.method==="GET" && req.url==="/access") {
+    res.writeHead(200,{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","Content-Security-Policy":"default-src 'none'; form-action 'self'; frame-ancestors 'none'","X-Content-Type-Options":"nosniff"});
+    return res.end('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ilhama — teste privado</title><h1>Ilhama — teste privado</h1><form method="post" action="/access"><label>Chave de teste <input name="key" type="password" required autocomplete="off"></label><button>Autorizar navegador</button></form></html>');
+  }
+  if(req.method==="POST" && req.url==="/access") {
+    if(req.headers.origin!==publicOrigin || token.length<32 || ++accessAttempts>20) return json(res,403,{error:"access_denied"});
+    let size=0;const parts=[];
+    req.on("data",c=>{size+=c.length;if(size>2048){json(res,413,{error:"payload_too_large"});req.destroy();}else parts.push(c);});
+    req.on("error",()=>res.destroy());
+    req.on("end",()=>{
+      if(size>2048)return;
+      if(!equal(new URLSearchParams(Buffer.concat(parts).toString()).get("key")||"",token))return json(res,403,{error:"access_denied"});
+      res.writeHead(303,{"Set-Cookie":cookieName+"="+sessionValue()+"; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=86400","Location":"/","Cache-Control":"no-store"});
+      res.end();
+    });
+    return;
+  }
   if(req.method!=="POST" || req.url!=="/login") return json(res,404,{error:"not_found"});
   if(!authorized(req))return json(res,403,{error:"access_denied"});
   const chunks=[];let size=0;
@@ -58,8 +101,14 @@ const server=http.createServer((req,res)=>{
     if(size>32768)return;
     const body=Buffer.concat(chunks);
     const upstream=http.request({host:loginHost,port:loginPort,path:"/login",method:"POST",headers:{"Content-Type":"application/json","Content-Length":body.length},timeout:10000},reply=>{
-      res.writeHead(reply.statusCode||502,{"Content-Type":reply.headers["content-type"]||"application/json","Cache-Control":"no-store"});
-      reply.on("error",()=>res.destroy());reply.pipe(res);
+      const parts=[];let size=0;
+      reply.on("error",()=>res.destroy());
+      reply.on("data",c=>{size+=c.length;if(size>2097152){reply.destroy();res.destroy();}else parts.push(c);});
+      reply.on("end",()=>{
+        const output=rewriteWorlds(Buffer.concat(parts).toString("utf8"));
+        res.writeHead(reply.statusCode||502,{"Content-Type":reply.headers["content-type"]||"application/json","Cache-Control":"no-store"});
+        res.end(output);
+      });
     });
     upstream.on("timeout",()=>upstream.destroy());
     upstream.on("error",()=>{if(!res.headersSent)json(res,502,{error:"login_unavailable"});else res.destroy();});
@@ -71,7 +120,7 @@ server.requestTimeout=15000;
 server.headersTimeout=10000;
 server.on("upgrade",(req,socket,head)=>{
   socket.on("error",()=>socket.destroy());
-  if(req.url!=="/game" || !authorized(req) || clients>=maxClients){
+  if(!["/game","/"].includes(req.url) || !authorized(req) || clients>=maxClients){
     socket.end("HTTP/1.1 403 Forbidden\r\nConnection: close\r\nContent-Length: 0\r\n\r\n");return;
   }
   wsServer.handleUpgrade(req,socket,head,ws=>{
