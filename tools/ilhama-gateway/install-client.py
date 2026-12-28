@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Install a verified, authorized client bundle during the Render build."""
+import hashlib
+import os
+from pathlib import Path, PurePosixPath
+import re
+import shutil
+import stat
+import tempfile
+import urllib.request
+import zipfile
+
+url = os.environ.get("CLIENT_BUNDLE_URL", "")
+digest = os.environ.get("CLIENT_BUNDLE_SHA256", "")
+root = Path(__file__).resolve().parent / "client-dist"
+if not url and not digest:
+    print("No client bundle configured; gateway-only build.")
+    raise SystemExit(0)
+if not re.fullmatch(r"https://github\.com/ilhamajogo/Ilhama/releases/download/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\.zip", url):
+    raise SystemExit("Expected an Ilhama GitHub release ZIP URL.")
+if not re.fullmatch(r"[0-9a-fA-F]{64}", digest):
+    raise SystemExit("Expected a SHA-256 digest.")
+limit = 1024 * 1024 * 1024
+with tempfile.TemporaryDirectory(dir=root.parent) as temp:
+    archive = Path(temp) / "client.zip"
+    unpack = Path(temp) / "unpacked"
+    unpack.mkdir()
+    sha = hashlib.sha256()
+    size = 0
+    with urllib.request.urlopen(url, timeout=90) as response, archive.open("wb") as output:
+        if not response.geturl().startswith("https://"):
+            raise ValueError("Unexpected insecure download redirect")
+        while chunk := response.read(1024 * 1024):
+            size += len(chunk)
+            if size > limit:
+                raise ValueError("Bundle too large")
+            sha.update(chunk)
+            output.write(chunk)
+    if sha.hexdigest() != digest.lower():
+        raise ValueError("Bundle SHA-256 mismatch")
+    seen = set()
+    with zipfile.ZipFile(archive) as bundle:
+        entries = bundle.infolist()
+        if len(entries) > 15000 or sum(e.file_size for e in entries) > limit:
+            raise ValueError("Expanded bundle too large")
+        for entry in entries:
+            name = entry.filename
+            parts = PurePosixPath(name).parts
+            if not parts or name.startswith("/") or "\\" in name or ".." in parts or ":" in name or stat.S_ISLNK(entry.external_attr >> 16):
+                raise ValueError("Unsafe archive entry")
+            if parts in seen:
+                raise ValueError("Duplicate archive entry")
+            seen.add(parts)
+            if entry.is_dir():
+                continue
+            target = unpack.joinpath(*parts)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with bundle.open(entry) as source, target.open("xb") as output:
+                shutil.copyfileobj(source, output)
+    candidates = [p for p in unpack.rglob("*.html") if p.name in ("otclient.html", "index.html") and any(p.parent.glob("*.wasm")) and any(p.parent.glob("*.js"))]
+    if len(candidates) != 1:
+        raise ValueError("Expected exactly one browser bundle entry")
+    candidate = candidates[0].parent
+    if not any(candidate.glob("*.data")):
+        raise ValueError("Expected preloaded client data")
+    if root.exists():
+        shutil.rmtree(root)
+    shutil.copytree(candidate, root)
+print("Verified browser bundle installed.")
