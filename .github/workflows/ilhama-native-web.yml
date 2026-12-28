@@ -33,3 +33,5 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y lua5.1
           luac5.1 -p /tmp/native-patched.lua
+          node -e 'const fs=require("node:fs");const bridge=require("./tools/ilhama-gateway/native-world.js");fs.writeFileSync("/tmp/native-fixture.lua",bridge.lua+"\n"+fs.readFileSync("tools/ilhama-gateway/native-appearance.fixture.lua","utf8"))'
+          lua5.1 /tmp/native-fixture.lua

@@ -1,0 +1,34 @@
+-- Executes the actual Lua adapter with controlled native-API fixtures.
+-- Not a live login or evidence of pixel equivalence.
+local function typeInfo(nx,ny,nz,layers,phases,first,dx,dy)
+    local t={}
+    local sprites={}
+    for i=1,nx*ny*nz*layers*phases do sprites[i]=first+i-1 end
+    function t:getNumPatternX() return nx end
+    function t:getNumPatternY() return ny end
+    function t:getNumPatternZ() return nz end
+    function t:getLayers() return layers end
+    function t:getAnimationPhases() return phases end
+    function t:getSprites() return sprites end
+    function t:getDisplacementX() return dx end
+    function t:getDisplacementY() return dy end
+    return t
+end
+local rider=typeInfo(4,3,2,2,4,100,8,8)
+local mount=typeInfo(4,1,1,1,4,900,3,5)
+g_things={getThingType=function(id,cat)
+    assert(cat==1)
+    return id==128 and rider or id==9 and mount or nil
+end}
+getOutfitColor=function(id) return {r=id,g=2,b=3,a=255} end
+local creature={getDirection=function() return 5 end,isWalking=function() return false end}
+local v=ilhamaCreatureSprite(creature,{type=128,mount=9,addons=2,head=21,body=22,legs=23,feet=24})
+assert(v.pose=='stationary-phase0' and #v.parts==3)
+assert(v.parts[1].frames[1]==901 and v.parts[1].dx==6 and v.parts[1].dy==10)
+assert(v.parts[2].frames[1]==126 and v.parts[2].frames[2]==127)
+assert(v.parts[3].frames[1]==142 and v.parts[3].frames[2]==143)
+assert(v.parts[2].dx==3 and v.parts[2].dy==5 and v.parts[2].palette[4][1]==24)
+assert(ilhamaSpriteQueue[901] and ilhamaSpriteQueue[143])
+creature.isWalking=function() return true end
+assert(ilhamaCreatureSprite(creature,{type=128})==nil)
+print('Native appearance fixture passed')

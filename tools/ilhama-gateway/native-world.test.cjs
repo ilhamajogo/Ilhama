@@ -1,7 +1,7 @@
 "use strict";
 const {test}=require("node:test");
 const assert=require("node:assert/strict");
-const {patch,parse,validWorld,createSpriteAssembler,orderedStack,spriteRect}=require("./native-world.js");
+const {patch,parse,validWorld,createSpriteAssembler,orderedStack,spriteRect,tintPixels}=require("./native-world.js");
 const native="function onGameStart()\n    show()\nend\nfunction onGameEnd()\n    hide()\nend";
 const world={player:{x:100,y:200,z:7,id:123},tiles:[{x:100,y:200,stack:[{kind:"item",id:4526},{kind:"creature",id:123,self:true,direction:2,health:100,outfit:{type:128}}]}]};
 test("native lifecycle is preserved and injected only once",()=>{
@@ -64,4 +64,21 @@ test("visual layers require valid sprite IDs and offsets",()=>{
   assert.equal(validWorld(make({frames:[10,11],dx:0,dy:8})),true);
   assert.equal(validWorld(make({frames:[0],dx:0,dy:0})),false);
   assert.equal(validWorld(make({frames:[1],dx:99999,dy:0})),false);
+});
+
+test("outfit masks multiply the exact native palette without replacing transparency",()=>{
+  const base=new Uint8ClampedArray([200,100,50,255, 200,100,50,255, 200,100,50,255, 200,100,50,255, 200,100,50,255, 9,8,7,0]);
+  const mask=new Uint8ClampedArray([255,255,0,255,255,0,0,255,0,255,0,255,0,0,255,255,255,0,0,128,255,0,0,255]);
+  const colors=[[255,128,0],[0,255,255],[128,0,255],[255,255,128]];
+  assert.deepEqual([...tintPixels(base,mask,colors)],[200,50,0,255,0,100,50,255,100,0,50,255,200,100,25,255,200,100,50,255,9,8,7,0]);
+  assert.throws(()=>tintPixels(base,new Uint8Array(4),colors),/dimensions/);
+});
+test("mounted and colored visuals validate each layer and reject invalid palettes",()=>{
+  const tile=world.tiles[0],c=tile.stack[1];
+  const make=visual=>({...world,tiles:[{...tile,stack:[{...c,visual}]}]});
+  const part={frames:[1,2],dx:4,dy:8,palette:[[255,0,0],[0,255,0],[0,0,255],[255,255,0]]};
+  assert.equal(validWorld(make({parts:[{frames:[3],dx:8,dy:16},part],pose:"stationary-phase0"})),true);
+  assert.equal(validWorld(make({...part,palette:[[300,0,0]]})),false);
+  assert.equal(validWorld(make({parts:[part],pose:"invented"})),false);
+  assert.match(patch(native),/getOutfitColor\(outfit\[key\] or 0\)/);
 });

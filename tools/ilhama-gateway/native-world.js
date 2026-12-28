@@ -52,21 +52,59 @@ local function ilhamaStaticSprite(thing)
     end
     return ilhamaFrames(typeInfo,x,y,z,0)
 end
+local function ilhamaDirection(thing, info)
+    local x = thing:getDirection()
+    if x == 4 or x == 5 then x = 1 elseif x == 6 or x == 7 then x = 3 end
+    if x >= 0 and x <= 3 and info:getNumPatternX() == 1 then x = 0 end
+    return x
+end
 local function ilhamaCreatureSprite(thing, outfit)
-    -- Unmounted and uncolored single-layer creature preview only.
-    -- Native color masks, addons, mounts, effects and walking phases are not approximated.
+    -- A stationary phase-0 preview, not the native live animation phase.
     if not outfit.type or outfit.type <= 0 or (outfit.auxType or 0) > 0
-        or (outfit.mount or 0) > 0 or (outfit.addons or 0) > 0
         or (outfit.wings or 0) > 0 or (outfit.effects or 0) > 0
         or (outfit.aura or 0) > 0 or (outfit.familiar or 0) > 0
         or thing:isWalking() then return nil end
     local info = g_things.getThingType(outfit.type,1)
-    if not info or info:getLayers() ~= 1 or info:getNumPatternY() ~= 1 or info:getNumPatternZ() ~= 1
-        or info:getAnimationPhases() ~= 1 then return nil end
-    local x = thing:getDirection()
-    if x == 4 or x == 5 then x = 1 elseif x == 6 or x == 7 then x = 3 end
-    if info:getNumPatternX() == 1 and x >= 0 and x <= 3 then x = 0 end
-    return ilhamaFrames(info,x,0,0,0)
+    if not info or info:getLayers() < 1 or info:getLayers() > 2
+        or info:getNumPatternY() < 1 or info:getNumPatternY() > 8
+        or info:getNumPatternZ() < 1 or info:getAnimationPhases() < 1 then return nil end
+    local parts = {}
+    local x = ilhamaDirection(thing,info)
+    local z, mountDx, mountDy = 0,0,0
+    if (outfit.mount or 0) > 0 then
+        local mount = g_things.getThingType(outfit.mount,1)
+        if not mount or mount:getLayers() ~= 1 then return nil end
+        local mountPart = ilhamaFrames(mount,ilhamaDirection(thing,mount),0,0,0)
+        if not mountPart then return nil end
+        -- Creature::internalDraw subtracts the mount displacement before
+        -- ThingType::draw applies its displacement; rider uses mounted z.
+        mountDx,mountDy = mountPart.dx,mountPart.dy
+        mountPart.dx,mountPart.dy = mountDx*2,mountDy*2
+        parts[#parts+1] = mountPart
+        z = math.min(1,info:getNumPatternZ()-1)
+    end
+    local palette = nil
+    if info:getLayers() == 2 then
+        palette = {}
+        for _,key in ipairs({'head','body','legs','feet'}) do
+            local c = getOutfitColor(outfit[key] or 0)
+            if type(c) ~= 'table' then return nil end
+            palette[#palette+1] = {c.r,c.g,c.b}
+        end
+    end
+    local addons = outfit.addons or 0
+    for y=0,info:getNumPatternY()-1 do
+        if y == 0 or math.floor(addons / 2^(y-1)) % 2 == 1 then
+            local part = ilhamaFrames(info,x,y,z,0)
+            if not part then return nil end
+            if (outfit.mount or 0) > 0 then
+                part.dx,part.dy = mountDx,mountDy
+            end
+            if palette then part.palette = palette end
+            parts[#parts+1] = part
+        end
+    end
+    return {parts=parts,pose='stationary-phase0'}
 end
 local function ilhamaExportSprites()
     local attempted = 0
@@ -183,10 +221,35 @@ local function ilhamaStopWorld()
 end
 `;
   const integer = (v,min,max) => Number.isInteger(v) && v>=min && v<=max;
-  function validVisual(v) {
-    return v===undefined || (!!v && Array.isArray(v.frames) && v.frames.length>=1 &&
+  function validPart(v) {
+    return !!v && Array.isArray(v.frames) && v.frames.length>=1 &&
       v.frames.length<=8 && v.frames.every(id=>integer(id,1,4294967295)) &&
-      integer(v.dx,-512,512)&&integer(v.dy,-512,512));
+      integer(v.dx,-512,512)&&integer(v.dy,-512,512) &&
+      (v.palette===undefined||(v.frames.length===2&&Array.isArray(v.palette)&&
+        v.palette.length===4&&v.palette.every(c=>Array.isArray(c)&&c.length===3&&c.every(n=>integer(n,0,255)))));
+  }
+  function validVisual(v) {
+    return v===undefined || validPart(v) ||
+      (!!v && v.pose==="stationary-phase0"&&Array.isArray(v.parts)&&
+        v.parts.length>=1&&v.parts.length<=9&&v.parts.every(validPart));
+  }
+  // Native outfit masks: yellow=head, red=body, green=legs, blue=feet.
+  // Exact opaque mask colors only, matching Image::overwriteMask.
+  function tintPixels(base,mask,palette) {
+    if(base.length!==mask.length||base.length%4!==0)throw Error("Incompatible mask dimensions");
+    const result=new Uint8ClampedArray(base);
+    for(let i=0;i<result.length;i+=4){
+      if(mask[i+3]!==255||result[i+3]===0)continue;
+      const r=mask[i],g=mask[i+1],b=mask[i+2];
+      let c=-1;
+      if(r===255&&g===255&&b===0)c=0;
+      else if(r===255&&g===0&&b===0)c=1;
+      else if(r===0&&g===255&&b===0)c=2;
+      else if(r===0&&g===0&&b===255)c=3;
+      if(c<0)continue;
+      for(let k=0;k<3;k++)result[i+k]=Math.round(result[i+k]*palette[c][k]/255);
+    }
+    return result;
   }
   function orderedStack(stack) {
     const category=s=>s.kind==="creature"?"creature":s.order||(s.ground?"ground":"common");
@@ -270,16 +333,40 @@ end
     panel.style.cssText="position:fixed;inset:8px 8px 56px;z-index:29;background:#12191f;color:#f0f4f6;padding:12px;overflow:auto;font:14px system-ui;box-sizing:border-box";
     const title=doc.createElement("h2");title.textContent="Mapa de diagnóstico — estado nativo";
     const status=doc.createElement("p");status.textContent="Entre no jogo pelo cliente nativo.";
-    const hint=doc.createElement("p");hint.textContent="Prévia parcial: camadas e variantes estáticas nativas; criaturas simples paradas. IDs e marcadores indicam conteúdo visual ainda não suportado. Sem máscaras de cores, montarias, animações ou pisos sobrepostos.";
+    const hint=doc.createElement("p");hint.textContent="Prévia parcial: sprites, cores e addons nativos, montarias simples e pose inicial parada. IDs/marcadores indicam conteúdo não suportado. Ainda sem animações reais, efeitos ou pisos sobrepostos.";
     const canvas=doc.createElement("canvas");canvas.width=540;canvas.height=540;
     canvas.style.cssText="display:block;width:min(100%,540px);height:auto;image-rendering:pixelated";
     panel.append(title,status,hint,canvas);doc.body.append(panel,button);
     button.addEventListener("click",()=>{panel.hidden=!panel.hidden;button.textContent=panel.hidden?"Mundo nativo":"Fechar diagnóstico";});
     const ctx=canvas.getContext("2d");
     let latest=0,current=null,generation=0;
-    const assembler=createSpriteAssembler(),images=new Map();
+    const assembler=createSpriteAssembler(),images=new Map(),tinted=new Map();
     function clear(){if(ctx)ctx.clearRect(0,0,540,540);}
-    function reset(){generation++;latest=0;current=null;assembler.reset();images.clear();clear();}
+    function reset(){generation++;latest=0;current=null;assembler.reset();images.clear();tinted.clear();clear();}
+    function drawable(part) {
+      const frames=part.frames.map(id=>images.get(id));
+      if(!frames.every(Boolean))return null;
+      if(!part.palette)return frames;
+      const [base,mask]=frames;
+      if(base.width!==mask.width||base.height!==mask.height)return null;
+      const key=part.frames.join(",")+":"+JSON.stringify(part.palette);
+      if(tinted.has(key))return [tinted.get(key)];
+      try{
+        const surface=doc.createElement("canvas");
+        surface.width=base.width;surface.height=base.height;
+        const target=surface.getContext("2d",{willReadFrequently:true});
+        target.drawImage(base,0,0);
+        const data=target.getImageData(0,0,base.width,base.height);
+        target.clearRect(0,0,base.width,base.height);
+        target.drawImage(mask,0,0);
+        const maskData=target.getImageData(0,0,base.width,base.height);
+        data.data.set(tintPixels(data.data,maskData.data,part.palette));
+        target.putImageData(data,0,0);
+        if(tinted.size>=128)tinted.delete(tinted.keys().next().value);
+        tinted.set(key,surface);
+        return [surface];
+      }catch{return null;}
+    }
     function render(){
       if(!current)return;
       const {player:p,tiles}=current;
@@ -299,9 +386,11 @@ end
         const missing=[];
         for(const thing of orderedStack(t.stack)){
           const visual=thing.visual||(thing.sprite?{frames:[thing.sprite],dx:0,dy:0}:null);
-          const frames=visual?.frames.map(id=>images.get(id));
-          if(frames?.length&&frames.every(Boolean)){
-            for(const img of frames)ctx.drawImage(img,...spriteRect(x,y,img.width,img.height,visual.dx,visual.dy));
+          const parts=visual?(visual.parts||[visual]):[];
+          const ready=parts.map(part=>({part,images:drawable(part)}));
+          if(ready.length&&ready.every(p=>p.images?.length)){
+            for(const {part,images:frames} of ready)
+              for(const img of frames)ctx.drawImage(img,...spriteRect(x,y,img.width,img.height,part.dx,part.dy));
           }else if(thing.kind==="creature"){
             ctx.fillStyle=thing.self?"#79cf9a":"#e2b86f";ctx.beginPath();ctx.arc(x+30,y+34,9,0,Math.PI*2);ctx.fill();
           }else missing.push(thing.id);
@@ -344,7 +433,7 @@ end
       };
     }
   }
-  const api={install,patch,parse,validWorld,createSpriteAssembler,orderedStack,spriteRect,lua};
+  const api={install,patch,parse,validWorld,createSpriteAssembler,orderedStack,spriteRect,tintPixels,lua};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
   else host.IlhamaNativeWorld=api;
 })(globalThis);
