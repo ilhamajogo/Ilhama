@@ -1,0 +1,74 @@
+name: Ilhama live browser preview check
+on:
+  push:
+    branches: ['test/ilhama-gateway']
+    paths: ['.github/workflows/ilhama-live-preview.yml']
+permissions:
+  contents: read
+jobs:
+  live-preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PUBLIC_ORIGIN: https://ilhama-gateway-test.onrender.com
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium
+        working-directory: tools/ilhama-gateway
+        run: |
+          npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Verify deployed public shell without credentials
+        working-directory: tools/ilhama-gateway
+        run: |
+          set -euo pipefail
+          node <<'JS'
+          const {chromium}=require("playwright");
+          const assert=require("node:assert/strict");
+          (async()=>{
+            const browser=await chromium.launch({headless:true,args:["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
+            try{
+              const context=await browser.newContext({viewport:{width:412,height:915},isMobile:true,hasTouch:true,});
+              const page=await context.newPage();
+              const responses=[];
+              const runtimeErrors=[];
+              page.on("response",r=>{if(/\.(wasm|data|js)(\?|$)/.test(r.url())) responses.push({path:new URL(r.url()).pathname,status:r.status()});});
+              page.on("pageerror",e=>runtimeErrors.push(e.message));
+              page.on("console",m=>{if(m.type()==="error")console.log("browser:",m.text().slice(0,500));});
+              const response=await page.goto(process.env.PUBLIC_ORIGIN+"/preview",{waitUntil:"domcontentloaded",timeout:60000});
+              assert.equal(response.status(),200);
+              assert.ok(new URL(page.url()).pathname.startsWith("/preview/"));
+              const protectedLogin=await context.request.post(process.env.PUBLIC_ORIGIN+"/login",{data:{}});
+              assert.equal(protectedLogin.status(),403);
+              assert.equal(await page.evaluate(()=>crossOriginIsolated),true);
+              await page.locator("#start").waitFor({state:"visible",timeout:180000});
+              assert.ok(responses.some(r=>r.path.endsWith(".wasm")&&r.status===200),JSON.stringify(responses));
+              assert.ok(responses.some(r=>r.path.endsWith(".data")&&r.status===200),JSON.stringify(responses));
+              assert.ok(responses.some(r=>r.path.endsWith("/ilhama-central-assets.js")&&r.status===200),JSON.stringify(responses));
+              const manifest=await page.evaluate(async()=>await (await fetch("ilhama-assets-manifest.json")).json());
+              assert.equal(manifest.ready,false,"This test is shell-only; no graphics configured");
+              assert.deepEqual(runtimeErrors,[]);
+              await page.screenshot({path:"browser-before-start.png"});
+              await page.locator("#start").click();
+              await page.waitForTimeout(10000);
+              await page.screenshot({path:"browser-after-start.png"});
+              console.log(JSON.stringify({crossOriginIsolated:true,assets:responses,runtimeErrors,canvas:await page.locator("canvas").count(),scope:"Public Render preview; mobile viewport; login remains protected; no gameplay"}));
+              assert.deepEqual(runtimeErrors,[]);
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+      - name: Save browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ilhama-live-preview-screenshots
+          path: |
+            tools/ilhama-gateway/browser-before-start.png
+            tools/ilhama-gateway/browser-after-start.png
+          if-no-files-found: warn
+          retention-days: 7
