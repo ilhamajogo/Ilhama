@@ -13,3 +13,18 @@ Próxima etapa: definir domínio HTTPS controlado pelo usuário (o bundle atual 
 
 ### Diagnóstico HTTP
 O login-server instalado na VPS retorna HTTP 501 com `{"status":"not implemented"}` para `cacheinfo`, mas retornou HTTP 200 e código de erro 3 para uma requisição de login sem credenciais, conforme teste manual. O gateway reconhece a resposta estruturada do cacheinfo como alcance da rota, sem realizar tentativas periódicas de autenticação. Isso não comprova login válido, criação de personagens ou jogabilidade.
+
+### Publicação controlada — gateway privado
+
+A branch `ilhama-vps-deploy` é a única origem da publicação automática. Não segue main automaticamente e não afeta o Render. A instalação exige autorização do responsável pela VPS; qualquer pessoa com acesso de escrita à branch de publicação pode modificar o código Node executado dentro do contêiner, portanto limitar o acesso de escrita no GitHub.
+
+Após baixar e revisar a alteração, instalar uma única vez:
+```sh
+git -C /opt/ilhama/repo pull --ff-only && sh /opt/ilhama/repo/tools/ilhama-gateway/vps-enable-deploy.sh
+```
+
+O timer consulta a branch a cada três minutos. O controlador instalado no host não é alterado pelo timer. Não executa scripts remotos, não faz checkout, não instala dependências de novas versões e não reconstrói imagens. Obtém somente server.cjs e browser-files.cjs, valida sintaxe sem rede e usa uma imagem local fixa com usuário não-root, sem Docker socket, com filesystem somente leitura e limites de recursos. Verifica conectividade, login HTTP e a manutenção do bloqueio de cadastro/login sem autorização. Restaura o contêiner anterior em caso de falha e não repete uma revisão rejeitada.
+
+Para consultar a instalação: `systemctl status ilhama-vps-deploy.timer --no-pager` e `journalctl -u ilhama-vps-deploy.service -n 25 --no-pager`. Para suspender novas publicações: `systemctl disable --now ilhama-vps-deploy.timer`.
+
+Escopo intencional: somente gateway de teste privado. Não altera cliente gráfico, mapa, banco, login, HTTPS ou dependências. Não abre portas públicas. Não oferece acesso SSH ou terminal ao ChatGPT. O diagnóstico continua sendo um teste de alcance, não de autenticação real. O proprietário pode revisar a branch e decidir quando publicá-la. A automação deve ser revista antes de disponibilizar um ambiente de produção.
