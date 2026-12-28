@@ -1,0 +1,59 @@
+name: Promote validated Ilhama compatibility client
+on:
+  push:
+    branches: ['test/ilhama-gateway']
+    paths: ['.github/workflows/ilhama-promote-compat.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  promote:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: production
+      - uses: actions/checkout@v4
+        with:
+          repository: opentibiabr/otclient
+          ref: bce8cd213cf2e309137f3be5d4431a562626971c
+          sparse-checkout: LICENSE
+          path: upstream
+          persist-credentials: false
+      - name: Retrieve exact validated artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh run view 52351106367 --repo "$GITHUB_REPOSITORY" --json conclusion --jq .conclusion)" = success
+          test "$(gh run view 52349963915 --repo "$GITHUB_REPOSITORY" --json conclusion --jq .conclusion)" = success
+          gh run download 52351106367 --repo "$GITHUB_REPOSITORY" --name ilhama-compat-renderer-validated --dir verified
+          cd verified
+          sha256sum -c ilhama-browser-test.zip.sha256
+      - name: Preserve upstream license and provenance
+        run: |
+          python3 - <<'PY'
+          import pathlib, zipfile, hashlib
+          p = pathlib.Path("verified/ilhama-browser-test.zip")
+          with zipfile.ZipFile(p, "a") as z:
+              if "LICENSE-OTClient.txt" not in z.namelist():
+                  z.write("upstream/LICENSE", "LICENSE-OTClient.txt")
+              if "ILHAMA-COMPAT-PROVENANCE.txt" not in z.namelist():
+                  z.writestr("ILHAMA-COMPAT-PROVENANCE.txt", "OTClient upstream bce8cd213cf2e309137f3be5d4431a562626971c; compatibility build 52349963915; validation 52351106367. No gameplay validation yet.\n")
+          assert p.stat().st_size < 90000000
+          digest = hashlib.file_digest(p.open("rb"), "sha256").hexdigest()
+          p.with_suffix(".zip.sha256").write_text(digest + "  " + p.name + "\n")
+          PY
+      - name: Publish only the validated browser bundle
+        run: |
+          set -euo pipefail
+          cp verified/ilhama-browser-test.zip* production/tools/ilhama-gateway/bundle/
+          cd production
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- tools/ilhama-gateway/bundle/ilhama-browser-test.zip tools/ilhama-gateway/bundle/ilhama-browser-test.zip.sha256
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Deploy validated browser compatibility renderer"
+          git push origin HEAD:refs/heads/main
