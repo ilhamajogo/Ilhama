@@ -25,3 +25,7 @@ Branch experimental. Não promover ao serviço principal até cumprir os critér
 `node --test tools/ilhama-gateway/native-world.test.cjs`
 
 Instalar o gateway conforme sua documentação, mantendo a proteção de acesso e apontando para um ambiente de teste. No navegador, o botão "Mundo nativo" é disponibilizado após instalar os recursos e iniciar o cliente. O cliente original ainda é usado para entrar e mover. A interface de diagnóstico não é o novo jogo pronto.
+
+## Fase 2A — prova visual com recursos nativos
+
+O adaptador lê ThingType e os IDs de sprite originais pelo OTClient fixado. Para itens estáticos de uma camada e um único padrão, chama o exportador PNG nativo e monta as imagens localmente no navegador. Não implementa LZMA nem protobuf em duplicidade. Limites: dois exports por amostra, 256 sprites por sessão, 64 KiB por PNG, chunks de 512 bytes. Os PNGs temporários são apagados. O Canvas 2D desenha apenas sprites de 32×32; itens maiores, variantes, múltiplas camadas e criaturas continuam explicitamente marcados como incompletos. Nenhuma imagem de substituição é gerada. A prova depende de teste real de login, decodificação e exportação no Android. O PixiJS final ainda não está integrado.
