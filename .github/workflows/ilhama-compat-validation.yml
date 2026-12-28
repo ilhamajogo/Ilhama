@@ -1,0 +1,156 @@
+name: Ilhama compatibility renderer validation
+on:
+  push:
+    branches: ['test/ilhama-gateway']
+    paths: ['.github/workflows/ilhama-compat-validation.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    env:
+      ILHAMA_CLIENT_ORIGIN: https://ilhama.onrender.com
+      CLIENT_ASSETS_URL: https://github.com/dudantas/tibia-client/releases/download/15.25.0a00a0/tibia-client-15.25.0a00a0.zip
+      CLIENT_ASSETS_SHA256: 264361a161a7f7261fa08c4c3558939d209ae0cf14c860d456a4b90d4c49c943
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b1889aa58e27eade3e071d970b9f4974639be36f
+          persist-credentials: false
+      - name: Require successful compatibility compilation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run watch 52349963915 --repo "$GITHUB_REPOSITORY" --exit-status --interval 30
+          test "$(gh run view 52349963915 --repo "$GITHUB_REPOSITORY" --json headSha --jq .headSha)" = "38fa7f079678f3810a000bcf5359e0ea4a432b46"
+          gh run download 52349963915 --repo "$GITHUB_REPOSITORY" --name ilhama-otclient-browser-1525-compat-renderer --dir compat-artifact
+      - name: Package compatibility build
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib, zipfile, hashlib
+          root = pathlib.Path("compat-artifact")
+          entries = [p for p in root.rglob("*.html") if p.name in ("otclient.html","index.html") and any(p.parent.glob("*.wasm")) and any(p.parent.glob("*.js"))]
+          assert len(entries) == 1, entries
+          bundle = entries[0].parent
+          assert any(bundle.glob("*.data"))
+          dest = pathlib.Path("tools/ilhama-gateway/bundle/ilhama-browser-test.zip")
+          with zipfile.ZipFile(dest, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+              for p in sorted(bundle.rglob("*")):
+                  if p.is_file():
+                      z.write(p, p.relative_to(bundle))
+          digest = hashlib.file_digest(dest.open("rb"), "sha256").hexdigest()
+          dest.with_suffix(".zip.sha256").write_text(digest + "  " + dest.name + "\n")
+          print("Compatibility package:", digest)
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare isolated gateway and Chromium
+        working-directory: tools/ilhama-gateway
+        run: |
+          set -euo pipefail
+          npm install --ignore-scripts --no-audit --no-fund
+          npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.58.2
+          npx playwright install --with-deps chromium
+          npm run build
+          test -s client-dist/otclient.html
+          test -s client-dist/ilhama-central-assets.js
+          python3 -c 'import json; print(json.load(open("client-dist/ilhama-assets-manifest.json"))["ready"])'
+      - name: Smoke test real browser bundle
+        working-directory: tools/ilhama-gateway
+        run: |
+          set -euo pipefail
+          export GATEWAY_TOKEN="$(openssl rand -hex 32)"
+          export PUBLIC_ORIGIN=http://127.0.0.1:19090
+          export PORT=19090
+          export GAME_HOST=127.0.0.1
+          export LOGIN_HOST=127.0.0.1
+          node server.cjs >/tmp/ilhama-gateway-smoke.log 2>&1 &
+          gateway_pid=$!
+          trap 'kill "$gateway_pid" || true' EXIT
+          for i in {1..30}; do
+            if curl -fsS "$PUBLIC_ORIGIN/healthz" >/dev/null; then break; fi
+            sleep 1
+          done
+          node <<'JS'
+          const {chromium}=require("playwright");
+          const assert=require("node:assert/strict");
+          (async()=>{
+            const browser=await chromium.launch({headless:true,args:["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
+            try{
+              const context=await browser.newContext({viewport:{width:412,height:915},isMobile:true,hasTouch:true,extraHTTPHeaders:{Authorization:"Bearer "+process.env.GATEWAY_TOKEN}});
+              const page=await context.newPage();
+              const responses=[];
+              const runtimeErrors=[];
+              page.on("response",r=>{if(/\.(wasm|data|js|bin)(\?|$)/.test(r.url())) responses.push({path:new URL(r.url()).pathname,status:r.status()});});
+              page.on("pageerror",e=>runtimeErrors.push(e.message));
+              page.on("console",m=>{if(m.type()==="error")console.log("browser:",m.text().slice(0,500));});
+              const response=await page.goto(process.env.PUBLIC_ORIGIN+"/",{waitUntil:"domcontentloaded",timeout:60000});
+              assert.equal(response.status(),200);
+              assert.equal(await page.evaluate(()=>crossOriginIsolated),true);
+              await page.locator("#start").waitFor({state:"visible",timeout:180000});
+              assert.ok(responses.some(r=>r.path.endsWith(".wasm")&&r.status===200),JSON.stringify(responses));
+              assert.ok(responses.some(r=>r.path.endsWith(".data")&&r.status===200),JSON.stringify(responses));
+              assert.ok(responses.some(r=>r.path.endsWith("/ilhama-central-assets.js")&&r.status===200),JSON.stringify(responses));
+              const manifest=await page.evaluate(async()=>await (await fetch("ilhama-assets-manifest.json")).json());
+              assert.equal(manifest.ready,true);
+              const configured=await page.evaluate(()=>{
+                const fs=typeof FS!=="undefined"?FS:globalThis.Module?.FS;
+                return fs.readFile("/init.lua",{encoding:"utf8"}).includes('["https://ilhama.onrender.com/login"]');
+              });
+              assert.equal(configured,true,"Expected paid-domain login endpoint in preloaded Lua");
+              assert.equal(manifest.version,1525);
+              assert.equal(manifest.files.length,4935);
+              assert.equal(manifest.packs.length,13);
+              assert.deepEqual(runtimeErrors,[]);
+              await page.screenshot({path:"browser-before-start.png"});
+              await page.locator("#start").click();
+              await page.locator("#start").waitFor({state:"hidden",timeout:240000});
+              const files=await page.evaluate(()=>{
+                const fs=typeof FS!=="undefined"?FS:globalThis.Module?.FS;
+                if(!fs)return {count:0,catalog:false};
+                const root="/data/things/1525";
+                return {count:fs.readdir(root).filter(n=>n!=="."&&n!=="..").length,catalog:fs.analyzePath(root+"/catalog-content.json").exists};
+              });
+              assert.equal(files.count,4935,JSON.stringify(files));
+              assert.equal(files.catalog,true);
+              assert.equal(responses.filter(r=>/\/ilhama-pack-\d+\.bin$/.test(r.path)&&r.status===200).length,13);
+              await page.waitForTimeout(10000);
+              assert.equal(await page.locator("canvas").count(),1);
+              assert.match(await page.locator("body").innerText(),/M3/);
+              const layoutPatched=await page.evaluate(()=>{
+                const fs=typeof FS!=="undefined"?FS:globalThis.Module?.FS;
+                return fs.readFile("/modules/game_interface/gameinterface.lua",{encoding:"utf8"}).includes("[ILHAMA-M3]");
+              });
+              assert.equal(layoutPatched,true);
+              console.log("Verified graphics filesystem:",JSON.stringify(files));
+              await page.screenshot({path:"browser-after-start.png"});
+              console.log(JSON.stringify({crossOriginIsolated:true,assets:responses,runtimeErrors,canvas:await page.locator("canvas").count(),scope:"Full 15.25 graphics delivered to browser filesystem; mobile viewport; no account login or gameplay"}));
+              assert.deepEqual(runtimeErrors,[]);
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+      - name: Preserve verified compatibility package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ilhama-compat-renderer-validated
+          path: |
+            tools/ilhama-gateway/bundle/ilhama-browser-test.zip
+            tools/ilhama-gateway/bundle/ilhama-browser-test.zip.sha256
+          if-no-files-found: error
+          retention-days: 14
+      - name: Save screenshots and gateway diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ilhama-graphics-smoke-diagnostics
+          path: |
+            tools/ilhama-gateway/browser-before-start.png
+            tools/ilhama-gateway/browser-after-start.png
+            /tmp/ilhama-gateway-smoke.log
+          if-no-files-found: warn
+          retention-days: 7
