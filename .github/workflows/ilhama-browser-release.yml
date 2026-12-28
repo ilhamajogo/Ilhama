@@ -5,7 +5,7 @@ on:
     paths: ['.github/workflows/ilhama-browser-release.yml']
 permissions:
   actions: read
-  contents: read
+  contents: write
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -15,6 +15,11 @@ jobs:
       SOURCE_COMMIT: 'c5b22d0334061850b211feef795823de313c2319'
       UPSTREAM_COMMIT: 'bce8cd213cf2e309137f3be5d4431a562626971c'
     steps:
+      - name: Check out Ilhama test branch
+        uses: actions/checkout@v4
+        with:
+          ref: test/ilhama-gateway
+          path: integration
       - name: Check out upstream license and provenance
         uses: actions/checkout@v4
         with:
@@ -63,3 +68,20 @@ jobs:
             ilhama-browser-test.zip.sha256
           if-no-files-found: error
           retention-days: 14
+      - name: Store verified test package in source repository
+        run: |
+          set -euo pipefail
+          sha256sum -c ilhama-browser-test.zip.sha256
+          test "$(stat -c%s ilhama-browser-test.zip)" -lt 90000000
+          mkdir -p integration/tools/ilhama-gateway/bundle
+          cp ilhama-browser-test.zip ilhama-browser-test.zip.sha256 integration/tools/ilhama-gateway/bundle/
+          cd integration
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- tools/ilhama-gateway/bundle/ilhama-browser-test.zip tools/ilhama-gateway/bundle/ilhama-browser-test.zip.sha256
+          if git diff --cached --quiet; then
+            echo "Verified package already present."
+          else
+            git commit -m "Store verified Ilhama 15.25 web test package"
+            git push origin HEAD:refs/heads/test/ilhama-gateway
+          fi
