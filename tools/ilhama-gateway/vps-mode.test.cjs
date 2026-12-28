@@ -12,6 +12,8 @@ test("VPS stage does not direct accounts to Render or expose protected client", 
     await new Promise(r=>setTimeout(r,100));
   }
   assert.equal(response?.status,200);
+  const home=await fetch(base+"/");
+  assert.match(await home.text(),/<h1>VorviK<\/h1>/);
   const registration=await fetch(base+"/register",{redirect:"manual"});
   assert.equal(registration.status,503);
   assert.equal(registration.headers.get("location"),null);

@@ -37,7 +37,7 @@ function serve(req,res,authorized){
   if(url.pathname==="/play"||url.pathname==="/preview"||url.pathname==="/preview/"){
     const name=entry();
     if(name){res.writeHead(302,{Location:(preview?"/preview/":"/client/")+name});res.end();}
-    else{res.writeHead(503,{"Content-Type":"text/html; charset=utf-8"});res.end('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ilhama</title><h1>Ilhama — ambiente de teste</h1><p>Cliente WebAssembly ainda não publicado.</p><p><a href="/readyz">Estado dos serviços</a></p></html>');}
+    else{res.writeHead(503,{"Content-Type":"text/html; charset=utf-8"});res.end('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VorviK</title><h1>VorviK — ambiente de teste</h1><p>Cliente WebAssembly ainda não publicado.</p><p><a href="/readyz">Estado dos serviços</a></p></html>');}
     return true;
   }
   let rel;
