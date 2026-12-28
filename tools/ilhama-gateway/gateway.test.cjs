@@ -43,6 +43,8 @@ test("gateway readiness, access control, HTTP and binary relay", {timeout:15000}
   }
   assert.equal(response?.status,200);
   assert.deepEqual(await response.json(),{gateway:true,game:true,login:true,protectedAccessConfigured:true});
+  const diagnostics=await (await fetch(base+"/diagnostics")).json();
+  assert.deepEqual(diagnostics,{gateway:true,gameTcp:true,loginTcp:true,loginHttp:true,clientInstalled:true,graphicsInstalled:false,protectedAccessConfigured:true,gameplayVerified:false});
   assert.equal((await fetch(base+"/login",{method:"POST",body:"{}"})).status,403);
   response=await fetch(base+"/login",{method:"POST",body:'{"mock":true}',headers:auth});
   assert.equal(response.status,200);

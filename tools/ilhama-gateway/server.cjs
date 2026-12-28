@@ -59,13 +59,39 @@ function probe(host,port) {
     socket.once("error",()=>finish(false));
   });
 }
+// Check the HTTP login route without authenticating any account.
+function probeLoginHttp(){
+  return new Promise(resolve=>{
+    const body=JSON.stringify({type:"cacheinfo"});
+    let finished=false;
+    const finish=ok=>{if(!finished){finished=true;resolve(ok);}};
+    const req=http.request({host:loginHost,port:loginPort,path:"/login",method:"POST",headers:{"Content-Type":"application/json","Content-Length":Buffer.byteLength(body)},timeout:4000},res=>{
+      let bytes=0;
+      const chunks=[];
+      res.on("data",c=>{bytes+=c.length;if(bytes>65536){finish(false);res.destroy();}else chunks.push(c);});
+      res.on("error",()=>finish(false));
+      res.on("end",()=>{
+        try{
+          const payload=JSON.parse(Buffer.concat(chunks).toString("utf8"));
+          finish(res.statusCode===200&&payload!==null&&typeof payload==="object"&&!Array.isArray(payload));
+        }catch{finish(false);}
+      });
+    });
+    req.on("timeout",()=>{finish(false);req.destroy();});
+    req.on("error",()=>finish(false));
+    req.end(body);
+  });
+}
+let loginHttpReady=false;
 let readiness={game:false,login:false};
 let checking=false;
 async function refresh(){
   if(checking)return;
   checking=true;
   try {
-    const [game,login]=await Promise.all([probe(gameHost,gamePort),probe(loginHost,loginPort)]);
+    const [game,login,httpLogin]=await Promise.all([probe(gameHost,gamePort),probe(loginHost,loginPort),probeLoginHttp()]);
+    if(httpLogin!==loginHttpReady)console.log("login HTTP route readiness",httpLogin);
+    loginHttpReady=httpLogin;
     const next={game,login};
     if(JSON.stringify(next)!==JSON.stringify(readiness)) console.log("upstream readiness",JSON.stringify(next));
     readiness=next;
@@ -75,11 +101,12 @@ refresh();
 setInterval(refresh,30000).unref();
 const server=http.createServer((req,res)=>{
   if(req.method==="GET" && req.url==="/healthz") return json(res,200,{gateway:true});
+  if(req.method==="GET" && req.url==="/diagnostics") return json(res,200,{gateway:true,gameTcp:readiness.game,loginTcp:readiness.login,loginHttp:loginHttpReady,clientInstalled:!!browserFiles.entry(),graphicsInstalled:browserFiles.graphicsReady(),protectedAccessConfigured:token.length>=32,gameplayVerified:false});
   if(req.method==="GET" && req.url==="/readyz") return json(res,readiness.game&&readiness.login?200:503,{gateway:true,...readiness,protectedAccessConfigured:token.length>=32});
   if(req.method==="GET" && ["/","/access","/status"].includes(req.url) && (token.length<32 || req.url==="/status")) {
     const state = value => value ? "Conectado" : "Indisponível";
     res.writeHead(200,{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","Content-Security-Policy":"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'","X-Content-Type-Options":"nosniff"});
-    return res.end(`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="30"><title>Ilhama | Teste web</title><style>body{background:#171a16;color:#eee9da;font:16px system-ui;margin:0;padding:24px;min-height:85vh;display:grid;place-items:center}main{width:min(100%,460px);box-sizing:border-box;background:#232820;border:1px solid #867650;border-radius:14px;padding:25px}h1{font: bold 40px Georgia;color:#e1c28a;letter-spacing:4px}p{line-height:1.6}dt{color:#b8b9ae;margin-top:14px}dd{margin:4px 0;color:#e5c98f}a{color:#e5c98f}</style><main><small>AMBIENTE DE TESTE WEB</small><h1>ILHAMA</h1><p>O acesso ao jogo permanece protegido durante a preparação do cliente.</p><dl><dt>Servidor Canary</dt><dd>${state(readiness.game)}</dd><dt>Servidor de login</dt><dd>${state(readiness.login)}</dd><dt>Cliente WebAssembly</dt><dd>${browserFiles.entry()?"Instalado — jogabilidade não validada":"Ainda não instalado"}</dd><dt>Acesso ao jogo</dt><dd>${token.length>=32?"Teste privado":"Chave ainda não configurada"}</dd></dl>${browserFiles.previewAvailable()?'<p><a href="/preview">Abrir cliente de teste (sem login e sem gráficos do mundo)</a></p>':""}<p><a href="/readyz">Diagnóstico de conexão</a></p></main></html>`);
+    return res.end(`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="30"><title>Ilhama | Teste web</title><style>body{background:#171a16;color:#eee9da;font:16px system-ui;margin:0;padding:24px;min-height:85vh;display:grid;place-items:center}main{width:min(100%,460px);box-sizing:border-box;background:#232820;border:1px solid #867650;border-radius:14px;padding:25px}h1{font: bold 40px Georgia;color:#e1c28a;letter-spacing:4px}p{line-height:1.6}dt{color:#b8b9ae;margin-top:14px}dd{margin:4px 0;color:#e5c98f}a{color:#e5c98f}</style><main><small>AMBIENTE DE TESTE WEB</small><h1>ILHAMA</h1><p>O acesso ao jogo permanece protegido durante a preparação do cliente.</p><dl><dt>Servidor Canary</dt><dd>${state(readiness.game)}</dd><dt>Servidor de login</dt><dd>${state(readiness.login)}</dd><dt>Rota HTTP de login</dt><dd>${state(loginHttpReady)}</dd><dt>Recursos gráficos 15.25</dt><dd>${browserFiles.graphicsReady()?"Instalados":"Pacote pendente"}</dd><dt>Cliente WebAssembly</dt><dd>${browserFiles.entry()?"Instalado — jogabilidade não validada":"Ainda não instalado"}</dd><dt>Acesso ao jogo</dt><dd>${token.length>=32?"Teste privado":"Chave ainda não configurada"}</dd></dl>${browserFiles.previewAvailable()?'<p><a href="/preview">Abrir cliente de teste (sem login e sem gráficos do mundo)</a></p>':""}<p><a href="/diagnostics">Diagnóstico de conexão</a></p></main></html>`);
   }
   if(req.method==="GET" && req.url==="/access") {
     res.writeHead(200,{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","Content-Security-Policy":"default-src 'none'; form-action 'self'; frame-ancestors 'none'","X-Content-Type-Options":"nosniff"});

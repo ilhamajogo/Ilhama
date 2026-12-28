@@ -9,6 +9,9 @@ function entry(){
   }
   return null;
 }
+function graphicsReady(){
+  try{return !!entry()&&JSON.parse(fs.readFileSync(path.join(root,"ilhama-assets-manifest.json"),"utf8")).ready===true;}catch{return false;}
+}
 function previewAvailable(){
   try{
     return !!entry() && JSON.parse(fs.readFileSync(path.join(root,"ilhama-assets-manifest.json"),"utf8")).ready===false;
@@ -60,4 +63,4 @@ function serve(req,res,authorized){
   }catch{res.writeHead(404);res.end();}
   return true;
 }
-module.exports={serve,entry,previewAvailable};
+module.exports={serve,entry,previewAvailable,graphicsReady};
