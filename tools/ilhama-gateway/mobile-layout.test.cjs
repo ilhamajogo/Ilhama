@@ -8,7 +8,8 @@ const code=fs.readFileSync(path.join(__dirname,"central-assets.js"),"utf8");
 function fixture(invalid=false){
   const files=new Map([
     ["/modules/game_tutorial/controller/tutorial_controller.lua","function TutorialController:show()\n  self:loadHtml('desktop')\nend\nfunction TutorialController:hide()\nend"],
-    ["/modules/game_interface/gameinterface.lua",invalid?"unexpected":"function onGameStart()\n  show()\nend"]
+    ["/modules/game_interface/gameinterface.lua",invalid?"unexpected":"function onGameStart()\n  show()\nend\nfunction onGameEnd()\n  hide()\nend"],
+    ...["inventory/inventory","battle/battle","viplist/viplist","skills/skills"].map(n=>["/modules/game_"+n+".lua","-- fixture"])
   ]);
   const context=vm.createContext({document:{addEventListener(){}},console:{info(){}},fs:{readFile:p=>files.get(p),writeFile:(p,v)=>files.set(p,v)}});
   vm.runInContext(code,context);
@@ -21,6 +22,9 @@ test("mobile layout preserves underlying game calls and applies once",()=>{
   assert.match(once[0],/self:confirmVocation\(\)/);
   assert.match(once[0],/self:loadHtml\('desktop'\)/);
   assert.match(once[1],/showLeftPanel', false, true/);
+  assert.match(once[1],/setupViewMode\(2\)/);
+  assert.match(once[1],/ilhamaMobileBar/);
+  assert.match(once[1],/gameBottomPanel:hide\(\)/);
   f.apply();
   assert.deepEqual([...f.files.values()],once);
 });

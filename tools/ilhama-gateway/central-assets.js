@@ -66,13 +66,134 @@ function applyIlhamaMobileLayout(fs){
         options.setOption('showRightExtraPanel', false, true)
         options.setOption('dontStretchShrink', false, true)
         options.setOption('hudScale', 0, true)
-        local height = gameRootPanel:getHeight()
-        local bars = modules.game_actionbar.getActiveBottomBars()
-        local minimum = 118 + 35 * bars
-        bottomSplitter:setMarginBottom(math.max(minimum, math.min(200, math.floor(height * 0.28))))
-        gameMapPanel:setKeepAspectRatio(true)
-        updateSidePanelButtons()
-    end, 350)`);
+        setupViewMode(1)
+        setupViewMode(2)
+        gameMapPanel:setKeepAspectRatio(false)
+        gameMapPanel:fill('parent')
+        gameRootPanel:fill('parent')
+        gameLeftPanel:hide()
+        gameLeftExtraPanel:hide()
+        gameRightExtraPanel:hide()
+        gameRightPanel:hide()
+        gameMainRightPanel:hide()
+        gameBottomPanel:hide()
+        gameTopPanel:raise()
+        gameBottomActionPanel:raise()
+        local bar = g_ui.createWidget('Panel', gameRootPanel)
+        bar:setId('ilhamaMobileBar')
+        bar:setHeight(54)
+        bar:setBackgroundColor('#171b25ee')
+        bar:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+        bar:addAnchor(AnchorRight, 'parent', AnchorRight)
+        bar:addAnchor(AnchorBottom, 'parent', AnchorBottom)
+        local function fitBar()
+            local width = math.floor(bar:getWidth() / 4)
+            for _, button in ipairs(bar:getChildren()) do
+                button:setWidth(width)
+            end
+        end
+        bar.onGeometryChange = fitBar
+        local active = nil
+        local function closeDrawer()
+            gameRightPanel:hide()
+            gameMainRightPanel:hide()
+            gameBottomPanel:hide()
+            active = nil
+        end
+        local function openDrawer(which)
+            if active == which then closeDrawer() return end
+            closeDrawer()
+            active = which
+            if which == 'chat' then
+                gameBottomPanel:breakAnchors()
+                gameBottomPanel:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+                gameBottomPanel:addAnchor(AnchorRight, 'parent', AnchorRight)
+                gameBottomPanel:addAnchor(AnchorBottom, 'ilhamaMobileBar', AnchorTop)
+                gameBottomPanel:setHeight(150)
+                gameBottomPanel:show()
+                gameBottomPanel:raise()
+            elseif which == 'inventory' or which == 'battle' or which == 'vip' or which == 'skills' then
+                gameRightPanel:show()
+                gameRightPanel:raise()
+                -- The original module windows keep their server-backed contents.
+                if which == 'inventory' then
+                    gameMainRightPanel:setHeight(200)
+                    gameMainRightPanel:show()
+                    gameMainRightPanel:raise()
+                end
+                local module = modules[({inventory='game_inventory',battle='game_battle',vip='game_viplist',skills='game_skills'})[which]]
+                if module and module.ilhamaShowWindow then module.ilhamaShowWindow() end
+            end
+            bar:raise()
+        end
+        local function addButton(label, callback)
+            local button = g_ui.createWidget('Button', bar)
+            button:setText(label)
+            button:setHeight(46)
+            button:addAnchor(AnchorTop, 'parent', AnchorTop)
+            button:setMarginTop(4)
+            if #bar:getChildren() == 1 then
+                button:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+            else
+                button:addAnchor(AnchorLeft, 'prev', AnchorRight)
+            end
+            button.onClick = callback
+        end
+        addButton('Inventário', function() openDrawer('inventory') end)
+        addButton('Monstros', function() openDrawer('battle') end)
+        addButton('Chat', function() openDrawer('chat') end)
+        addButton('Mais', function()
+            if ilhamaMoreWindow then
+                ilhamaMoreWindow:destroy()
+                ilhamaMoreWindow = nil
+                return
+            end
+            local window = g_ui.createWidget('MainWindow', gameRootPanel)
+            ilhamaMoreWindow = window
+            window:setText('Menu Ilhama')
+            window:setWidth(math.min(300, gameRootPanel:getWidth() - 16))
+            window:setHeight(232)
+            local entries = {
+                {'Amigos', function() openDrawer('vip') end},
+                {'Skills', function() openDrawer('skills') end},
+                {'Loja', function() modules.game_store.toggle() end},
+                {'Missões', function() modules.game_questlog.toggle() end},
+                {'Fechar menus', closeDrawer}
+            }
+            for i, entry in ipairs(entries) do
+                local action = entry[2]
+                local button = g_ui.createWidget('Button', window)
+                button:setText(entry[1])
+                button:setHeight(30)
+                button:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+                button:addAnchor(AnchorRight, 'parent', AnchorRight)
+                button:addAnchor(AnchorTop, 'parent', AnchorTop)
+                button:setMarginTop((i - 1) * 34)
+                button.onClick = function()
+                    window:destroy()
+                    ilhamaMoreWindow = nil
+                    action()
+                end
+            end
+            window:raise()
+        end)
+        fitBar()
+        gameBottomActionPanel:addAnchor(AnchorBottom, 'ilhamaMobileBar', AnchorTop)
+        bar:raise()
+    end, 500)`);
+  b=replaceOnce(b,"function onGameEnd()",`    if ilhamaMoreWindow then
+        ilhamaMoreWindow:destroy()
+        ilhamaMoreWindow = nil
+    end
+    local bar = gameRootPanel:getChildById('ilhamaMobileBar')
+    if bar then bar:destroy() end`);
+  const windows=[
+    {path:"/modules/game_inventory/inventory.lua",code:"function ilhamaShowWindow()\n    if iconTopMenu and not iconTopMenu:isOn() then toggle() end\n    inventoryController.ui:show()\nend"},
+    {path:"/modules/game_battle/battle.lua",code:"function ilhamaShowWindow()\n    if battleButton and not battleButton:isOn() then toggle() end\nend"},
+    {path:"/modules/game_viplist/viplist.lua",code:"function ilhamaShowWindow()\n    if vipButton and not vipButton:isOn() then toggle() end\nend"},
+    {path:"/modules/game_skills/skills.lua",code:"function ilhamaShowWindow()\n    if skillsButton and not skillsButton:isOn() then toggle() end\nend"}
+  ].map(w=>({path:w.path,source:fs.readFile(w.path,{encoding:"utf8"})+"\n"+w.code+"\n"}));
+  for(const w of windows)fs.writeFile(w.path,w.source);
   fs.writeFile(tutorial,a);
   fs.writeFile(iface,b);
   console.info("Ilhama mobile layout applied");
@@ -99,7 +220,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       try{
         if(!document.fullscreenElement && document.documentElement.requestFullscreen)
           await document.documentElement.requestFullscreen();
-        if(screen.orientation?.lock) await screen.orientation.lock("landscape");
+        // Portrait is the primary layout; respect the player\u0027s chosen orientation.
       }catch{}
       if(innerWidth<innerHeight && note.isConnected)note.textContent="Gire o celular para a horizontal para ampliar a área do mapa.";
     });
