@@ -4,5 +4,13 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/opentibiabr/canary.git"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "postinstall": "node server/prepare-gateway.cjs",
+    "start": "node server/index.js"
   }
 }

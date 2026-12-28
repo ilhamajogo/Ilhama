@@ -1,0 +1,180 @@
+"use strict";
+const http = require("node:http");
+const net = require("node:net");
+const crypto = require("node:crypto");
+const browserFiles = require("./browser-files.cjs");
+const { WebSocketServer, WebSocket } = require("ws");
+
+const gameHost = process.env.GAME_HOST || "ilhama-game-7hwa";
+const loginHost = process.env.LOGIN_HOST || "ilhama-login-7hwa";
+const gamePort = 7172, loginPort = 8088;
+const token = process.env.GATEWAY_TOKEN || "";
+const publicOrigin = process.env.PUBLIC_ORIGIN || "https://ilhama-gateway-test.onrender.com";
+const publicUrl = new URL(publicOrigin);
+const cookieName = "__Host-ilhama-test";
+const maxClients = 12;
+let accessAttempts = 0;
+setInterval(()=>{accessAttempts=0;},60000).unref();
+let clients = 0;
+const wsServer = new WebSocketServer({noServer:true,maxPayload:65536,perMessageDeflate:false});
+function equal(a,b) {
+  const x=Buffer.from(a),y=Buffer.from(b);
+  return x.length===y.length && crypto.timingSafeEqual(x,y);
+}
+function sessionValue() {
+  return crypto.createHmac("sha256",token).update("ilhama-browser-test-v1").digest("hex");
+}
+function authorized(req) {
+  if (token.length < 32) return false;
+  if (equal(req.headers.authorization || "", "Bearer "+token)) return true;
+  if (req.headers.origin && req.headers.origin !== publicOrigin) return false;
+  const cookie=(req.headers.cookie || "").split(";").map(s=>s.trim()).find(s=>s.startsWith(cookieName+"="));
+  return !!cookie && equal(cookie.slice(cookieName.length+1),sessionValue());
+}
+function rewriteWorlds(body) {
+  try {
+    const data=JSON.parse(body);
+    if(Array.isArray(data?.playdata?.worlds)) {
+      for(const world of data.playdata.worlds) {
+        for(const key of ["externaladdress","externaladdressprotected","externaladdressunprotected"]) world[key]=publicUrl.hostname;
+        for(const key of ["externalport","externalportprotected","externalportunprotected"]) world[key]=Number(publicUrl.port||443);
+      }
+      return JSON.stringify(data);
+    }
+  } catch {}
+  return body;
+}
+function json(res,status,data) {
+  res.writeHead(status,{"Content-Type":"application/json","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"});
+  res.end(JSON.stringify(data));
+}
+function probe(host,port) {
+  return new Promise(resolve=>{
+    const socket = net.createConnection({host,port});
+    let done=false;
+    function finish(ok){if(done)return;done=true;socket.destroy();resolve(ok);}
+    socket.setTimeout(2500);
+    socket.once("connect",()=>finish(true));
+    socket.once("timeout",()=>finish(false));
+    socket.once("error",()=>finish(false));
+  });
+}
+// Check the HTTP login route without authenticating any account.
+function probeLoginHttp(){
+  return new Promise(resolve=>{
+    const body=JSON.stringify({type:"cacheinfo"});
+    let finished=false;
+    const finish=ok=>{if(!finished){finished=true;resolve(ok);}};
+    const req=http.request({host:loginHost,port:loginPort,path:"/login",method:"POST",headers:{"Content-Type":"application/json","Content-Length":Buffer.byteLength(body)},timeout:4000},res=>{
+      let bytes=0;
+      const chunks=[];
+      res.on("data",c=>{bytes+=c.length;if(bytes>65536){finish(false);res.destroy();}else chunks.push(c);});
+      res.on("error",()=>finish(false));
+      res.on("end",()=>{
+        try{
+          const payload=JSON.parse(Buffer.concat(chunks).toString("utf8"));
+          finish(res.statusCode===200&&payload!==null&&typeof payload==="object"&&!Array.isArray(payload));
+        }catch{finish(false);}
+      });
+    });
+    req.on("timeout",()=>{finish(false);req.destroy();});
+    req.on("error",()=>finish(false));
+    req.end(body);
+  });
+}
+let loginHttpReady=false;
+let readiness={game:false,login:false};
+let checking=false;
+async function refresh(){
+  if(checking)return;
+  checking=true;
+  try {
+    const [game,login,httpLogin]=await Promise.all([probe(gameHost,gamePort),probe(loginHost,loginPort),probeLoginHttp()]);
+    if(httpLogin!==loginHttpReady)console.log("login HTTP route readiness",httpLogin);
+    loginHttpReady=httpLogin;
+    const next={game,login};
+    if(JSON.stringify(next)!==JSON.stringify(readiness)) console.log("upstream readiness",JSON.stringify(next));
+    readiness=next;
+  } finally {checking=false;}
+}
+refresh();
+setInterval(refresh,30000).unref();
+const server=http.createServer((req,res)=>{
+  if(req.method==="GET" && req.url==="/healthz") return json(res,200,{gateway:true});
+  if(req.method==="GET" && req.url==="/diagnostics") return json(res,200,{gateway:true,gameTcp:readiness.game,loginTcp:readiness.login,loginHttp:loginHttpReady,clientInstalled:!!browserFiles.entry(),graphicsInstalled:browserFiles.graphicsReady(),protectedAccessConfigured:token.length>=32,gameplayVerified:false});
+  if(req.method==="GET" && req.url==="/readyz") return json(res,readiness.game&&readiness.login?200:503,{gateway:true,...readiness,protectedAccessConfigured:token.length>=32});
+  if(req.method==="GET" && ["/","/access","/status"].includes(req.url) && (token.length<32 || req.url==="/status")) {
+    const state = value => value ? "Conectado" : "Indisponível";
+    res.writeHead(200,{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","Content-Security-Policy":"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'","X-Content-Type-Options":"nosniff"});
+    return res.end(`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="30"><title>Ilhama | Teste web</title><style>body{background:#171a16;color:#eee9da;font:16px system-ui;margin:0;padding:24px;min-height:85vh;display:grid;place-items:center}main{width:min(100%,460px);box-sizing:border-box;background:#232820;border:1px solid #867650;border-radius:14px;padding:25px}h1{font: bold 40px Georgia;color:#e1c28a;letter-spacing:4px}p{line-height:1.6}dt{color:#b8b9ae;margin-top:14px}dd{margin:4px 0;color:#e5c98f}a{color:#e5c98f}</style><main><small>AMBIENTE DE TESTE WEB</small><h1>ILHAMA</h1><p>O acesso ao jogo permanece protegido durante a preparação do cliente.</p><dl><dt>Servidor Canary</dt><dd>${state(readiness.game)}</dd><dt>Servidor de login</dt><dd>${state(readiness.login)}</dd><dt>Rota HTTP de login</dt><dd>${state(loginHttpReady)}</dd><dt>Recursos gráficos 15.25</dt><dd>${browserFiles.graphicsReady()?"Instalados":"Pacote pendente"}</dd><dt>Cliente WebAssembly</dt><dd>${browserFiles.entry()?"Instalado — jogabilidade não validada":"Ainda não instalado"}</dd><dt>Acesso ao jogo</dt><dd>${token.length>=32?"Teste privado":"Chave ainda não configurada"}</dd></dl>${browserFiles.previewAvailable()?'<p><a href="/preview">Abrir cliente de teste (sem login e sem gráficos do mundo)</a></p>':""}<p><a href="/diagnostics">Diagnóstico de conexão</a></p></main></html>`);
+  }
+  if(req.method==="GET" && req.url==="/access") {
+    res.writeHead(200,{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","Content-Security-Policy":"default-src 'none'; form-action 'self'; frame-ancestors 'none'","X-Content-Type-Options":"nosniff"});
+    return res.end('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ilhama — teste privado</title><h1>Ilhama — teste privado</h1><form method="post" action="/access"><label>Chave de teste <input name="key" type="password" required autocomplete="off"></label><button>Autorizar navegador</button></form></html>');
+  }
+  if(req.method==="POST" && req.url==="/access") {
+    if(req.headers.origin!==publicOrigin || token.length<32 || ++accessAttempts>20) return json(res,403,{error:"access_denied"});
+    let size=0;const parts=[];
+    req.on("data",c=>{size+=c.length;if(size>2048){json(res,413,{error:"payload_too_large"});req.destroy();}else parts.push(c);});
+    req.on("error",()=>res.destroy());
+    req.on("end",()=>{
+      if(size>2048)return;
+      if(!equal(new URLSearchParams(Buffer.concat(parts).toString()).get("key")||"",token))return json(res,403,{error:"access_denied"});
+      res.writeHead(303,{"Set-Cookie":cookieName+"="+sessionValue()+"; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=86400","Location":"/","Cache-Control":"no-store"});
+      res.end();
+    });
+    return;
+  }
+  if(browserFiles.serve(req,res,authorized))return;
+  if(req.method!=="POST" || req.url!=="/login") return json(res,404,{error:"not_found"});
+  if(!authorized(req))return json(res,403,{error:"access_denied"});
+  const chunks=[];let size=0;
+  req.on("data",chunk=>{size+=chunk.length;if(size>32768){json(res,413,{error:"payload_too_large"});req.destroy();}else chunks.push(chunk);});
+  req.on("error",()=>res.destroy());
+  req.on("end",()=>{
+    if(size>32768)return;
+    const body=Buffer.concat(chunks);
+    const upstream=http.request({host:loginHost,port:loginPort,path:"/login",method:"POST",headers:{"Content-Type":"application/json","Content-Length":body.length},timeout:10000},reply=>{
+      const parts=[];let size=0;
+      reply.on("error",()=>res.destroy());
+      reply.on("data",c=>{size+=c.length;if(size>2097152){reply.destroy();res.destroy();}else parts.push(c);});
+      reply.on("end",()=>{
+        const output=rewriteWorlds(Buffer.concat(parts).toString("utf8"));
+        res.writeHead(reply.statusCode||502,{"Content-Type":reply.headers["content-type"]||"application/json","Cache-Control":"no-store"});
+        res.end(output);
+      });
+    });
+    upstream.on("timeout",()=>upstream.destroy());
+    upstream.on("error",()=>{if(!res.headersSent)json(res,502,{error:"login_unavailable"});else res.destroy();});
+    res.on("close",()=>upstream.destroy());
+    upstream.end(body);
+  });
+});
+server.requestTimeout=15000;
+server.headersTimeout=10000;
+server.on("upgrade",(req,socket,head)=>{
+  socket.on("error",()=>socket.destroy());
+  if(!["/game","/"].includes(req.url) || !authorized(req) || clients>=maxClients){
+    socket.end("HTTP/1.1 403 Forbidden\r\nConnection: close\r\nContent-Length: 0\r\n\r\n");return;
+  }
+  wsServer.handleUpgrade(req,socket,head,ws=>{
+    clients++;
+    const tcp=net.createConnection({host:gameHost,port:gamePort});
+    tcp.setNoDelay(true);
+    tcp.setTimeout(90000);
+    let ended=false,alive=true;
+    const heartbeat=setInterval(()=>{if(!alive){finish();return;}alive=false;ws.ping();},25000);
+    function finish(){if(ended)return;ended=true;clients--;clearInterval(heartbeat);tcp.destroy();ws.terminate();}
+    tcp.on("error",finish);tcp.on("close",finish);tcp.on("timeout",finish);
+    ws.on("error",finish);ws.on("close",finish);ws.on("pong",()=>{alive=true;});
+    ws.on("message",(data,binary)=>{
+      if(!binary || tcp.destroyed || tcp.writableLength>262144){finish();return;}
+      tcp.write(data);
+    });
+    tcp.on("data",data=>{
+      if(ws.readyState!==WebSocket.OPEN || ws.bufferedAmount>262144){finish();return;}
+      ws.send(data,{binary:true},err=>{if(err)finish();});
+    });
+  });
+});
+server.listen(Number(process.env.PORT||10000),"0.0.0.0",()=>console.log("Ilhama test gateway started"));
