@@ -119,7 +119,18 @@ test("compact interface activates after native show and keeps the recovery path 
   assert.match(compact,/scheduleEvent\(ilhamaEnterCompact, 350\)/);
   assert.match(compact,/gameMapPanel:fill\('parent'\)/);
   assert.match(compact,/function setupViewMode\(mode\)\n    if ilhamaCompactActive/);
-  assert.match(compact,/gameBottomActionPanel:addAnchor\(AnchorBottom,'ilhamaCompactMenu',AnchorTop\)/);
+  assert.match(compact,/gameBottomActionPanel:addAnchor\(AnchorBottom,'ilhamaChatStrip',AnchorTop\)/);
   assert.doesNotMatch(patch(source,false),/ILHAMA_COMPACT_UI_V1/);
   assert.throws(()=>patch(native,true),/incompatible native source/);
+});
+
+test("HUD uses native character data and the bounded map viewport",()=>{
+  assert.match(patch("function onGameStart()\n    show()\n    updateSidePanelButtons()\n    applyMobileMargins()\nend\nfunction onGameEnd()\n    hide()\nend\nfunction updateStretchShrink()\nend\nfunction setupViewMode(mode)\nend",true),/player:getTotalMoney\(\)/);
+  const {compactLua}=require("./native-world.js");
+  assert.match(compactLua,/player:getInventoryItem\(entry.slot\)/);
+  assert.match(compactLua,/player:getStamina\(\)/);
+  assert.match(compactLua,/setLimitVisibleDimension\(true\)/);
+  assert.match(compactLua,/setVisibleDimension\(\{width=15,height=13\}\)/);
+  assert.match(compactLua,/gameMapPanel:setMarginTop\(headerHeight\)/);
+  assert.match(compactLua,/ilhamaChatStrip/);
 });

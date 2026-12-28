@@ -447,7 +447,7 @@ local function ilhamaArrangeDrawer()
     if drawer == gameBottomPanel then
         drawer:addAnchor(AnchorLeft,'parent',AnchorLeft)
         drawer:addAnchor(AnchorRight,'parent',AnchorRight)
-        drawer:addAnchor(AnchorBottom,'ilhamaCompactMenu',AnchorTop)
+        drawer:addAnchor(AnchorBottom,'ilhamaChatStrip',AnchorTop)
         drawer:setHeight(math.max(100,math.floor(h*0.40)))
     else
         drawer:addAnchor(AnchorRight,'parent',AnchorRight)
@@ -473,6 +473,111 @@ local function ilhamaOpenDrawer(which)
     end
 end
 
+-- Real character values and native outfit/item widgets.
+local ilhamaVocations = {[0]='Sem vocacao',[1]='Knight',[2]='Paladin',[3]='Sorcerer',[4]='Druid',[5]='Monk',
+    [11]='Elite Knight',[12]='Royal Paladin',[13]='Master Sorcerer',[14]='Elder Druid',[15]='Exalted Monk'}
+local function ilhamaHudLabel(parent, text, color, font)
+    local label=g_ui.createWidget('Label',parent)
+    label:setText(text)
+    label:setColor(color)
+    label:setPhantom(true)
+    label:setTextAlign(AlignLeftCenter)
+    if font then label:setFont(font) end
+    return label
+end
+local function ilhamaPlace(widget,left,top,width,height)
+    widget:breakAnchors()
+    widget:addAnchor(AnchorLeft,'parent',AnchorLeft)
+    widget:addAnchor(AnchorTop,'parent',AnchorTop)
+    widget:setMarginLeft(left)
+    widget:setMarginTop(top)
+    widget:setWidth(math.max(1,width))
+    widget:setHeight(math.max(1,height))
+end
+local function ilhamaHudBar(parent,color)
+    local bg=g_ui.createWidget('Panel',parent)
+    bg:setBackgroundColor('#10151e')
+    bg:setBorderWidth(1)
+    bg:setBorderColor('#46505d')
+    local fill=g_ui.createWidget('Panel',bg)
+    fill:setBackgroundColor(color)
+    fill:setPhantom(true)
+    local label=ilhamaHudLabel(bg,'','#ffffff','Verdana Bold-13px')
+    label:setTextAlign(AlignCenter)
+    label:addAnchor(AnchorLeft,'parent',AnchorLeft)
+    label:addAnchor(AnchorRight,'parent',AnchorRight)
+    label:addAnchor(AnchorTop,'parent',AnchorTop)
+    label:addAnchor(AnchorBottom,'parent',AnchorBottom)
+    return {bg=bg,fill=fill,label=label}
+end
+local function ilhamaUpdateBar(bar,name,value,max)
+    local ratio=max>0 and math.max(0,math.min(1,value/max)) or 0
+    local width=math.floor(math.max(0,bar.bg:getWidth()-2)*ratio)
+    bar.fill:setVisible(width>0)
+    ilhamaPlace(bar.fill,1,1,math.max(1,width),math.max(1,bar.bg:getHeight()-2))
+    bar.label:setText(string.format('%s %d / %d',name,value,max))
+    bar.label:raise()
+end
+local function ilhamaCreateHud(header)
+    local hud={}
+    hud.name=ilhamaHudLabel(header,'ILHAMA','#f1e8d4','sans-bold-16px')
+    hud.detail=ilhamaHudLabel(header,'','#afbdd0','verdana-11px-rounded')
+    hud.money=ilhamaHudLabel(header,'','#f0d189','Verdana Bold-13px')
+    hud.money:setTextAlign(AlignRightCenter)
+    hud.stamina=ilhamaHudLabel(header,'','#b9ce8b','verdana-11px-rounded')
+    hud.stamina:setTextAlign(AlignRightCenter)
+    hud.hp=ilhamaHudBar(header,'#963e39')
+    hud.mp=ilhamaHudBar(header,'#365c93')
+    hud.items={}
+    -- Optional sprite widgets cannot interrupt the tested map layout.
+    pcall(function()
+        hud.avatar=g_ui.createWidget('Creature',header)
+        hud.avatar:setPhantom(true)
+        hud.avatar:setImageSource(nil)
+    end)
+    for i,slot in ipairs({InventorySlotHead,InventorySlotLeft,InventorySlotBody,InventorySlotRight,InventorySlotLeg,InventorySlotFeet,InventorySlotBack}) do
+        pcall(function()
+            local item=g_ui.createWidget('Item',header)
+            item:setPhantom(true)
+            item:setImageColor('#39414e')
+            hud.items[#hud.items+1]={widget=item,slot=slot}
+        end)
+    end
+    return hud
+end
+local function ilhamaLayoutHud(hud,w,h,headerHeight)
+    local portrait=h>w
+    local avatarSize=portrait and 44 or 36
+    local moneyWidth=math.min(160,math.floor(w*0.36))
+    local nameLeft=hud.avatar and avatarSize+10 or 8
+    if hud.avatar then ilhamaPlace(hud.avatar,4,3,avatarSize,avatarSize) end
+    ilhamaPlace(hud.name,nameLeft,3,math.max(1,w-nameLeft-moneyWidth-8),22)
+    ilhamaPlace(hud.detail,nameLeft,25,math.max(1,w-nameLeft-moneyWidth-8),17)
+    ilhamaPlace(hud.money,w-moneyWidth-5,4,moneyWidth,21)
+    ilhamaPlace(hud.stamina,w-moneyWidth-5,25,moneyWidth,17)
+    local barY=portrait and 50 or 44
+    local barH=portrait and 22 or 20
+    local half=math.floor((w-18)/2)
+    ilhamaPlace(hud.hp.bg,6,barY,half,barH)
+    ilhamaPlace(hud.mp.bg,12+half,barY,w-half-18,barH)
+    for i,item in ipairs(hud.items) do
+        local cell=math.min(30,math.floor((w-12)/7))
+        item.widget:setVisible(portrait)
+        if portrait then ilhamaPlace(item.widget,6+(i-1)*cell,barY+barH+4,cell-2,cell-2) end
+    end
+end
+local function ilhamaRefreshHud(hud,player)
+    hud.name:setText(player:getName())
+    local vocation=ilhamaVocations[player:getVocation()] or ('Vocacao '..tostring(player:getVocation()))
+    hud.detail:setText(string.format('%s  |  Lv %d',vocation,player:getLevel()))
+    hud.money:setText(string.format('Ouro %d',player:getTotalMoney()))
+    local stamina=player:getStamina()
+    hud.stamina:setText(string.format('Stamina %02d:%02d',math.floor(stamina/60),stamina%60))
+    ilhamaUpdateBar(hud.hp,'HP',player:getHealth(),player:getMaxHealth())
+    ilhamaUpdateBar(hud.mp,'MP',player:getMana(),player:getMaxMana())
+    if hud.avatar then pcall(function() hud.avatar:setOutfit(player:getOutfit()) end) end
+    for _,entry in ipairs(hud.items) do pcall(function() entry.widget:setItem(player:getInventoryItem(entry.slot)) end) end
+end
 local function ilhamaReflow()
     if not ilhamaCompactActive or not gameRootPanel or not g_game.isOnline() then return end
     local w,h = gameRootPanel:getWidth(),gameRootPanel:getHeight()
@@ -480,29 +585,45 @@ local function ilhamaReflow()
     ilhamaHideDesktop()
     local header,menu = ilhamaCompactWidgets.header,ilhamaCompactWidgets.menu
     if not header or not menu then return end
-    local menuHeight = math.max(34,math.min(48,math.floor(h*0.13)))
-    header:setHeight(30)
+    local portrait=h>w
+    local menuHeight=portrait and 64 or 44
+    local headerHeight=portrait and 108 or 68
+    local chatHeight=24
+    header:setHeight(headerHeight)
     menu:setHeight(menuHeight)
+    ilhamaCompactWidgets.chatStrip:setHeight(chatHeight)
+    ilhamaLayoutHud(ilhamaCompactWidgets.hud,w,h,headerHeight)
+    gameMapPanel:setMarginTop(headerHeight)
+    gameMapPanel:setMarginBottom(menuHeight+chatHeight)
     for i,button in ipairs(ilhamaCompactWidgets.buttons) do
         local cell = math.floor(w/#ilhamaCompactWidgets.buttons)
         button:setWidth(i==#ilhamaCompactWidgets.buttons and w-cell*(i-1) or cell)
         button:setHeight(menuHeight)
+        local art=ilhamaCompactWidgets.menuArt[i]
+        if art then
+            art.icon:setVisible(portrait)
+            art.icon:setWidth(24);art.icon:setHeight(24)
+            art.label:setMarginTop(portrait and 28 or 0)
+        end
     end
     local size = tostring(w)..'x'..tostring(h)
     if ilhamaLastSize ~= size then
         ilhamaLastSize = size
         gameMapPanel:setKeepAspectRatio(false)
-        -- Adapt tile count to orientation, keeping within the ordinary visible area.
-        gameMapPanel:setLimitVisibleRange(false)
-        local zoom = math.max(5,math.min(11,math.floor(15*h/w)))
-        if zoom%2==0 then zoom=zoom-1 end
-        gameMapPanel:setZoom(zoom)
-        if gameMapPanel.setLimitVisibleDimension then gameMapPanel:setLimitVisibleDimension(true) end
+        -- Use a stable native aware-range baseline; never reveal undisclosed tiles.
+        gameMapPanel:setLimitVisibleDimension(true)
+        gameMapPanel:setLimitVisibleRange(true)
+        gameMapPanel:setZoom(11)
+        gameMapPanel:setVisibleDimension({width=15,height=11})
+        -- A larger portrait frame is accepted only if the native aware range permits it.
+        if portrait then gameMapPanel:setVisibleDimension({width=15,height=13}) end
+        gameMapPanel:setAntiAliasingMode(0)
     end
     if ilhamaDrawer then ilhamaArrangeDrawer() end
     gameBottomActionPanel:show()
     gameBottomActionPanel:raise()
     header:raise()
+    ilhamaCompactWidgets.chatStrip:raise()
     menu:raise()
     if ilhamaCompactWidgets.more and ilhamaCompactWidgets.more:isVisible() then ilhamaCompactWidgets.more:raise() end
 end
@@ -522,7 +643,7 @@ end
 local function ilhamaExitCompact()
     ilhamaCompactActive=false
     ilhamaCloseDrawer()
-    for _,w in pairs({ilhamaCompactWidgets.header,ilhamaCompactWidgets.menu,ilhamaCompactWidgets.more}) do
+    for _,w in pairs({ilhamaCompactWidgets.header,ilhamaCompactWidgets.menu,ilhamaCompactWidgets.more,ilhamaCompactWidgets.chatStrip}) do
         if w then w:destroy() end
     end
     ilhamaCompactWidgets={}
@@ -556,14 +677,8 @@ local function ilhamaEnterCompact()
         header:addAnchor(AnchorTop,'parent',AnchorTop)
         header:addAnchor(AnchorLeft,'parent',AnchorLeft)
         header:addAnchor(AnchorRight,'parent',AnchorRight)
-        header:setHeight(30)
-        local status=g_ui.createWidget('Label',header)
-        status:addAnchor(AnchorLeft,'parent',AnchorLeft)
-        status:addAnchor(AnchorRight,'parent',AnchorRight)
-        status:addAnchor(AnchorVerticalCenter,'parent',AnchorVerticalCenter)
-        status:setMarginLeft(6)
-        status:setColor('#f2e4ca')
-        status:setText('ILHAMA WEB')
+        header:setHeight(108)
+        ilhamaCompactWidgets.hud=ilhamaCreateHud(header)
         local menu=g_ui.createWidget('Panel',gameRootPanel)
         ilhamaCompactWidgets.menu=menu
         menu:setId('ilhamaCompactMenu')
@@ -572,6 +687,16 @@ local function ilhamaEnterCompact()
         menu:addAnchor(AnchorLeft,'parent',AnchorLeft)
         menu:addAnchor(AnchorRight,'parent',AnchorRight)
         ilhamaCompactWidgets.buttons={}
+        ilhamaCompactWidgets.menuArt={}
+        local chatStrip=ilhamaButton(gameRootPanel,'Chat do jogo  |  Toque para abrir',function() ilhamaOpenDrawer('chat') end)
+        ilhamaCompactWidgets.chatStrip=chatStrip
+        chatStrip:setId('ilhamaChatStrip')
+        chatStrip:setImageColor('#4c5668')
+        chatStrip:setBackgroundColor('#222b39')
+        chatStrip:setHeight(24)
+        chatStrip:addAnchor(AnchorLeft,'parent',AnchorLeft)
+        chatStrip:addAnchor(AnchorRight,'parent',AnchorRight)
+        chatStrip:addAnchor(AnchorBottom,'ilhamaCompactMenu',AnchorTop)
         local more=g_ui.createWidget('Panel',gameRootPanel)
         ilhamaCompactWidgets.more=more
         more:setBackgroundColor('#171f27f8')
@@ -597,29 +722,44 @@ local function ilhamaEnterCompact()
             b:setMarginTop((i-1)*30)
         end
         local entries={
-            {'Inventario',function() ilhamaOpenDrawer('inventory') end},
-            {'Monstros',function() ilhamaOpenDrawer('battle') end},
-            {'Chat',function() ilhamaOpenDrawer('chat') end},
-            {'Mais',function() more:setVisible(not more:isVisible());more:raise() end}
+            {'Inventario','/images/topbuttons/inventory',function() ilhamaOpenDrawer('inventory') end},
+            {'Cacar','/images/options/button_battlelist',function() ilhamaOpenDrawer('battle') end},
+            {'Loja','/images/options/store_large',function() ilhamaCloseDrawer();modules.game_store.toggle() end},
+            {'Mais','/images/options/button_questlog',function() more:setVisible(not more:isVisible());more:raise() end}
         }
         for i,entry in ipairs(entries) do
-            local b=ilhamaButton(menu,entry[1],entry[2])
+            local b=ilhamaButton(menu,'',entry[3])
             ilhamaCompactWidgets.buttons[i]=b
+            b:setImageColor('#3a4558')
+            b:setBackgroundColor('#222b39')
             b:addAnchor(AnchorTop,'parent',AnchorTop)
             b:addAnchor(AnchorLeft,i==1 and 'parent' or 'prev',i==1 and AnchorLeft or AnchorRight)
+            local icon=g_ui.createWidget('UIWidget',b)
+            icon:setImageSource(entry[2])
+            icon:setPhantom(true)
+            icon:addAnchor(AnchorHorizontalCenter,'parent',AnchorHorizontalCenter)
+            icon:addAnchor(AnchorTop,'parent',AnchorTop)
+            icon:setMarginTop(5)
+            local label=ilhamaHudLabel(b,entry[1],'#f2e4ca','Verdana Bold-13px')
+            label:setTextAlign(AlignCenter)
+            label:addAnchor(AnchorLeft,'parent',AnchorLeft)
+            label:addAnchor(AnchorRight,'parent',AnchorRight)
+            label:addAnchor(AnchorTop,'parent',AnchorTop)
+            label:addAnchor(AnchorBottom,'parent',AnchorBottom)
+            ilhamaCompactWidgets.menuArt[i]={icon=icon,label=label}
         end
         gameBottomActionPanel:breakAnchors()
         gameBottomActionPanel:setMarginRight(0)
         gameBottomActionPanel:addAnchor(AnchorLeft,'parent',AnchorLeft)
         gameBottomActionPanel:addAnchor(AnchorRight,'parent',AnchorRight)
-        gameBottomActionPanel:addAnchor(AnchorBottom,'ilhamaCompactMenu',AnchorTop)
+        gameBottomActionPanel:addAnchor(AnchorBottom,'ilhamaChatStrip',AnchorTop)
         ilhamaReflow()
         local function refresh()
             if not ilhamaCompactActive or ilhamaCompactWidgets.header~=header or not g_game.isOnline() then return end
             local player=g_game.getLocalPlayer()
             if player then
-                status:setText(string.format('ILHAMA  |  Nv %d  |  HP %d/%d  |  MP %d/%d',
-                    player:getLevel(),player:getHealth(),player:getMaxHealth(),player:getMana(),player:getMaxMana()))
+                local ok,err=pcall(ilhamaRefreshHud,ilhamaCompactWidgets.hud,player)
+                if not ok then g_logger.warning('Ilhama HUD: '..tostring(err)) end
             end
             -- Some native modules restore their visibility after login; keep only selected drawer visible.
             ilhamaHideDesktop()
