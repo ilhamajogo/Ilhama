@@ -44,13 +44,8 @@ services:
     runtime: image
     image:
       url: ghcr.io/opentibiabr/canary:latest
-    # GAMBIARRA DE TESTE (so para testar pelo celular): o Render nao expoe as
-    # portas TCP do jogo na internet, entao o comando sobe um tunel TCP
-    # publico (bore.pub) em segundo plano, com portas publicas fixas
-    # 7171 (login) e 7172 (gameplay), e em seguida executa o start.sh oficial
-    # da imagem, que termina em "exec canary". Para desfazer, remova esta
-    # linha dockerCommand e volte CANARY_SERVER_IP para 127.0.0.1.
-    dockerCommand: bash -c 'mkdir -p /data/tunnel && cd /data/tunnel && if [ ! -x bore ]; then curl -fsSL -o bore.tar.gz https://github.com/ekzhang/bore/releases/download/v0.6.0/bore-v0.6.0-x86_64-unknown-linux-musl.tar.gz && tar xzf bore.tar.gz; fi; (./bore local 7171 --to bore.pub --port 7171 --local-host 127.0.0.1 > bore-7171.log 2>&1 &); (./bore local 7172 --to bore.pub --port 7172 --local-host 127.0.0.1 > bore-7172.log 2>&1 &); sleep 3; cat bore-7171.log bore-7172.log; exec /canary/start.sh'
+    # Browser connections use the private network through the HTTPS gateway.
+    dockerCommand: /canary/start.sh
     region: ohio
     plan: 2c-8g
     disk:
@@ -71,7 +66,7 @@ services:
       - key: CANARY_SERVER_NAME
         value: Ilhama
       - key: CANARY_SERVER_IP
-        value: bore.pub
+        value: 127.0.0.1
       - key: CANARY_LOGIN_PORT
         value: "7171"
       - key: CANARY_GAME_PORT
@@ -79,7 +74,7 @@ services:
       - key: CANARY_STATUS_PORT
         value: "7173"
       - key: CANARY_TEST_ACCOUNTS
-        value: "true"
+        value: "false"
       - key: CANARY_DATA_PACK
         value: data-otservbr-global
       - key: CANARY_MAP_URL
@@ -111,7 +106,7 @@ services:
       - key: SERVER_NAME
         value: Ilhama
       - key: SERVER_IP
-        value: bore.pub
+        value: ilhama-game-7hwa
       - key: SERVER_PORT
         value: "7172"
       - key: SERVER_LOCATION
