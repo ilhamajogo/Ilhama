@@ -47,10 +47,12 @@ document.addEventListener("DOMContentLoaded",()=>{
         }
         fs.mkdirTree(root);
         let i=0;
+        selected.delete("catalog-content.json");
         for(const [name,file] of selected){
           fs.writeFile(root+"/"+name,new Uint8Array(await file.arrayBuffer()));
           if(++i%16===0)info.textContent="Carregando recursos: "+i+"/"+selected.size;
         }
+        fs.writeFile(root+"/catalog-content.json",new Uint8Array(await catalog.arrayBuffer()));
         loaded=true;
       }
       panel.remove();start.click();
