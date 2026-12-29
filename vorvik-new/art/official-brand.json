@@ -1,0 +1,31 @@
+{
+  "official": true,
+  "revision": "796e8af242d1ad6891c565f5e54019b2515b4303",
+  "assets": {
+    "logo": {
+      "file": "5bb467a0-03aa-11f2-ae32-6bfb8801387a.png",
+      "sha": "1c1306f4fe823f85821b52a7444ede7045f45ebf",
+      "width": 2304,
+      "height": 1536
+    },
+    "premium": {
+      "file": "file_00000000dd8c920e9308515fb7861dfb.png",
+      "sha": "e8eca9e0b8b32cf58448446570914d2b88911c97",
+      "width": 1254,
+      "height": 1254
+    },
+    "flames": {
+      "file": "file_00000000ad7c921299ab8e2ecceaa038.png",
+      "sha": "a9adec4c3200e3c3a31ea1ca98dc5b90f8ae1fe7",
+      "width": 1254,
+      "height": 1254,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16,
+      "frameDurationMs": 100
+    }
+  },
+  "policy": "Preserve original user-approved image bytes. No redesign. Premium animation is a visual preview in the shop and an active badge only for server-confirmed Premium accounts.",
+  "delivery": "Public commit-pinned asset URLs",
+  "animation": "16 frames, row-major, 100ms per frame, reduced-motion static fallback"
+}
