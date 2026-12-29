@@ -1,0 +1,12 @@
+{
+  "source": "User supplied original VorviK menu sprite sheet 1000315616.png, 1983x793 RGBA",
+  "atlas": "shop-more.webp",
+  "cell": 48,
+  "columns": 2,
+  "rows": 1,
+  "icons": {
+    "shop": 0,
+    "more": 1
+  },
+  "note": "Original artwork cropped and resized only. Served from gateway to work with existing VPS deployment allowlist."
+}
