@@ -97,10 +97,15 @@ while test "$i" -lt 20; do
      printf '%s' "$result" | grep -q '"loginTcp":true' &&
      printf '%s' "$result" | grep -q '"loginHttp":true' &&
      printf '%s' "$result" | grep -q '"protectedAccessConfigured":true'; then
-    # Private stage must still reject unauthenticated login and local signup.
+    # Local signup is served by the separate account service through Caddy.
     login=$(curl -s --max-time 3 -o /dev/null -w '%{http_code}' -X POST -d '{}' http://127.0.0.1:10000/login || :)
     reg=$(curl -s --max-time 3 -o /dev/null -w '%{http_code}' http://127.0.0.1:10000/register || :)
-    if test "$login" = 403 && test "$reg" = 503; then ok=1; break; fi
+    if grep -qx 'VORVIK_PUBLIC_ACCOUNTS=1' "$ROOT/web-stage.env"; then
+      play=$(curl -s --max-time 3 -o /dev/null -w '%{http_code}' http://127.0.0.1:10000/play || :)
+      if printf '%s' "$result" | grep -q '"publicAccounts":true' && test "$login" = 200 -o "$login" = 400 -o "$login" = 501; then
+        if test "$play" = 302 && test "$reg" = 503; then ok=1; break; fi
+      fi
+    elif test "$login" = 403 && test "$reg" = 503; then ok=1; break; fi
   fi
   sleep 2
 done

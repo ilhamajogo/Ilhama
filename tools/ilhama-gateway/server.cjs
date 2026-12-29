@@ -12,6 +12,7 @@ const token = process.env.GATEWAY_TOKEN || "";
 const publicOrigin = process.env.PUBLIC_ORIGIN || "https://ilhama-gateway-test.onrender.com";
 const publicUrl = new URL(publicOrigin);
 const vpsMode=process.env.ILHAMA_VPS_MODE==="1";
+const publicMode=vpsMode&&process.env.VORVIK_PUBLIC_ACCOUNTS==="1";
 // The private VPS must never silently register players in the Render database.
 const accountSite = vpsMode ? null : "https://ilhama-site-7hwa.onrender.com";
 const cookieName = "__Host-ilhama-test";
@@ -28,6 +29,7 @@ function sessionValue() {
   return crypto.createHmac("sha256",token).update("ilhama-browser-test-v1").digest("hex");
 }
 function authorized(req) {
+  if(publicMode) return !req.headers.origin||req.headers.origin===publicOrigin;
   if (token.length < 32) return false;
   if (equal(req.headers.authorization || "", "Bearer "+token)) return true;
   if (req.headers.origin && req.headers.origin !== publicOrigin) return false;
@@ -108,6 +110,7 @@ refresh();
 setInterval(refresh,30000).unref();
 const server=http.createServer((req,res)=>{
   const pagePath = req.url.split("?")[0];
+  if(publicMode&&req.method==="GET"&&pagePath==="/access"){res.writeHead(303,{Location:"/account"});return res.end();}
   if(req.method==="GET" && ["/register","/register/","/account/create","/createaccount"].includes(pagePath)) {
     if(!accountSite)return json(res,503,{error:"local_registration_not_ready"});
     res.writeHead(302,{Location:accountSite+"/index.php/account/create","Cache-Control":"no-store"});return res.end();
@@ -118,10 +121,10 @@ const server=http.createServer((req,res)=>{
   if(req.method==="GET" && ["/","/access","/status","/diagnostics","/readyz","/healthz"].includes(pagePath)) req.url=pagePath;
   if(req.method==="GET" && pagePath==="/") {
     res.writeHead(200,{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","Content-Security-Policy":"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'","X-Content-Type-Options":"nosniff"});
-    return res.end("<!doctype html><html lang=\"pt-BR\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>VorviK | MMORPG</title><style>\n*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;color:#efe8d7;background:radial-gradient(ellipse at 50% 15%,#304056,#10151f 65%);font:16px system-ui,sans-serif}main{width:min(100%,420px);text-align:center;padding:36px 24px;border:1px solid #9a8053;background:#192331;border-radius:16px;box-shadow:0 16px 64px #0006}small{color:#cbb98d;letter-spacing:3px}h1{font:bold clamp(42px,11vw,72px) Georgia,serif;letter-spacing:4px;color:#f0d294;margin:18px 0 4px;text-shadow:0 3px 0 #795b35}p{color:#b8c3d1;line-height:1.55;margin:14px 0 26px}a.button{display:block;margin:12px 0;padding:16px;text-decoration:none;border:1px solid #ab9260;border-radius:8px;background:linear-gradient(#344b68,#25344c);color:#fff3d6;font-weight:700}a.primary{background:linear-gradient(#d8b978,#a78343);color:#171d27}a:focus-visible{outline:3px solid #fff;outline-offset:3px}footer{margin-top:25px;font-size:12px;color:#a7b1bf}footer a{color:#d4bf91}</style></head><body><main><small>MMORPG ONLINE</small><h1>VorviK</h1><p>Seu personagem. Seu caminho.<br>Um mundo de aventuras em tempo real.</p><a class=\"button primary\" href=\"/play\">Entrar no jogo</a><a class=\"button\" href=\"/register\">Criar conta</a><footer>Ambiente de desenvolvimento · <a href=\"/status\">Estado dos servidores</a></footer></main></body></html>");
+    return res.end("<!doctype html><html lang=\"pt-BR\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>VorviK | MMORPG</title><style>\n*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;color:#efe8d7;background:radial-gradient(ellipse at 50% 15%,#304056,#10151f 65%);font:16px system-ui,sans-serif}main{width:min(100%,420px);text-align:center;padding:36px 24px;border:1px solid #9a8053;background:#192331;border-radius:16px;box-shadow:0 16px 64px #0006}small{color:#cbb98d;letter-spacing:3px}h1{font:bold clamp(42px,11vw,72px) Georgia,serif;letter-spacing:4px;color:#f0d294;margin:18px 0 4px;text-shadow:0 3px 0 #795b35}p{color:#b8c3d1;line-height:1.55;margin:14px 0 26px}a.button{display:block;margin:12px 0;padding:16px;text-decoration:none;border:1px solid #ab9260;border-radius:8px;background:linear-gradient(#344b68,#25344c);color:#fff3d6;font-weight:700}a.primary{background:linear-gradient(#d8b978,#a78343);color:#171d27}a:focus-visible{outline:3px solid #fff;outline-offset:3px}footer{margin-top:25px;font-size:12px;color:#a7b1bf}footer a{color:#d4bf91}</style></head><body><main><small>MMORPG ONLINE</small><h1>VorviK</h1><p>Seu personagem. Seu caminho.<br>Um mundo de aventuras em tempo real.</p><a class=\"button primary\" href=\""+(publicMode?"/account":"/play")+"\">Entrar no jogo</a><a class=\"button\" href=\"/register\">Criar conta</a><footer>Ambiente de desenvolvimento · <a href=\"/status\">Estado dos servidores</a></footer></main></body></html>");
   }
   if(req.method==="GET" && req.url==="/healthz") return json(res,200,{gateway:true});
-  if(req.method==="GET" && req.url==="/diagnostics") return json(res,200,{gateway:true,gameTcp:readiness.game,loginTcp:readiness.login,loginHttp:loginHttpReady,clientInstalled:!!browserFiles.entry(),graphicsInstalled:browserFiles.graphicsReady(),protectedAccessConfigured:token.length>=32,gameplayVerified:false});
+  if(req.method==="GET" && req.url==="/diagnostics") return json(res,200,{gateway:true,gameTcp:readiness.game,loginTcp:readiness.login,loginHttp:loginHttpReady,clientInstalled:!!browserFiles.entry(),graphicsInstalled:browserFiles.graphicsReady(),protectedAccessConfigured:token.length>=32,publicAccounts:publicMode,gameplayVerified:false});
   if(req.method==="GET" && req.url==="/readyz") return json(res,readiness.game&&readiness.login?200:503,{gateway:true,...readiness,protectedAccessConfigured:token.length>=32});
   if(req.method==="GET" && ["/","/access","/status"].includes(req.url) && (token.length<32 || req.url==="/status")) {
     const state = value => value ? "Conectado" : "Indisponível";
@@ -178,7 +181,7 @@ server.requestTimeout=15000;
 server.headersTimeout=10000;
 server.on("upgrade",(req,socket,head)=>{
   socket.on("error",()=>socket.destroy());
-  if(!["/game","/"].includes(req.url) || !authorized(req) || clients>=maxClients){
+  if(!["/game","/"].includes(req.url) || (publicMode&&req.headers.origin!==publicOrigin) || !authorized(req) || clients>=maxClients){
     socket.end("HTTP/1.1 403 Forbidden\r\nConnection: close\r\nContent-Length: 0\r\n\r\n");return;
   }
   wsServer.handleUpgrade(req,socket,head,ws=>{
