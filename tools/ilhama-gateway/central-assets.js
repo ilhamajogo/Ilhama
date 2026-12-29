@@ -276,21 +276,58 @@ function applyIlhamaMobileLayout(fs){
   console.info("Ilhama mobile layout applied");
 }
 
+
+// Keep the asynchronous native login object alive and surface bounded, sanitized progress.
+function installVorvikLogin(fs){
+  if(location.origin!=="https://vorvik.duckdns.org"||!location.pathname.startsWith("/client/"))return;
+  const file="/modules/client_entergame/entergame.lua";
+  let lua=fs.readFile(file,{encoding:"utf8"});
+  if(lua.includes("-- VORVIK_LOGIN_WEB_V2"))return;
+  const changes=[["function EnterGame.tryHttpLogin(clientVersion, httpLogin)","-- VORVIK_LOGIN_WEB_V2\nlocal vorvikPendingHttp = nil\nlocal vorvikRequestSerial = 0\nlocal vorvikTimedOut = false\nfunction EnterGame.tryHttpLogin(clientVersion, httpLogin)\n    if vorvikPendingHttp then\n        local message = vorvikTimedOut and 'A conexão anterior expirou. Reabra o jogo para tentar novamente.' or 'Já existe uma conexão em andamento.'\n        local box = displayErrorBox('VorviK', message)\n        connect(box, {onOk = EnterGame.show})\n        return\n    end\n    G.host = 'https://vorvik.duckdns.org/login'\n    G.port = 443"],["    math.randomseed(os.time())\n    G.requestId = math.random(1)\n\n    local http = LoginHttp.create()\n    http:httpLogin(host, path, G.port, G.account, G.password, G.requestId, httpLogin, G.authenticatorToken)","    vorvikRequestSerial = vorvikRequestSerial + 1\n    G.requestId = vorvikRequestSerial\n    local requestId = G.requestId\n    local http = LoginHttp.create()\n    vorvikPendingHttp = http\n    vorvikTimedOut = false\n    print('[VORVIK-LOGIN] request')\n    local ok = pcall(function()\n        http:httpLogin(host, path, G.port, G.account, G.password, requestId, false, G.authenticatorToken)\n    end)\n    if not ok then\n        vorvikPendingHttp = nil\n        EnterGame.loginFailed(requestId, 'Não foi possível iniciar a conexão.', -1)\n        return\n    end\n    scheduleEvent(function()\n        if vorvikPendingHttp == http then\n            vorvikTimedOut = true\n            print('[VORVIK-LOGIN] timeout')\n            if G.requestId == requestId then\n                G.requestId = 0\n                if loadBox then loadBox:destroy(); loadBox = nil end\n                local box = displayErrorBox('VorviK', 'A conexão demorou demais. Reabra o jogo e tente novamente.')\n                connect(box, {onOk = EnterGame.show})\n            end\n        end\n    end, 20000)"],["    local premiumUntil = tonumber(session.premiumuntil)","    local premiumUntil = tonumber(session.premiumuntil) or 0"],["function EnterGame.loginFailed(requestId, msg, result)","local vorvikNativeLoginSuccess = EnterGame.loginSuccess\nfunction EnterGame.loginSuccess(requestId, jsonSession, jsonWorlds, jsonCharacters)\n    if requestId == vorvikRequestSerial then\n        vorvikPendingHttp = nil\n        vorvikTimedOut = false\n    end\n    if G.requestId ~= requestId then return end\n    print('[VORVIK-LOGIN] response')\n    local ok = pcall(vorvikNativeLoginSuccess, requestId, jsonSession, jsonWorlds, jsonCharacters)\n    if ok then\n        print('[VORVIK-LOGIN] characters')\n    else\n        print('[VORVIK-LOGIN] client-error')\n        if loadBox then loadBox:destroy(); loadBox = nil end\n        EnterGame.loginFailed(requestId, 'Não foi possível abrir a lista de personagens.', -1)\n    end\nend\n\nfunction EnterGame.loginFailed(requestId, msg, result)\n    if requestId == vorvikRequestSerial then\n        vorvikPendingHttp = nil\n        vorvikTimedOut = false\n    end\n    print('[VORVIK-LOGIN] failed')"]];
+  for(const [from,to] of changes){
+    if(lua.split(from).length!==2)throw Error("Versão do cliente incompatível com o ajuste de login.");
+    lua=lua.replace(from,()=>to);
+  }
+  fs.writeFile(file,lua);
+}
+
 document.addEventListener("DOMContentLoaded",()=>{
   const start=document.getElementById("start");
   if(!start)return;
+  start.textContent="Iniciar VorviK";
+  start.style.cssText="padding:14px 28px;border:1px solid #b49b65;border-radius:9px;background:#c6a467;color:#17202b;font:bold 20px system-ui";
   let busy=false,loaded=false;
   const note=document.createElement("p");
   note.setAttribute("role","status");
   note.style.cssText="position:fixed;bottom:16px;left:12px;right:12px;z-index:10;color:white;background:#191919;padding:12px;font:14px sans-serif";
-  note.textContent=location.pathname.startsWith("/preview/")?"Ilhama — prévia técnica, sem acesso ao jogo. Não informe dados de login.":"Ilhama — recursos gráficos gerenciados pelo servidor.";
+  note.textContent=location.pathname.startsWith("/preview/")?"Ilhama — prévia técnica, sem acesso ao jogo. Não informe dados de login.":"VorviK — preparando recursos gráficos.";
   document.body.append(note);
+  if(location.origin==="https://vorvik.duckdns.org"&&location.pathname.startsWith("/client/")){
+    const loginStatus=document.createElement("div");
+    loginStatus.setAttribute("role","status");
+    loginStatus.style.cssText="display:none;position:fixed;bottom:8px;left:8px;right:8px;z-index:20;pointer-events:none;padding:8px;color:#fff;background:#17202be8;border-radius:6px;font:12px system-ui;text-align:center";
+    document.body.append(loginStatus);
+    const messages={request:"VorviK: conectando ao login…",response:"VorviK: resposta recebida.",characters:"VorviK: personagens carregados.",timeout:"VorviK: conexão expirou. Reabra o jogo.",failed:"VorviK: login não concluído.", "client-error":"VorviK: erro ao apresentar personagens."};
+    let hideStatus;
+    for(const name of ["log","info","warn","error"]){
+      const original=console[name].bind(console);
+      console[name]=(...args)=>{
+        original(...args);
+        const match=args.map(String).join(" ").match(/\[VORVIK-LOGIN\] (request|response|characters|timeout|failed|client-error)\b/);
+        if(!match)return;
+        clearTimeout(hideStatus);
+        loginStatus.textContent=messages[match[1]];
+        loginStatus.style.display="block";
+        if(match[1]==="characters")hideStatus=setTimeout(()=>loginStatus.style.display="none",3000);
+      };
+    }
+  }
   const mobile = matchMedia("(pointer: coarse)").matches || (navigator.maxTouchPoints > 0 && innerWidth < 1100);
   if(mobile){
     // Local diagnostics only. No account details or runtime logs are uploaded.
     const indicator=document.createElement("div");
     indicator.style.cssText="display:none;position:fixed;top:4px;left:4px;z-index:13;max-width:82vw;background:#171b25d9;color:#fff;padding:4px 6px;font:10px sans-serif;pointer-events:none";
-    indicator.textContent="Ilhama Web · HUD 2";
+    indicator.textContent="VorviK Web";
     document.body.append(indicator);
     const stages=new Map();
     const report=(args)=>{
@@ -318,7 +355,7 @@ document.addEventListener("DOMContentLoaded",()=>{
           await document.documentElement.requestFullscreen();
         // Portrait is the primary layout; respect the player\u0027s chosen orientation.
       }catch{}
-      if(note.isConnected)note.textContent="Ilhama — layout vertical ou horizontal."
+      if(note.isConnected)note.textContent="VorviK — layout vertical ou horizontal."
     });
     start.addEventListener("click",()=>{fit.textContent="⛶";fit.setAttribute("aria-label","Tela cheia / modo paisagem");fit.style.cssText="position:fixed;top:4px;right:4px;z-index:12;width:38px;height:38px;color:white;background:#252b24b8;border:1px solid #99896c;border-radius:6px;font:22px sans-serif";},{once:true,capture:true});
   }
@@ -380,6 +417,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 
       // Experimental branch: preserve the native login, protocol and input stack.
       // The new web renderer consumes native world state, not a simulated server.
+      installVorvikLogin(fs);
       globalThis.IlhamaNativeWorld.install(fs);
       loaded=true;note.remove();start.disabled=false;start.click();
     }catch(error){note.textContent=String(error.message||error);}
