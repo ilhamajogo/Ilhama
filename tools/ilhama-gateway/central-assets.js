@@ -441,7 +441,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       // The new web renderer consumes native world state, not a simulated server.
       installVorvikLogin(fs);
       // A mismatch in this optional presentation patch must not prevent login.
-      try{installVorvikResponsive(fs);}catch(error){console.warn("VorviK responsive:",String(error.message||error));}
+      try{installVorvikResponsive(fs);globalThis.VorvikResponsivePatchStatus="injetado (execução ainda não confirmada)";}catch(error){globalThis.VorvikResponsivePatchStatus="falha de injeção";console.warn("VorviK responsive:",String(error.message||error));}
       globalThis.IlhamaNativeWorld.install(fs);
       loaded=true;note.remove();start.disabled=false;start.click();
     }catch(error){note.textContent=String(error.message||error);}

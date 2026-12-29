@@ -403,6 +403,28 @@ local ilhamaSavedVisibility = {}
 local ilhamaLayoutPending = false
 local ilhamaLastSize = nil
 local ilhamaControlMargins = {}
+local vorvikLastLayoutReport = nil
+local function vorvikReportLayout(stage)
+    local ok = pcall(function()
+        local root=g_ui.getRootWidget()
+        local function dimensions(w)
+            if not w then return '0x0' end
+            return tostring(w:getWidth())..'x'..tostring(w:getHeight())
+        end
+        local joystick=modules.game_joystick and modules.game_joystick.getPanel()
+        local report=string.format('%s tela=%dx%d escala=%.2f raiz=%s jogo=%s topo=%s mapa=%s menu=%s joystick=%s margem=%d',
+            stage,g_window.getWidth(),g_window.getHeight(),g_window.getDisplayDensity(),
+            dimensions(root),dimensions(gameRootPanel),dimensions(ilhamaCompactWidgets.header),
+            dimensions(gameMapPanel),dimensions(ilhamaCompactWidgets.menu),dimensions(joystick),
+            joystick and joystick:getMarginBottom() or 0)
+        if report~=vorvikLastLayoutReport then
+            vorvikLastLayoutReport=report
+            print('[VORVIK-LAYOUT-R3] '..report)
+            g_resources.writeFileContents('vorvik-layout-r3.txt',report)
+        end
+    end)
+    if not ok then print('[VORVIK-LAYOUT-R3] medicao-indisponivel') end
+end
 
 local function ilhamaHideDesktop()
     for _,id in ipairs({'gameLeftPanel','gameLeftExtraPanel','gameRightExtraPanel',
@@ -679,6 +701,7 @@ local function ilhamaReflow()
     ilhamaCompactWidgets.chatStrip:raise()
     menu:raise()
     if ilhamaCompactWidgets.more and ilhamaCompactWidgets.more:isVisible() then ilhamaCompactWidgets.more:raise() end
+    vorvikReportLayout('reflow')
 end
 
 local function ilhamaQueueReflow()
@@ -853,6 +876,7 @@ local function ilhamaEnterCompact()
                 local bottom=header and ilhamaCompactWidgets.menu:getHeight()+ilhamaCompactWidgets.chatStrip:getHeight()+gameBottomActionPanel:getHeight() or 0
                 ilhamaPositionMobileControls(bottom,gameRootPanel:getWidth(),gameRootPanel:getHeight())
             end)
+            vorvikReportLayout('online')
             scheduleEvent(refresh,500)
         end
         refresh()
@@ -861,6 +885,7 @@ local function ilhamaEnterCompact()
     end)
     if not ok then
         g_logger.warning('[ILHAMA-COMPACT] '..tostring(err))
+        vorvikReportLayout('falha-layout')
         ilhamaExitCompact()
         -- The browser exposes a recovery link that reloads the original interface.
     end
@@ -928,9 +953,9 @@ end
       }
     };
   }
-  function makeView(doc) {
+  function makeView(doc,fs) {
     const button=doc.createElement("button");
-    button.type="button";button.textContent="Diagnóstico";
+    button.type="button";button.textContent="Diag R3";
     button.style.cssText="position:fixed;top:48px;right:8px;z-index:2147483646;pointer-events:auto;touch-action:manipulation;padding:7px;background:#1b2528;color:white;border:1px solid #82969c;border-radius:6px";
     const panel=doc.createElement("dialog");
     panel.hidden=true;
@@ -944,7 +969,26 @@ end
     close.style.cssText="padding:12px;touch-action:manipulation";
     const recovery=doc.createElement("a");recovery.textContent="Recuperação (recarregar cliente original)";
     recovery.href=host.location.pathname+"?classic=1";recovery.style.cssText="display:block;color:#d4ba83;padding:8px";
-    panel.append(close,title,status,hint,canvas,recovery);doc.body.append(panel,button);
+    const metrics=doc.createElement("pre");
+    metrics.style.cssText="white-space:pre-wrap;overflow-wrap:anywhere;font:12px monospace;background:#202a32;padding:9px";
+    panel.append(close,title,metrics,status,hint,canvas,recovery);doc.body.append(panel,button);
+    let nativeReport="Aguardando dados da interface nativa";
+    function updateMetrics(){
+      // Local sandbox only. Never read account configuration or send diagnostics.
+      try {
+        const report=fs.readFile("/user/.otclient/vorvik-layout-r3.txt",{encoding:"utf8"});
+        if(typeof report==="string"&&report.length<500&&/^(online|reflow|falha-layout) tela=/.test(report))nativeReport=report;
+      }catch{}
+      const gameCanvas=doc.getElementById("canvas");
+      const r=gameCanvas?.getBoundingClientRect();
+      metrics.textContent="Revisão: R3\nTela web: "+host.innerWidth+"x"+host.innerHeight+"\nCanvas CSS: "+(r?Math.round(r.width)+"x"+Math.round(r.height):"indisponível")+"\nAjuste inicial: "+(host.VorvikResponsivePatchStatus||"não informado")+"\n"+nativeReport;
+    }
+    updateMetrics();
+    const metricsTimer=host.setInterval(updateMetrics,1000);
+    host.addEventListener("pagehide",()=>host.clearInterval(metricsTimer),{once:true});
+    const reportNative=value=>{
+      if(value.length<500){nativeReport=value;updateMetrics();}
+    };
     const open=()=>{panel.hidden=false;if(!panel.open){if(panel.showModal)panel.showModal();else panel.setAttribute("open","");}};
     const shut=()=>{if(panel.open&&panel.close)panel.close();else panel.removeAttribute("open");panel.hidden=true;};
     let lastTap=0;
@@ -1035,6 +1079,7 @@ end
       ctx.restore();
     }
     return m=>{
+      if(m.kind==="layout"){reportNative(m.message);return;}
       if(m.kind==="online"){reset();status.textContent="Conectado; aguardando dados reais do mapa.";return;}
       if(m.kind==="offline"){reset();status.textContent="Desconectado.";return;}
       if(m.kind==="error"){status.textContent="Falha na leitura nativa: "+m.message;return;}
@@ -1061,11 +1106,17 @@ end
     fs.writeFile(path,patch(source,compact));
     if(attached)return;
     attached=true;
-    const receive=makeView(host.document);
+    const receive=makeView(host.document,fs);
     for(const name of ["log","info","warn","error"]){
       const original=host.console[name].bind(host.console);
       host.console[name]=(...args)=>{
-        try{const m=parse(args.map(String).join(" "));if(m){receive(m);return;}}catch{}
+        try{
+          const line=args.map(String).join(" ");
+          const marker="[VORVIK-LAYOUT-R3] ";
+          const pos=line.indexOf(marker);
+          if(pos>=0){receive({kind:"layout",message:line.slice(pos+marker.length).slice(0,450)});return;}
+          const m=parse(line);if(m){receive(m);return;}
+        }catch{}
         original(...args);
       };
     }
