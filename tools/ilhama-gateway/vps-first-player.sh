@@ -4,13 +4,17 @@ set -eu
 umask 077
 ROOT=/opt/ilhama
 PRIVATE=$ROOT/vorvik-first-player.env
+LOGIN_HOST=ilhama-login
+if test "${VORVIK_TEST_CANDIDATE:-0}" = 1; then
+  LOGIN_HOST=vorvik-login-candidate
+fi
 test "$(id -u)" = 0
 for name in ilhama-db ilhama-game ilhama-login ilhama-web-stage; do
   test "$(docker inspect -f '{{.State.Running}}' "$name")" = true
 done
 exec 9>"$ROOT/first-player.lock"
 flock -n 9 || { echo "Another account test is running"; exit 1; }
-if test -e "$PRIVATE"; then
+if test "$LOGIN_HOST" = ilhama-login && test -e "$PRIVATE"; then
   echo "Private test account already provisioned. Credentials remain in $PRIVATE."
   exit 0
 fi
@@ -50,7 +54,7 @@ cleanup(){
   trap - EXIT HUP INT TERM
   # Only this generated account can be removed. Never touch existing accounts.
   if ! sql "START TRANSACTION; DELETE s FROM account_sessions s JOIN accounts a ON s.account_id=a.id WHERE a.name='$ACCOUNT' AND a.email='$EMAIL' AND a.type=1; DELETE FROM accounts WHERE name='$ACCOUNT' AND email='$EMAIL' AND type=1; COMMIT;" >/dev/null; then
-    echo "Temporary-account cleanup needs administrator review."
+      echo "Temporary-account cleanup needs administrator review."
   fi
   rm -f "$PRIVATE.tmp"
   echo "Private account test did not complete."
@@ -62,14 +66,21 @@ trap 'exit 1' HUP INT TERM
 sql "START TRANSACTION; INSERT INTO accounts (name,email,password,type,creation) VALUES ('$ACCOUNT','$EMAIL','$HASH',1,UNIX_TIMESTAMP()); SET @newid=LAST_INSERT_ID(); INSERT INTO players (name,group_id,account_id,level,vocation,health,healthmax,experience,lookbody,lookfeet,lookhead,looklegs,looktype,mana,manamax,town_id,conditions,cap,sex) VALUES ('$CHAR',1,@newid,8,4,185,185,4200,113,115,95,39,129,90,90,$TOWN,'',470,1); COMMIT;" >/dev/null
 # The installed native HTTP login must accept the secure hash AND list this character.
 # Credentials are sent through stdin, never included in command arguments or output.
-if ! printf '%s\n%s\n%s\n' "$EMAIL" "$PASS" "$CHAR" | docker exec -i ilhama-web-stage node -e '
+if ! printf '%s\n%s\n%s\n' "$EMAIL" "$PASS" "$CHAR" | docker exec -i -e VORVIK_LOGIN_TEST_HOST="$LOGIN_HOST" ilhama-web-stage node -e '
 const fs=require("node:fs");
 const [email,password,character]=fs.readFileSync(0,"utf8").trimEnd().split("\n");
-fetch("http://ilhama-login:8088/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"login",email,password}),signal:AbortSignal.timeout(10000)})
-.then(async r=>{const j=await r.json();if(r.ok&&j.playdata?.characters?.some(c=>c.name===character)&&j.session){console.log("Native login accepted Argon2id and returned the test character.");}else{console.error("Native login compatibility test failed: HTTP "+r.status+", code "+(Number.isInteger(j.errorCode)?j.errorCode:"unknown"));process.exitCode=1;}})
+fetch("http://"+process.env.VORVIK_LOGIN_TEST_HOST+":8088/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"login",email,password}),signal:AbortSignal.timeout(10000)})
+.then(async r=>{const j=await r.json();if(r.ok&&j.playdata?.characters?.some(c=>c.name===character)&&typeof j.session?.sessionkey==="string"&&j.session.sessionkey.length>0){console.log("Native login accepted Argon2id and returned the test character.");}else{console.error("Native login compatibility test failed: HTTP "+r.status+", code "+(Number.isInteger(j.errorCode)?j.errorCode:"unknown"));process.exitCode=1;}})
 .catch(()=>{console.error("Native login test unavailable");process.exitCode=1;});'; then
   echo "No insecure password fallback. Check login-server version compatibility."
   exit 1
+fi
+# Candidate tests leave no accounts or sessions behind.
+if test "$LOGIN_HOST" = vorvik-login-candidate; then
+  sql "START TRANSACTION; DELETE s FROM account_sessions s JOIN accounts a ON s.account_id=a.id WHERE a.name='$ACCOUNT' AND a.email='$EMAIL' AND a.type=1; DELETE FROM accounts WHERE name='$ACCOUNT' AND email='$EMAIL' AND type=1; COMMIT;" >/dev/null
+  trap - EXIT HUP INT TERM
+  echo "Candidate login passed. Temporary account removed. Live services unchanged."
+  exit 0
 fi
 # This file is local to the VPS, not committed, not sent to the browser.
 printf 'EMAIL=%s\nPASSWORD=%s\nCHARACTER=%s\n' "$EMAIL" "$PASS" "$CHAR" > "$PRIVATE.tmp"
