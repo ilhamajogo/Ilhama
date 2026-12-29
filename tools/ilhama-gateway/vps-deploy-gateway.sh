@@ -90,7 +90,15 @@ trap rollback EXIT
 trap 'exit 1' HUP INT TERM
 docker stop -t 10 "$NAME" >/dev/null
 docker rename "$NAME" "$BACKUP"
+# Optional reviewed host-owned persistent mount. Keep root filesystem read-only.
+set --
+if test -d "$ROOT/vorvik-world-data"; then
+  test ! -L "$ROOT/vorvik-world-data"
+  test "$(stat -c %u:%g "$ROOT/vorvik-world-data")" = 1000:1000
+  set -- --mount "type=bind,source=$ROOT/vorvik-world-data,target=/var/lib/vorvik-world" --env VORVIK_DATA_DIR=/var/lib/vorvik-world
+fi
 docker run -d --name "$NAME" --network ilhama-net --env-file "$ROOT/web-stage.env" \
+  "$@" \
   --user node --memory=192m --memory-swap=256m --pids-limit 64 \
   --cap-drop=ALL --security-opt=no-new-privileges --read-only \
   --tmpfs /tmp:rw,noexec,nosuid,size=16m -p 127.0.0.1:10000:10000 \
