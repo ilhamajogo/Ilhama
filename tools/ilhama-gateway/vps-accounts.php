@@ -3,14 +3,25 @@ declare(strict_types=1);
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
-header('Referrer-Policy: no-referrer');
+header('Referrer-Policy: same-origin');
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $method = $_SERVER['REQUEST_METHOD'];
 if ($path === '/account/health' && $method === 'GET') {
     header('Content-Type: application/json'); echo '{"accounts":true}'; exit;
 }
 if (!in_array($method, ['GET','POST'], true)) { http_response_code(405); exit; }
-if ($method === 'POST' && (($_SERVER['HTTP_ORIGIN'] ?? '') !== 'https://vorvik.duckdns.org' || (int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 16384)) { http_response_code(403); exit; }
+// Some privacy-oriented browsers omit Origin or send "null" for a same-origin form.
+// In that case the session-bound CSRF token is still mandatory. Reject explicit
+// foreign origins and cross-site Fetch Metadata before handling any form.
+if ($method === 'POST') {
+    $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+    $site = $_SERVER['HTTP_SEC_FETCH_SITE'] ?? '';
+    if (($origin !== '' && $origin !== 'null' && $origin !== 'https://vorvik.duckdns.org')
+        || ($site !== '' && $site !== 'same-origin')) {
+        fail('Abra o formulário diretamente no VorviK e tente novamente.',403);
+    }
+    if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 16384) fail('Formulário muito grande.',413);
+}
 ini_set('session.use_strict_mode','1');
 ini_set('session.use_only_cookies','1');
 session_name('__Host-vorvik-account');
@@ -65,7 +76,7 @@ function loginForm(bool $register): string {
 }
 $vocations=[1=>'Sorcerer',2=>'Druid',3=>'Paladin',4=>'Knight',9=>'Monk'];
 try {
-    if($method==='POST'&&!hash_equals($_SESSION['csrf'],field('csrf')))fail('Atualize a página e tente novamente.',403);
+    if($method==='POST'&&!hash_equals($_SESSION['csrf'],field('csrf')))fail('A sessão do formulário expirou. Abra a página novamente e preencha os dados.',403);
     if(in_array($path,['/register','/register/','/createaccount','/account/create'],true)){
         if($method==='GET')page('Criar conta',loginForm(true));
         limit('registration',10);
