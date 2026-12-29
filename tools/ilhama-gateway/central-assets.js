@@ -291,9 +291,31 @@ function installVorvikLogin(fs){
   fs.writeFile(file,lua);
 }
 
+
+function installVorvikResponsive(fs){
+  if(location.origin!=="https://vorvik.duckdns.org"||!location.pathname.startsWith("/client/"))return;
+  if(!matchMedia("(pointer: coarse)").matches && navigator.maxTouchPoints<1 && innerWidth>=780)return;
+  const rules=[{"path":"/init.lua","changes":[["g_configs.loadSettings('/config.otml')","g_configs.loadSettings('/config.otml')\n-- Default to Portuguese on a new VorviK browser profile; retain an existing choice.\nif g_settings.get('locale', 'false') == 'false' then g_settings.set('locale', 'pt') end"],["\nloadModules()\n","\nloadModules()\n\n-- VORVIK_RESPONSIVE_V1\n-- The web canvas uses CSS pixel dimensions; native input uses the same HUD density.\n_G.VorvikOutfitOpen = false\nfunction _G.VorvikFitNativeUI()\n    local size = g_window.getSize()\n    if not size or size.width < 1 or size.height < 1 then return end\n    local dialog = not g_game.isOnline() or _G.VorvikOutfitOpen\n    local desiredWidth = dialog and 780 or 430\n    local desiredHeight = dialog and 610 or 300\n    local scale = math.min(1, size.width / desiredWidth, size.height / desiredHeight)\n    scale = math.max(0.25, math.floor(scale * 100) / 100)\n    if math.abs(g_window.getDisplayDensity() - scale) > 0.005 then\n        g_app.setHUDScale(scale)\n        print('[VORVIK-SCALE] ' .. tostring(size.width) .. 'x' .. tostring(size.height) .. ' / ' .. tostring(scale))\n    end\nend\nlocal function vorvikFitTick()\n    local ok = pcall(_G.VorvikFitNativeUI)\n    if not ok then\n        print('[VORVIK-SCALE] unavailable')\n        return\n    end\n    scheduleEvent(vorvikFitTick, 650)\nend\nvorvikFitTick()\n"]]},{"path":"/modules/game_outfit/outfit.lua","changes":[["    window = g_ui.displayUI(\"outfitwindow\")","    _G.VorvikOutfitOpen = true\n    if _G.VorvikFitNativeUI then pcall(_G.VorvikFitNativeUI) end\n    window = g_ui.displayUI(\"outfitwindow\")"],["function destroy()\n","function destroy()\n    _G.VorvikOutfitOpen = false\n"]]}];
+  const prepared=rules.map(rule=>{
+    let lua=fs.readFile(rule.path,{encoding:"utf8"});
+    if(rule.path==="/init.lua"&&lua.includes("-- VORVIK_RESPONSIVE_V1"))return null;
+    if(rule.path!=="/init.lua"&&lua.includes("_G.VorvikOutfitOpen = true"))return null;
+    for(const [from,to] of rule.changes){
+      if(lua.split(from).length!==2)throw Error("Native responsive source mismatch: "+rule.path);
+      lua=lua.replace(from,()=>to);
+    }
+    return {path:rule.path,lua};
+  });
+  if(prepared.some(Boolean)&&!prepared.every(Boolean))throw Error("Incomplete responsive patch");
+  for(const entry of prepared)if(entry)fs.writeFile(entry.path,entry.lua);
+}
+
 document.addEventListener("DOMContentLoaded",()=>{
   const start=document.getElementById("start");
   if(!start)return;
+  document.title="VorviK";
+  const canvas=document.getElementById("canvas");
+  if(canvas)Object.assign(canvas.style,{width:"100%",height:"100%",maxWidth:"100vw",maxHeight:"100dvh",touchAction:"none"});
   start.textContent="Iniciar VorviK";
   start.style.cssText="padding:14px 28px;border:1px solid #b49b65;border-radius:9px;background:#c6a467;color:#17202b;font:bold 20px system-ui";
   let busy=false,loaded=false;
@@ -418,6 +440,8 @@ document.addEventListener("DOMContentLoaded",()=>{
       // Experimental branch: preserve the native login, protocol and input stack.
       // The new web renderer consumes native world state, not a simulated server.
       installVorvikLogin(fs);
+      // A mismatch in this optional presentation patch must not prevent login.
+      try{installVorvikResponsive(fs);}catch(error){console.warn("VorviK responsive:",String(error.message||error));}
       globalThis.IlhamaNativeWorld.install(fs);
       loaded=true;note.remove();start.disabled=false;start.click();
     }catch(error){note.textContent=String(error.message||error);}
