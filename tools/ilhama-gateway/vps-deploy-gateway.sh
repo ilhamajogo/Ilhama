@@ -32,8 +32,18 @@ git -c core.hooksPath=/dev/null -C "$REPO" fetch --no-tags origin "refs/heads/$B
 REV=$(git -C "$REPO" rev-parse "$REF")
 case "$REV" in *[!0-9a-f]*|'') exit 1;; esac
 test "$(printf %s "$REV" | wc -c)" -eq 40
-if test -f "$STATE/applied" && test "$(cat "$STATE/applied")" = "$REV"; then
-  echo "Ilhama gateway already at $REV"
+# Revision identity includes the exact four files, not unrelated repository changes.
+FILES="server.cjs browser-files.cjs central-assets.js native-world.js"
+fingerprint(){
+  for f in $FILES; do git -C "$REPO" rev-parse "$1:tools/ilhama-gateway/$f" || return 1; done
+}
+OBJECTS=$(fingerprint "$REV")
+test "$(printf '%s\n' "$OBJECTS" | wc -l)" -eq 4
+FINGERPRINT=$(printf '%s\n' "$OBJECTS" | sha256sum | cut -d' ' -f1)
+if test -f "$STATE/web-fingerprint" && test "$(cat "$STATE/web-fingerprint")" = "$FINGERPRINT" && test -f "$STATE/applied"; then
+  # Do not restart the gateway for an account-only or documentation change.
+  if test "$(cat "$STATE/applied")" != "$REV"; then printf '%s\n' "$REV" > "$STATE/applied"; fi
+  echo "VorviK web files unchanged."
   exit 0
 fi
 # A failed revision will not interrupt the service again until a new release.
@@ -43,7 +53,7 @@ if test -f "$STATE/rejected" && test "$(cat "$STATE/rejected")" = "$REV"; then
 fi
 DIR=$STATE/releases/$REV
 install -d -m 0755 "$DIR"
-for f in server.cjs browser-files.cjs; do
+for f in $FILES; do
   object="$REV:tools/ilhama-gateway/$f"
   size=$(git -C "$REPO" cat-file -s "$object")
   test "$size" -gt 0 && test "$size" -le 1048576
@@ -52,7 +62,7 @@ for f in server.cjs browser-files.cjs; do
   mv "$DIR/$f.tmp" "$DIR/$f"
 done
 # Fixed image and dependencies, no rebuild or host shell execution from a release.
-for f in server.cjs browser-files.cjs; do
+for f in $FILES; do
   if ! docker run --rm --network none --read-only --user node --cap-drop ALL \
     --security-opt no-new-privileges --memory 96m --pids-limit 32 \
     --mount "type=bind,source=$DIR/$f,target=/app/$f,readonly" \
@@ -86,6 +96,8 @@ docker run -d --name "$NAME" --network ilhama-net --env-file "$ROOT/web-stage.en
   --tmpfs /tmp:rw,noexec,nosuid,size=16m -p 127.0.0.1:10000:10000 \
   --mount "type=bind,source=$DIR/server.cjs,target=/app/server.cjs,readonly" \
   --mount "type=bind,source=$DIR/browser-files.cjs,target=/app/browser-files.cjs,readonly" \
+  --mount "type=bind,source=$DIR/central-assets.js,target=/app/client-dist/ilhama-central-assets.js,readonly" \
+  --mount "type=bind,source=$DIR/native-world.js,target=/app/client-dist/ilhama-native-world.js,readonly" \
   "$IMAGE" >/dev/null
 ok=0
 i=0
@@ -103,7 +115,10 @@ while test "$i" -lt 20; do
     if grep -qx 'VORVIK_PUBLIC_ACCOUNTS=1' "$ROOT/web-stage.env"; then
       play=$(curl -s --max-time 3 -o /dev/null -w '%{http_code}' http://127.0.0.1:10000/play || :)
       if printf '%s' "$result" | grep -q '"publicAccounts":true' && test "$login" = 200 -o "$login" = 400 -o "$login" = 501; then
-        if test "$play" = 302 && test "$reg" = 503; then ok=1; break; fi
+        if test "$play" = 302 && test "$reg" = 503 &&
+          printf '%s' "$result" | grep -q '"graphicsInstalled":true' &&
+          curl -fsS --max-time 5 http://127.0.0.1:10000/client/ilhama-central-assets.js | cmp -s "$DIR/central-assets.js" - &&
+          curl -fsS --max-time 5 http://127.0.0.1:10000/client/ilhama-native-world.js | cmp -s "$DIR/native-world.js" -; then ok=1; break; fi
       fi
     elif test "$login" = 403 && test "$reg" = 503; then ok=1; break; fi
   fi
@@ -115,6 +130,8 @@ docker rm "$BACKUP" >/dev/null
 trap - EXIT HUP INT TERM
 printf '%s\n' "$REV" > "$STATE/applied.tmp"
 mv "$STATE/applied.tmp" "$STATE/applied"
+printf '%s\n' "$FINGERPRINT" > "$STATE/web-fingerprint.tmp"
+mv "$STATE/web-fingerprint.tmp" "$STATE/web-fingerprint"
 rm -f "$STATE/rejected"
-echo "Ilhama private gateway updated: $REV"
+echo "VorviK web release updated: $REV"
 printf '%s\n' "$result"
