@@ -1,0 +1,91 @@
+{
+  "revision": "0f0cde48c5715887af58f8a1485adc0bae2017ca",
+  "bases": [
+    50,
+    50,
+    50,
+    50,
+    30,
+    100,
+    20
+  ],
+  "min": 10,
+  "manaBase": 1600,
+  "multipliers": {
+    "Knight": {
+      "mana": 3,
+      "skills": [
+        1.1,
+        1.1,
+        1.1,
+        1.1,
+        1.4,
+        1.1,
+        1.1
+      ]
+    },
+    "Paladin": {
+      "mana": 1.4,
+      "skills": [
+        1.2,
+        1.2,
+        1.2,
+        1.2,
+        1.1,
+        1.1,
+        1.1
+      ]
+    },
+    "Sorcerer": {
+      "mana": 1.1,
+      "skills": [
+        1.5,
+        2,
+        2,
+        2,
+        2,
+        1.5,
+        1.1
+      ]
+    },
+    "Druid": {
+      "mana": 1.1,
+      "skills": [
+        1.5,
+        1.8,
+        1.8,
+        1.8,
+        1.8,
+        1.5,
+        1.1
+      ]
+    }
+  },
+  "premiumOffers": [
+    {
+      "price": 250,
+      "id": 3030,
+      "days": 30
+    },
+    {
+      "price": 750,
+      "id": 3090,
+      "days": 90
+    },
+    {
+      "price": 1500,
+      "id": 3180,
+      "days": 180
+    },
+    {
+      "price": 3000,
+      "id": 3360,
+      "days": 360
+    }
+  ],
+  "sources": [
+    "src/creatures/players/vocations/vocation.cpp",
+    "data/XML/vocations.xml",
+    "data/modules/scripts/gamestore/catalog/premium_time.lua"
+  ]
+}
