@@ -1,0 +1,472 @@
+{
+  "revision": "13f3d3641da8ef09f0a6a9c8d33b4eca03828553",
+  "sources": {
+    "skills": {
+      "file": "file_000000007210920eb848970c845b6916.png",
+      "sha": "834b6cf6914db4a7d336a7069e69412c4af77754",
+      "width": 1402,
+      "height": 1122
+    },
+    "menu": {
+      "file": "file_00000000d33c920e817b7936e24b77eb.png",
+      "sha": "4200851f1dbf65e075ceca95e0bf41d4d2b0ce43",
+      "width": 1983,
+      "height": 793
+    },
+    "kit": {
+      "file": "file_00000000ecac920e92eef8b9e265eed3.png",
+      "sha": "669aa627d25c468bee016ff112e0d376eeb1eb06",
+      "width": 1199,
+      "height": 1312
+    }
+  },
+  "icons": {
+    "offense": {
+      "sheet": "skills",
+      "rect": [
+        0,
+        0,
+        280,
+        280
+      ]
+    },
+    "guild": {
+      "sheet": "skills",
+      "rect": [
+        280,
+        0,
+        280,
+        280
+      ]
+    },
+    "forge": {
+      "sheet": "skills",
+      "rect": [
+        560,
+        0,
+        280,
+        280
+      ]
+    },
+    "protection": {
+      "sheet": "skills",
+      "rect": [
+        840,
+        0,
+        280,
+        280
+      ]
+    },
+    "boss": {
+      "sheet": "skills",
+      "rect": [
+        1120,
+        0,
+        280,
+        280
+      ]
+    },
+    "fist": {
+      "sheet": "skills",
+      "rect": [
+        0,
+        280,
+        280,
+        280
+      ]
+    },
+    "club": {
+      "sheet": "skills",
+      "rect": [
+        280,
+        280,
+        280,
+        280
+      ]
+    },
+    "sword": {
+      "sheet": "skills",
+      "rect": [
+        560,
+        280,
+        280,
+        280
+      ]
+    },
+    "axe": {
+      "sheet": "skills",
+      "rect": [
+        840,
+        280,
+        280,
+        280
+      ]
+    },
+    "distance": {
+      "sheet": "skills",
+      "rect": [
+        1120,
+        280,
+        280,
+        280
+      ]
+    },
+    "shield": {
+      "sheet": "skills",
+      "rect": [
+        0,
+        560,
+        280,
+        280
+      ]
+    },
+    "magic": {
+      "sheet": "skills",
+      "rect": [
+        280,
+        560,
+        280,
+        280
+      ]
+    },
+    "bestiary": {
+      "sheet": "skills",
+      "rect": [
+        560,
+        560,
+        280,
+        280
+      ]
+    },
+    "defense": {
+      "sheet": "skills",
+      "rect": [
+        840,
+        560,
+        280,
+        280
+      ]
+    },
+    "fire": {
+      "sheet": "skills",
+      "rect": [
+        1120,
+        560,
+        280,
+        280
+      ]
+    },
+    "ice": {
+      "sheet": "skills",
+      "rect": [
+        0,
+        840,
+        280,
+        280
+      ]
+    },
+    "earth": {
+      "sheet": "skills",
+      "rect": [
+        280,
+        840,
+        280,
+        280
+      ]
+    },
+    "energy": {
+      "sheet": "skills",
+      "rect": [
+        560,
+        840,
+        280,
+        280
+      ]
+    },
+    "death": {
+      "sheet": "skills",
+      "rect": [
+        840,
+        840,
+        280,
+        280
+      ]
+    },
+    "holy": {
+      "sheet": "skills",
+      "rect": [
+        1120,
+        840,
+        280,
+        280
+      ]
+    },
+    "coins": {
+      "sheet": "menu",
+      "rect": [
+        0,
+        0,
+        204,
+        219
+      ]
+    },
+    "armor": {
+      "sheet": "menu",
+      "rect": [
+        204,
+        0,
+        215,
+        219
+      ]
+    },
+    "prey": {
+      "sheet": "menu",
+      "rect": [
+        417,
+        0,
+        207,
+        219
+      ]
+    },
+    "party": {
+      "sheet": "menu",
+      "rect": [
+        623,
+        0,
+        243,
+        219
+      ]
+    },
+    "friends": {
+      "sheet": "menu",
+      "rect": [
+        867,
+        0,
+        235,
+        219
+      ]
+    },
+    "wiki": {
+      "sheet": "menu",
+      "rect": [
+        1291,
+        0,
+        243,
+        219
+      ]
+    },
+    "ranking": {
+      "sheet": "menu",
+      "rect": [
+        1531,
+        0,
+        184,
+        219
+      ]
+    },
+    "options": {
+      "sheet": "menu",
+      "rect": [
+        1808,
+        9,
+        175,
+        209
+      ]
+    },
+    "bag": {
+      "sheet": "menu",
+      "rect": [
+        0,
+        419,
+        198,
+        191
+      ]
+    },
+    "hunt": {
+      "sheet": "menu",
+      "rect": [
+        200,
+        419,
+        158,
+        191
+      ]
+    },
+    "knight": {
+      "sheet": "menu",
+      "rect": [
+        0,
+        613,
+        145,
+        180
+      ]
+    },
+    "paladin": {
+      "sheet": "menu",
+      "rect": [
+        147,
+        613,
+        137,
+        180
+      ]
+    },
+    "sorcerer": {
+      "sheet": "menu",
+      "rect": [
+        286,
+        613,
+        137,
+        180
+      ]
+    },
+    "druid": {
+      "sheet": "menu",
+      "rect": [
+        423,
+        613,
+        134,
+        180
+      ]
+    },
+    "gold": {
+      "sheet": "menu",
+      "rect": [
+        559,
+        645,
+        91,
+        105
+      ]
+    },
+    "vc": {
+      "sheet": "menu",
+      "rect": [
+        649,
+        645,
+        91,
+        105
+      ]
+    },
+    "xp": {
+      "sheet": "menu",
+      "rect": [
+        739,
+        651,
+        95,
+        99
+      ]
+    },
+    "stamina": {
+      "sheet": "menu",
+      "rect": [
+        833,
+        643,
+        64,
+        107
+      ]
+    },
+    "hp": {
+      "sheet": "menu",
+      "rect": [
+        895,
+        649,
+        82,
+        99
+      ]
+    },
+    "mp": {
+      "sheet": "menu",
+      "rect": [
+        978,
+        644,
+        80,
+        104
+      ]
+    },
+    "paw": {
+      "sheet": "menu",
+      "rect": [
+        1058,
+        644,
+        81,
+        104
+      ]
+    },
+    "level": {
+      "sheet": "menu",
+      "rect": [
+        1136,
+        644,
+        77,
+        104
+      ]
+    },
+    "premium": {
+      "sheet": "menu",
+      "rect": [
+        1213,
+        643,
+        119,
+        106
+      ]
+    },
+    "free": {
+      "sheet": "menu",
+      "rect": [
+        1331,
+        643,
+        139,
+        106
+      ]
+    },
+    "confirm": {
+      "sheet": "menu",
+      "rect": [
+        1473,
+        643,
+        95,
+        106
+      ]
+    },
+    "close": {
+      "sheet": "menu",
+      "rect": [
+        1570,
+        643,
+        107,
+        106
+      ]
+    },
+    "shop": {
+      "sheet": "kit",
+      "rect": [
+        327,
+        551,
+        127,
+        67
+      ]
+    },
+    "more": {
+      "sheet": "kit",
+      "rect": [
+        468,
+        551,
+        125,
+        67
+      ]
+    },
+    "brand": {
+      "sheet": "kit",
+      "rect": [
+        373,
+        0,
+        464,
+        133
+      ]
+    }
+  },
+  "delivery": "Public commit-pinned raw GitHub image URLs; no generated replacements.",
+  "pending": [
+    "independent full-resolution logo",
+    "exact portrait login background",
+    "full Premium account activation"
+  ]
+}
