@@ -187,7 +187,7 @@ const server=http.createServer((req,res)=>{
   if(publicMode&&req.method==="GET"&&pagePath==="/vorvik-alpha.js"){
     res.writeHead(200,{"Content-Type":"application/javascript; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"});return res.end(vorvikClient);
   }
-  if(publicMode&&req.method==="GET"&&pagePath==="/play"){res.writeHead(302,{Location:"/world","Cache-Control":"no-store"});return res.end();}
+  if(publicMode&&["GET","HEAD"].includes(req.method)&&["/play","/play/","/world/","/client","/client/","/client/otclient.html","/client/index.html","/otclient.html"].includes(pagePath)){res.writeHead(302,{Location:"/world","Cache-Control":"no-store"});return res.end();}
 
   if(publicMode&&req.method==="GET"&&pagePath==="/access"){res.writeHead(303,{Location:"/account"});return res.end();}
   if(req.method==="GET" && ["/register","/register/","/account/create","/createaccount"].includes(pagePath)) {
