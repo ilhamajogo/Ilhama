@@ -586,6 +586,22 @@ local function ilhamaRefreshHud(hud,player)
     if hud.avatar then pcall(function() hud.avatar:setOutfit(player:getOutfit()) end) end
     for _,entry in ipairs(hud.items) do pcall(function() entry.widget:setItem(player:getInventoryItem(entry.slot)) end) end
 end
+local function vorvikPositionControls()
+    -- Presentation only; never change display density, renderer, or protocol.
+    if not g_platform.isMobile() or not ilhamaCompactActive then return end
+    local menu=ilhamaCompactWidgets.menu
+    local chat=ilhamaCompactWidgets.chatStrip
+    if not menu or not chat then return end
+    local bottom=menu:getHeight()+chat:getHeight()+gameBottomActionPanel:getHeight()+5
+    for _,name in ipairs({'game_joystick','game_shortcuts'}) do
+        local mod=modules[name]
+        if mod and mod.getPanel then
+            local panel=mod.getPanel()
+            if panel and panel:getMarginBottom()~=bottom then panel:setMarginBottom(bottom) end
+        end
+    end
+end
+
 local function ilhamaReflow()
     if not ilhamaCompactActive or not gameRootPanel or not g_game.isOnline() then return end
     local w,h = gameRootPanel:getWidth(),gameRootPanel:getHeight()
@@ -650,6 +666,7 @@ local function ilhamaReflow()
     if ilhamaDrawer then ilhamaArrangeDrawer() end
     gameBottomActionPanel:show()
     gameBottomActionPanel:raise()
+    pcall(vorvikPositionControls)
     header:raise()
     ilhamaCompactWidgets.chatStrip:raise()
     menu:raise()
@@ -811,6 +828,7 @@ local function ilhamaEnterCompact()
             end
             -- Some native modules restore their visibility after login; keep only selected drawer visible.
             ilhamaHideDesktop()
+            pcall(vorvikPositionControls)
             scheduleEvent(refresh,500)
         end
         refresh()
@@ -860,6 +878,20 @@ end
     });
     for(const [p,source] of changes)fs.writeFile(p,source);
   }
+  // Optional small native control presentation. Validate all files before writing.
+  const controlRules=[["/modules/game_joystick/joystick.otui",[["size: 175 150","size: 104 100",1],["image-rect: 12 0 150 150","image-rect: 2 0 100 100",1],["size: 49 49","size: 32 32",1]]],["/modules/game_joystick/joystick.lua",[["local maxTop = math.abs(math.cos(angle)) * 75","local maxTop = math.abs(math.cos(angle)) * keypad:getHeight() / 2",1],["local maxLeft = math.abs(math.sin(angle)) * 75","local maxLeft = math.abs(math.sin(angle)) * keypad:getWidth() / 2",1],["(keypadMousePos.y - 0.5) * 150","(keypadMousePos.y - 0.5) * keypad:getHeight()",1],["(keypadMousePos.x - 0.5) * 150","(keypadMousePos.x - 0.5) * keypad:getWidth()",1]]],["/modules/game_shortcuts/shortcuts.otui",[["size: 64 64","size: 44 44",1],["size: 48 48","size: 34 34",1],["size: 175 150","size: 104 100",1],["margin-left: 15","margin-left: 4",2],["margin-right: 15","margin-right: 4",2],["margin-top: 14","margin-top: 6",2]]]];
+  function patchMobileControls(fs){
+    const changes=controlRules.map(([p,rules])=>{
+      let source=fs.readFile(p,{encoding:"utf8"});
+      if(typeof source!=="string")throw Error("Control source unavailable");
+      for(const [from,to,count] of rules){
+        if(source.split(from).length-1!==count)throw Error("Control source mismatch");
+        source=source.split(from).join(to);
+      }
+      return [p,source];
+    });
+    for(const [p,source] of changes)fs.writeFile(p,source);
+  }
   function createSpriteAssembler() {
     const pending=new Map(),finished=new Set();
     return {
@@ -888,7 +920,7 @@ end
   }
   function makeView(doc) {
     const button=doc.createElement("button");
-    button.type="button";button.textContent="Diagnóstico";
+    button.type="button";button.textContent="Diag C1";
     button.style.cssText="position:fixed;top:48px;right:8px;z-index:2147483646;pointer-events:auto;touch-action:manipulation;padding:7px;background:#1b2528;color:white;border:1px solid #82969c;border-radius:6px";
     const panel=doc.createElement("dialog");
     panel.hidden=true;
@@ -1015,7 +1047,10 @@ end
   function install(fs) {
     const source=fs.readFile(path,{encoding:"utf8"});
     const compact=!new URLSearchParams(host.location?.search||"").has("classic");
-    if(compact)patchCompactModules(fs);
+    if(compact){
+      patchCompactModules(fs);
+      try{patchMobileControls(fs);}catch(error){host.console.warn("VorviK control layout unavailable");}
+    }
     fs.writeFile(path,patch(source,compact));
     if(attached)return;
     attached=true;
@@ -1028,7 +1063,7 @@ end
       };
     }
   }
-  const api={install,patch,parse,validWorld,createSpriteAssembler,orderedStack,spriteRect,tintPixels,lua,compactLua};
+  const api={install,patch,parse,validWorld,createSpriteAssembler,orderedStack,spriteRect,tintPixels,lua,compactLua,patchMobileControls};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
   else host.IlhamaNativeWorld=api;
 })(globalThis);
