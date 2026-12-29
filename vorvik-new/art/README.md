@@ -1,0 +1,1 @@
+Navigation atlas: cropped from the user's existing original artwork, Folha de ícones da VorviK Online.png (1536×1024). Four 32×32 tiles: backpack, crossed swords, shop, more. Reduced to WebP for the mobile UI. The gateway embeds the same bytes to fit the fixed VPS deployment allowlist. No new icons generated.
