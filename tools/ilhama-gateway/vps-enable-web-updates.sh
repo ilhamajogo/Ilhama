@@ -6,13 +6,15 @@ ROOT=/opt/ilhama
 G=$ROOT/repo/tools/ilhama-gateway
 W=$ROOT/vorvik-accounts
 STATE=$ROOT/vps-deploy
-test "$(id -u)" = 0
-test -s "$W/active"
-test -s "$STATE/image-id"
-test -s "$W/db.env"
+test "$(id -u)" = 0 || { echo "Run from the authorized VPS root console."; exit 1; }
+# The public beta installer creates this marker using touch: zero bytes is valid.
+test -f "$W/active" || { echo "Public account activation marker missing."; exit 1; }
+test -s "$STATE/image-id" || { echo "Gateway image marker missing."; exit 1; }
+test -s "$W/db.env" || { echo "Account configuration missing."; exit 1; }
 for n in ilhama-web-stage vorvik-accounts ilhama-game ilhama-login ilhama-db; do
-  test "$(docker inspect -f '{{.State.Running}}' "$n")" = true
+  test "$(docker inspect -f '{{.State.Running}}' "$n")" = true || { echo "Service not running: $n"; exit 1; }
 done
+echo "VorviK web updater preflight OK"
 for f in vps-deploy-gateway.sh vps-deploy-accounts.sh; do sh -n "$G/$f"; done
 # Preserve the working controller; do not fetch and execute future controller versions.
 if ! test -f "$STATE/controller.pre-web-updates"; then
