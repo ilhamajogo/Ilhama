@@ -402,6 +402,7 @@ local ilhamaSelectedWindow = nil
 local ilhamaSavedVisibility = {}
 local ilhamaLayoutPending = false
 local ilhamaLastSize = nil
+local ilhamaControlMargins = {}
 
 local function ilhamaHideDesktop()
     for _,id in ipairs({'gameLeftPanel','gameLeftExtraPanel','gameRightExtraPanel',
@@ -510,7 +511,7 @@ local function ilhamaHudBar(parent,color)
     local fill=g_ui.createWidget('Panel',bg)
     fill:setBackgroundColor(color)
     fill:setPhantom(true)
-    local label=ilhamaHudLabel(bg,'','#ffffff','Verdana Bold-13px')
+    local label=ilhamaHudLabel(bg,'','#ffffff','verdana-11px-rounded')
     label:setTextAlign(AlignCenter)
     label:addAnchor(AnchorLeft,'parent',AnchorLeft)
     label:addAnchor(AnchorRight,'parent',AnchorRight)
@@ -528,9 +529,9 @@ local function ilhamaUpdateBar(bar,name,value,max)
 end
 local function ilhamaCreateHud(header)
     local hud={}
-    hud.name=ilhamaHudLabel(header,'ILHAMA','#f1e8d4','sans-bold-16px')
+    hud.name=ilhamaHudLabel(header,'VorviK','#f1e8d4','verdana-11px-rounded')
     hud.detail=ilhamaHudLabel(header,'','#afbdd0','verdana-11px-rounded')
-    hud.money=ilhamaHudLabel(header,'','#f0d189','Verdana Bold-13px')
+    hud.money=ilhamaHudLabel(header,'','#f0d189','verdana-11px-rounded')
     hud.money:setTextAlign(AlignRightCenter)
     hud.stamina=ilhamaHudLabel(header,'','#b9ce8b','verdana-11px-rounded')
     hud.stamina:setTextAlign(AlignRightCenter)
@@ -555,21 +556,21 @@ local function ilhamaCreateHud(header)
 end
 local function ilhamaLayoutHud(hud,w,h,headerHeight)
     local portrait=h>w
-    local avatarSize=portrait and 44 or 36
-    local moneyWidth=math.min(160,math.floor(w*0.36))
+    local avatarSize=portrait and 30 or 28
+    local moneyWidth=math.min(150,math.floor(w*0.40))
     local nameLeft=hud.avatar and avatarSize+10 or 8
     if hud.avatar then ilhamaPlace(hud.avatar,4,3,avatarSize,avatarSize) end
-    ilhamaPlace(hud.name,nameLeft,3,math.max(1,w-nameLeft-moneyWidth-8),22)
-    ilhamaPlace(hud.detail,nameLeft,25,math.max(1,w-nameLeft-moneyWidth-8),17)
-    ilhamaPlace(hud.money,w-moneyWidth-5,4,moneyWidth,21)
-    ilhamaPlace(hud.stamina,w-moneyWidth-5,25,moneyWidth,17)
-    local barY=portrait and 50 or 44
-    local barH=portrait and 22 or 20
+    ilhamaPlace(hud.name,nameLeft,2,math.max(1,w-nameLeft-moneyWidth-8),16)
+    ilhamaPlace(hud.detail,nameLeft,18,math.max(1,w-nameLeft-moneyWidth-8),14)
+    ilhamaPlace(hud.money,w-moneyWidth-5,2,moneyWidth,16)
+    ilhamaPlace(hud.stamina,w-moneyWidth-5,18,moneyWidth,14)
+    local barY=34
+    local barH=16
     local half=math.floor((w-18)/2)
     ilhamaPlace(hud.hp.bg,6,barY,half,barH)
     ilhamaPlace(hud.mp.bg,12+half,barY,w-half-18,barH)
     for i,item in ipairs(hud.items) do
-        local cell=math.min(30,math.floor((w-12)/7))
+        local cell=math.min(21,math.floor((w-12)/7))
         item.widget:setVisible(portrait)
         if portrait then ilhamaPlace(item.widget,6+(i-1)*cell,barY+barH+4,cell-2,cell-2) end
     end
@@ -586,6 +587,27 @@ local function ilhamaRefreshHud(hud,player)
     if hud.avatar then pcall(function() hud.avatar:setOutfit(player:getOutfit()) end) end
     for _,entry in ipairs(hud.items) do pcall(function() entry.widget:setItem(player:getInventoryItem(entry.slot)) end) end
 end
+local function ilhamaPositionMobileControls(bottom,w,h)
+    if not g_platform.isMobile() then return end
+    -- These panels belong to the native root, not to the game map.
+    -- Keep their actual native click targets and movement behavior.
+    for _,name in ipairs({'game_joystick','game_shortcuts'}) do
+        local mod=modules[name]
+        if mod and mod.getPanel then
+            local panel=mod.getPanel()
+            if panel then
+                if ilhamaControlMargins[panel]==nil then ilhamaControlMargins[panel]=panel:getMarginBottom() end
+                panel:setMarginBottom(bottom+6)
+                if name=='game_joystick' then panel:setMarginLeft(4) else panel:setMarginRight(4) end
+                -- Native panels already scale together with the HUD. Avoid shrinking their
+                -- geometry independently of the native pointer displacement and hit tests.
+                local room=h-bottom-76
+                panel:setVisible(room>=panel:getHeight() and w>=350 and not ilhamaDrawer and not (ilhamaCompactWidgets.more and ilhamaCompactWidgets.more:isVisible()))
+            end
+        end
+    end
+end
+
 local function ilhamaReflow()
     if not ilhamaCompactActive or not gameRootPanel or not g_game.isOnline() then return end
     local w,h = gameRootPanel:getWidth(),gameRootPanel:getHeight()
@@ -594,15 +616,18 @@ local function ilhamaReflow()
     local header,menu = ilhamaCompactWidgets.header,ilhamaCompactWidgets.menu
     if not header or not menu then return end
     local portrait=h>w
-    local menuHeight=portrait and 68 or 50
-    local headerHeight=portrait and 108 or 68
-    local chatHeight=24
+    local menuHeight=portrait and 49 or 43
+    local headerHeight=portrait and 77 or 54
+    local chatHeight=20
     header:setHeight(headerHeight)
     menu:setHeight(menuHeight)
     ilhamaCompactWidgets.chatStrip:setHeight(chatHeight)
     ilhamaLayoutHud(ilhamaCompactWidgets.hud,w,h,headerHeight)
     gameMapPanel:setMarginTop(headerHeight)
-    gameMapPanel:setMarginBottom(menuHeight+chatHeight)
+    local actionHeight=math.max(0,gameBottomActionPanel:getHeight())
+    local bottom=menuHeight+chatHeight+actionHeight
+    gameMapPanel:setMarginBottom(bottom)
+    ilhamaPositionMobileControls(bottom,w,h)
     for i,button in ipairs(ilhamaCompactWidgets.buttons) do
         local cell = math.floor(w/#ilhamaCompactWidgets.buttons)
         button:setWidth(i==#ilhamaCompactWidgets.buttons and w-cell*(i-1) or cell)
@@ -610,10 +635,10 @@ local function ilhamaReflow()
         local art=ilhamaCompactWidgets.menuArt[i]
         if art then
             art.icon:setVisible(true)
-            local iconSize=portrait and 36 or 25
+            local iconSize=portrait and 25 or 22
             art.icon:setWidth(iconSize);art.icon:setHeight(iconSize)
             art.icon:setImageSize({width=iconSize,height=iconSize})
-            art.label:setMarginTop(portrait and 37 or 26)
+            art.label:setMarginTop(portrait and 27 or 24)
         end
     end
     local more=ilhamaCompactWidgets.more
@@ -677,11 +702,23 @@ local function ilhamaExitCompact()
     ilhamaCompactWidgets={}
     for w,visible in pairs(ilhamaSavedVisibility) do pcall(function() w:setVisible(visible) end) end
     ilhamaSavedVisibility={}
+    for panel,margin in pairs(ilhamaControlMargins) do pcall(function() panel:setMarginBottom(margin) end) end
+    ilhamaControlMargins={}
     ilhamaLastSize=nil
 end
 
 local function ilhamaEnterCompact()
     if ilhamaCompactActive or not g_game.isOnline() then return end
+    -- Fallback for older cached mobile client configurations.
+    -- Do not alter the outfit dialog's scale while it is open.
+    if g_platform.isMobile() and not _G.VorvikOutfitOpen then
+        pcall(function()
+            local desired=math.min(1,g_window.getWidth()/430,g_window.getHeight()/300)
+            if desired>=0.25 and math.abs(g_window.getDisplayDensity()-desired)>0.02 then
+                g_app.setHUDScale(math.floor(desired*100)/100)
+            end
+        end)
+    end
     ilhamaCompactActive=true
     local ok,err=pcall(function()
         ilhamaHideDesktop()
@@ -705,7 +742,7 @@ local function ilhamaEnterCompact()
         header:addAnchor(AnchorTop,'parent',AnchorTop)
         header:addAnchor(AnchorLeft,'parent',AnchorLeft)
         header:addAnchor(AnchorRight,'parent',AnchorRight)
-        header:setHeight(108)
+        header:setHeight(77)
         ilhamaCompactWidgets.hud=ilhamaCreateHud(header)
         local menu=g_ui.createWidget('Panel',gameRootPanel)
         ilhamaCompactWidgets.menu=menu
@@ -721,7 +758,7 @@ local function ilhamaEnterCompact()
         chatStrip:setId('ilhamaChatStrip')
         chatStrip:setImageColor('#4c5668')
         chatStrip:setBackgroundColor('#222b39')
-        chatStrip:setHeight(24)
+        chatStrip:setHeight(20)
         chatStrip:addAnchor(AnchorLeft,'parent',AnchorLeft)
         chatStrip:addAnchor(AnchorRight,'parent',AnchorRight)
         chatStrip:addAnchor(AnchorBottom,'ilhamaCompactMenu',AnchorTop)
@@ -788,7 +825,7 @@ local function ilhamaEnterCompact()
             icon:addAnchor(AnchorHorizontalCenter,'parent',AnchorHorizontalCenter)
             icon:addAnchor(AnchorTop,'parent',AnchorTop)
             icon:setMarginTop(2)
-            local label=ilhamaHudLabel(b,entry[1],'#f2e4ca','Verdana Bold-13px')
+            local label=ilhamaHudLabel(b,entry[1],'#f2e4ca','verdana-11px-rounded')
             label:setTextAlign(AlignCenter)
             label:addAnchor(AnchorLeft,'parent',AnchorLeft)
             label:addAnchor(AnchorRight,'parent',AnchorRight)
@@ -811,6 +848,11 @@ local function ilhamaEnterCompact()
             end
             -- Some native modules restore their visibility after login; keep only selected drawer visible.
             ilhamaHideDesktop()
+            -- Keep native overlays out of the bottom bar even after modules refresh.
+            pcall(function()
+                local bottom=header and ilhamaCompactWidgets.menu:getHeight()+ilhamaCompactWidgets.chatStrip:getHeight()+gameBottomActionPanel:getHeight() or 0
+                ilhamaPositionMobileControls(bottom,gameRootPanel:getWidth(),gameRootPanel:getHeight())
+            end)
             scheduleEvent(refresh,500)
         end
         refresh()
