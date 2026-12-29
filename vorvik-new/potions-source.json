@@ -1,0 +1,132 @@
+{
+  "revision": "b362d5c5c016ecdc7289f0b2f87465d3b8c4e245",
+  "sources": [
+    "data/scripts/actions/items/potions.lua",
+    "data-otservbr-global/npc/xodet.lua",
+    "config.lua.dist"
+  ],
+  "catalog": {
+    "236": {
+      "name": "strong health potion",
+      "price": 115,
+      "health": [
+        250,
+        350
+      ],
+      "mana": null,
+      "level": 50,
+      "voc": [
+        "Paladin",
+        "Knight",
+        "Monk"
+      ],
+      "flask": 283
+    },
+    "237": {
+      "name": "strong mana potion",
+      "price": 108,
+      "health": null,
+      "mana": [
+        115,
+        185
+      ],
+      "level": 50,
+      "voc": [],
+      "flask": 283
+    },
+    "238": {
+      "name": "great mana potion",
+      "price": 158,
+      "health": null,
+      "mana": [
+        150,
+        250
+      ],
+      "level": 80,
+      "voc": [
+        "Sorcerer",
+        "Druid",
+        "Paladin",
+        "Knight",
+        "Monk"
+      ],
+      "flask": 284
+    },
+    "239": {
+      "name": "great health potion",
+      "price": 225,
+      "health": [
+        425,
+        575
+      ],
+      "mana": null,
+      "level": 80,
+      "voc": [
+        "Knight"
+      ],
+      "flask": 284
+    },
+    "266": {
+      "name": "health potion",
+      "price": 50,
+      "health": [
+        125,
+        175
+      ],
+      "mana": null,
+      "level": 0,
+      "voc": [],
+      "flask": 285
+    },
+    "268": {
+      "name": "mana potion",
+      "price": 56,
+      "health": null,
+      "mana": [
+        75,
+        125
+      ],
+      "level": 0,
+      "voc": [],
+      "flask": 285
+    },
+    "7642": {
+      "name": "great spirit potion",
+      "price": 254,
+      "health": [
+        250,
+        350
+      ],
+      "mana": [
+        100,
+        200
+      ],
+      "level": 80,
+      "voc": [
+        "Paladin",
+        "Monk"
+      ],
+      "flask": 284
+    },
+    "7643": {
+      "name": "ultimate health potion",
+      "price": 379,
+      "health": [
+        650,
+        850
+      ],
+      "mana": null,
+      "level": 130,
+      "voc": [
+        "Knight"
+      ],
+      "flask": 284
+    }
+  },
+  "flasks": {
+    "283": 5,
+    "284": 5,
+    "285": 5
+  },
+  "delay": 1000
+}
