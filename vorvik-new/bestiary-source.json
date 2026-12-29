@@ -1,0 +1,50 @@
+{
+  "revision": "89dfa8b1384d1662c3419bdd29abd73fe6b9745d",
+  "monsters": {
+    "Wolf": {
+      "raceId": 27,
+      "first": 10,
+      "second": 100,
+      "total": 250,
+      "charms": 5,
+      "stars": 1,
+      "source": "data-canary/monster/mammals/wolf.lua"
+    },
+    "Slime": {
+      "raceId": 19,
+      "first": 25,
+      "second": 250,
+      "total": 500,
+      "charms": 15,
+      "stars": 2,
+      "source": "data-canary/monster/slimes/slime.lua"
+    },
+    "Cave Rat": {
+      "raceId": 56,
+      "first": 10,
+      "second": 100,
+      "total": 250,
+      "charms": 5,
+      "stars": 1,
+      "source": "data-canary/monster/mammals/cave_rat.lua"
+    },
+    "Spider": {
+      "raceId": 30,
+      "first": 10,
+      "second": 100,
+      "total": 250,
+      "charms": 5,
+      "stars": 1,
+      "source": "data-canary/monster/vermins/spider.lua"
+    },
+    "Troll": {
+      "raceId": 15,
+      "first": 10,
+      "second": 100,
+      "total": 250,
+      "charms": 5,
+      "stars": 1,
+      "source": "data-canary/monster/humanoids/troll.lua"
+    }
+  }
+}
