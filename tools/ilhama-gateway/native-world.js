@@ -402,29 +402,6 @@ local ilhamaSelectedWindow = nil
 local ilhamaSavedVisibility = {}
 local ilhamaLayoutPending = false
 local ilhamaLastSize = nil
-local ilhamaControlMargins = {}
-local vorvikLastLayoutReport = nil
-local function vorvikReportLayout(stage)
-    local ok = pcall(function()
-        local root=g_ui.getRootWidget()
-        local function dimensions(w)
-            if not w then return '0x0' end
-            return tostring(w:getWidth())..'x'..tostring(w:getHeight())
-        end
-        local joystick=modules.game_joystick and modules.game_joystick.getPanel()
-        local report=string.format('%s tela=%dx%d escala=%.2f raiz=%s jogo=%s topo=%s mapa=%s menu=%s joystick=%s margem=%d',
-            stage,g_window.getWidth(),g_window.getHeight(),g_window.getDisplayDensity(),
-            dimensions(root),dimensions(gameRootPanel),dimensions(ilhamaCompactWidgets.header),
-            dimensions(gameMapPanel),dimensions(ilhamaCompactWidgets.menu),dimensions(joystick),
-            joystick and joystick:getMarginBottom() or 0)
-        if report~=vorvikLastLayoutReport then
-            vorvikLastLayoutReport=report
-            print('[VORVIK-LAYOUT-R3] '..report)
-            g_resources.writeFileContents('vorvik-layout-r3.txt',report)
-        end
-    end)
-    if not ok then print('[VORVIK-LAYOUT-R3] medicao-indisponivel') end
-end
 
 local function ilhamaHideDesktop()
     for _,id in ipairs({'gameLeftPanel','gameLeftExtraPanel','gameRightExtraPanel',
@@ -533,7 +510,7 @@ local function ilhamaHudBar(parent,color)
     local fill=g_ui.createWidget('Panel',bg)
     fill:setBackgroundColor(color)
     fill:setPhantom(true)
-    local label=ilhamaHudLabel(bg,'','#ffffff','verdana-11px-rounded')
+    local label=ilhamaHudLabel(bg,'','#ffffff','Verdana Bold-13px')
     label:setTextAlign(AlignCenter)
     label:addAnchor(AnchorLeft,'parent',AnchorLeft)
     label:addAnchor(AnchorRight,'parent',AnchorRight)
@@ -551,9 +528,9 @@ local function ilhamaUpdateBar(bar,name,value,max)
 end
 local function ilhamaCreateHud(header)
     local hud={}
-    hud.name=ilhamaHudLabel(header,'VorviK','#f1e8d4','verdana-11px-rounded')
+    hud.name=ilhamaHudLabel(header,'ILHAMA','#f1e8d4','sans-bold-16px')
     hud.detail=ilhamaHudLabel(header,'','#afbdd0','verdana-11px-rounded')
-    hud.money=ilhamaHudLabel(header,'','#f0d189','verdana-11px-rounded')
+    hud.money=ilhamaHudLabel(header,'','#f0d189','Verdana Bold-13px')
     hud.money:setTextAlign(AlignRightCenter)
     hud.stamina=ilhamaHudLabel(header,'','#b9ce8b','verdana-11px-rounded')
     hud.stamina:setTextAlign(AlignRightCenter)
@@ -578,21 +555,21 @@ local function ilhamaCreateHud(header)
 end
 local function ilhamaLayoutHud(hud,w,h,headerHeight)
     local portrait=h>w
-    local avatarSize=portrait and 30 or 28
-    local moneyWidth=math.min(150,math.floor(w*0.40))
+    local avatarSize=portrait and 44 or 36
+    local moneyWidth=math.min(160,math.floor(w*0.36))
     local nameLeft=hud.avatar and avatarSize+10 or 8
     if hud.avatar then ilhamaPlace(hud.avatar,4,3,avatarSize,avatarSize) end
-    ilhamaPlace(hud.name,nameLeft,2,math.max(1,w-nameLeft-moneyWidth-8),16)
-    ilhamaPlace(hud.detail,nameLeft,18,math.max(1,w-nameLeft-moneyWidth-8),14)
-    ilhamaPlace(hud.money,w-moneyWidth-5,2,moneyWidth,16)
-    ilhamaPlace(hud.stamina,w-moneyWidth-5,18,moneyWidth,14)
-    local barY=34
-    local barH=16
+    ilhamaPlace(hud.name,nameLeft,3,math.max(1,w-nameLeft-moneyWidth-8),22)
+    ilhamaPlace(hud.detail,nameLeft,25,math.max(1,w-nameLeft-moneyWidth-8),17)
+    ilhamaPlace(hud.money,w-moneyWidth-5,4,moneyWidth,21)
+    ilhamaPlace(hud.stamina,w-moneyWidth-5,25,moneyWidth,17)
+    local barY=portrait and 50 or 44
+    local barH=portrait and 22 or 20
     local half=math.floor((w-18)/2)
     ilhamaPlace(hud.hp.bg,6,barY,half,barH)
     ilhamaPlace(hud.mp.bg,12+half,barY,w-half-18,barH)
     for i,item in ipairs(hud.items) do
-        local cell=math.min(21,math.floor((w-12)/7))
+        local cell=math.min(30,math.floor((w-12)/7))
         item.widget:setVisible(portrait)
         if portrait then ilhamaPlace(item.widget,6+(i-1)*cell,barY+barH+4,cell-2,cell-2) end
     end
@@ -609,27 +586,6 @@ local function ilhamaRefreshHud(hud,player)
     if hud.avatar then pcall(function() hud.avatar:setOutfit(player:getOutfit()) end) end
     for _,entry in ipairs(hud.items) do pcall(function() entry.widget:setItem(player:getInventoryItem(entry.slot)) end) end
 end
-local function ilhamaPositionMobileControls(bottom,w,h)
-    if not g_platform.isMobile() then return end
-    -- These panels belong to the native root, not to the game map.
-    -- Keep their actual native click targets and movement behavior.
-    for _,name in ipairs({'game_joystick','game_shortcuts'}) do
-        local mod=modules[name]
-        if mod and mod.getPanel then
-            local panel=mod.getPanel()
-            if panel then
-                if ilhamaControlMargins[panel]==nil then ilhamaControlMargins[panel]=panel:getMarginBottom() end
-                panel:setMarginBottom(bottom+6)
-                if name=='game_joystick' then panel:setMarginLeft(4) else panel:setMarginRight(4) end
-                -- Native panels already scale together with the HUD. Avoid shrinking their
-                -- geometry independently of the native pointer displacement and hit tests.
-                local room=h-bottom-76
-                panel:setVisible(room>=panel:getHeight() and w>=350 and not ilhamaDrawer and not (ilhamaCompactWidgets.more and ilhamaCompactWidgets.more:isVisible()))
-            end
-        end
-    end
-end
-
 local function ilhamaReflow()
     if not ilhamaCompactActive or not gameRootPanel or not g_game.isOnline() then return end
     local w,h = gameRootPanel:getWidth(),gameRootPanel:getHeight()
@@ -638,18 +594,15 @@ local function ilhamaReflow()
     local header,menu = ilhamaCompactWidgets.header,ilhamaCompactWidgets.menu
     if not header or not menu then return end
     local portrait=h>w
-    local menuHeight=portrait and 49 or 43
-    local headerHeight=portrait and 77 or 54
-    local chatHeight=20
+    local menuHeight=portrait and 68 or 50
+    local headerHeight=portrait and 108 or 68
+    local chatHeight=24
     header:setHeight(headerHeight)
     menu:setHeight(menuHeight)
     ilhamaCompactWidgets.chatStrip:setHeight(chatHeight)
     ilhamaLayoutHud(ilhamaCompactWidgets.hud,w,h,headerHeight)
     gameMapPanel:setMarginTop(headerHeight)
-    local actionHeight=math.max(0,gameBottomActionPanel:getHeight())
-    local bottom=menuHeight+chatHeight+actionHeight
-    gameMapPanel:setMarginBottom(bottom)
-    ilhamaPositionMobileControls(bottom,w,h)
+    gameMapPanel:setMarginBottom(menuHeight+chatHeight)
     for i,button in ipairs(ilhamaCompactWidgets.buttons) do
         local cell = math.floor(w/#ilhamaCompactWidgets.buttons)
         button:setWidth(i==#ilhamaCompactWidgets.buttons and w-cell*(i-1) or cell)
@@ -657,10 +610,10 @@ local function ilhamaReflow()
         local art=ilhamaCompactWidgets.menuArt[i]
         if art then
             art.icon:setVisible(true)
-            local iconSize=portrait and 25 or 22
+            local iconSize=portrait and 36 or 25
             art.icon:setWidth(iconSize);art.icon:setHeight(iconSize)
             art.icon:setImageSize({width=iconSize,height=iconSize})
-            art.label:setMarginTop(portrait and 27 or 24)
+            art.label:setMarginTop(portrait and 37 or 26)
         end
     end
     local more=ilhamaCompactWidgets.more
@@ -701,7 +654,6 @@ local function ilhamaReflow()
     ilhamaCompactWidgets.chatStrip:raise()
     menu:raise()
     if ilhamaCompactWidgets.more and ilhamaCompactWidgets.more:isVisible() then ilhamaCompactWidgets.more:raise() end
-    vorvikReportLayout('reflow')
 end
 
 local function ilhamaQueueReflow()
@@ -725,23 +677,11 @@ local function ilhamaExitCompact()
     ilhamaCompactWidgets={}
     for w,visible in pairs(ilhamaSavedVisibility) do pcall(function() w:setVisible(visible) end) end
     ilhamaSavedVisibility={}
-    for panel,margin in pairs(ilhamaControlMargins) do pcall(function() panel:setMarginBottom(margin) end) end
-    ilhamaControlMargins={}
     ilhamaLastSize=nil
 end
 
 local function ilhamaEnterCompact()
     if ilhamaCompactActive or not g_game.isOnline() then return end
-    -- Fallback for older cached mobile client configurations.
-    -- Do not alter the outfit dialog's scale while it is open.
-    if g_platform.isMobile() and not _G.VorvikOutfitOpen then
-        pcall(function()
-            local desired=math.min(1,g_window.getWidth()/430,g_window.getHeight()/300)
-            if desired>=0.25 and math.abs(g_window.getDisplayDensity()-desired)>0.02 then
-                g_app.setHUDScale(math.floor(desired*100)/100)
-            end
-        end)
-    end
     ilhamaCompactActive=true
     local ok,err=pcall(function()
         ilhamaHideDesktop()
@@ -765,7 +705,7 @@ local function ilhamaEnterCompact()
         header:addAnchor(AnchorTop,'parent',AnchorTop)
         header:addAnchor(AnchorLeft,'parent',AnchorLeft)
         header:addAnchor(AnchorRight,'parent',AnchorRight)
-        header:setHeight(77)
+        header:setHeight(108)
         ilhamaCompactWidgets.hud=ilhamaCreateHud(header)
         local menu=g_ui.createWidget('Panel',gameRootPanel)
         ilhamaCompactWidgets.menu=menu
@@ -781,7 +721,7 @@ local function ilhamaEnterCompact()
         chatStrip:setId('ilhamaChatStrip')
         chatStrip:setImageColor('#4c5668')
         chatStrip:setBackgroundColor('#222b39')
-        chatStrip:setHeight(20)
+        chatStrip:setHeight(24)
         chatStrip:addAnchor(AnchorLeft,'parent',AnchorLeft)
         chatStrip:addAnchor(AnchorRight,'parent',AnchorRight)
         chatStrip:addAnchor(AnchorBottom,'ilhamaCompactMenu',AnchorTop)
@@ -848,7 +788,7 @@ local function ilhamaEnterCompact()
             icon:addAnchor(AnchorHorizontalCenter,'parent',AnchorHorizontalCenter)
             icon:addAnchor(AnchorTop,'parent',AnchorTop)
             icon:setMarginTop(2)
-            local label=ilhamaHudLabel(b,entry[1],'#f2e4ca','verdana-11px-rounded')
+            local label=ilhamaHudLabel(b,entry[1],'#f2e4ca','Verdana Bold-13px')
             label:setTextAlign(AlignCenter)
             label:addAnchor(AnchorLeft,'parent',AnchorLeft)
             label:addAnchor(AnchorRight,'parent',AnchorRight)
@@ -871,12 +811,6 @@ local function ilhamaEnterCompact()
             end
             -- Some native modules restore their visibility after login; keep only selected drawer visible.
             ilhamaHideDesktop()
-            -- Keep native overlays out of the bottom bar even after modules refresh.
-            pcall(function()
-                local bottom=header and ilhamaCompactWidgets.menu:getHeight()+ilhamaCompactWidgets.chatStrip:getHeight()+gameBottomActionPanel:getHeight() or 0
-                ilhamaPositionMobileControls(bottom,gameRootPanel:getWidth(),gameRootPanel:getHeight())
-            end)
-            vorvikReportLayout('online')
             scheduleEvent(refresh,500)
         end
         refresh()
@@ -885,7 +819,6 @@ local function ilhamaEnterCompact()
     end)
     if not ok then
         g_logger.warning('[ILHAMA-COMPACT] '..tostring(err))
-        vorvikReportLayout('falha-layout')
         ilhamaExitCompact()
         -- The browser exposes a recovery link that reloads the original interface.
     end
@@ -953,9 +886,9 @@ end
       }
     };
   }
-  function makeView(doc,fs) {
+  function makeView(doc) {
     const button=doc.createElement("button");
-    button.type="button";button.textContent="Diag R3";
+    button.type="button";button.textContent="Diagnóstico";
     button.style.cssText="position:fixed;top:48px;right:8px;z-index:2147483646;pointer-events:auto;touch-action:manipulation;padding:7px;background:#1b2528;color:white;border:1px solid #82969c;border-radius:6px";
     const panel=doc.createElement("dialog");
     panel.hidden=true;
@@ -969,26 +902,7 @@ end
     close.style.cssText="padding:12px;touch-action:manipulation";
     const recovery=doc.createElement("a");recovery.textContent="Recuperação (recarregar cliente original)";
     recovery.href=host.location.pathname+"?classic=1";recovery.style.cssText="display:block;color:#d4ba83;padding:8px";
-    const metrics=doc.createElement("pre");
-    metrics.style.cssText="white-space:pre-wrap;overflow-wrap:anywhere;font:12px monospace;background:#202a32;padding:9px";
-    panel.append(close,title,metrics,status,hint,canvas,recovery);doc.body.append(panel,button);
-    let nativeReport="Aguardando dados da interface nativa";
-    function updateMetrics(){
-      // Local sandbox only. Never read account configuration or send diagnostics.
-      try {
-        const report=fs.readFile("/user/.otclient/vorvik-layout-r3.txt",{encoding:"utf8"});
-        if(typeof report==="string"&&report.length<500&&/^(online|reflow|falha-layout) tela=/.test(report))nativeReport=report;
-      }catch{}
-      const gameCanvas=doc.getElementById("canvas");
-      const r=gameCanvas?.getBoundingClientRect();
-      metrics.textContent="Revisão: R3\nTela web: "+host.innerWidth+"x"+host.innerHeight+"\nCanvas CSS: "+(r?Math.round(r.width)+"x"+Math.round(r.height):"indisponível")+"\nAjuste inicial: "+(host.VorvikResponsivePatchStatus||"não informado")+"\n"+nativeReport;
-    }
-    updateMetrics();
-    const metricsTimer=host.setInterval(updateMetrics,1000);
-    host.addEventListener("pagehide",()=>host.clearInterval(metricsTimer),{once:true});
-    const reportNative=value=>{
-      if(value.length<500){nativeReport=value;updateMetrics();}
-    };
+    panel.append(close,title,status,hint,canvas,recovery);doc.body.append(panel,button);
     const open=()=>{panel.hidden=false;if(!panel.open){if(panel.showModal)panel.showModal();else panel.setAttribute("open","");}};
     const shut=()=>{if(panel.open&&panel.close)panel.close();else panel.removeAttribute("open");panel.hidden=true;};
     let lastTap=0;
@@ -1079,7 +993,6 @@ end
       ctx.restore();
     }
     return m=>{
-      if(m.kind==="layout"){reportNative(m.message);return;}
       if(m.kind==="online"){reset();status.textContent="Conectado; aguardando dados reais do mapa.";return;}
       if(m.kind==="offline"){reset();status.textContent="Desconectado.";return;}
       if(m.kind==="error"){status.textContent="Falha na leitura nativa: "+m.message;return;}
@@ -1106,17 +1019,11 @@ end
     fs.writeFile(path,patch(source,compact));
     if(attached)return;
     attached=true;
-    const receive=makeView(host.document,fs);
+    const receive=makeView(host.document);
     for(const name of ["log","info","warn","error"]){
       const original=host.console[name].bind(host.console);
       host.console[name]=(...args)=>{
-        try{
-          const line=args.map(String).join(" ");
-          const marker="[VORVIK-LAYOUT-R3] ";
-          const pos=line.indexOf(marker);
-          if(pos>=0){receive({kind:"layout",message:line.slice(pos+marker.length).slice(0,450)});return;}
-          const m=parse(line);if(m){receive(m);return;}
-        }catch{}
+        try{const m=parse(args.map(String).join(" "));if(m){receive(m);return;}}catch{}
         original(...args);
       };
     }
