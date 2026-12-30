@@ -174,6 +174,7 @@ function createQuestRuntime(api){
  }
  function soloReady(p){return soloReason(p)==="";}
  function soloQueue(p){const reason=soloReason(p);if(reason)throw Error(reason);const local=geometry().toLocal(ENTRY[0]);if(api.checkpoint?.(p)!==true)throw Error("Não foi possível salvar o estado anterior ao teste.");const backup=api.clonePlayer(p);trial={owner:p.id,character:p.characterId,account:p.accountId,backup,sessionId:null,remaining:new Set(),claimed:false};p.questTrial=true;reset(p,QUEUE,local);p.notice="Teste solo: toque na alavanca para entrar. Nada será salvo.";return true;}
+ function soloEnter(p){soloQueue(p);try{return soloStart(p);}catch(e){soloExit(p,"failed");throw e;}}
  function isTrial(p){return !!trial&&p?.questTrial===true&&p.id===trial.owner&&p.characterId===trial.character&&p.accountId===trial.account;}
  function soloStart(p){if(!isTrial(p)||p.zone!==QUEUE||trial.sessionId||!soloAllowed(p)||!soloMapReady()||!near(pos(p),{x:33226,y:31671,z:13})||!adapter.roomEmpty())throw Error("Aproxime-se da alavanca original.");const monsters=MONSTERS.map((position,i)=>({key:"angry-demon-"+(i+1),name:"Angry Demon",position:copy(position),respawn:false}));const result=adapter.startAtomic({players:[{id:p.id,characterId:p.characterId,accountId:p.accountId,destination:copy(SPAWN[0])}],monsters},{reserve(){return true;}});trial.sessionId=result.sessionId;trial.remaining=new Set(monsters.map(m=>m.key));p.notice="Teste solo iniciado: seis Angry Demons. Progresso temporário.";return true;}
  function soloClaim(p,uid){const chest=CHESTS.find(v=>v.uid===uid);if(!isTrial(p)||p.zone!==ROOM||!trial.sessionId||p.questSessionId!==trial.sessionId||p.hp<=0||!chest||!near(pos(p),chest))throw Error("Aproxime-se de um baú original.");if(trial.claimed)throw Error("Recompensa de teste já escolhida.");trial.claimed=true;p.notice="Baú testado: "+({6085:"Demon Armor",6086:"Magic Sword",6087:"Stonecutter Axe",6088:"Present — Annihilation Bear"})[uid]+". Sem recompensa permanente.";return true;}
@@ -263,7 +264,7 @@ function createQuestRuntime(api){
  }
 
  types[FIRE.name]={...FIRE,damage:100,minDamage:0,interval:2000,runHealth:0,loot:[],elements:FIRE.resistances,ranged:[]};
- return {queue,soloQueue,activate,claim,exit,defeat,status,mapFor,tickSpecial,tickFields};
+ return {queue,soloQueue,soloEnter,activate,claim,exit,defeat,status,mapFor,tickSpecial,tickFields};
 }
 module.exports.createQuestRuntime=createQuestRuntime;
 })();
