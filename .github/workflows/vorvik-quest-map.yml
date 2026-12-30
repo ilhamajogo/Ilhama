@@ -1,0 +1,39 @@
+name: VorviK original quest map extraction
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/vorvik-quest-map.yml"
+      - "tools/ilhama-gateway/extract-quest-map.cjs"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Test extractor
+        run: node tools/ilhama-gateway/extract-quest-map.cjs --self-test
+      - name: Fetch the configured original map
+        run: |
+          mkdir -p "$RUNNER_TEMP/vorvik-quest"
+          curl --fail --location --retry 2 --max-time 600 --proto '=https' \
+            'https://github.com/opentibiabr/canary/releases/download/v3.6.1/otservbr.otbm' \
+            -o "$RUNNER_TEMP/vorvik-quest/otservbr.otbm"
+          sha256sum "$RUNNER_TEMP/vorvik-quest/otservbr.otbm"
+      - name: Extract and verify Annihilator positions
+        run: |
+          node tools/ilhama-gateway/extract-quest-map.cjs \
+            "$RUNNER_TEMP/vorvik-quest/otservbr.otbm" "$RUNNER_TEMP/vorvik-quest/annihilator.json"
+          node -e 'const r=require(process.argv[1]);if(r.questPlayable||r.collisionValidated||r.regions.length!==2||r.regions.some(x=>!x.complete||!x.tiles.length))process.exit(1);console.log(JSON.stringify({sha256:r.sourceSha256,header:r.header,regions:r.regions.map(x=>({id:x.id,tiles:x.tiles.length,missing:x.missingRequired}))}));' "$RUNNER_TEMP/vorvik-quest/annihilator.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vorvik-annihilator-original-map
+          path: ${{ runner.temp }}/vorvik-quest/annihilator.json
+          if-no-files-found: error
+          retention-days: 14
