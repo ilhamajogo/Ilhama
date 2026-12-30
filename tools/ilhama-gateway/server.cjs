@@ -705,6 +705,25 @@ function createVorvikStore(dir){
  }catch(e){db.exec("ROLLBACK");throw e;}
  const account=db.prepare("SELECT * FROM accounts WHERE username=?");
  if(!db.prepare("PRAGMA table_info(accounts)").all().some(c=>c.name==="vorvik_coins"))db.exec("ALTER TABLE accounts ADD COLUMN vorvik_coins INTEGER NOT NULL DEFAULT 0");
+
+ // Owner-requested, one-time test wallet credit, for an existing character only.
+ db.exec("CREATE TABLE IF NOT EXISTS vorvik_test_credit_receipts(request_id TEXT PRIMARY KEY, account_id INTEGER, amount INTEGER NOT NULL, applied_at INTEGER NOT NULL, status TEXT NOT NULL)");
+ db.exec("BEGIN IMMEDIATE");
+ try{
+  const requestId="vc-test-20261229-felipe-01";
+  if(!db.prepare("SELECT request_id FROM vorvik_test_credit_receipts WHERE request_id=?").get(requestId)){
+   const target=db.prepare("SELECT account_id FROM characters WHERE name=? COLLATE NOCASE").get("Felipe");
+   if(target){
+    const result=db.prepare("UPDATE accounts SET vorvik_coins=vorvik_coins+? WHERE id=?").run(100000,target.account_id);
+    if(Number(result.changes)!==1)throw Error("Test wallet account missing");
+    db.prepare("INSERT INTO vorvik_test_credit_receipts(request_id,account_id,amount,applied_at,status) VALUES(?,?,?,?,?)").run(requestId,target.account_id,100000,Date.now(),"applied");
+   }else{
+    db.prepare("INSERT INTO vorvik_test_credit_receipts(request_id,account_id,amount,applied_at,status) VALUES(?,?,?,?,?)").run(requestId,null,0,Date.now(),"character_not_found");
+   }
+  }
+  db.exec("COMMIT");
+ }catch(e){db.exec("ROLLBACK");throw e;}
+
  db.exec("CREATE TABLE IF NOT EXISTS vorvik_owned(account_id INTEGER NOT NULL REFERENCES accounts(id), offer_id TEXT NOT NULL, PRIMARY KEY(account_id,offer_id)); CREATE TABLE IF NOT EXISTS vorvik_shop_receipts(account_id INTEGER NOT NULL REFERENCES accounts(id), request_id TEXT NOT NULL, character_id INTEGER NOT NULL, offer_id TEXT NOT NULL, quantity INTEGER NOT NULL, created_at INTEGER NOT NULL, PRIMARY KEY(account_id,request_id));");
  db.exec("CREATE TABLE IF NOT EXISTS vorvik_account_depot(account_id INTEGER PRIMARY KEY REFERENCES accounts(id), items TEXT NOT NULL DEFAULT '{}', gold INTEGER NOT NULL DEFAULT 0, slots INTEGER NOT NULL DEFAULT 4, gold_limit INTEGER NOT NULL DEFAULT 1000000); CREATE TABLE IF NOT EXISTS vorvik_depot_receipts(account_id INTEGER NOT NULL REFERENCES accounts(id), request_id TEXT NOT NULL, character_id INTEGER NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(account_id,request_id));");
  db.exec("CREATE TABLE IF NOT EXISTS vorvik_friends(a INTEGER NOT NULL REFERENCES characters(id),b INTEGER NOT NULL REFERENCES characters(id),requester INTEGER NOT NULL REFERENCES characters(id),accepted INTEGER NOT NULL DEFAULT 0 CHECK(accepted IN (0,1)),created_at INTEGER NOT NULL,PRIMARY KEY(a,b),CHECK(a<b),CHECK(requester=a OR requester=b));\nCREATE TABLE IF NOT EXISTS vorvik_blocks(owner INTEGER NOT NULL REFERENCES accounts(id),blocked INTEGER NOT NULL REFERENCES accounts(id),character_id INTEGER NOT NULL REFERENCES characters(id),PRIMARY KEY(owner,blocked),CHECK(owner<>blocked));\nCREATE TABLE IF NOT EXISTS vorvik_chat_reports(message_id TEXT NOT NULL,reporter INTEGER NOT NULL REFERENCES accounts(id),sender INTEGER NOT NULL REFERENCES accounts(id),channel TEXT NOT NULL,body TEXT NOT NULL,created_at INTEGER NOT NULL,PRIMARY KEY(message_id,reporter));");
