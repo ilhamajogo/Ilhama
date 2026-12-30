@@ -170,7 +170,7 @@ function createQuestRuntime(api){
  if(!plan.coordinatesValid)return "Coordenadas originais não validadas.";
  if(plan.missingIds?.length)return "Faltam atributos de colisão de "+plan.missingIds.length+" IDs.";
  const required=[approach,ENTRY[0],SPAWN[0],...MONSTERS];
- if(!required.every(v=>{const p=g.toLocal(v);return p&&g.walk(p.x,p.y);}))return "Há posições originais bloqueadas no mapa.";if(g.doorStates().length!==2||g.doorStates().some(d=>!d.passable))return "Atributos dos sprites das portas abertas indisponíveis.";
+ if(!required.every(v=>{const p=g.toLocal(v);return p&&g.walk(p.x,p.y);}))return "Há posições originais bloqueadas no mapa.";const entryDoors=g.doorStates().filter(d=>d.zone===QUEUE),roomDoors=g.doorStates().filter(d=>d.zone===ROOM);if(entryDoors.length!==2||roomDoors.length!==2||[...entryDoors,...roomDoors].some(d=>!d.passable))return "Atributos dos sprites das portas abertas indisponíveis.";
  return "";
  }
  function soloReady(p){return soloReason(p)==="";}
@@ -213,18 +213,26 @@ function createQuestRuntime(api){
  function occupied(zone,local){return [...players.values(),...mobs.values()].some(p=>p.zone===zone&&p.hp>0&&p.x===local.x&&p.y===local.y);}
  function queue(p){if(trial)throw Error("Sala reservada para teste.");if(!ready()||p.zone!=="city"||!positive(p.characterId)||!positive(p.accountId)||p.level<LEVEL||p.hp<=0||stateStore().hasCompletion(p.characterId,STORAGE))throw Error("Quest indisponível ou requisitos não atendidos.");const local=[0,1,2,3].map(i=>geometry().toLocal({...approach,x:approach.x-i})).find(p=>p&&geometry().walk(p.x,p.y)&&!occupied(QUEUE,p));if(!local)throw Error("Entrada ocupada.");reset(p,QUEUE,local);p.notice="Abra as portas e forme a party de quatro jogadores na alavanca.";return true;}
  
+
  function useDoor(p,x,y){
-  if(!p||p.zone!==QUEUE||p.hp<=0||!Number.isInteger(x)||!Number.isInteger(y)||Math.abs(p.x-x)+Math.abs(p.y-y)!==1)throw Error("Aproxime-se da porta e toque nela.");
-  if(isTrial(p)){if(!soloAllowed(p)||trial.sessionId)throw Error("Teste não autorizado.");}else if(trial||!ready()||!positive(p.characterId)||!positive(p.accountId))throw Error("Entrada indisponível.");
-  const g=geometry(),d=g?.doorInfo(x,y);if(!d||!d.passable)throw Error("Porta original indisponível.");
-  if(d.kind==="levelDoor"&&p.level<d.aid-1000)throw Error("Nível "+(d.aid-1000)+" necessário.");
-  if(d.kind==="questDoor"&&(isTrial(p)?trial.claimed:stateStore()?.hasCompletion(p.characterId,d.aid)))throw Error("Esta porta está selada após a recompensa.");
-  if(occupied(QUEUE,{x,y}))throw Error("A porta está ocupada.");
+  if(!p||![QUEUE,ROOM].includes(p.zone)||p.hp<=0||!Number.isInteger(x)||!Number.isInteger(y)||Math.abs(p.x-x)+Math.abs(p.y-y)!==1)throw Error("Aproxime-se da porta e toque nela.");
+  const g=geometry(),d=g?.doorInfo(x,y);
+  if(!d||d.zone!==p.zone||!d.passable)throw Error("Porta original indisponível.");
+  if(p.zone===ROOM){
+   if(d.kind!=="ordinaryDoor")throw Error("Porta inválida nesta sala.");
+   if(isTrial(p)){if(!soloAllowed(p)||!trial.sessionId||p.questSessionId!==trial.sessionId)throw Error("Teste não autorizado.");}
+   else {const s=lifecycle?.snapshot();if(!p.questSessionId||!s||!s.players.some(v=>v.characterId===p.characterId&&v.active)||!adapter.inRoom(p,s.id))throw Error("Sessão da quest indisponível.");}
+  }else{
+   if(isTrial(p)){if(!soloAllowed(p)||trial.sessionId)throw Error("Teste não autorizado.");}else if(trial||!ready()||!positive(p.characterId)||!positive(p.accountId))throw Error("Entrada indisponível.");
+   if(d.kind==="levelDoor"&&p.level<d.aid-1000)throw Error("Nível "+(d.aid-1000)+" necessário.");
+   if(d.kind==="questDoor"&&(isTrial(p)?trial.claimed:stateStore()?.hasCompletion(p.characterId,d.aid)))throw Error("Esta porta está selada após a recompensa.");
+  }
+  if(occupied(p.zone,{x,y}))throw Error("A porta está ocupada.");
   if(!g.setDoor(x,y,true)||!g.walk(x,y))throw Error("Não foi possível abrir a porta.");
   Object.assign(p,{x,y,fromX:x,fromY:y,moveAt:0,goal:null,target:null,walk:null,travel:false,auto:false,chase:false,nextMove:clock()+200});
-  p.notice=d.kind==="levelDoor"?"Porta de nível "+(d.aid-1000)+" aberta.":"Porta da quest aberta.";return true;
+  p.notice=d.kind==="levelDoor"?"Porta de nível "+(d.aid-1000)+" aberta.":d.kind==="ordinaryDoor"?"Porta aberta.":"Porta da quest aberta.";return true;
  }
- function tickDoors(){const g=geometry();if(!g)return;for(const d of g.doorStates())if(d.open&&!occupied(QUEUE,d))g.setDoor(d.x,d.y,false);}
+ function tickDoors(){const g=geometry();if(!g)return;for(const d of g.doorStates())if(d.open&&!occupied(d.zone,d))g.setDoor(d.x,d.y,false);}
 
  function activate(p){if(isTrial(p))return soloStart(p);if(trial)throw Error("Sala reservada para teste.");if(!ready()||p.zone!==QUEUE||partyOf(p)?.leader!==p.id||!near(pos(p),{x:33226,y:31671,z:13}))throw Error("Líder: aproxime-se da alavanca original.");lifecycle.start(p,partyMembers(p));p.notice="Annihilator iniciada.";return true;}
  function claim(p,uid){if(isTrial(p))return soloClaim(p,uid);if(!lifecycle||p.zone!==ROOM)throw Error("Nenhuma sessão ativa.");const result=lifecycle.claim(p,uid);p.notice="Recompensa recebida.";p.autoActionDirty=true;return result.completed;}
@@ -247,7 +255,7 @@ function createQuestRuntime(api){
  };
  function defeat(m){for(const [id,v] of mobs)if(v.summoner===m.id)mobs.delete(id);if(trial?.sessionId&&trial.sessionId===m.questSessionId)return trial.remaining.delete(m.questKey);return !!lifecycle&&lifecycle.monsterDefeated(m.questSessionId,m.questKey);}
  function status(p){const s=lifecycle?.snapshot(),v=s?.players.find(v=>v.characterId===p.characterId);const ownTrial=isTrial(p);return {enabled:ready()&&!trial,soloAuthorized:soloAllowed(p),soloReady:soloReady(p),soloReason:p.name==="Felipe"?soloReason(p):null,solo:ownTrial,active:p.zone===ROOM&&(ownTrial||!!v?.active),queued:p.zone===QUEUE,remaining:ownTrial&&trial.sessionId?trial.remaining.size:v?.active?s.remainingMonsters:null,trialClaimed:ownTrial&&trial.claimed,completed:!!getStore()?.hasCompletion(p.characterId,STORAGE)};}
- function mapFor(p){if(p.zone!==ROOM&&p.zone!==QUEUE)return null;const m=api.map;return {origin:m.origin,palette:m.palette,alphabet:m.alphabet,rows:m.rows,objects:m.objects,doors:geometry()?.doorStates()||[],leverUsed:!!(trial?.sessionId||lifecycle?.snapshot()||getStore()&&!getStore().dayAvailable(utcDay(clock()))),rewards:m.rewards,start:p.zone===QUEUE?16:0,end:p.zone===QUEUE?38:22,fields:fieldView(p,clock()),...status(p)};}
+ function mapFor(p){if(p.zone!==ROOM&&p.zone!==QUEUE)return null;const m=api.map;return {origin:m.origin,palette:m.palette,alphabet:m.alphabet,rows:m.rows,objects:m.objects,doors:(geometry()?.doorStates()||[]).filter(d=>d.zone===p.zone),leverUsed:!!(trial?.sessionId||lifecycle?.snapshot()||getStore()&&!getStore().dayAvailable(utcDay(clock()))),rewards:m.rewards,start:p.zone===QUEUE?16:0,end:p.zone===QUEUE?38:22,fields:fieldView(p,clock()),...status(p)};}
  const d=api.reference.monsterReference;types[d.name]={lookType:d.lookType,hp:d.hp,xp:d.xp,speed:d.speed,armor:d.armor,defense:d.defense,corpse:d.corpse,damage:Math.abs(d.attacks[0].maxDamage),minDamage:Math.abs(d.attacks[0].minDamage),interval:d.attacks[0].interval,runHealth:0,loot:LOOT,elements:Object.fromEntries(Object.entries(d.resistances).map(([k,v])=>[k.replace(/^COMBAT_/,""),v])),ranged:[],source:d.source};
  
  /* Quest spell execution: original radius matrix, directional beam and source spell parameters; native parity still requires playtesting. */
