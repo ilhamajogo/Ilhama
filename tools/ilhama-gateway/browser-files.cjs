@@ -99,7 +99,6 @@ function createAnnihilatorSession({clock=Date.now,dayKey=utcDay,adapter,store}={
   requireCondition(new Set(members.map(p=>p.accountId)).size===4&&new Set(members.map(p=>p.characterId)).size===4,"Jogadores duplicados.");
   const ordered=ENTRY.map(pos=>members.find(p=>equal(adapter.originalPosition(p),pos)));
   requireCondition(ordered.every(Boolean)&&new Set(ordered.map(p=>p.id)).size===4,"Ocupe as quatro posições originais.");
-  requireCondition(ordered.every(p=>!store.hasCompletion(p.characterId,STORAGE)),"Um jogador já resgatou a recompensa.");
   requireCondition(store.dayAvailable(day)===true,"Alavanca indisponível até o próximo reset.");
   requireCondition(adapter.roomEmpty()===true,"Sala ocupada.");
   const specification={day,players:ordered.map((p,i)=>({id:p.id,characterId:p.characterId,accountId:p.accountId,destination:copy(SPAWN[i])})),monsters:MONSTERS.map((position,i)=>({key:"angry-demon-"+(i+1),name:"Angry Demon",position:copy(position),respawn:false}))};
@@ -107,7 +106,7 @@ function createAnnihilatorSession({clock=Date.now,dayKey=utcDay,adapter,store}={
   // No partial teleports, partial monster spawns, or consumption of a lock on failure.
   const result=adapter.startAtomic(copy(specification),store);
   requireCondition(result&&typeof result.sessionId==="string"&&result.sessionId.length>0&&result.sessionId.length<=100,"Sessão não confirmada.");
-  room={id:result.sessionId,day,startedAt:now,players:new Map(specification.players.map(p=>[p.characterId,{...p,active:true,claimed:false}])),monsters:new Set(specification.monsters.map(m=>m.key)),state:"active"};
+  room={id:result.sessionId,day,startedAt:now,players:new Map(specification.players.map(p=>[p.characterId,{...p,active:true,claimed:!!store.hasCompletion(p.characterId,STORAGE)}])),monsters:new Set(specification.monsters.map(m=>m.key)),state:"active"};
   return snapshot();
  }
  function member(p){
@@ -123,7 +122,7 @@ function createAnnihilatorSession({clock=Date.now,dayKey=utcDay,adapter,store}={
   requireCondition(room?.state==="active"&&member(p),"Você não está nesta sessão.");
   const v=member(p),chest=CHESTS.find(x=>x.uid===uid);
   requireCondition(chest&&adapter.inRoom(p,room.id)===true&&p.hp>0&&near(adapter.originalPosition(p),chest)&&adapter.canUseChest(p,chest)===true,"Aproxime-se do baú original.");
-  requireCondition(!v.claimed&&!store.hasCompletion(p.characterId,STORAGE),"Recompensa já resgatada.");
+  requireCondition(!v.claimed&&!store.hasCompletion(p.characterId,STORAGE),"Você já resgatou sua recompensa desta quest.");
   // Original chest contract: one selection per character; no invented kill quota.
   // Adapter must atomically grant item/container, save storage 10102 and achievement.
   // Claim success may be reported only after commit.
@@ -174,13 +173,13 @@ function createQuestRuntime(api){
  return "";
  }
  function soloReady(p){return soloReason(p)==="";}
- function soloQueue(p){const reason=soloReason(p);if(reason)throw Error(reason);const local=geometry().toLocal(approach);if(api.checkpoint?.(p)!==true)throw Error("Não foi possível salvar o estado anterior ao teste.");const backup=api.clonePlayer(p);trial={owner:p.id,character:p.characterId,account:p.accountId,backup,sessionId:null,remaining:new Set(),claimed:!!api.rewardRecorded?.(p)};p.questTrial=true;reset(p,QUEUE,local);p.notice="Teste solo: toque nas portas e acione a alavanca. Uma recompensa permanente por personagem.";return true;}
+ function soloQueue(p){const reason=soloReason(p);if(reason)throw Error(reason);const local=geometry().toLocal(approach);if(api.checkpoint?.(p)!==true)throw Error("Não foi possível salvar o estado anterior ao teste.");const backup=api.clonePlayer(p);trial={owner:p.id,character:p.characterId,account:p.accountId,backup,sessionId:null,remaining:new Set(),claimed:!!api.rewardRecorded?.(p)||!!getStore()?.hasCompletion(p.characterId,STORAGE)};p.questTrial=true;reset(p,QUEUE,local);p.notice="Teste solo: toque nas portas e acione a alavanca. Uma recompensa permanente por personagem.";return true;}
  function soloEnter(p){return soloQueue(p);}
  function isTrial(p){return !!trial&&p?.questTrial===true&&p.id===trial.owner&&p.characterId===trial.character&&p.accountId===trial.account;}
  function soloStart(p){if(!isTrial(p)||p.zone!==QUEUE||trial.sessionId||!soloAllowed(p)||!soloMapReady()||!equal(pos(p),ENTRY[0])||!adapter.roomEmpty())throw Error("Aproxime-se da alavanca original.");const monsters=MONSTERS.map((position,i)=>({key:"angry-demon-"+(i+1),name:"Angry Demon",position:copy(position),respawn:false}));const result=adapter.startAtomic({players:[{id:p.id,characterId:p.characterId,accountId:p.accountId,destination:copy(SPAWN[0])}],monsters},{reserve(){return true;}});trial.sessionId=result.sessionId;trial.remaining=new Set(monsters.map(m=>m.key));tickDoors();p.notice="Teste solo iniciado: seis Angry Demons. Progresso temporário.";return true;}
- function soloClaim(p,uid){const chest=CHESTS.find(v=>v.uid===uid);if(!isTrial(p)||p.zone!==ROOM||!trial.sessionId||p.questSessionId!==trial.sessionId||p.hp<=0||!chest||!near(pos(p),chest))throw Error("Aproxime-se de um baú original.");if(trial.claimed)throw Error("Recompensa de teste já escolhida.");const id=chest.container||chest.itemId,sealed=!!chest.container,next={...p.loot},n=(next[id]||0)+chest.count;if(sealed&&p.questPresent||!Number.isSafeInteger(n)||n<1||!next[id]&&Object.keys(next).length>=api.trialCapacity(p))throw Error("Mochila cheia ou presente já existente.");next[id]=n;const saved=api.clonePlayer(trial.backup);if(api.commitTrialReward(p,saved,uid)!==true)throw Error("Recompensa já registrada ou falha ao salvar.");trial.backup=saved;p.loot=next;if(sealed){p.questPresent=true;trial.sealed=true;}trial.claimed=true;p.autoActionDirty=true;p.notice="Recompensa permanente recebida: "+({6085:"Demon Armor",6086:"Magic Sword",6087:"Stonecutter Axe",6088:"Present — Annihilation Bear"})[uid]+". Veja o inventário.";return true;}
+ function soloClaim(p,uid){const chest=CHESTS.find(v=>v.uid===uid);if(!isTrial(p)||p.zone!==ROOM||!trial.sessionId||p.questSessionId!==trial.sessionId||p.hp<=0||!chest||!near(pos(p),chest))throw Error("Aproxime-se de um baú original.");if(trial.claimed||api.rewardRecorded?.(p)||getStore()?.hasCompletion(p.characterId,STORAGE))throw Error("Você já resgatou sua recompensa desta quest.");const id=chest.container||chest.itemId,sealed=!!chest.container,next={...p.loot},n=(next[id]||0)+chest.count;if(sealed&&p.questPresent||!Number.isSafeInteger(n)||n<1||!next[id]&&Object.keys(next).length>=api.trialCapacity(p))throw Error("Mochila cheia ou presente já existente.");next[id]=n;const saved=api.clonePlayer(trial.backup);if(api.commitTrialReward(p,saved,uid)!==true)throw Error("Recompensa já registrada ou falha ao salvar.");trial.backup=saved;p.loot=next;if(sealed){p.questPresent=true;trial.sealed=true;}trial.claimed=true;p.autoActionDirty=true;p.notice="Recompensa permanente recebida: "+({6085:"Demon Armor",6086:"Magic Sword",6087:"Stonecutter Axe",6088:"Present — Annihilation Bear"})[uid]+". Veja o inventário.";return true;}
  function soloOpenPresent(p){if(!isTrial(p)||p.zone!==ROOM||!trial.sealed||!p.questPresent||!(p.loot[2856]>0)||p.hp<=0)throw Error("Presente de teste indisponível.");const next={...p.loot};if(--next[2856]===0)delete next[2856];const n=(next[3213]||0)+1;if(!Number.isSafeInteger(n)||!next[3213]&&Object.keys(next).length>=api.trialCapacity(p))throw Error("Mochila cheia.");next[3213]=n;const saved=api.clonePlayer(trial.backup);if(api.commitTrialGift(p,saved)!==true)throw Error("Falha ao salvar presente.");trial.backup=saved;p.loot=next;p.questPresent=false;trial.sealed=false;p.autoActionDirty=true;p.notice="Annihilation Bear recebido no inventário de teste.";return true;}
- function usePortal(p){if(!p||p.zone!==ROOM||p.hp<=0||!near(pos(p),exitPortal))throw Error("Aproxime-se do portal de saída.");if(isTrial(p)?!trial.claimed:!getStore()?.hasCompletion(p.characterId,STORAGE))throw Error("Escolha uma recompensa antes de sair pelo portal.");return exit(p,"exit");}
+ function usePortal(p){if(!p||p.zone!==ROOM||p.hp<=0||!near(pos(p),exitPortal))throw Error("Aproxime-se do portal de saída.");if(isTrial(p)?!(trial.claimed||api.rewardRecorded?.(p)||getStore()?.hasCompletion(p.characterId,STORAGE)):!getStore()?.hasCompletion(p.characterId,STORAGE))throw Error("Escolha uma recompensa antes de sair pelo portal.");return exit(p,"exit");}
  function trialPaused(){const p=trial&&players.get(trial.owner);return !!p?.disconnectedUntil;}
  function soloExit(p,reason){if(!isTrial(p))return false;const saved=trial.backup,id=trial.sessionId;trial=null;if(id)adapter.close(id);burns.delete(p.id);contacts.delete(p.id);for(const k of Object.keys(p))delete p[k];Object.assign(p,saved);tickDoors();p.notice=reason==="death"?"Teste encerrado. Recompensa resgatada preservada.":"Retorno à cidade. Recompensa resgatada preservada.";return true;}
 
@@ -214,7 +213,7 @@ function createQuestRuntime(api){
  function at(p,q){return equal(pos(p),q);}
  function reset(p,zone,local,sessionId=null){p.zone=zone;Object.assign(p,local,{fromX:local.x,fromY:local.y,moveAt:0,goal:null,target:null,auto:false,chase:false,walk:null,travel:false,lootGoal:null,enterAuto:false,nextMove:0,questSessionId:sessionId,familiar:null});p.questSlowUntil=0;p.questSlowAmount=0;p.staminaAt=clock();if(p.huntReport?.end===null)p.huntReport.end=clock();}
  function occupied(zone,local){return [...players.values(),...mobs.values()].some(p=>p.zone===zone&&p.hp>0&&p.x===local.x&&p.y===local.y);}
- function queue(p){if(trial)throw Error("Sala reservada para teste.");if(!ready()||p.zone!=="city"||!positive(p.characterId)||!positive(p.accountId)||p.level<LEVEL||p.hp<=0||stateStore().hasCompletion(p.characterId,STORAGE))throw Error("Quest indisponível ou requisitos não atendidos.");const local=[0,1,2,3].map(i=>geometry().toLocal({...approach,x:approach.x-i})).find(p=>p&&geometry().walk(p.x,p.y)&&!occupied(QUEUE,p));if(!local)throw Error("Entrada ocupada.");reset(p,QUEUE,local);p.notice="Abra as portas e forme a party de quatro jogadores na alavanca.";return true;}
+ function queue(p){if(trial)throw Error("Sala reservada para teste.");if(!ready()||p.zone!=="city"||!positive(p.characterId)||!positive(p.accountId)||p.level<LEVEL||p.hp<=0)throw Error("Quest indisponível ou requisitos não atendidos.");const local=[0,1,2,3].map(i=>geometry().toLocal({...approach,x:approach.x-i})).find(p=>p&&geometry().walk(p.x,p.y)&&!occupied(QUEUE,p));if(!local)throw Error("Entrada ocupada.");reset(p,QUEUE,local);p.notice="Abra as portas e forme a party de quatro jogadores na alavanca.";return true;}
  
 
  function useDoor(p,x,y){
@@ -228,7 +227,6 @@ function createQuestRuntime(api){
   }else{
    if(isTrial(p)){if(!soloAllowed(p)||trial.sessionId)throw Error("Teste não autorizado.");}else if(trial||!ready()||!positive(p.characterId)||!positive(p.accountId))throw Error("Entrada indisponível.");
    if(d.kind==="levelDoor"&&p.level<d.aid-1000)throw Error("Nível "+(d.aid-1000)+" necessário.");
-   if(d.kind==="questDoor"&&(isTrial(p)?trial.claimed:stateStore()?.hasCompletion(p.characterId,d.aid)))throw Error("Esta porta está selada após a recompensa.");
   }
   if(occupied(p.zone,{x,y}))throw Error("A porta está ocupada.");
   if(!g.setDoor(x,y,true)||!g.walk(x,y))throw Error("Não foi possível abrir a porta.");
@@ -307,7 +305,7 @@ module.exports.createQuestRuntime=createQuestRuntime;
   function grant(p,backup,uid,repair=false){
    const id=({6085:3388,6086:3288,6087:3319,6088:3213})[uid];
    if(!id||!valid(p)||backup?.characterId!==p.characterId||backup.accountId!==p.accountId||backup.questTrial||(!repair&&!p.questTrial)||repair&&(uid!==6086||!legacy.get(p.characterId,p.accountId)))throw Error("Recompensa de teste não autorizada.");
-   return transaction(()=>{if(receipt.get(p.characterId,p.accountId))return false;if(!prepareReward(backup,id,repair))throw Error("Sem espaço para guardar a recompensa.");if(save.run(JSON.stringify(serialize(backup)),p.characterId,p.accountId).changes!==1)throw Error("Falha ao salvar recompensa.");const now=Date.now();add.run(p.characterId,p.accountId,id,now);complete.run(p.characterId,p.accountId,now);return true;});
+   return transaction(()=>{if(receipt.get(p.characterId,p.accountId)||db.prepare("SELECT 1 FROM vorvik_quest_rewards WHERE character=? AND storage=10102").get(p.characterId))return false;if(!prepareReward(backup,id,repair))throw Error("Sem espaço para guardar a recompensa.");if(save.run(JSON.stringify(serialize(backup)),p.characterId,p.accountId).changes!==1)throw Error("Falha ao salvar recompensa.");const now=Date.now();add.run(p.characterId,p.accountId,id,now);complete.run(p.characterId,p.accountId,now);return true;});
   }
   function openGift(p,backup){if(!valid(p)||receipt.get(p.characterId,p.accountId)?.item!==3213||backup.characterId!==p.characterId||backup.accountId!==p.accountId||!backup.questPresent)return false;return transaction(()=>{if(!prepareGift(backup))throw Error("Presente indisponível ou mochila cheia.");if(save.run(JSON.stringify(serialize(backup)),p.characterId,p.accountId).changes!==1)throw Error("Falha ao salvar presente.");return true;});}
   return {grant,openGift,has:p=>!!p?.characterId&&!!receipt.get(p.characterId,p.accountId),legacy:p=>valid(p)&&!!legacy.get(p.characterId,p.accountId)};
