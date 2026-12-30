@@ -1,0 +1,34 @@
+name: VorviK quest source audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/vorvik-quest-source-audit.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Locate quest files and exact monster definitions
+        shell: bash
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/vorvik-audit"
+          {
+            echo "Quest source paths:"
+            git ls-files data-otservbr-global data | grep -Ei '(annihilat|in.?service.?of.?yalahar|wrath.?of.?the.?emperor|pits.?of.?inferno|inquisition|soul.?war|ferumbras.?ascen|angry.?demon)' || true
+            echo "Exact Angry Demon definition candidates:"
+            git grep -il -E 'createMonsterType[[:space:]]*\([[:space:]]*["\x27]Angry Demon["\x27]' -- 'data-otservbr-global/**/*.lua' 'data/**/*.lua' || true
+            echo "Other Angry Demon references:"
+            git grep -il -F 'Angry Demon' -- 'data-otservbr-global/**/*.lua' 'data/**/*.lua' || true
+          } | tee "$RUNNER_TEMP/vorvik-audit/quest-source-paths.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vorvik-quest-source-audit
+          path: ${{ runner.temp }}/vorvik-audit/quest-source-paths.txt
+          if-no-files-found: error
+          retention-days: 14
