@@ -146,10 +146,35 @@ function createAnnihilatorSession({clock=Date.now,dayKey=utcDay,adapter,store}={
 
 const LOOT=[{"name":"purple tome","id":2848,"chance":1180,"max":1},{"name":"gold coin","id":3031,"chance":60000,"max":100},{"name":"platinum coin","id":3035,"chance":60000,"max":6},{"name":"small emerald","id":3032,"chance":9690,"max":5},{"name":"small amethyst","id":3033,"chance":7250,"max":5},{"name":"small ruby","id":3030,"chance":7430,"max":5},{"name":"small topaz","id":9057,"chance":7470,"max":5},{"name":"red gem","id":3039,"chance":2220,"max":1},{"name":"demonic essence","id":6499,"chance":14630,"max":1},{"name":"talon","id":3034,"chance":3430,"max":1},{"name":"might ring","id":3048,"chance":1890,"max":1},{"name":"stealth ring","id":3049,"chance":2170,"max":1},{"name":"platinum amulet","id":3055,"chance":680,"max":1},{"name":"orb","id":3060,"chance":2854,"max":1},{"name":"gold ring","id":3063,"chance":1050,"max":1},{"name":"ring of healing","id":3098,"chance":1990,"max":1},{"name":"giant sword","id":3281,"chance":1980,"max":1},{"name":"ice rapier","id":3284,"chance":1550,"max":1},{"name":"golden sickle","id":3306,"chance":1440,"max":1},{"name":"fire axe","id":3320,"chance":4030,"max":1},{"name":"devil helmet","id":3356,"chance":1180,"max":1},{"name":"golden legs","id":3364,"chance":440,"max":1},{"name":"magic plate armor","id":3366,"chance":130,"max":1},{"name":"mastermind shield","id":3414,"chance":480,"max":1},{"name":"demon shield","id":3420,"chance":740,"max":1},{"name":"fire mushroom","id":3731,"chance":19660,"max":6},{"name":"demon horn","id":5954,"chance":14920,"max":1},{"name":"assassin star","id":7368,"chance":12550,"max":10},{"name":"demonrage sword","id":7382,"chance":70,"max":1},{"name":"demon trophy","id":7393,"chance":90,"max":1},{"name":"great mana potion","id":238,"chance":22220,"max":3},{"name":"ultimate health potion","id":7643,"chance":19540,"max":3},{"name":"great spirit potion","id":7642,"chance":18510,"max":3}];
 const FIRE={"name":"Fire Elemental","hp":280,"xp":220,"lookType":49,"speed":95,"armor":18,"defense":15,"corpse":8136,"attacks":[{"name":"melee","interval":2000,"chance":100,"minDamage":0,"maxDamage":-100},{"name":"combat","interval":2000,"chance":20,"type":"COMBAT_FIREDAMAGE","minDamage":-45,"maxDamage":-160,"range":7,"radius":2,"target":true},{"name":"firefield","interval":2000,"chance":25,"range":7,"radius":1,"target":true}],"resistances":{"PHYSICALDAMAGE":0,"ENERGYDAMAGE":0,"EARTHDAMAGE":0,"FIREDAMAGE":100,"LIFEDRAIN":100,"MANADRAIN":0,"DROWNDAMAGE":100,"ICEDAMAGE":-25,"HOLYDAMAGE":0,"DEATHDAMAGE":100},"source":"data-otservbr-global/monster/elementals/fire_elemental.lua"};
+const AREA=[[0,0,0,0,0,0,8,0,0,0,0,0,0],[0,0,0,0,8,8,7,8,8,0,0,0,0],[0,0,0,8,7,6,6,6,7,8,0,0,0],[0,0,8,7,6,5,5,5,6,7,8,0,0],[0,8,7,6,5,4,4,4,5,6,7,8,0],[0,8,6,5,4,3,2,3,4,5,6,8,0],[8,7,6,5,4,2,1,2,4,5,6,7,8],[0,8,6,5,4,3,2,3,4,5,6,8,0],[0,8,7,6,5,4,4,4,5,6,7,8,0],[0,0,8,7,6,5,5,5,6,7,8,0,0],[0,0,0,8,7,6,6,6,7,8,0,0,0],[0,0,0,0,8,8,7,8,8,0,0,0,0],[0,0,0,0,0,0,8,0,0,0,0,0,0]],FIELD_STAGES=[{"id":2118,"duration":200000,"tick":10000,"count":7,"damage":20,"decayTo":2119},{"id":2119,"duration":148000,"tick":10000,"count":7,"damage":10,"decayTo":2120},{"id":2120,"duration":98000,"tick":0,"count":0,"damage":0,"decayTo":0}];
 const ROOM="quest-annihilator",QUEUE="quest-annihilator-entry";
 function createQuestRuntime(api){
  const {clock,players,mobs,types,corpses,geometry,getStore,partyOf,partyMembers,enterCity,enabled,validated,randomId}=api;
  let lifecycle=null,storeRef=null;
+
+ // Original AreaCombat::setupArea(radius) matrix and items.xml decay chain.
+ const radiusContains=(center,p,r)=>{const dx=p.x-center.x,dy=p.y-center.y,v=AREA[dy+6]?.[dx+6];return Number.isInteger(dx)&&Number.isInteger(dy)&&v>0&&v<=r;};
+ const fields=new Map(),burns=new Map(),contacts=new Map();let fieldRevision=0;
+ function stage(f,now){let age=now-f.at;for(const s of FIELD_STAGES){if(age<s.duration)return s;age-=s.duration;}return null;}
+ function castField(m,target,a,now,ctx){
+  const g=geometry();if(!g||!Number.isInteger(a.radius))return;
+  for(let y=Math.max(0,target.y-6);y<Math.min(22,target.y+7);y++)for(let x=Math.max(0,target.x-6);x<=target.x+6;x++){const p={x,y},k=x+","+y;if(!radiusContains(target,p,a.radius)||!g.walk(x,y)||!ctx.line(target,p))continue;
+   fields.set(k,{x,y,at:now,revision:++fieldRevision,session:m.questSessionId,owner:m.id});
+  }
+ }
+ function fieldView(p,now){if(p.zone!==ROOM)return [];return [...fields.values()].filter(f=>f.session===p.questSessionId).map(f=>({x:f.x,y:f.y,item:stage(f,now)?.id})).filter(f=>f.item);}
+ function tickFields(now,ctx){
+  for(const [k,f] of fields)if(!stage(f,now))fields.delete(k);
+  for(const p of players.values()){
+   if(p.zone!==ROOM||!p.questSessionId||p.hp<=0){burns.delete(p.id);contacts.delete(p.id);continue;}
+   const key=p.x+","+p.y,f=fields.get(key),s=f?.session===p.questSessionId?stage(f,now):null,contact=s?key+":"+f.revision:"";
+   if(contacts.get(p.id)!==contact){contacts.set(p.id,contact);if(s?.damage&&s.count&&s.tick){const old=burns.get(p.id);if(!old||old.damage*old.left<s.damage*s.count)burns.set(p.id,{damage:s.damage,left:s.count,next:now+s.tick,tick:s.tick,session:p.questSessionId,owner:f.owner});}}
+   const burn=burns.get(p.id);if(!burn||burn.session!==p.questSessionId)continue;
+   while(burn.left>0&&now>=burn.next&&p.zone===ROOM&&p.hp>0){burn.left--;burn.next+=burn.tick;const amount=ctx.hit(p,burn.damage,now,"FIREDAMAGE");p.hp-=amount;p.lastDamage=amount;p.autoActionDirty=true;ctx.emit(ROOM,"magic",mobs.get(burn.owner)||p,p,amount,now);if(p.hp===0)ctx.death(p);}
+   if(!burn.left||p.zone!==ROOM)burns.delete(p.id);
+  }
+ }
+
  function stateStore(){const store=getStore();if(!store)return null;if(store!==storeRef){if(lifecycle?.snapshot())throw Error("Quest storage changed");storeRef=store;lifecycle=createAnnihilatorSession({clock,store,adapter});}return store;}
  function ready(){return enabled()===true&&!!stateStore()&&!!geometry()?.plan(api.reference.sourceRoom).spawnTilesOpen&&validated()===true;}
  function pos(p){return p.zone===QUEUE||p.zone===ROOM?geometry()?.toOriginal(p):null;}
@@ -159,7 +184,7 @@ function createQuestRuntime(api){
  function queue(p){if(!ready()||p.zone!=="city"||!positive(p.characterId)||!positive(p.accountId)||p.level<LEVEL||p.hp<=0||stateStore().hasCompletion(p.characterId,STORAGE))throw Error("Quest indisponível ou requisitos não atendidos.");const group=partyOf(p),members=partyMembers(p);if(!group||members.length!==4||members.some(q=>q.level<LEVEL||!positive(q.accountId)||!positive(q.characterId)||q.hp<=0||!["city",QUEUE].includes(q.zone))||new Set(members.map(q=>q.accountId)).size!==4)throw Error("Forme uma party de quatro jogadores de nível 100.");const local=ENTRY.map(p=>geometry().toLocal(p)).find(p=>p&&geometry().walk(p.x,p.y)&&!occupied(QUEUE,p));if(!local)throw Error("Entrada ocupada.");reset(p,QUEUE,local);p.notice="Aguarde os quatro jogadores nas posições da alavanca.";return true;}
  function activate(p){if(!ready()||p.zone!==QUEUE||partyOf(p)?.leader!==p.id||!near(pos(p),{x:33226,y:31671,z:13}))throw Error("Líder: aproxime-se da alavanca original.");lifecycle.start(p,partyMembers(p));p.notice="Annihilator iniciada.";return true;}
  function claim(p,uid){if(!lifecycle||p.zone!==ROOM)throw Error("Nenhuma sessão ativa.");const result=lifecycle.claim(p,uid);p.notice="Recompensa recebida.";p.autoActionDirty=true;return result.completed;}
- function exit(p,reason="exit"){if(p.zone===QUEUE){if(reason==="disconnect"){p.questSessionId=null;return true;}return enterCity(p);}if(p.zone!==ROOM||!lifecycle||!p.questSessionId)return false;return lifecycle.leave(p,reason);}
+ function exit(p,reason="exit"){burns.delete(p.id);contacts.delete(p.id);if(p.zone===QUEUE){if(reason==="disconnect"){p.questSessionId=null;return true;}return enterCity(p);}if(p.zone!==ROOM||!lifecycle||!p.questSessionId)return false;return lifecycle.leave(p,reason);}
  const adapter={
   ready:()=>ready(),originalPosition:pos,isEligible:(p,leader)=>p.zone===QUEUE&&partyOf(leader)?.leader===leader.id&&partyMembers(leader).includes(p),
   roomEmpty:()=>![...players.values(),...mobs.values()].some(p=>p.zone===ROOM&&p.hp>0),
@@ -174,15 +199,14 @@ function createQuestRuntime(api){
   },
   inRoom:(p,id)=>p.zone===ROOM&&p.questSessionId===id,canUseChest:(p,chest)=>near(pos(p),chest),
   exit(p,id,reason){if(p.questSessionId!==id)return false;if(reason==="disconnect"){p.questSessionId=null;return true;}p.questSessionId=null;if(enterCity(p)){p.questSlowUntil=0;p.questSlowAmount=0;return true;}p.questSessionId=id;return false;},
-  close(id){for(const [k,m] of mobs)if(m.questSessionId===id)mobs.delete(k);for(const [k,c] of corpses)if(c.zone===ROOM)corpses.delete(k);}
+  close(id){for(const [k,f] of fields)if(f.session===id)fields.delete(k);for(const [k,b] of burns)if(b.session===id)burns.delete(k);contacts.clear();for(const [k,m] of mobs)if(m.questSessionId===id)mobs.delete(k);for(const [k,c] of corpses)if(c.zone===ROOM)corpses.delete(k);}
  };
  function defeat(m){for(const [id,v] of mobs)if(v.summoner===m.id)mobs.delete(id);return !!lifecycle&&lifecycle.monsterDefeated(m.questSessionId,m.questKey);}
  function status(p){const s=lifecycle?.snapshot(),v=s?.players.find(v=>v.characterId===p.characterId);return {enabled:ready(),active:p.zone===ROOM&&!!v?.active,queued:p.zone===QUEUE,remaining:v?.active?s.remainingMonsters:null,completed:!!getStore()?.hasCompletion(p.characterId,STORAGE)};}
- function mapFor(p){if(p.zone!==ROOM&&p.zone!==QUEUE)return null;const m=api.map;return {origin:m.origin,palette:m.palette,alphabet:m.alphabet,rows:m.rows,objects:m.objects,rewards:m.rewards,start:p.zone===QUEUE?16:0,end:p.zone===QUEUE?38:22,...status(p)};}
+ function mapFor(p){if(p.zone!==ROOM&&p.zone!==QUEUE)return null;const m=api.map;return {origin:m.origin,palette:m.palette,alphabet:m.alphabet,rows:m.rows,objects:m.objects,rewards:m.rewards,start:p.zone===QUEUE?16:0,end:p.zone===QUEUE?38:22,fields:fieldView(p,clock()),...status(p)};}
  const d=api.reference.monsterReference;types[d.name]={lookType:d.lookType,hp:d.hp,xp:d.xp,speed:d.speed,armor:d.armor,defense:d.defense,corpse:d.corpse,damage:Math.abs(d.attacks[0].maxDamage),minDamage:Math.abs(d.attacks[0].minDamage),interval:d.attacks[0].interval,runHealth:0,loot:LOOT,elements:Object.fromEntries(Object.entries(d.resistances).map(([k,v])=>[k.replace(/^COMBAT_/,""),v])),ranged:[],source:d.source};
  
- /* Quest spell execution. Original spell parameters; area shapes use the
-    web engine's square radius / cardinal beam pending native parity tests. */
+ /* Quest spell execution: original radius matrix, directional beam and source spell parameters; native parity still requires playtesting. */
  function tickSpecial(m,now,ctx){
   if(!m.noRespawn||!m.hp||m.zone!==ROOM)return;
   const source=m.name==="Angry Demon"?api.reference.monsterReference: m.name==="Fire Elemental"?FIRE:null;if(!source)return;
@@ -192,11 +216,12 @@ function createQuestRuntime(api){
   for(const [i,a] of (source.defenses||[]).entries()){if(!due("d"+i,a))continue;if(a.type==="COMBAT_HEALING"){const amount=Math.min(m.maxHp-m.hp,magnitude(a));if(amount>0){m.hp+=amount;ctx.emit(ROOM,"heal",m,m,amount,now);}}else if(a.name==="speed"){m.questHasteUntil=now+a.duration;m.questHasteAmount=a.speedChange;}}
   if(!target)return;
   for(const [i,a] of source.attacks.entries()){
-   if(a.name==="melee"||a.name==="firefield"||!due("a"+i,a)||target.hp<=0||target.zone!==ROOM)continue;
+   if(a.name==="melee"||!due("a"+i,a)||target.hp<=0||target.zone!==ROOM)continue;
    if(a.range&&distance(m,target)>a.range)continue;
+   if(a.name==="firefield"){castField(m,target,a,now,ctx);continue;}
    let victims;
    if(a.length){const dx=target.x-m.x,dy=target.y-m.y,sx=Math.abs(dx)>=Math.abs(dy)?Math.sign(dx):0,sy=sx?0:Math.sign(dy);if(!sx&&!sy)continue;victims=targets.filter(p=>{const x=p.x-m.x,y=p.y-m.y,forward=x*sx+y*sy;return forward>0&&forward<=a.length&&(sx?y===0:x===0)&&ctx.line(m,p);});}
-   else if(a.radius)victims=targets.filter(p=>distance(p,target)<=a.radius&&ctx.line(target,p));
+   else if(a.radius){const center=a.target?target:m;victims=targets.filter(p=>radiusContains(center,p,a.radius)&&ctx.line(center,p));}
    else victims=[target];
    for(const p of victims){if(p.hp<=0||p.zone!==ROOM)continue;if(a.name==="speed"){p.questSlowUntil=now+a.duration;p.questSlowAmount=a.speedChange;ctx.emit(ROOM,"magic",m,p,0,now);}
     else if(a.type==="COMBAT_MANADRAIN"){const amount=Math.min(p.mp,Math.max(0,Math.round(magnitude(a)*ctx.resistance(p,"MANADRAIN"))));p.mp-=amount;p.autoActionDirty=true;ctx.emit(ROOM,"magic",m,p,amount,now);}
@@ -210,7 +235,7 @@ function createQuestRuntime(api){
  }
 
  types[FIRE.name]={...FIRE,damage:100,minDamage:0,interval:2000,runHealth:0,loot:[],elements:FIRE.resistances,ranged:[]};
- return {queue,activate,claim,exit,defeat,status,mapFor,tickSpecial};
+ return {queue,activate,claim,exit,defeat,status,mapFor,tickSpecial,tickFields};
 }
 module.exports.createQuestRuntime=createQuestRuntime;
 })();
