@@ -178,7 +178,8 @@ function createQuestRuntime(api){
  function soloEnter(p){return soloQueue(p);}
  function isTrial(p){return !!trial&&p?.questTrial===true&&p.id===trial.owner&&p.characterId===trial.character&&p.accountId===trial.account;}
  function soloStart(p){if(!isTrial(p)||p.zone!==QUEUE||trial.sessionId||!soloAllowed(p)||!soloMapReady()||!equal(pos(p),ENTRY[0])||!adapter.roomEmpty())throw Error("Aproxime-se da alavanca original.");const monsters=MONSTERS.map((position,i)=>({key:"angry-demon-"+(i+1),name:"Angry Demon",position:copy(position),respawn:false}));const result=adapter.startAtomic({players:[{id:p.id,characterId:p.characterId,accountId:p.accountId,destination:copy(SPAWN[0])}],monsters},{reserve(){return true;}});trial.sessionId=result.sessionId;trial.remaining=new Set(monsters.map(m=>m.key));tickDoors();p.notice="Teste solo iniciado: seis Angry Demons. Progresso temporário.";return true;}
- function soloClaim(p,uid){const chest=CHESTS.find(v=>v.uid===uid);if(!isTrial(p)||p.zone!==ROOM||!trial.sessionId||p.questSessionId!==trial.sessionId||p.hp<=0||!chest||!near(pos(p),chest))throw Error("Aproxime-se de um baú original.");if(trial.claimed)throw Error("Recompensa de teste já escolhida.");trial.claimed=true;p.notice="Baú testado: "+({6085:"Demon Armor",6086:"Magic Sword",6087:"Stonecutter Axe",6088:"Present — Annihilation Bear"})[uid]+". Sem recompensa permanente.";return true;}
+ function soloClaim(p,uid){const chest=CHESTS.find(v=>v.uid===uid);if(!isTrial(p)||p.zone!==ROOM||!trial.sessionId||p.questSessionId!==trial.sessionId||p.hp<=0||!chest||!near(pos(p),chest))throw Error("Aproxime-se de um baú original.");if(trial.claimed)throw Error("Recompensa de teste já escolhida.");const id=chest.container||chest.itemId,sealed=!!chest.container,next={...p.loot},n=(next[id]||0)+chest.count;if(sealed&&p.questPresent||!Number.isSafeInteger(n)||n<1||!next[id]&&Object.keys(next).length>=api.trialCapacity(p))throw Error("Mochila cheia ou presente já existente.");next[id]=n;p.loot=next;if(sealed){p.questPresent=true;trial.sealed=true;}trial.claimed=true;p.autoActionDirty=true;p.notice="Recompensa de teste recebida: "+({6085:"Demon Armor",6086:"Magic Sword",6087:"Stonecutter Axe",6088:"Present — Annihilation Bear"})[uid]+". Veja o inventário.";return true;}
+ function soloOpenPresent(p){if(!isTrial(p)||p.zone!==ROOM||!trial.sealed||!p.questPresent||!(p.loot[2856]>0)||p.hp<=0)throw Error("Presente de teste indisponível.");const next={...p.loot};if(--next[2856]===0)delete next[2856];const n=(next[3213]||0)+1;if(!Number.isSafeInteger(n)||!next[3213]&&Object.keys(next).length>=api.trialCapacity(p))throw Error("Mochila cheia.");next[3213]=n;p.loot=next;p.questPresent=false;trial.sealed=false;p.autoActionDirty=true;p.notice="Annihilation Bear recebido no inventário de teste.";return true;}
  function soloExit(p,reason){if(!isTrial(p))return false;const saved=trial.backup,id=trial.sessionId;trial=null;if(id)adapter.close(id);burns.delete(p.id);contacts.delete(p.id);for(const k of Object.keys(p))delete p[k];Object.assign(p,saved);tickDoors();p.notice=reason==="death"?"Teste encerrado: personagem restaurado.":"Teste encerrado. Seu personagem foi restaurado.";return true;}
 
 
@@ -188,7 +189,7 @@ function createQuestRuntime(api){
  function stage(f,now){let age=now-f.at;for(const s of FIELD_STAGES){if(age<s.duration)return s;age-=s.duration;}return null;}
  function castField(m,target,a,now,ctx){
   const g=geometry();if(!g||!Number.isInteger(a.radius))return;
-  for(let y=Math.max(0,target.y-6);y<Math.min(22,target.y+7);y++)for(let x=Math.max(0,target.x-6);x<=target.x+6;x++){const p={x,y},k=x+","+y;if(!radiusContains(target,p,a.radius)||!g.walk(x,y)||!ctx.line(target,p))continue;
+  for(let y=Math.max(0,target.y-6);y<Math.min(22,target.y+7);y++)for(let x=Math.max(0,target.x-6);x<=target.x+6;x++){const p={x,y},k=x+","+y;if(!radiusContains(target,p,a.radius)||!g.walk(x,y)||!ctx.line(target,p)||!ctx.line(m,p))continue;
    fields.set(k,{x,y,at:now,revision:++fieldRevision,session:m.questSessionId,owner:m.id});
   }
  }
@@ -273,9 +274,9 @@ function createQuestRuntime(api){
    if(a.name==="firefield"){castField(m,target,a,now,ctx);continue;}
    let victims;
    if(a.length){const dx=target.x-m.x,dy=target.y-m.y,sx=Math.abs(dx)>=Math.abs(dy)?Math.sign(dx):0,sy=sx?0:Math.sign(dy);if(!sx&&!sy)continue;victims=targets.filter(p=>{const x=p.x-m.x,y=p.y-m.y,forward=x*sx+y*sy;return forward>0&&forward<=a.length&&(sx?y===0:x===0)&&ctx.line(m,p);});}
-   else if(a.radius){const center=a.target?target:m;victims=targets.filter(p=>radiusContains(center,p,a.radius)&&ctx.line(center,p));}
+   else if(a.radius){const center=a.target?target:m;victims=targets.filter(p=>radiusContains(center,p,a.radius)&&ctx.line(center,p)&&ctx.line(m,p));}
    else victims=[target];
-   for(const p of victims){if(p.hp<=0||p.zone!==ROOM)continue;if(a.name==="speed"){p.questSlowUntil=now+a.duration;p.questSlowAmount=a.speedChange;ctx.emit(ROOM,"magic",m,p,0,now);}
+   for(const p of victims){if(p.hp<=0||p.zone!==ROOM||p.questSessionId!==m.questSessionId||!ctx.line(m,p))continue;if(a.name==="speed"){p.questSlowUntil=now+a.duration;p.questSlowAmount=a.speedChange;ctx.emit(ROOM,"magic",m,p,0,now);}
     else if(a.type==="COMBAT_MANADRAIN"){const amount=Math.min(p.mp,Math.max(0,Math.round(magnitude(a)*ctx.resistance(p,"MANADRAIN"))));p.mp-=amount;p.autoActionDirty=true;ctx.emit(ROOM,"magic",m,p,amount,now);}
     else if(a.type?.startsWith("COMBAT_")){const amount=ctx.hit(p,magnitude(a),now,a.type.slice(7));p.hp-=amount;p.lastDamage=amount;ctx.emit(ROOM,"magic",m,p,amount,now);if(p.hp===0)ctx.death(p);}
    }
@@ -287,7 +288,7 @@ function createQuestRuntime(api){
  }
 
  types[FIRE.name]={...FIRE,damage:100,minDamage:0,interval:2000,runHealth:0,loot:[],elements:FIRE.resistances,ranged:[]};
- return {queue,soloQueue,soloEnter,activate,claim,exit,defeat,status,mapFor,tickSpecial,tickFields,useDoor,tickDoors};
+ return {queue,soloQueue,soloEnter,soloOpenPresent,activate,claim,exit,defeat,status,mapFor,tickSpecial,tickFields,useDoor,tickDoors};
 }
 module.exports.createQuestRuntime=createQuestRuntime;
 })();
