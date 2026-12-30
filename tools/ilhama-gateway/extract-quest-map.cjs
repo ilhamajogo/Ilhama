@@ -30,7 +30,7 @@ function extract(bytes,regions=[ROOM,ENTRY]){
  function add(v){const n=stack[stack.length-1];if(!n)throw Error("Byte outside node");if(n.type===null){n.type=v;return;}if(n.prepared)throw Error("Properties after children");
   // Keep only structural coordinates outside requested regions. Item data is retained only inside them.
   const keep=!n.parent?16:n.type===2?0:n.type===4?5:((n.type===5||n.type===14)&&n.parent?.type===4)?(n.parent.area?.wanted?4096:2):n.type===6&&n.parent?.collect?65536:0;
-  if(n.props.length<keep)n.props.push(v);else if(keep>2&&n.type!==2&&n.type!==4&&n.parent?.collect)throw Error("Oversized node");
+  if(n.props.length<keep)n.props.push(v);else if((n.type===5||n.type===14)&&n.parent?.area?.wanted||n.type===6&&n.parent?.collect)throw Error("Oversized node");
  }
  for(let q=next();!q.done;q=next()){const v=q.value;if(v===ESC){const e=next();if(e.done)throw Error("Truncated escape");add(e.value);}else if(v===START){const parent=stack[stack.length-1];if(parent)prepare(parent);begin(parent);}else if(v===END){const n=stack.pop();if(!n||n.type===null)throw Error("Unexpected node end");prepare(n);if(n.item){if(n.parent.item)n.parent.item.children.push(n.item);else n.parent.tile.items.push(n.item);}if(n.tile&&n.collect&&(n.type===5||n.type===14)){for(let i=0;i<regions.length;i++)if(contains(regions[i],n.tile))out[i].tiles.push(n.tile);}}else add(v);}
  if(stack.length||roots!==1||!header||!seenMap)throw Error("Incomplete map");
