@@ -849,6 +849,33 @@ function createVorvikStore(dir){
   db.exec("COMMIT");
  }catch(e){db.exec("ROLLBACK");throw e;}
 
+
+ // Owner-requested one-time level boost; only existing Felipe, not a client command.
+ function level1000FelipeState(raw,vocation){
+  const d=JSON.parse(raw);if(!d||typeof d!=="object"||Array.isArray(d))throw Error("Invalid character state");
+  const g={"Sorcerer":[5,30],"Druid":[5,30],"Paladin":[10,15],"Knight":[15,5]}[vocation],level=d.level??8;if(!g||!Number.isSafeInteger(level)||level<8||level>1000)throw Error("Unexpected vocation or level");
+  const hp=d.maxHp??185+(level-8)*g[0],mp=d.maxMp??90+(level-8)*g[1];
+  if(!Number.isSafeInteger(hp)||hp<1||!Number.isSafeInteger(mp)||mp<0)throw Error("Invalid character stats");
+  const xp=Math.max(0,(50*1000**3-300*1000**2+850*1000-600)/3);
+  d.level=1000;d.xp=xp;d.maxHp=hp+(1000-level)*g[0];d.maxMp=mp+(1000-level)*g[1];d.hp=d.maxHp;d.mp=d.maxMp;return d;
+ }
+
+ // Permanent level test for the already registered character. Atomic, idempotent.
+ db.exec("CREATE TABLE IF NOT EXISTS vorvik_test_level_receipts(request_id TEXT PRIMARY KEY,character_id INTEGER NOT NULL,account_id INTEGER NOT NULL,old_level INTEGER NOT NULL,new_level INTEGER NOT NULL,applied_at INTEGER NOT NULL)");
+ db.exec("BEGIN IMMEDIATE");
+ try{
+  const requestId="level-test-20261230-felipe-1000";
+  if(!db.prepare("SELECT 1 FROM vorvik_test_level_receipts WHERE request_id=?").get(requestId)){
+   const row=db.prepare("SELECT id,account_id,name,vocation,state FROM characters WHERE name=? COLLATE NOCASE").get("Felipe");
+   const owner=db.prepare("SELECT account_id FROM vorvik_test_credit_receipts WHERE request_id=? AND status='applied'").get("vc-test-20261229-felipe-01");
+   if(row&&(!owner||owner.account_id===row.account_id)){
+    const old=JSON.parse(row.state),updated=level1000FelipeState(row.state,row.vocation);
+    if(db.prepare("UPDATE characters SET state=? WHERE id=? AND account_id=?").run(JSON.stringify(updated),row.id,row.account_id).changes!==1)throw Error("Test level not saved");
+    db.prepare("INSERT INTO vorvik_test_level_receipts VALUES(?,?,?,?,?,?)").run(requestId,row.id,row.account_id,old.level??8,1000,Date.now());
+   }
+  }
+  db.exec("COMMIT");
+ }catch(e){db.exec("ROLLBACK");console.error("VorviK Felipe level test not applied:",e.code||e.name);}
  db.exec("CREATE TABLE IF NOT EXISTS vorvik_owned(account_id INTEGER NOT NULL REFERENCES accounts(id), offer_id TEXT NOT NULL, PRIMARY KEY(account_id,offer_id)); CREATE TABLE IF NOT EXISTS vorvik_shop_receipts(account_id INTEGER NOT NULL REFERENCES accounts(id), request_id TEXT NOT NULL, character_id INTEGER NOT NULL, offer_id TEXT NOT NULL, quantity INTEGER NOT NULL, created_at INTEGER NOT NULL, PRIMARY KEY(account_id,request_id));");
  db.exec("CREATE TABLE IF NOT EXISTS vorvik_account_depot(account_id INTEGER PRIMARY KEY REFERENCES accounts(id), items TEXT NOT NULL DEFAULT '{}', gold INTEGER NOT NULL DEFAULT 0, slots INTEGER NOT NULL DEFAULT 4, gold_limit INTEGER NOT NULL DEFAULT 1000000); CREATE TABLE IF NOT EXISTS vorvik_depot_receipts(account_id INTEGER NOT NULL REFERENCES accounts(id), request_id TEXT NOT NULL, character_id INTEGER NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(account_id,request_id));");
  db.exec("CREATE TABLE IF NOT EXISTS vorvik_friends(a INTEGER NOT NULL REFERENCES characters(id),b INTEGER NOT NULL REFERENCES characters(id),requester INTEGER NOT NULL REFERENCES characters(id),accepted INTEGER NOT NULL DEFAULT 0 CHECK(accepted IN (0,1)),created_at INTEGER NOT NULL,PRIMARY KEY(a,b),CHECK(a<b),CHECK(requester=a OR requester=b));\nCREATE TABLE IF NOT EXISTS vorvik_blocks(owner INTEGER NOT NULL REFERENCES accounts(id),blocked INTEGER NOT NULL REFERENCES accounts(id),character_id INTEGER NOT NULL REFERENCES characters(id),PRIMARY KEY(owner,blocked),CHECK(owner<>blocked));\nCREATE TABLE IF NOT EXISTS vorvik_chat_reports(message_id TEXT NOT NULL,reporter INTEGER NOT NULL REFERENCES accounts(id),sender INTEGER NOT NULL REFERENCES accounts(id),channel TEXT NOT NULL,body TEXT NOT NULL,created_at INTEGER NOT NULL,PRIMARY KEY(message_id,reporter));");
