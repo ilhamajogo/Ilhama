@@ -64,3 +64,122 @@ function serve(req,res,authorized){
   return true;
 }
 module.exports={serve,entry,previewAvailable,graphicsReady};
+
+/* Server-only VorviK encounter module. Bundled in the existing allowlisted
+ * gateway helper so the pinned VPS deployment controller needs no changes.
+ * Entry requires explicit alpha flag; unsupported native mechanics remain gated. */
+(function(){
+const STORAGE=10102,LEVEL=100;
+const ENTRY=[33225,33224,33223,33222].map(x=>({x,y:31671,z:13}));
+const SPAWN=[33222,33221,33220,33219].map(x=>({x,y:31659,z:13}));
+const MONSTERS=[[33219,31657],[33221,31657],[33223,31659],[33224,31659],[33220,31661],[33222,31661]].map(([x,y])=>({x,y,z:13}));
+const CHESTS=[
+ {uid:6085,x:33227,y:31656,z:13,itemId:3388,container:null,count:1},
+ {uid:6086,x:33229,y:31656,z:13,itemId:3288,container:null,count:1},
+ {uid:6087,x:33231,y:31656,z:13,itemId:3319,container:null,count:1},
+ {uid:6088,x:33233,y:31656,z:13,itemId:3213,container:2856,count:1}
+];
+const positive=v=>Number.isSafeInteger(v)&&v>0;
+const equal=(a,b)=>a?.x===b?.x&&a?.y===b?.y&&a?.z===b?.z;
+const near=(a,b)=>a?.z===b?.z&&Math.abs(a.x-b.x)+Math.abs(a.y-b.y)===1;
+const requireCondition=(v,message)=>{if(!v)throw Error(message);};
+const copy=v=>JSON.parse(JSON.stringify(v));
+const utcDay=now=>new Date(now).toISOString().slice(0,10);
+function createAnnihilatorSession({clock=Date.now,dayKey=utcDay,adapter,store}={}){
+ requireCondition(adapter&&store,"Trusted adapter and persistent store required");
+ let room=null;
+ // Must read the persistent lock; an in-memory flag alone cannot survive restarts.
+ function start(leader,members){
+  requireCondition(!room,"Sala ocupada.");
+  requireCondition(adapter.ready()===true,"Mapa, colisões e combate ainda não validados.");
+  const now=clock(),day=dayKey(now);
+  requireCondition(typeof day==="string"&&day.length>0&&day.length<=32,"Dia inválido.");
+  requireCondition(Array.isArray(members)&&members.length===4&&members.some(p=>p.id===leader.id),"Quatro jogadores são necessários.");
+  requireCondition(members.every(p=>positive(p.characterId)&&positive(p.accountId)&&Number.isFinite(p.level)&&p.level>=LEVEL&&p.hp>0&&adapter.isEligible(p,leader)===true),"Personagem não elegível.");
+  requireCondition(new Set(members.map(p=>p.accountId)).size===4&&new Set(members.map(p=>p.characterId)).size===4,"Jogadores duplicados.");
+  const ordered=ENTRY.map(pos=>members.find(p=>equal(adapter.originalPosition(p),pos)));
+  requireCondition(ordered.every(Boolean)&&new Set(ordered.map(p=>p.id)).size===4,"Ocupe as quatro posições originais.");
+  requireCondition(ordered.every(p=>!store.hasCompletion(p.characterId,STORAGE)),"Um jogador já resgatou a recompensa.");
+  requireCondition(store.dayAvailable(day)===true,"Alavanca indisponível até o próximo reset.");
+  requireCondition(adapter.roomEmpty()===true,"Sala ocupada.");
+  const specification={day,players:ordered.map((p,i)=>({id:p.id,characterId:p.characterId,accountId:p.accountId,destination:copy(SPAWN[i])})),monsters:MONSTERS.map((position,i)=>({key:"angry-demon-"+(i+1),name:"Angry Demon",position:copy(position),respawn:false}))};
+  // Adapter contract: atomic start or throw, including durable daily lock.
+  // No partial teleports, partial monster spawns, or consumption of a lock on failure.
+  const result=adapter.startAtomic(copy(specification),store);
+  requireCondition(result&&typeof result.sessionId==="string"&&result.sessionId.length>0&&result.sessionId.length<=100,"Sessão não confirmada.");
+  room={id:result.sessionId,day,startedAt:now,players:new Map(specification.players.map(p=>[p.characterId,{...p,active:true,claimed:false}])),monsters:new Set(specification.monsters.map(m=>m.key)),state:"active"};
+  return snapshot();
+ }
+ function member(p){
+  const v=room?.players.get(p?.characterId);
+  return v&&v.id===p.id&&v.accountId===p.accountId&&v.active?v:null;
+ }
+ // Called exclusively by trusted simulation, not websocket messages.
+ function monsterDefeated(sessionId,key){
+  if(!room||room.id!==sessionId||room.state!=="active")return false;
+  return room.monsters.delete(key);
+ }
+ function claim(p,uid){
+  requireCondition(room?.state==="active"&&member(p),"Você não está nesta sessão.");
+  const v=member(p),chest=CHESTS.find(x=>x.uid===uid);
+  requireCondition(chest&&adapter.inRoom(p,room.id)===true&&p.hp>0&&near(adapter.originalPosition(p),chest)&&adapter.canUseChest(p,chest)===true,"Aproxime-se do baú original.");
+  requireCondition(!v.claimed&&!store.hasCompletion(p.characterId,STORAGE),"Recompensa já resgatada.");
+  // Original chest contract: one selection per character; no invented kill quota.
+  // Adapter must atomically grant item/container, save storage 10102 and achievement.
+  // Claim success may be reported only after commit.
+  const receipt=store.claimAtomic({characterId:p.characterId,accountId:p.accountId,sessionId:room.id,storage:STORAGE,achievement:"Annihilator",reward:copy(chest)});
+  requireCondition(receipt?.committed===true,"Não foi possível concluir o resgate.");
+  v.claimed=true;
+  return {reward:copy(chest),completed:true};
+ }
+ function leave(p,reason="exit"){
+  const v=member(p);if(!v)return false;
+  // Adapter must move player safely before clearing ownership. Reward completion is never removed.
+  requireCondition(adapter.exit(p,room.id,reason)===true,"Saída não confirmada.");
+  v.active=false;
+  if([...room.players.values()].every(v=>!v.active)){adapter.close(room.id);room=null;}
+  return true;
+ }
+ function snapshot(){return room?{id:room.id,day:room.day,state:room.state,startedAt:room.startedAt,remainingMonsters:room.monsters.size,players:[...room.players.values()].map(({characterId,active,claimed})=>({characterId,active,claimed}))}:null;}
+ return {start,monsterDefeated,claim,leave,snapshot};
+}
+
+const LOOT=[{"name":"purple tome","id":2848,"chance":1180,"max":1},{"name":"gold coin","id":3031,"chance":60000,"max":100},{"name":"platinum coin","id":3035,"chance":60000,"max":6},{"name":"small emerald","id":3032,"chance":9690,"max":5},{"name":"small amethyst","id":3033,"chance":7250,"max":5},{"name":"small ruby","id":3030,"chance":7430,"max":5},{"name":"small topaz","id":9057,"chance":7470,"max":5},{"name":"red gem","id":3039,"chance":2220,"max":1},{"name":"demonic essence","id":6499,"chance":14630,"max":1},{"name":"talon","id":3034,"chance":3430,"max":1},{"name":"might ring","id":3048,"chance":1890,"max":1},{"name":"stealth ring","id":3049,"chance":2170,"max":1},{"name":"platinum amulet","id":3055,"chance":680,"max":1},{"name":"orb","id":3060,"chance":2854,"max":1},{"name":"gold ring","id":3063,"chance":1050,"max":1},{"name":"ring of healing","id":3098,"chance":1990,"max":1},{"name":"giant sword","id":3281,"chance":1980,"max":1},{"name":"ice rapier","id":3284,"chance":1550,"max":1},{"name":"golden sickle","id":3306,"chance":1440,"max":1},{"name":"fire axe","id":3320,"chance":4030,"max":1},{"name":"devil helmet","id":3356,"chance":1180,"max":1},{"name":"golden legs","id":3364,"chance":440,"max":1},{"name":"magic plate armor","id":3366,"chance":130,"max":1},{"name":"mastermind shield","id":3414,"chance":480,"max":1},{"name":"demon shield","id":3420,"chance":740,"max":1},{"name":"fire mushroom","id":3731,"chance":19660,"max":6},{"name":"demon horn","id":5954,"chance":14920,"max":1},{"name":"assassin star","id":7368,"chance":12550,"max":10},{"name":"demonrage sword","id":7382,"chance":70,"max":1},{"name":"demon trophy","id":7393,"chance":90,"max":1},{"name":"great mana potion","id":238,"chance":22220,"max":3},{"name":"ultimate health potion","id":7643,"chance":19540,"max":3},{"name":"great spirit potion","id":7642,"chance":18510,"max":3}];
+const ROOM="quest-annihilator",QUEUE="quest-annihilator-entry";
+function createQuestRuntime(api){
+ const {clock,players,mobs,types,corpses,geometry,getStore,partyOf,partyMembers,enterCity,enabled,validated,randomId}=api;
+ let lifecycle=null,storeRef=null;
+ function stateStore(){const store=getStore();if(!store)return null;if(store!==storeRef){if(lifecycle?.snapshot())throw Error("Quest storage changed");storeRef=store;lifecycle=createAnnihilatorSession({clock,store,adapter});}return store;}
+ function ready(){return enabled()===true&&!!stateStore()&&!!geometry()?.plan(api.reference.sourceRoom).spawnTilesOpen&&validated()===true;}
+ function pos(p){return p.zone===QUEUE||p.zone===ROOM?geometry()?.toOriginal(p):null;}
+ function at(p,q){return equal(pos(p),q);}
+ function reset(p,zone,local,sessionId=null){p.zone=zone;Object.assign(p,local,{fromX:local.x,fromY:local.y,moveAt:0,goal:null,target:null,auto:false,chase:false,walk:null,travel:false,lootGoal:null,enterAuto:false,nextMove:0,questSessionId:sessionId,familiar:null});p.staminaAt=clock();if(p.huntReport?.end===null)p.huntReport.end=clock();}
+ function occupied(zone,local){return [...players.values(),...mobs.values()].some(p=>p.zone===zone&&p.hp>0&&p.x===local.x&&p.y===local.y);}
+ function queue(p){if(!ready()||p.zone!=="city"||!positive(p.characterId)||!positive(p.accountId)||p.level<LEVEL||p.hp<=0||stateStore().hasCompletion(p.characterId,STORAGE))throw Error("Quest indisponível ou requisitos não atendidos.");const group=partyOf(p),members=partyMembers(p);if(!group||members.length!==4||members.some(q=>q.level<LEVEL||!positive(q.accountId)||!positive(q.characterId)||q.hp<=0||!["city",QUEUE].includes(q.zone))||new Set(members.map(q=>q.accountId)).size!==4)throw Error("Forme uma party de quatro jogadores de nível 100.");const local=ENTRY.map(p=>geometry().toLocal(p)).find(p=>p&&geometry().walk(p.x,p.y)&&!occupied(QUEUE,p));if(!local)throw Error("Entrada ocupada.");reset(p,QUEUE,local);p.notice="Aguarde os quatro jogadores nas posições da alavanca.";return true;}
+ function activate(p){if(!ready()||p.zone!==QUEUE||partyOf(p)?.leader!==p.id||!near(pos(p),{x:33226,y:31671,z:13}))throw Error("Líder: aproxime-se da alavanca original.");lifecycle.start(p,partyMembers(p));p.notice="Annihilator iniciada.";return true;}
+ function claim(p,uid){if(!lifecycle||p.zone!==ROOM)throw Error("Nenhuma sessão ativa.");if(uid===6088)throw Error("O recipiente de presente ainda não é suportado nesta versão de teste.");const result=lifecycle.claim(p,uid);p.notice="Recompensa recebida.";p.autoActionDirty=true;return result.completed;}
+ function exit(p,reason="exit"){if(p.zone===QUEUE){if(reason==="disconnect"){p.questSessionId=null;return true;}return enterCity(p);}if(p.zone!==ROOM||!lifecycle||!p.questSessionId)return false;return lifecycle.leave(p,reason);}
+ const adapter={
+  ready:()=>ready(),originalPosition:pos,isEligible:(p,leader)=>p.zone===QUEUE&&partyOf(leader)?.leader===leader.id&&partyMembers(leader).includes(p),
+  roomEmpty:()=>![...players.values(),...mobs.values()].some(p=>p.zone===ROOM&&p.hp>0),
+  startAtomic(spec,store){
+   const g=geometry(),id=randomId(),moves=spec.players.map(v=>({p:players.get(v.id),local:g.toLocal(v.destination)})),monsters=spec.monsters.map((v,i)=>({key:v.key,local:g.toLocal(v.position),id:"m-quest-"+id+"-"+i}));const d=types["Angry Demon"];
+   if(!d||moves.some(v=>!v.p||!v.local||!g.walk(v.local.x,v.local.y)||occupied(ROOM,v.local))||monsters.some(v=>!v.local||!g.walk(v.local.x,v.local.y)||occupied(ROOM,v.local)||mobs.has(v.id)))throw Error("Posições da sessão indisponíveis.");
+   const now=clock(),spawned=monsters.map(v=>({id:v.id,name:"Angry Demon",zone:ROOM,...v.local,sx:v.local.x,sy:v.local.y,fromX:v.local.x,fromY:v.local.y,lookType:d.lookType,hp:d.hp,maxHp:d.hp,dir:2,deadUntil:Infinity,nextHit:now+1000,nextMove:now,moveAt:0,moveDuration:420,lastDamage:0,hitAt:0,rangedAt:[],questSessionId:id,questKey:v.key,noRespawn:true}));
+   store.reserve(spec,id); // SQLite commits all memberships before touching world state.
+   for(const v of moves){reset(v.p,ROOM,v.local,id);v.p.notice="Annihilator: sobreviva e alcance os baús.";}
+   for(const m of spawned)mobs.set(m.id,m);
+   return {sessionId:id};
+  },
+  inRoom:(p,id)=>p.zone===ROOM&&p.questSessionId===id,canUseChest:(p,chest)=>near(pos(p),chest),
+  exit(p,id,reason){if(p.questSessionId!==id)return false;if(reason==="disconnect"){p.questSessionId=null;return true;}p.questSessionId=null;if(enterCity(p))return true;p.questSessionId=id;return false;},
+  close(id){for(const [k,m] of mobs)if(m.questSessionId===id)mobs.delete(k);for(const [k,c] of corpses)if(c.zone===ROOM)corpses.delete(k);}
+ };
+ function defeat(m){return !!lifecycle&&lifecycle.monsterDefeated(m.questSessionId,m.questKey);}
+ function status(p){const s=lifecycle?.snapshot(),v=s?.players.find(v=>v.characterId===p.characterId);return {enabled:ready(),active:p.zone===ROOM&&!!v?.active,queued:p.zone===QUEUE,remaining:v?.active?s.remainingMonsters:null,completed:!!getStore()?.hasCompletion(p.characterId,STORAGE)};}
+ function mapFor(p){if(p.zone!==ROOM&&p.zone!==QUEUE)return null;const m=api.map;return {origin:m.origin,palette:m.palette,alphabet:m.alphabet,rows:m.rows,objects:m.objects,rewards:m.rewards,start:p.zone===QUEUE?16:0,end:p.zone===QUEUE?38:22,...status(p)};}
+ const d=api.reference.monsterReference;types[d.name]={lookType:d.lookType,hp:d.hp,xp:d.xp,speed:d.speed,armor:d.armor,defense:d.defense,corpse:d.corpse,damage:Math.abs(d.attacks[0].maxDamage),minDamage:Math.abs(d.attacks[0].minDamage),interval:d.attacks[0].interval,runHealth:0,loot:LOOT,elements:Object.fromEntries(Object.entries(d.resistances).map(([k,v])=>[k.replace(/^COMBAT_/,""),v])),ranged:[],source:d.source};
+ return {queue,activate,claim,exit,defeat,status,mapFor};
+}
+module.exports.createQuestRuntime=createQuestRuntime;
+})();
