@@ -154,7 +154,7 @@ function createQuestRuntime(api){
  // Owner-only solo trial, independent of the durable four-player quest.
  // Test completion is separately recorded; no durable official quest reward, XP or gold.
  let trial=null;
- const approach={"x":33213,"y":31671,"z":13},exitPortal={"x":33235,"y":31659,"z":13,"itemId":1949},entryPortal={"x":33211,"y":31670,"z":13,"itemId":1949};
+ const approach={"x":33213,"y":31671,"z":13},exitPortal={"x":33235,"y":31659,"z":13,"itemId":1949},entryPortal={"x":33211,"y":31667,"z":13,"itemId":1949};
  function soloAllowed(p){return !!p&&p.level>=1000&&api.soloAuthorized?.(p)===true;}
  function soloMapReady(){const g=geometry(),plan=g?.plan(api.reference.sourceRoom);if(!g||!plan?.coordinatesValid||plan.missingIds?.length)return false;return [ENTRY[0],SPAWN[0],...MONSTERS].every(v=>{const p=g.toLocal(v);return p&&g.walk(p.x,p.y);});}
  function soloReason(p){
