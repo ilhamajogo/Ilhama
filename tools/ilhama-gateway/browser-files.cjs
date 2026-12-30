@@ -152,6 +152,19 @@ function createQuestRuntime(api){
  const {clock,players,mobs,types,corpses,geometry,getStore,partyOf,partyMembers,enterCity,enabled,validated,randomId}=api;
  let lifecycle=null,storeRef=null;
 
+ // Owner-only solo trial, independent of the durable four-player quest.
+ // No durable run, XP, item, gold, or completion may be written from this trial.
+ let trial=null;
+ function soloAllowed(p){return !!p&&p.level>=1000&&api.soloAuthorized?.(p)===true;}
+ function soloMapReady(){const g=geometry(),plan=g?.plan(api.reference.sourceRoom);if(!g||!plan?.coordinatesValid||plan.missingIds?.length)return false;return [ENTRY[0],SPAWN[0],...MONSTERS].every(v=>{const p=g.toLocal(v);return p&&g.walk(p.x,p.y);});}
+ function soloReady(p){return soloAllowed(p)&&soloMapReady()&&!trial&&!lifecycle?.snapshot()&&p.zone==="city"&&p.hp>0&&!partyOf(p)&&![...players.values()].some(q=>q.zone===ROOM||q.zone===QUEUE)&&adapter.roomEmpty();}
+ function soloQueue(p){if(!soloReady(p))throw Error("Teste solo indisponível: confira nível 1000, mapa, sala e party.");const local=geometry().toLocal(ENTRY[0]);if(api.checkpoint?.(p)!==true)throw Error("Não foi possível salvar o estado anterior ao teste.");const backup=api.clonePlayer(p);trial={owner:p.id,character:p.characterId,account:p.accountId,backup,sessionId:null,remaining:new Set(),claimed:false};p.questTrial=true;reset(p,QUEUE,local);p.notice="Teste solo: toque na alavanca para entrar. Nada será salvo.";return true;}
+ function isTrial(p){return !!trial&&p?.questTrial===true&&p.id===trial.owner&&p.characterId===trial.character&&p.accountId===trial.account;}
+ function soloStart(p){if(!isTrial(p)||p.zone!==QUEUE||trial.sessionId||!soloAllowed(p)||!soloMapReady()||!near(pos(p),{x:33226,y:31671,z:13})||!adapter.roomEmpty())throw Error("Aproxime-se da alavanca original.");const monsters=MONSTERS.map((position,i)=>({key:"angry-demon-"+(i+1),name:"Angry Demon",position:copy(position),respawn:false}));const result=adapter.startAtomic({players:[{id:p.id,characterId:p.characterId,accountId:p.accountId,destination:copy(SPAWN[0])}],monsters},{reserve(){return true;}});trial.sessionId=result.sessionId;trial.remaining=new Set(monsters.map(m=>m.key));p.notice="Teste solo iniciado: seis Angry Demons. Progresso temporário.";return true;}
+ function soloClaim(p,uid){const chest=CHESTS.find(v=>v.uid===uid);if(!isTrial(p)||p.zone!==ROOM||!trial.sessionId||p.questSessionId!==trial.sessionId||p.hp<=0||!chest||!near(pos(p),chest))throw Error("Aproxime-se de um baú original.");if(trial.claimed)throw Error("Recompensa de teste já escolhida.");trial.claimed=true;p.notice="Baú testado: "+({6085:"Demon Armor",6086:"Magic Sword",6087:"Stonecutter Axe",6088:"Present — Annihilation Bear"})[uid]+". Sem recompensa permanente.";return true;}
+ function soloExit(p,reason){if(!isTrial(p))return false;const saved=trial.backup,id=trial.sessionId;trial=null;if(id)adapter.close(id);burns.delete(p.id);contacts.delete(p.id);for(const k of Object.keys(p))delete p[k];Object.assign(p,saved);p.notice=reason==="death"?"Teste encerrado: personagem restaurado.":"Teste encerrado. Seu personagem foi restaurado.";return true;}
+
+
  // Original AreaCombat::setupArea(radius) matrix and items.xml decay chain.
  const radiusContains=(center,p,r)=>{const dx=p.x-center.x,dy=p.y-center.y,v=AREA[dy+6]?.[dx+6];return Number.isInteger(dx)&&Number.isInteger(dy)&&v>0&&v<=r;};
  const fields=new Map(),burns=new Map(),contacts=new Map();let fieldRevision=0;
@@ -181,10 +194,10 @@ function createQuestRuntime(api){
  function at(p,q){return equal(pos(p),q);}
  function reset(p,zone,local,sessionId=null){p.zone=zone;Object.assign(p,local,{fromX:local.x,fromY:local.y,moveAt:0,goal:null,target:null,auto:false,chase:false,walk:null,travel:false,lootGoal:null,enterAuto:false,nextMove:0,questSessionId:sessionId,familiar:null});p.questSlowUntil=0;p.questSlowAmount=0;p.staminaAt=clock();if(p.huntReport?.end===null)p.huntReport.end=clock();}
  function occupied(zone,local){return [...players.values(),...mobs.values()].some(p=>p.zone===zone&&p.hp>0&&p.x===local.x&&p.y===local.y);}
- function queue(p){if(!ready()||p.zone!=="city"||!positive(p.characterId)||!positive(p.accountId)||p.level<LEVEL||p.hp<=0||stateStore().hasCompletion(p.characterId,STORAGE))throw Error("Quest indisponível ou requisitos não atendidos.");const group=partyOf(p),members=partyMembers(p);if(!group||members.length!==4||members.some(q=>q.level<LEVEL||!positive(q.accountId)||!positive(q.characterId)||q.hp<=0||!["city",QUEUE].includes(q.zone))||new Set(members.map(q=>q.accountId)).size!==4)throw Error("Forme uma party de quatro jogadores de nível 100.");const local=ENTRY.map(p=>geometry().toLocal(p)).find(p=>p&&geometry().walk(p.x,p.y)&&!occupied(QUEUE,p));if(!local)throw Error("Entrada ocupada.");reset(p,QUEUE,local);p.notice="Aguarde os quatro jogadores nas posições da alavanca.";return true;}
- function activate(p){if(!ready()||p.zone!==QUEUE||partyOf(p)?.leader!==p.id||!near(pos(p),{x:33226,y:31671,z:13}))throw Error("Líder: aproxime-se da alavanca original.");lifecycle.start(p,partyMembers(p));p.notice="Annihilator iniciada.";return true;}
- function claim(p,uid){if(!lifecycle||p.zone!==ROOM)throw Error("Nenhuma sessão ativa.");const result=lifecycle.claim(p,uid);p.notice="Recompensa recebida.";p.autoActionDirty=true;return result.completed;}
- function exit(p,reason="exit"){burns.delete(p.id);contacts.delete(p.id);if(p.zone===QUEUE){if(reason==="disconnect"){p.questSessionId=null;return true;}return enterCity(p);}if(p.zone!==ROOM||!lifecycle||!p.questSessionId)return false;return lifecycle.leave(p,reason);}
+ function queue(p){if(trial)throw Error("Sala reservada para teste.");if(!ready()||p.zone!=="city"||!positive(p.characterId)||!positive(p.accountId)||p.level<LEVEL||p.hp<=0||stateStore().hasCompletion(p.characterId,STORAGE))throw Error("Quest indisponível ou requisitos não atendidos.");const group=partyOf(p),members=partyMembers(p);if(!group||members.length!==4||members.some(q=>q.level<LEVEL||!positive(q.accountId)||!positive(q.characterId)||q.hp<=0||!["city",QUEUE].includes(q.zone))||new Set(members.map(q=>q.accountId)).size!==4)throw Error("Forme uma party de quatro jogadores de nível 100.");const local=ENTRY.map(p=>geometry().toLocal(p)).find(p=>p&&geometry().walk(p.x,p.y)&&!occupied(QUEUE,p));if(!local)throw Error("Entrada ocupada.");reset(p,QUEUE,local);p.notice="Aguarde os quatro jogadores nas posições da alavanca.";return true;}
+ function activate(p){if(isTrial(p))return soloStart(p);if(trial)throw Error("Sala reservada para teste.");if(!ready()||p.zone!==QUEUE||partyOf(p)?.leader!==p.id||!near(pos(p),{x:33226,y:31671,z:13}))throw Error("Líder: aproxime-se da alavanca original.");lifecycle.start(p,partyMembers(p));p.notice="Annihilator iniciada.";return true;}
+ function claim(p,uid){if(isTrial(p))return soloClaim(p,uid);if(!lifecycle||p.zone!==ROOM)throw Error("Nenhuma sessão ativa.");const result=lifecycle.claim(p,uid);p.notice="Recompensa recebida.";p.autoActionDirty=true;return result.completed;}
+ function exit(p,reason="exit"){if(isTrial(p))return soloExit(p,reason);burns.delete(p.id);contacts.delete(p.id);if(p.zone===QUEUE){if(reason==="disconnect"){p.questSessionId=null;return true;}return enterCity(p);}if(p.zone!==ROOM||!lifecycle||!p.questSessionId)return false;return lifecycle.leave(p,reason);}
  const adapter={
   ready:()=>ready(),originalPosition:pos,isEligible:(p,leader)=>p.zone===QUEUE&&partyOf(leader)?.leader===leader.id&&partyMembers(leader).includes(p),
   roomEmpty:()=>![...players.values(),...mobs.values()].some(p=>p.zone===ROOM&&p.hp>0),
@@ -201,8 +214,8 @@ function createQuestRuntime(api){
   exit(p,id,reason){if(p.questSessionId!==id)return false;if(reason==="disconnect"){p.questSessionId=null;return true;}p.questSessionId=null;if(enterCity(p)){p.questSlowUntil=0;p.questSlowAmount=0;return true;}p.questSessionId=id;return false;},
   close(id){for(const [k,f] of fields)if(f.session===id)fields.delete(k);for(const [k,b] of burns)if(b.session===id)burns.delete(k);contacts.clear();for(const [k,m] of mobs)if(m.questSessionId===id)mobs.delete(k);for(const [k,c] of corpses)if(c.zone===ROOM)corpses.delete(k);}
  };
- function defeat(m){for(const [id,v] of mobs)if(v.summoner===m.id)mobs.delete(id);return !!lifecycle&&lifecycle.monsterDefeated(m.questSessionId,m.questKey);}
- function status(p){const s=lifecycle?.snapshot(),v=s?.players.find(v=>v.characterId===p.characterId);return {enabled:ready(),active:p.zone===ROOM&&!!v?.active,queued:p.zone===QUEUE,remaining:v?.active?s.remainingMonsters:null,completed:!!getStore()?.hasCompletion(p.characterId,STORAGE)};}
+ function defeat(m){for(const [id,v] of mobs)if(v.summoner===m.id)mobs.delete(id);if(trial?.sessionId&&trial.sessionId===m.questSessionId)return trial.remaining.delete(m.questKey);return !!lifecycle&&lifecycle.monsterDefeated(m.questSessionId,m.questKey);}
+ function status(p){const s=lifecycle?.snapshot(),v=s?.players.find(v=>v.characterId===p.characterId);const ownTrial=isTrial(p);return {enabled:ready()&&!trial,soloAuthorized:soloAllowed(p),soloReady:soloReady(p),solo:ownTrial,active:p.zone===ROOM&&(ownTrial||!!v?.active),queued:p.zone===QUEUE,remaining:ownTrial&&trial.sessionId?trial.remaining.size:v?.active?s.remainingMonsters:null,trialClaimed:ownTrial&&trial.claimed,completed:!!getStore()?.hasCompletion(p.characterId,STORAGE)};}
  function mapFor(p){if(p.zone!==ROOM&&p.zone!==QUEUE)return null;const m=api.map;return {origin:m.origin,palette:m.palette,alphabet:m.alphabet,rows:m.rows,objects:m.objects,rewards:m.rewards,start:p.zone===QUEUE?16:0,end:p.zone===QUEUE?38:22,fields:fieldView(p,clock()),...status(p)};}
  const d=api.reference.monsterReference;types[d.name]={lookType:d.lookType,hp:d.hp,xp:d.xp,speed:d.speed,armor:d.armor,defense:d.defense,corpse:d.corpse,damage:Math.abs(d.attacks[0].maxDamage),minDamage:Math.abs(d.attacks[0].minDamage),interval:d.attacks[0].interval,runHealth:0,loot:LOOT,elements:Object.fromEntries(Object.entries(d.resistances).map(([k,v])=>[k.replace(/^COMBAT_/,""),v])),ranged:[],source:d.source};
  
@@ -235,7 +248,7 @@ function createQuestRuntime(api){
  }
 
  types[FIRE.name]={...FIRE,damage:100,minDamage:0,interval:2000,runHealth:0,loot:[],elements:FIRE.resistances,ranged:[]};
- return {queue,activate,claim,exit,defeat,status,mapFor,tickSpecial,tickFields};
+ return {queue,soloQueue,activate,claim,exit,defeat,status,mapFor,tickSpecial,tickFields};
 }
 module.exports.createQuestRuntime=createQuestRuntime;
 })();
