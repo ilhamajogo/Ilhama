@@ -153,9 +153,9 @@ function createQuestRuntime(api){
  let lifecycle=null,storeRef=null;
 
  // Owner-only solo trial, independent of the durable four-player quest.
- // No durable run, XP, item, gold, or completion may be written from this trial.
+ // Test completion is separately recorded; no durable official quest reward, XP or gold.
  let trial=null;
- const approach={"x":33213,"y":31671,"z":13};
+ const approach={"x":33213,"y":31671,"z":13},exitPortal={"x":33235,"y":31659,"z":13,"itemId":1949};
  function soloAllowed(p){return !!p&&p.level>=1000&&api.soloAuthorized?.(p)===true;}
  function soloMapReady(){const g=geometry(),plan=g?.plan(api.reference.sourceRoom);if(!g||!plan?.coordinatesValid||plan.missingIds?.length)return false;return [ENTRY[0],SPAWN[0],...MONSTERS].every(v=>{const p=g.toLocal(v);return p&&g.walk(p.x,p.y);});}
  function soloReason(p){
@@ -178,8 +178,10 @@ function createQuestRuntime(api){
  function soloEnter(p){return soloQueue(p);}
  function isTrial(p){return !!trial&&p?.questTrial===true&&p.id===trial.owner&&p.characterId===trial.character&&p.accountId===trial.account;}
  function soloStart(p){if(!isTrial(p)||p.zone!==QUEUE||trial.sessionId||!soloAllowed(p)||!soloMapReady()||!equal(pos(p),ENTRY[0])||!adapter.roomEmpty())throw Error("Aproxime-se da alavanca original.");const monsters=MONSTERS.map((position,i)=>({key:"angry-demon-"+(i+1),name:"Angry Demon",position:copy(position),respawn:false}));const result=adapter.startAtomic({players:[{id:p.id,characterId:p.characterId,accountId:p.accountId,destination:copy(SPAWN[0])}],monsters},{reserve(){return true;}});trial.sessionId=result.sessionId;trial.remaining=new Set(monsters.map(m=>m.key));tickDoors();p.notice="Teste solo iniciado: seis Angry Demons. Progresso temporário.";return true;}
- function soloClaim(p,uid){const chest=CHESTS.find(v=>v.uid===uid);if(!isTrial(p)||p.zone!==ROOM||!trial.sessionId||p.questSessionId!==trial.sessionId||p.hp<=0||!chest||!near(pos(p),chest))throw Error("Aproxime-se de um baú original.");if(trial.claimed)throw Error("Recompensa de teste já escolhida.");const id=chest.container||chest.itemId,sealed=!!chest.container,next={...p.loot},n=(next[id]||0)+chest.count;if(sealed&&p.questPresent||!Number.isSafeInteger(n)||n<1||!next[id]&&Object.keys(next).length>=api.trialCapacity(p))throw Error("Mochila cheia ou presente já existente.");next[id]=n;p.loot=next;if(sealed){p.questPresent=true;trial.sealed=true;}trial.claimed=true;p.autoActionDirty=true;p.notice="Recompensa de teste recebida: "+({6085:"Demon Armor",6086:"Magic Sword",6087:"Stonecutter Axe",6088:"Present — Annihilation Bear"})[uid]+". Veja o inventário.";return true;}
+ function soloClaim(p,uid){const chest=CHESTS.find(v=>v.uid===uid);if(!isTrial(p)||p.zone!==ROOM||!trial.sessionId||p.questSessionId!==trial.sessionId||p.hp<=0||!chest||!near(pos(p),chest))throw Error("Aproxime-se de um baú original.");if(trial.claimed)throw Error("Recompensa de teste já escolhida.");const id=chest.container||chest.itemId,sealed=!!chest.container,next={...p.loot},n=(next[id]||0)+chest.count;if(sealed&&p.questPresent||!Number.isSafeInteger(n)||n<1||!next[id]&&Object.keys(next).length>=api.trialCapacity(p))throw Error("Mochila cheia ou presente já existente.");next[id]=n;if(api.recordTrialComplete(p)!==true)throw Error("Falha ao registrar conclusão de teste.");p.loot=next;if(sealed){p.questPresent=true;trial.sealed=true;}trial.claimed=true;p.autoActionDirty=true;p.notice="Recompensa de teste recebida: "+({6085:"Demon Armor",6086:"Magic Sword",6087:"Stonecutter Axe",6088:"Present — Annihilation Bear"})[uid]+". Veja o inventário.";return true;}
  function soloOpenPresent(p){if(!isTrial(p)||p.zone!==ROOM||!trial.sealed||!p.questPresent||!(p.loot[2856]>0)||p.hp<=0)throw Error("Presente de teste indisponível.");const next={...p.loot};if(--next[2856]===0)delete next[2856];const n=(next[3213]||0)+1;if(!Number.isSafeInteger(n)||!next[3213]&&Object.keys(next).length>=api.trialCapacity(p))throw Error("Mochila cheia.");next[3213]=n;p.loot=next;p.questPresent=false;trial.sealed=false;p.autoActionDirty=true;p.notice="Annihilation Bear recebido no inventário de teste.";return true;}
+ function usePortal(p){if(!p||p.zone!==ROOM||p.hp<=0||!near(pos(p),exitPortal))throw Error("Aproxime-se do portal de saída.");if(isTrial(p)?!trial.claimed:!getStore()?.hasCompletion(p.characterId,STORAGE))throw Error("Escolha uma recompensa antes de sair pelo portal.");return exit(p,"exit");}
+ function trialPaused(){const p=trial&&players.get(trial.owner);return !!p?.disconnectedUntil;}
  function soloExit(p,reason){if(!isTrial(p))return false;const saved=trial.backup,id=trial.sessionId;trial=null;if(id)adapter.close(id);burns.delete(p.id);contacts.delete(p.id);for(const k of Object.keys(p))delete p[k];Object.assign(p,saved);tickDoors();p.notice=reason==="death"?"Teste encerrado: personagem restaurado.":"Teste encerrado. Seu personagem foi restaurado.";return true;}
 
 
@@ -197,7 +199,7 @@ function createQuestRuntime(api){
  function tickFields(now,ctx){
   for(const [k,f] of fields)if(!stage(f,now))fields.delete(k);
   for(const p of players.values()){
-   if(p.zone!==ROOM||!p.questSessionId||p.hp<=0){burns.delete(p.id);contacts.delete(p.id);continue;}
+   if(p.disconnectedUntil&&isTrial(p))continue;if(p.zone!==ROOM||!p.questSessionId||p.hp<=0){burns.delete(p.id);contacts.delete(p.id);continue;}
    const key=p.x+","+p.y,f=fields.get(key),s=f?.session===p.questSessionId?stage(f,now):null,contact=s?key+":"+f.revision:"";
    if(contacts.get(p.id)!==contact){contacts.set(p.id,contact);if(s?.damage&&s.count&&s.tick){const old=burns.get(p.id);if(!old||old.damage*old.left<s.damage*s.count)burns.set(p.id,{damage:s.damage,left:s.count,next:now+s.tick,tick:s.tick,session:p.questSessionId,owner:f.owner});}}
    const burn=burns.get(p.id);if(!burn||burn.session!==p.questSessionId)continue;
@@ -218,7 +220,7 @@ function createQuestRuntime(api){
  function useDoor(p,x,y){
   if(!p||![QUEUE,ROOM].includes(p.zone)||p.hp<=0||!Number.isInteger(x)||!Number.isInteger(y)||Math.abs(p.x-x)+Math.abs(p.y-y)!==1)throw Error("Aproxime-se da porta e toque nela.");
   const g=geometry(),d=g?.doorInfo(x,y);
-  if(!d||d.zone!==p.zone||!d.passable)throw Error("Porta original indisponível.");
+  if(!d||d.zone!==p.zone||!d.passable)throw Error("Porta original indisponível.");if(p.zone===ROOM&&equal(d.position,exitPortal))return usePortal(p);
   if(p.zone===ROOM){
    if(d.kind!=="ordinaryDoor")throw Error("Porta inválida nesta sala.");
    if(isTrial(p)){if(!soloAllowed(p)||!trial.sessionId||p.questSessionId!==trial.sessionId)throw Error("Teste não autorizado.");}
@@ -255,13 +257,13 @@ function createQuestRuntime(api){
   close(id){for(const [k,f] of fields)if(f.session===id)fields.delete(k);for(const [k,b] of burns)if(b.session===id)burns.delete(k);contacts.clear();for(const [k,m] of mobs)if(m.questSessionId===id)mobs.delete(k);for(const [k,c] of corpses)if(c.zone===ROOM)corpses.delete(k);}
  };
  function defeat(m){for(const [id,v] of mobs)if(v.summoner===m.id)mobs.delete(id);if(trial?.sessionId&&trial.sessionId===m.questSessionId)return trial.remaining.delete(m.questKey);return !!lifecycle&&lifecycle.monsterDefeated(m.questSessionId,m.questKey);}
- function status(p){const s=lifecycle?.snapshot(),v=s?.players.find(v=>v.characterId===p.characterId);const ownTrial=isTrial(p);return {enabled:ready()&&!trial,soloAuthorized:soloAllowed(p),soloReady:soloReady(p),soloReason:p.name==="Felipe"?soloReason(p):null,solo:ownTrial,active:p.zone===ROOM&&(ownTrial||!!v?.active),queued:p.zone===QUEUE,remaining:ownTrial&&trial.sessionId?trial.remaining.size:v?.active?s.remainingMonsters:null,trialClaimed:ownTrial&&trial.claimed,completed:!!getStore()?.hasCompletion(p.characterId,STORAGE)};}
- function mapFor(p){if(p.zone!==ROOM&&p.zone!==QUEUE)return null;const m=api.map;return {origin:m.origin,palette:m.palette,alphabet:m.alphabet,rows:m.rows,objects:m.objects,doors:(geometry()?.doorStates()||[]).filter(d=>d.zone===p.zone),leverUsed:!!(trial?.sessionId||lifecycle?.snapshot()||getStore()&&!getStore().dayAvailable(utcDay(clock()))),rewards:m.rewards,start:p.zone===QUEUE?16:0,end:p.zone===QUEUE?38:22,fields:fieldView(p,clock()),...status(p)};}
+ function status(p){const s=lifecycle?.snapshot(),v=s?.players.find(v=>v.characterId===p.characterId);const ownTrial=isTrial(p);return {enabled:ready()&&!trial,soloAuthorized:soloAllowed(p),soloReady:soloReady(p),soloReason:p.name==="Felipe"?soloReason(p):null,solo:ownTrial,active:p.zone===ROOM&&(ownTrial||!!v?.active),queued:p.zone===QUEUE,remaining:ownTrial&&trial.sessionId?trial.remaining.size:v?.active?s.remainingMonsters:null,trialClaimed:ownTrial&&trial.claimed,testCompleted:!!api.testCompleted?.(p),completed:!!getStore()?.hasCompletion(p.characterId,STORAGE)};}
+ function mapFor(p){if(p.zone!==ROOM&&p.zone!==QUEUE)return null;const m=api.map;return {origin:m.origin,palette:m.palette,alphabet:m.alphabet,rows:m.rows,objects:m.objects,doors:(geometry()?.doorStates()||[]).filter(d=>d.zone===p.zone&&!(d.position.x===exitPortal.x&&d.position.y===exitPortal.y)),exitPortal:p.zone===ROOM?{...geometry().toLocal(exitPortal),itemId:exitPortal.itemId}:null,leverUsed:!!(trial?.sessionId||lifecycle?.snapshot()||getStore()&&!getStore().dayAvailable(utcDay(clock()))),rewards:m.rewards,start:p.zone===QUEUE?16:0,end:p.zone===QUEUE?38:22,fields:fieldView(p,clock()),...status(p)};}
  const d=api.reference.monsterReference;types[d.name]={lookType:d.lookType,hp:d.hp,xp:d.xp,speed:d.speed,armor:d.armor,defense:d.defense,corpse:d.corpse,damage:Math.abs(d.attacks[0].maxDamage),minDamage:Math.abs(d.attacks[0].minDamage),interval:d.attacks[0].interval,runHealth:0,loot:LOOT,elements:Object.fromEntries(Object.entries(d.resistances).map(([k,v])=>[k.replace(/^COMBAT_/,""),v])),ranged:[],source:d.source};
  
  /* Quest spell execution: original radius matrix, directional beam and source spell parameters; native parity still requires playtesting. */
  function tickSpecial(m,now,ctx){
-  if(!m.noRespawn||!m.hp||m.zone!==ROOM)return;
+  if(!m.noRespawn||!m.hp||m.zone!==ROOM||trialPaused())return;
   const source=m.name==="Angry Demon"?api.reference.monsterReference: m.name==="Fire Elemental"?FIRE:null;if(!source)return;
   const targets=[...players.values()].filter(p=>p.zone===ROOM&&p.questSessionId===m.questSessionId&&p.hp>0),distance=(a,b)=>Math.max(Math.abs(a.x-b.x),Math.abs(a.y-b.y)),target=targets.filter(p=>distance(m,p)<=7&&ctx.line(m,p)).sort((a,b)=>distance(m,a)-distance(m,b))[0];
   m.specialAt??={};const due=(key,a)=>{if(now<(m.specialAt[key]||0))return false;m.specialAt[key]=now+a.interval;return ctx.rng()*100<Math.min(100,a.chance);};
@@ -288,7 +290,7 @@ function createQuestRuntime(api){
  }
 
  types[FIRE.name]={...FIRE,damage:100,minDamage:0,interval:2000,runHealth:0,loot:[],elements:FIRE.resistances,ranged:[]};
- return {queue,soloQueue,soloEnter,soloOpenPresent,activate,claim,exit,defeat,status,mapFor,tickSpecial,tickFields,useDoor,tickDoors};
+ return {queue,soloQueue,soloEnter,soloOpenPresent,activate,claim,exit,defeat,status,mapFor,tickSpecial,tickFields,useDoor,tickDoors,usePortal,trialPaused};
 }
 module.exports.createQuestRuntime=createQuestRuntime;
 })();
