@@ -1,14 +1,14 @@
 {
   "uniqueReferences": 1573,
   "references": 1573,
-  "existingIntegrated": 1176,
-  "newIntegrated": 13,
-  "integratedAfter": 1184,
-  "remainingReferenceOnly": 390,
+  "existingIntegrated": 1189,
+  "newIntegrated": 24,
+  "integratedAfter": 1208,
+  "remainingReferenceOnly": 366,
   "byReason": {
     "special or other slot": 109,
     "special projectile or test variant": 17,
-    "unsupported native modifiers": 190,
+    "unsupported native modifiers": 166,
     "nonstandard shield": 7,
     "no verified passive accessory effect": 13,
     "nonstandard melee item": 40,
@@ -18,278 +18,638 @@
   },
   "added": [
     {
-      "id": 16161,
-      "name": "crystalline axe",
+      "id": 28826,
+      "name": "deepling fork",
       "slot": "weapon",
       "source": "data/items/items.xml",
-      "weight": 7600,
-      "defense": 29,
-      "attack": 51,
-      "level": 120,
-      "extradef": 3,
-      "weaponType": "axe",
-      "kind": "melee",
-      "range": 1,
-      "imbuementslot": 1,
-      "bonuses": {
-        "skillaxe": 1,
-        "imbuementslot": 1
-      }
-    },
-    {
-      "id": 16162,
-      "name": "mycological mace",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 5900,
-      "defense": 31,
-      "attack": 50,
-      "level": 120,
-      "extradef": 3,
-      "weaponType": "club",
-      "kind": "melee",
-      "range": 1,
-      "imbuementslot": 1,
-      "bonuses": {
-        "skillclub": 1,
-        "imbuementslot": 1
-      }
-    },
-    {
-      "id": 16175,
-      "name": "shiny blade",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 4500,
-      "defense": 35,
-      "attack": 49,
-      "level": 120,
-      "extradef": 2,
-      "weaponType": "sword",
-      "kind": "melee",
-      "range": 1,
-      "imbuementslot": 1,
-      "bonuses": {
-        "skillsword": 1,
-        "imbuementslot": 1
-      }
-    },
-    {
-      "id": 20066,
-      "name": "umbral masterblade",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 5500,
-      "defense": 31,
-      "attack": 52,
-      "level": 250,
-      "extradef": 3,
+      "weight": 3300,
+      "level": 230,
       "voc": [
-        "Knight",
-        "Elite Knight"
+        "Sorcerer",
+        "Druid",
+        "Master Sorcerer",
+        "Elder Druid"
       ],
-      "weaponType": "sword",
-      "kind": "melee",
-      "range": 1,
-      "imbuementslot": 1,
+      "weaponType": "wand",
+      "kind": "magic",
+      "mana": 23,
+      "min": 80,
+      "max": 120,
+      "range": 5,
+      "element": "ICEDAMAGE",
+      "missile": 37,
+      "imbuementslot": 2,
       "bonuses": {
-        "skillsword": 1,
-        "imbuementslot": 1
+        "magiclevelpoints": 2,
+        "absorbpercentholy": 8,
+        "criticalhitdamage": 2500,
+        "criticalhitchance": 1000,
+        "imbuementslot": 2
       }
     },
     {
-      "id": 20072,
-      "name": "umbral master axe",
+      "id": 30399,
+      "name": "cobra wand",
       "slot": "weapon",
       "source": "data/items/items.xml",
-      "weight": 8000,
-      "defense": 30,
-      "attack": 53,
-      "level": 250,
-      "extradef": 3,
+      "weight": 1900,
+      "level": 270,
       "voc": [
-        "Knight",
-        "Elite Knight"
+        "Sorcerer",
+        "Master Sorcerer"
       ],
-      "weaponType": "axe",
-      "kind": "melee",
-      "range": 1,
-      "imbuementslot": 1,
-      "bonuses": {
-        "skillaxe": 1,
-        "imbuementslot": 1
-      }
-    },
-    {
-      "id": 20078,
-      "name": "umbral master mace",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 8000,
-      "defense": 30,
-      "attack": 52,
-      "level": 250,
-      "extradef": 3,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "weaponType": "club",
-      "kind": "melee",
-      "range": 1,
-      "imbuementslot": 1,
-      "bonuses": {
-        "skillclub": 1,
-        "imbuementslot": 1
-      }
-    },
-    {
-      "id": 28829,
-      "name": "rotten demonbone",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 18000,
-      "armor": 1,
-      "defense": 40,
-      "attack": 46,
-      "level": 80,
-      "extradef": -1,
-      "weaponType": "club",
-      "kind": "melee",
-      "range": 1,
+      "weaponType": "wand",
+      "kind": "magic",
+      "mana": 22,
+      "min": 94,
+      "max": 100,
+      "range": 4,
+      "element": "ENERGYDAMAGE",
+      "missile": 5,
       "imbuementslot": 2,
       "bonuses": {
-        "absorbpercentpoison": 3,
+        "magiclevelpoints": 2,
+        "criticalhitdamage": 3500,
+        "criticalhitchance": 1000,
         "imbuementslot": 2
       }
     },
     {
-      "id": 28830,
-      "name": "energized demonbone",
+      "id": 30400,
+      "name": "cobra rod",
       "slot": "weapon",
       "source": "data/items/items.xml",
-      "weight": 18000,
-      "armor": 1,
-      "defense": 40,
-      "attack": 46,
-      "level": 80,
-      "extradef": -1,
-      "weaponType": "club",
-      "kind": "melee",
-      "range": 1,
-      "imbuementslot": 2,
-      "bonuses": {
-        "absorbpercentenergy": 3,
-        "imbuementslot": 2
-      }
-    },
-    {
-      "id": 28831,
-      "name": "unliving demonbone",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 18000,
-      "armor": 1,
-      "defense": 40,
-      "attack": 46,
-      "level": 80,
-      "extradef": -1,
-      "weaponType": "club",
-      "kind": "melee",
-      "range": 1,
-      "imbuementslot": 2,
-      "bonuses": {
-        "absorbpercentdeath": 3,
-        "imbuementslot": 2
-      }
-    },
-    {
-      "id": 28832,
-      "name": "sulphurous demonbone",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 18000,
-      "armor": 1,
-      "defense": 40,
-      "attack": 46,
-      "level": 80,
-      "extradef": -1,
-      "weaponType": "club",
-      "kind": "melee",
-      "range": 1,
-      "imbuementslot": 2,
-      "bonuses": {
-        "absorbpercentfire": 3,
-        "imbuementslot": 2
-      }
-    },
-    {
-      "id": 30398,
-      "name": "cobra sword",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 6300,
-      "defense": 31,
-      "attack": 52,
+      "weight": 2500,
       "level": 220,
-      "extradef": 2,
       "voc": [
-        "Knight",
-        "Elite Knight"
+        "Druid",
+        "Elder Druid"
       ],
-      "weaponType": "sword",
-      "kind": "melee",
-      "range": 1,
+      "weaponType": "wand",
+      "kind": "magic",
+      "mana": 21,
+      "min": 70,
+      "max": 110,
+      "range": 5,
+      "element": "EARTHDAMAGE",
+      "missile": 39,
       "imbuementslot": 2,
       "bonuses": {
-        "skillsword": 3,
+        "magiclevelpoints": 2,
+        "lifeleechamount": 1800,
+        "lifeleechchance": 100,
         "imbuementslot": 2
       }
     },
     {
-      "id": 35515,
-      "name": "throwing axe",
+      "id": 34090,
+      "name": "soultainter",
       "slot": "weapon",
       "source": "data/items/items.xml",
-      "weight": 4700,
-      "defense": 30,
-      "attack": 51,
-      "level": 150,
-      "extradef": 2,
+      "weight": 1900,
+      "level": 400,
+      "voc": [
+        "Sorcerer",
+        "Master Sorcerer"
+      ],
+      "weaponType": "wand",
+      "kind": "magic",
+      "mana": 21,
+      "min": 100,
+      "max": 120,
+      "range": 6,
+      "element": "DEATHDAMAGE",
+      "missile": 32,
+      "imbuementslot": 2,
+      "bonuses": {
+        "magiclevelpoints": 5,
+        "absorbpercentdeath": 12,
+        "criticalhitdamage": 1000,
+        "imbuementslot": 2
+      }
+    },
+    {
+      "id": 34091,
+      "name": "soulhexer",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 2500,
+      "level": 400,
+      "voc": [
+        "Druid",
+        "Elder Druid"
+      ],
+      "weaponType": "wand",
+      "kind": "magic",
+      "mana": 21,
+      "min": 98,
+      "max": 118,
+      "range": 6,
+      "element": "ICEDAMAGE",
+      "missile": 37,
+      "imbuementslot": 2,
+      "bonuses": {
+        "magiclevelpoints": 5,
+        "absorbpercentice": 12,
+        "lifeleechamount": 500,
+        "lifeleechchance": 100,
+        "manaleechamount": 300,
+        "manaleechchance": 100,
+        "imbuementslot": 2
+      }
+    },
+    {
+      "id": 34151,
+      "name": "lion rod",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 2600,
+      "level": 270,
+      "voc": [
+        "Druid",
+        "Elder Druid"
+      ],
+      "weaponType": "wand",
+      "kind": "magic",
+      "mana": 20,
+      "min": 85,
+      "max": 105,
+      "range": 5,
+      "element": "ICEDAMAGE",
+      "missile": 37,
+      "imbuementslot": 2,
+      "bonuses": {
+        "magiclevelpoints": 2,
+        "criticalhitdamage": 3500,
+        "criticalhitchance": 1000,
+        "imbuementslot": 2
+      }
+    },
+    {
+      "id": 34152,
+      "name": "lion wand",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 2100,
+      "level": 220,
+      "voc": [
+        "Sorcerer",
+        "Master Sorcerer"
+      ],
+      "weaponType": "wand",
+      "kind": "magic",
+      "mana": 21,
+      "min": 89,
+      "max": 109,
+      "range": 5,
+      "element": "ICEDAMAGE",
+      "missile": 37,
+      "imbuementslot": 2,
+      "bonuses": {
+        "magiclevelpoints": 2,
+        "lifeleechamount": 1800,
+        "lifeleechchance": 100,
+        "imbuementslot": 2
+      }
+    },
+    {
+      "id": 36656,
+      "name": "eldritch shield",
+      "slot": "shield",
+      "source": "data/items/items.xml",
+      "weight": 6900,
+      "defense": 39,
+      "level": 270,
       "voc": [
         "Knight",
         "Elite Knight"
       ],
-      "weaponType": "axe",
-      "kind": "melee",
-      "range": 1,
       "imbuementslot": 1,
       "bonuses": {
-        "skillaxe": 2,
+        "absorbpercentphysical": 4,
+        "reflectdamage": 42,
         "imbuementslot": 1
       }
     },
     {
-      "id": 39157,
-      "name": "naga club",
+      "id": 36672,
+      "name": "eldritch folio",
+      "slot": "shield",
+      "source": "data/items/items.xml",
+      "weight": 2800,
+      "defense": 21,
+      "level": 300,
+      "voc": [
+        "Sorcerer",
+        "Master Sorcerer"
+      ],
+      "imbuementslot": 1,
+      "bonuses": {
+        "magiclevelpoints": 4,
+        "absorbpercentpoison": 6,
+        "deathmagiclevelpoints": 1,
+        "magicshieldcapacityflat": 80,
+        "magicshieldcapacitypercent": 8,
+        "imbuementslot": 1
+      }
+    },
+    {
+      "id": 36673,
+      "name": "eldritch tome",
+      "slot": "shield",
+      "source": "data/items/items.xml",
+      "weight": 2600,
+      "defense": 21,
+      "level": 300,
+      "voc": [
+        "Druid",
+        "Elder Druid"
+      ],
+      "imbuementslot": 1,
+      "bonuses": {
+        "magiclevelpoints": 4,
+        "absorbpercentfire": 6,
+        "earthmagiclevelpoints": 1,
+        "magicshieldcapacityflat": 80,
+        "magicshieldcapacitypercent": 8,
+        "imbuementslot": 1
+      }
+    },
+    {
+      "id": 36674,
+      "name": "eldritch rod",
       "slot": "weapon",
       "source": "data/items/items.xml",
-      "weight": 6000,
-      "defense": 31,
-      "attack": 52,
-      "level": 300,
-      "extradef": 3,
+      "weight": 3500,
+      "level": 250,
+      "voc": [
+        "Druid",
+        "Elder Druid"
+      ],
+      "weaponType": "wand",
+      "kind": "magic",
+      "mana": 22,
+      "min": 85,
+      "max": 105,
+      "range": 4,
+      "element": "ICEDAMAGE",
+      "missile": 29,
+      "imbuementslot": 2,
+      "bonuses": {
+        "magiclevelpoints": 2,
+        "absorbpercentpoison": 4,
+        "healingmagiclevelpoints": 2,
+        "imbuementslot": 2
+      }
+    },
+    {
+      "id": 36675,
+      "name": "gilded eldritch rod",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 3600,
+      "level": 250,
+      "voc": [
+        "Druid",
+        "Elder Druid"
+      ],
+      "weaponType": "wand",
+      "kind": "magic",
+      "mana": 22,
+      "min": 85,
+      "max": 105,
+      "range": 4,
+      "element": "ICEDAMAGE",
+      "missile": 29,
+      "imbuementslot": 2,
+      "bonuses": {
+        "magiclevelpoints": 2,
+        "absorbpercentpoison": 4,
+        "healingmagiclevelpoints": 2,
+        "imbuementslot": 2
+      }
+    },
+    {
+      "id": 39147,
+      "name": "spiritthorn armor",
+      "slot": "body",
+      "source": "data/items/items.xml",
+      "weight": 16000,
+      "armor": 20,
+      "level": 400,
       "voc": [
         "Knight",
         "Elite Knight"
       ],
-      "weaponType": "club",
-      "kind": "melee",
-      "range": 1,
+      "imbuementslot": 2,
+      "bonuses": {
+        "skillclub": 4,
+        "skillsword": 4,
+        "skillaxe": 4,
+        "absorbpercentphysical": 13,
+        "reflectdamage": 19,
+        "imbuementslot": 2
+      }
+    },
+    {
+      "id": 39148,
+      "name": "spiritthorn helmet",
+      "slot": "head",
+      "source": "data/items/items.xml",
+      "weight": 4400,
+      "armor": 12,
+      "level": 400,
+      "voc": [
+        "Knight",
+        "Elite Knight"
+      ],
       "imbuementslot": 2,
       "bonuses": {
         "skillclub": 3,
+        "skillsword": 3,
+        "skillaxe": 3,
+        "absorbpercentphysical": 6,
+        "absorbpercentenergy": 10,
+        "reflectdamage": 13,
         "imbuementslot": 2
+      }
+    },
+    {
+      "id": 39162,
+      "name": "naga wand",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 2800,
+      "level": 250,
+      "voc": [
+        "Sorcerer",
+        "Master Sorcerer"
+      ],
+      "weaponType": "wand",
+      "kind": "magic",
+      "mana": 21,
+      "min": 90,
+      "max": 120,
+      "range": 6,
+      "element": "ENERGYDAMAGE",
+      "missile": 5,
+      "imbuementslot": 2,
+      "bonuses": {
+        "magiclevelpoints": 2,
+        "absorbpercentice": 4,
+        "energymagiclevelpoints": 2,
+        "imbuementslot": 2
+      }
+    },
+    {
+      "id": 39163,
+      "name": "naga rod",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 2900,
+      "level": 250,
+      "voc": [
+        "Druid",
+        "Elder Druid"
+      ],
+      "weaponType": "wand",
+      "kind": "magic",
+      "mana": 22,
+      "min": 90,
+      "max": 110,
+      "range": 5,
+      "element": "ICEDAMAGE",
+      "missile": 37,
+      "imbuementslot": 2,
+      "bonuses": {
+        "magiclevelpoints": 2,
+        "absorbpercentfire": 4,
+        "icemagiclevelpoints": 2,
+        "imbuementslot": 2
+      }
+    },
+    {
+      "id": 49528,
+      "name": "inferniarch wand",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 2400,
+      "level": 300,
+      "voc": [
+        "Sorcerer",
+        "Master Sorcerer"
+      ],
+      "weaponType": "wand",
+      "kind": "magic",
+      "mana": 21,
+      "min": 95,
+      "max": 115,
+      "range": 5,
+      "element": "DEATHDAMAGE",
+      "missile": 11,
+      "imbuementslot": 2,
+      "bonuses": {
+        "magiclevelpoints": 3,
+        "absorbpercentearth": 5,
+        "firemagiclevelpoints": 1,
+        "imbuementslot": 2
+      }
+    },
+    {
+      "id": 49529,
+      "name": "inferniarch rod",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 2200,
+      "level": 300,
+      "voc": [
+        "Druid",
+        "Elder Druid"
+      ],
+      "weaponType": "wand",
+      "kind": "magic",
+      "mana": 20,
+      "min": 90,
+      "max": 110,
+      "range": 5,
+      "element": "EARTHDAMAGE",
+      "missile": 30,
+      "imbuementslot": 2,
+      "bonuses": {
+        "magiclevelpoints": 3,
+        "absorbpercentdeath": 5,
+        "earthmagiclevelpoints": 1,
+        "imbuementslot": 2
+      }
+    },
+    {
+      "id": 49882,
+      "name": "rending inferniarch wand",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 2400,
+      "level": 300,
+      "voc": [
+        "Sorcerer",
+        "Master Sorcerer"
+      ],
+      "weaponType": "wand",
+      "kind": "magic",
+      "mana": 21,
+      "min": 95,
+      "max": 115,
+      "range": 5,
+      "element": "DEATHDAMAGE",
+      "missile": 11,
+      "imbuementslot": 1,
+      "bonuses": {
+        "magiclevelpoints": 3,
+        "absorbpercentearth": 5,
+        "firemagiclevelpoints": 1,
+        "criticalhitdamage": 5800,
+        "criticalhitchance": 1000,
+        "imbuementslot": 1
+      }
+    },
+    {
+      "id": 49883,
+      "name": "draining inferniarch wand",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 2400,
+      "level": 300,
+      "voc": [
+        "Sorcerer",
+        "Master Sorcerer"
+      ],
+      "weaponType": "wand",
+      "kind": "magic",
+      "mana": 21,
+      "min": 95,
+      "max": 115,
+      "range": 5,
+      "element": "DEATHDAMAGE",
+      "missile": 11,
+      "imbuementslot": 1,
+      "bonuses": {
+        "magiclevelpoints": 3,
+        "absorbpercentearth": 5,
+        "firemagiclevelpoints": 1,
+        "lifeleechamount": 2900,
+        "imbuementslot": 1
+      }
+    },
+    {
+      "id": 49884,
+      "name": "siphoning inferniarch wand",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 2400,
+      "level": 300,
+      "voc": [
+        "Sorcerer",
+        "Master Sorcerer"
+      ],
+      "weaponType": "wand",
+      "kind": "magic",
+      "mana": 21,
+      "min": 95,
+      "max": 115,
+      "range": 5,
+      "element": "DEATHDAMAGE",
+      "missile": 11,
+      "imbuementslot": 1,
+      "bonuses": {
+        "magiclevelpoints": 3,
+        "absorbpercentearth": 5,
+        "firemagiclevelpoints": 1,
+        "manaleechamount": 1000,
+        "imbuementslot": 1
+      }
+    },
+    {
+      "id": 49885,
+      "name": "rending inferniarch rod",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 2200,
+      "level": 300,
+      "voc": [
+        "Druid",
+        "Elder Druid"
+      ],
+      "weaponType": "wand",
+      "kind": "magic",
+      "mana": 20,
+      "min": 90,
+      "max": 110,
+      "range": 5,
+      "element": "EARTHDAMAGE",
+      "missile": 30,
+      "imbuementslot": 1,
+      "bonuses": {
+        "magiclevelpoints": 3,
+        "absorbpercentdeath": 5,
+        "earthmagiclevelpoints": 1,
+        "criticalhitdamage": 5800,
+        "criticalhitchance": 1000,
+        "imbuementslot": 1
+      }
+    },
+    {
+      "id": 49886,
+      "name": "draining inferniarch rod",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 2200,
+      "level": 300,
+      "voc": [
+        "Druid",
+        "Elder Druid"
+      ],
+      "weaponType": "wand",
+      "kind": "magic",
+      "mana": 20,
+      "min": 90,
+      "max": 110,
+      "range": 5,
+      "element": "EARTHDAMAGE",
+      "missile": 30,
+      "imbuementslot": 1,
+      "bonuses": {
+        "magiclevelpoints": 3,
+        "absorbpercentdeath": 5,
+        "earthmagiclevelpoints": 1,
+        "lifeleechamount": 2900,
+        "imbuementslot": 1
+      }
+    },
+    {
+      "id": 49887,
+      "name": "siphoning inferniarch rod",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 2200,
+      "level": 300,
+      "voc": [
+        "Druid",
+        "Elder Druid"
+      ],
+      "weaponType": "wand",
+      "kind": "magic",
+      "mana": 20,
+      "min": 90,
+      "max": 110,
+      "range": 5,
+      "element": "EARTHDAMAGE",
+      "missile": 30,
+      "imbuementslot": 1,
+      "bonuses": {
+        "magiclevelpoints": 3,
+        "absorbpercentdeath": 5,
+        "earthmagiclevelpoints": 1,
+        "manaleechamount": 1000,
+        "imbuementslot": 1
       }
     }
   ],
@@ -783,7 +1143,6 @@
       "name": "shimmer rod",
       "reason": "unsupported native modifiers",
       "details": [
-        "shoottype=smallice",
         "showduration=0",
         "duration=604800",
         "decayto=0"
@@ -809,7 +1168,6 @@
       "name": "shimmer wand",
       "reason": "unsupported native modifiers",
       "details": [
-        "shoottype=energy",
         "showduration=0",
         "duration=604800",
         "decayto=0"
@@ -1275,14 +1633,6 @@
       "reason": "no native defensive value"
     },
     {
-      "id": 28826,
-      "name": "deepling fork",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "shoottype=smallice"
-      ]
-    },
-    {
       "id": 28887,
       "name": "journal shield",
       "reason": "nonstandard shield"
@@ -1334,22 +1684,6 @@
       "id": 30279,
       "name": "frozen claw",
       "reason": "special or other slot"
-    },
-    {
-      "id": 30399,
-      "name": "cobra wand",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "shoottype=energy"
-      ]
-    },
-    {
-      "id": 30400,
-      "name": "cobra rod",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "shoottype=smallearth"
-      ]
     },
     {
       "id": 31263,
@@ -1421,38 +1755,6 @@
       "reason": "special or other slot"
     },
     {
-      "id": 34090,
-      "name": "soultainter",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "shoottype=suddendeath"
-      ]
-    },
-    {
-      "id": 34091,
-      "name": "soulhexer",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "shoottype=smallice"
-      ]
-    },
-    {
-      "id": 34151,
-      "name": "lion rod",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "shoottype=smallice"
-      ]
-    },
-    {
-      "id": 34152,
-      "name": "lion wand",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "shoottype=smallice"
-      ]
-    },
-    {
       "id": 34154,
       "name": "lion shield",
       "reason": "special or other slot"
@@ -1496,14 +1798,6 @@
       "id": 35901,
       "name": "diamond arrow",
       "reason": "special projectile or test variant"
-    },
-    {
-      "id": 36656,
-      "name": "eldritch shield",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "reflectdamage=42"
-      ]
     },
     {
       "id": 36657,
@@ -1558,7 +1852,6 @@
       "name": "eldritch wand",
       "reason": "unsupported native modifiers",
       "details": [
-        "shoottype=fire",
         "perfectshotdamage=65",
         "perfectshotrange=4"
       ]
@@ -1568,43 +1861,8 @@
       "name": "gilded eldritch wand",
       "reason": "unsupported native modifiers",
       "details": [
-        "shoottype=fire",
         "perfectshotdamage=65",
         "perfectshotrange=4"
-      ]
-    },
-    {
-      "id": 36672,
-      "name": "eldritch folio",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "magicshieldcapacityflat=80",
-        "magicshieldcapacitypercent=8"
-      ]
-    },
-    {
-      "id": 36673,
-      "name": "eldritch tome",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "magicshieldcapacityflat=80",
-        "magicshieldcapacitypercent=8"
-      ]
-    },
-    {
-      "id": 36674,
-      "name": "eldritch rod",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "shoottype=ice"
-      ]
-    },
-    {
-      "id": 36675,
-      "name": "gilded eldritch rod",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "shoottype=ice"
       ]
     },
     {
@@ -1641,38 +1899,6 @@
       "id": 38642,
       "name": "golden warlord sword",
       "reason": "nonstandard melee item"
-    },
-    {
-      "id": 39147,
-      "name": "spiritthorn armor",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "reflectdamage=19"
-      ]
-    },
-    {
-      "id": 39148,
-      "name": "spiritthorn helmet",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "reflectdamage=13"
-      ]
-    },
-    {
-      "id": 39162,
-      "name": "naga wand",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "shoottype=energy"
-      ]
-    },
-    {
-      "id": 39163,
-      "name": "naga rod",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "shoottype=smallice"
-      ]
     },
     {
       "id": 39186,
@@ -1867,7 +2093,6 @@
       "name": "sanguine coil",
       "reason": "unsupported native modifiers",
       "details": [
-        "shoottype=energy",
         "augments=2"
       ]
     },
@@ -1876,7 +2101,6 @@
       "name": "grand sanguine coil",
       "reason": "unsupported native modifiers",
       "details": [
-        "shoottype=energy",
         "augments=2"
       ]
     },
@@ -1893,7 +2117,6 @@
       "name": "sanguine rod",
       "reason": "unsupported native modifiers",
       "details": [
-        "shoottype=earth",
         "augments=2"
       ]
     },
@@ -1902,7 +2125,6 @@
       "name": "grand sanguine rod",
       "reason": "unsupported native modifiers",
       "details": [
-        "shoottype=earth",
         "augments=2"
       ]
     },
@@ -2017,8 +2239,6 @@
       "name": "creamy grimoire",
       "reason": "unsupported native modifiers",
       "details": [
-        "magicshieldcapacityflat=150",
-        "magicshieldcapacitypercent=3",
         "augments=1"
       ]
     },
@@ -2071,7 +2291,6 @@
       "name": "amber wand",
       "reason": "unsupported native modifiers",
       "details": [
-        "shoottype=energy",
         "augments=1"
       ]
     },
@@ -2080,7 +2299,6 @@
       "name": "amber rod",
       "reason": "unsupported native modifiers",
       "details": [
-        "shoottype=ice",
         "augments=1"
       ]
     },
@@ -2122,22 +2340,6 @@
       "reason": "unsupported ranged properties"
     },
     {
-      "id": 49528,
-      "name": "inferniarch wand",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "shoottype=death"
-      ]
-    },
-    {
-      "id": 49529,
-      "name": "inferniarch rod",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "shoottype=earth"
-      ]
-    },
-    {
       "id": 49531,
       "name": "maliceforged helmet",
       "reason": "unsupported native modifiers",
@@ -2167,54 +2369,6 @@
       "reason": "unsupported native modifiers",
       "details": [
         "augments=1"
-      ]
-    },
-    {
-      "id": 49882,
-      "name": "rending inferniarch wand",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "shoottype=death"
-      ]
-    },
-    {
-      "id": 49883,
-      "name": "draining inferniarch wand",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "shoottype=death"
-      ]
-    },
-    {
-      "id": 49884,
-      "name": "siphoning inferniarch wand",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "shoottype=death"
-      ]
-    },
-    {
-      "id": 49885,
-      "name": "rending inferniarch rod",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "shoottype=earth"
-      ]
-    },
-    {
-      "id": 49886,
-      "name": "draining inferniarch rod",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "shoottype=earth"
-      ]
-    },
-    {
-      "id": 49887,
-      "name": "siphoning inferniarch rod",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "shoottype=earth"
       ]
     },
     {
