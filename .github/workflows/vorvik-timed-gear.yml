@@ -40,3 +40,5 @@ jobs:
 # Verify original Arboreal Ring active variant.
 
 # Verify Firewalker duration and uncharged ring passive attributes.
+
+# Retry after concurrent branch update; keep history intact.
