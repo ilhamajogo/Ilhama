@@ -38,3 +38,5 @@ jobs:
           node tools/ilhama-gateway/import-passive-gear.cjs ../source/data/items/items.xml --push
 
 # Verify ornamental items and original charged accessory attributes.
+
+# Verify native scripted poison projectiles.
