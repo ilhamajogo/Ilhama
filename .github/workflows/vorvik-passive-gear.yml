@@ -1,0 +1,37 @@
+name: VorviK equipment integration
+on:
+  push:
+    branches: [ilhama-vps-deploy]
+    paths: [.github/workflows/vorvik-passive-gear.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: vorvik-bestiary-import-ilhama-vps-deploy
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.ref == 'refs/heads/ilhama-vps-deploy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ilhama-vps-deploy
+          path: target
+          sparse-checkout: tools/ilhama-gateway
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          path: source
+          sparse-checkout: data/items
+          persist-credentials: false
+      - name: Validate equipment and native restrictions
+        working-directory: target
+        run: node tools/ilhama-gateway/import-passive-gear.cjs ../source/data/items/items.xml
+      - name: Publish validated batches of twelve
+        working-directory: target
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node tools/ilhama-gateway/import-passive-gear.cjs ../source/data/items/items.xml --push
