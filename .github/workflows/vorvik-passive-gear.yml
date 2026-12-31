@@ -46,3 +46,5 @@ jobs:
 # Validate non-pausing timed equipment with native transformation targets.
 
 # Validate native wearable slots, loot bag and separately audit incomplete quest effects.
+
+# Validate corrected native equipment slots and supported Perfect Shot metadata.
