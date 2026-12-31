@@ -42,3 +42,5 @@ jobs:
 # Verify Firewalker duration and uncharged ring passive attributes.
 
 # Retry after concurrent branch update; keep history intact.
+
+# Reconcile remaining depleted accessory bases against original XML.
