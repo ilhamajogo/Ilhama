@@ -56,3 +56,5 @@ jobs:
 # Import remaining verified timed and wearable equipment and audit incomplete effects.
 
 # Revalidate with the excluded equipment registry in the test harness.
+
+# Verify remaining native defensive bases and explicitly tracked quest accessories.
