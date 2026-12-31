@@ -205,36 +205,6 @@
       "deathProtectionPending": false
     },
     {
-      "id": 9018,
-      "name": "firewalker boots",
-      "questEffectsPending": false,
-      "lightVisualPending": false,
-      "textWritePending": false,
-      "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false,
-      "pendingAugments": [],
-      "fieldProtectionPending": true,
-      "rechargePending": false,
-      "chainPending": false,
-      "bountyEffectsPending": false,
-      "deathProtectionPending": false
-    },
-    {
-      "id": 9019,
-      "name": "firewalker boots",
-      "questEffectsPending": false,
-      "lightVisualPending": false,
-      "textWritePending": false,
-      "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false,
-      "pendingAugments": [],
-      "fieldProtectionPending": true,
-      "rechargePending": false,
-      "chainPending": false,
-      "bountyEffectsPending": false,
-      "deathProtectionPending": false
-    },
-    {
       "id": 9215,
       "name": "gold medal",
       "questEffectsPending": false,

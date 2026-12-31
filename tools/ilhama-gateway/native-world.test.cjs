@@ -143,3 +143,24 @@ test("custom sprites and menu preserve native actions",()=>{
   assert.match(compactLua,/nativeMenu\('game_prey','toggle'\)/);
   assert.match(compactLua,/ilhamaOpenDrawer\('inventory'\)/);
 });
+
+
+test("Firewalker Boots protect only from field-origin fire, preserving inactive and expired variants",()=>{
+  const fs=require("node:fs"),vm=require("node:vm"),path=require("node:path");
+  const source=fs.readFileSync(path.join(__dirname,"server.cjs"),"utf8");
+  const assets=fs.readFileSync(path.join(__dirname,"central-assets.js"),"utf8");
+  const rows=JSON.parse(assets.split("/* VORVIK_DATA_TIMED_GEAR_BEGIN\n")[1].split("\nVORVIK_DATA_TIMED_GEAR_END */")[0]);
+  const row=rows.find(r=>r.inactive===9019&&r.active===9018);
+  const gear={9018:row.activeGear,9019:row.inactiveGear,9020:row.decayGear};
+  const fn=source.split("\n").find(l=>l.trimStart().startsWith("function nativeFieldDamage("));
+  const apply=vm.runInNewContext("("+fn.trim()+")",{gear});
+  assert.equal(row.ms,3600000);assert.equal(row.decayTo,9020);
+  assert.equal(apply({equipment:{feet:9018}},100,"FIREDAMAGE"),10);
+  assert.equal(apply({equipment:{feet:9019}},100,"FIREDAMAGE"),100);
+  assert.equal(apply({equipment:{feet:9020}},100,"FIREDAMAGE"),100);
+  assert.equal(apply({equipment:{}},100,"FIREDAMAGE"),100);
+  assert.equal(apply({equipment:{feet:9018}},100,"ENERGYDAMAGE"),100);
+  assert.equal(apply({equipment:{feet:9018}},0,"FIREDAMAGE"),0);
+  assert.ok(source.includes("tickFields(now,{hit:(p,amount,at,element)=>absorbHit(p,nativeFieldDamage(p,amount,element),at,element)"));
+  assert.equal(source.match(/nativeFieldDamage\(/g).length,2);
+});
