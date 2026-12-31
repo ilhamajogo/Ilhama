@@ -1,227 +1,361 @@
 {
   "uniqueReferences": 1488,
   "references": 1488,
-  "existingIntegrated": 1373,
-  "newIntegrated": 21,
-  "integratedAfter": 1389,
-  "remainingReferenceOnly": 100,
+  "existingIntegrated": 1394,
+  "newIntegrated": 8,
+  "integratedAfter": 1397,
+  "remainingReferenceOnly": 92,
   "baseOnlyIntegrated": [
     {
       "id": 3006,
       "name": "ring of the sky",
       "questEffectsPending": true,
       "lightVisualPending": false,
-      "textWritePending": false
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
+    },
+    {
+      "id": 3101,
+      "name": "spellbook",
+      "questEffectsPending": false,
+      "lightVisualPending": false,
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": true
     },
     {
       "id": 6120,
       "name": "Dragha's spellbook",
       "questEffectsPending": true,
       "lightVisualPending": false,
-      "textWritePending": false
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
     },
     {
       "id": 7754,
       "name": "Jerom's family necklace",
       "questEffectsPending": true,
       "lightVisualPending": false,
-      "textWritePending": false
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
     },
     {
       "id": 8048,
       "name": "girl's dress",
       "questEffectsPending": true,
       "lightVisualPending": false,
-      "textWritePending": false
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
     },
     {
       "id": 9215,
       "name": "gold medal",
       "questEffectsPending": false,
       "lightVisualPending": false,
-      "textWritePending": true
+      "textWritePending": true,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
     },
     {
       "id": 9216,
       "name": "silver medal",
       "questEffectsPending": false,
       "lightVisualPending": false,
-      "textWritePending": true
+      "textWritePending": true,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
     },
     {
       "id": 9217,
       "name": "bronze medal",
       "questEffectsPending": false,
       "lightVisualPending": false,
-      "textWritePending": true
+      "textWritePending": true,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
     },
     {
       "id": 9221,
       "name": "laurel wreath",
       "questEffectsPending": false,
       "lightVisualPending": false,
-      "textWritePending": true
+      "textWritePending": true,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
     },
     {
       "id": 9446,
       "name": "rain coat",
       "questEffectsPending": true,
       "lightVisualPending": false,
-      "textWritePending": false
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
     },
     {
       "id": 9447,
       "name": "shield Nevermourn",
       "questEffectsPending": true,
       "lightVisualPending": false,
-      "textWritePending": false
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
     },
     {
       "id": 10412,
       "name": "wailing widow's necklace",
       "questEffectsPending": true,
       "lightVisualPending": false,
-      "textWritePending": false
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
     },
     {
       "id": 12737,
       "name": "broken ring of ending",
       "questEffectsPending": true,
       "lightVisualPending": false,
-      "textWritePending": false
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
+    },
+    {
+      "id": 14258,
+      "name": "depth galea",
+      "questEffectsPending": false,
+      "lightVisualPending": false,
+      "textWritePending": false,
+      "underwaterExplorationPending": true,
+      "imbuementCompatibilityPending": false
     },
     {
       "id": 18935,
       "name": "vampire's signet ring",
       "questEffectsPending": true,
       "lightVisualPending": false,
-      "textWritePending": false
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
     },
     {
       "id": 20182,
       "name": "ring of ending",
       "questEffectsPending": true,
       "lightVisualPending": false,
-      "textWritePending": false
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
     },
     {
       "id": 20209,
       "name": "unstable ring of ending",
       "questEffectsPending": true,
       "lightVisualPending": false,
-      "textWritePending": false
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
     },
     {
       "id": 21439,
       "name": "Lion's Heart",
       "questEffectsPending": true,
       "lightVisualPending": false,
-      "textWritePending": false
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
     },
     {
       "id": 21745,
       "name": "Brandon's wedding ring",
       "questEffectsPending": true,
       "lightVisualPending": false,
-      "textWritePending": false
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
     },
     {
       "id": 22170,
       "name": "house silversun's signet ring",
       "questEffectsPending": true,
       "lightVisualPending": false,
-      "textWritePending": false
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
     },
     {
       "id": 22889,
       "name": "shield of destiny",
       "questEffectsPending": true,
       "lightVisualPending": false,
-      "textWritePending": false
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
     },
     {
       "id": 30181,
       "name": "shield of endless search",
       "questEffectsPending": true,
       "lightVisualPending": false,
-      "textWritePending": false
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
     },
     {
       "id": 30275,
       "name": "crown of the percht queen",
       "questEffectsPending": true,
       "lightVisualPending": false,
-      "textWritePending": false
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
     },
     {
       "id": 30276,
       "name": "crown of the percht queen",
       "questEffectsPending": true,
       "lightVisualPending": false,
-      "textWritePending": false
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
     },
     {
       "id": 30279,
       "name": "frozen claw",
       "questEffectsPending": true,
       "lightVisualPending": false,
-      "textWritePending": false
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
     },
     {
       "id": 31263,
       "name": "Ring of Secret Thoughts",
       "questEffectsPending": true,
       "lightVisualPending": false,
-      "textWritePending": false
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
     },
     {
       "id": 31268,
       "name": "jade amulet",
       "questEffectsPending": false,
       "lightVisualPending": false,
-      "textWritePending": true
+      "textWritePending": true,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
     },
     {
       "id": 31306,
       "name": "ring of secret thoughts",
       "questEffectsPending": true,
       "lightVisualPending": false,
-      "textWritePending": false
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
     },
     {
       "id": 31431,
       "name": "symbol of sun and sea",
       "questEffectsPending": true,
       "lightVisualPending": false,
-      "textWritePending": false
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
+    },
+    {
+      "id": 31433,
+      "name": "secret instruction",
+      "questEffectsPending": true,
+      "lightVisualPending": false,
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
     },
     {
       "id": 31438,
       "name": "sphinx tiara",
       "questEffectsPending": true,
       "lightVisualPending": false,
-      "textWritePending": false
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
     },
     {
       "id": 32100,
       "name": "traditional gamsbart hat",
       "questEffectsPending": true,
       "lightVisualPending": false,
-      "textWritePending": false
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
     },
     {
       "id": 34016,
       "name": "lit torch",
       "questEffectsPending": false,
       "lightVisualPending": true,
-      "textWritePending": false
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
     },
     {
       "id": 37611,
       "name": "Morshabaal's mask",
       "questEffectsPending": true,
       "lightVisualPending": false,
-      "textWritePending": false
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
+    },
+    {
+      "id": 52759,
+      "name": "the mariner's compass from the Antoinette",
+      "questEffectsPending": true,
+      "lightVisualPending": false,
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
+    },
+    {
+      "id": 52781,
+      "name": "stag shield refinement plans",
+      "questEffectsPending": true,
+      "lightVisualPending": false,
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
+    },
+    {
+      "id": 52783,
+      "name": "falcon circlet",
+      "questEffectsPending": true,
+      "lightVisualPending": false,
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
+    },
+    {
+      "id": 52824,
+      "name": "the broken sword of Eldoran Etzel",
+      "questEffectsPending": true,
+      "lightVisualPending": false,
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
+    },
+    {
+      "id": 52830,
+      "name": "lit candlestick",
+      "questEffectsPending": false,
+      "lightVisualPending": true,
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false
     }
   ],
   "referenceOnlyNonPlayable": [
@@ -441,264 +575,100 @@
       "reason": "noncombat replica without native weapon registration attributes"
     }
   ],
-  "gameplayReviewRemaining": 57,
+  "gameplayReviewRemaining": 49,
   "byReason": {
-    "special or other slot": 23,
+    "special or other slot": 17,
     "unsupported native modifiers": 13,
-    "unverified imbuement compatibility": 1,
     "nonstandard melee item": 40,
-    "special behavior in description": 1,
     "special projectile or test variant": 4,
     "unsupported native augment": 14
   },
   "added": [
     {
-      "id": 3006,
-      "name": "ring of the sky",
-      "slot": "ring",
-      "source": "data/items/items.xml",
-      "weight": 40,
-      "ornamental": true,
-      "questEffectsPending": true,
-      "bonuses": {}
-    },
-    {
-      "id": 9215,
-      "name": "gold medal",
-      "slot": "neck",
-      "source": "data/items/items.xml",
-      "weight": 1240,
-      "ornamental": true,
-      "textWritePending": true,
-      "maxtextlen": 149,
-      "bonuses": {}
-    },
-    {
-      "id": 9216,
-      "name": "silver medal",
-      "slot": "neck",
-      "source": "data/items/items.xml",
-      "weight": 1220,
-      "ornamental": true,
-      "textWritePending": true,
-      "maxtextlen": 149,
-      "bonuses": {}
-    },
-    {
-      "id": 9217,
-      "name": "bronze medal",
-      "slot": "neck",
-      "source": "data/items/items.xml",
-      "weight": 1200,
-      "ornamental": true,
-      "textWritePending": true,
-      "maxtextlen": 149,
-      "bonuses": {}
-    },
-    {
-      "id": 9221,
-      "name": "laurel wreath",
-      "slot": "head",
-      "source": "data/items/items.xml",
-      "weight": 900,
-      "ornamental": true,
-      "armor": 0,
-      "textWritePending": true,
-      "maxtextlen": 149,
-      "bonuses": {}
-    },
-    {
-      "id": 9446,
-      "name": "rain coat",
-      "slot": "body",
-      "source": "data/items/items.xml",
-      "weight": 3200,
-      "decayMs": 300000,
-      "decayTo": 9400,
-      "duration": 300,
-      "questEffectsPending": true,
-      "armor": 1,
-      "bonuses": {}
-    },
-    {
-      "id": 9447,
-      "name": "shield Nevermourn",
+      "id": 3101,
+      "name": "spellbook",
       "slot": "shield",
       "source": "data/items/items.xml",
-      "weight": 5200,
-      "decayMs": 300000,
-      "decayTo": 9401,
-      "duration": 300,
-      "questEffectsPending": true,
-      "defense": 25,
+      "weight": 1800,
+      "imbuementCompatibilityPending": true,
+      "defense": 14,
       "bonuses": {}
     },
     {
-      "id": 12737,
-      "name": "broken ring of ending",
-      "slot": "ring",
-      "source": "data/items/items.xml",
-      "weight": 60,
-      "ornamental": true,
-      "questEffectsPending": true,
-      "bonuses": {}
-    },
-    {
-      "id": 18935,
-      "name": "vampire's signet ring",
-      "slot": "ring",
-      "source": "data/items/items.xml",
-      "weight": 10,
-      "ornamental": true,
-      "questEffectsPending": true,
-      "bonuses": {}
-    },
-    {
-      "id": 20182,
-      "name": "ring of ending",
-      "slot": "ring",
-      "source": "data/items/items.xml",
-      "weight": 0,
-      "ornamental": true,
-      "questEffectsPending": true,
-      "level": 200,
-      "bonuses": {}
-    },
-    {
-      "id": 20209,
-      "name": "unstable ring of ending",
-      "slot": "ring",
-      "source": "data/items/items.xml",
-      "weight": 60,
-      "ornamental": true,
-      "questEffectsPending": true,
-      "bonuses": {}
-    },
-    {
-      "id": 21439,
-      "name": "Lion's Heart",
-      "slot": "neck",
-      "source": "data/items/items.xml",
-      "weight": 200,
-      "ornamental": true,
-      "questEffectsPending": true,
-      "bonuses": {}
-    },
-    {
-      "id": 30275,
-      "name": "crown of the percht queen",
+      "id": 14258,
+      "name": "depth galea",
       "slot": "head",
       "source": "data/items/items.xml",
-      "weight": 1900,
-      "ornamental": true,
-      "armor": 0,
-      "questEffectsPending": true,
-      "bonuses": {}
-    },
-    {
-      "id": 30276,
-      "name": "crown of the percht queen",
-      "slot": "head",
-      "source": "data/items/items.xml",
-      "weight": 1900,
-      "ornamental": true,
-      "armor": 0,
-      "questEffectsPending": true,
-      "bonuses": {}
-    },
-    {
-      "id": 30279,
-      "name": "frozen claw",
-      "slot": "ring",
-      "source": "data/items/items.xml",
-      "weight": 455,
-      "ornamental": true,
-      "questEffectsPending": true,
-      "bonuses": {}
-    },
-    {
-      "id": 31263,
-      "name": "Ring of Secret Thoughts",
-      "slot": "ring",
-      "source": "data/items/items.xml",
-      "weight": 90,
-      "ornamental": true,
-      "questEffectsPending": true,
-      "bonuses": {}
-    },
-    {
-      "id": 31268,
-      "name": "jade amulet",
-      "slot": "neck",
-      "source": "data/items/items.xml",
-      "weight": 400,
-      "ornamental": true,
-      "textWritePending": true,
-      "maxtextlen": 99,
-      "bonuses": {}
-    },
-    {
-      "id": 31306,
-      "name": "ring of secret thoughts",
-      "slot": "ring",
-      "source": "data/items/items.xml",
-      "weight": 90,
-      "ornamental": true,
-      "questEffectsPending": true,
-      "bonuses": {}
-    },
-    {
-      "id": 31431,
-      "name": "symbol of sun and sea",
-      "slot": "ring",
-      "source": "data/items/items.xml",
-      "weight": 100,
-      "ornamental": true,
-      "questEffectsPending": true,
-      "bonuses": {}
-    },
-    {
-      "id": 31438,
-      "name": "sphinx tiara",
-      "slot": "head",
-      "source": "data/items/items.xml",
-      "weight": 350,
-      "ornamental": true,
-      "armor": 0,
-      "questEffectsPending": true,
-      "bonuses": {}
-    },
-    {
-      "id": 43876,
-      "name": "sanguine legs",
-      "slot": "legs",
-      "source": "data/items/items.xml",
-      "weight": 3800,
-      "armor": 12,
-      "level": 500,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "augments": [
-        {
-          "spell": "avatar of steel",
-          "type": "cooldown",
-          "value": 900000
-        },
-        {
-          "spell": "fierce berserk",
-          "type": "criticalextradamage",
-          "value": 8
-        }
-      ],
+      "weight": 4600,
+      "underwaterExplorationPending": true,
+      "armor": 8,
       "bonuses": {
-        "skillclub": 4,
-        "skillsword": 4,
-        "skillaxe": 4,
-        "absorbpercentphysical": 9,
-        "absorbpercentdeath": 6
+        "absorbpercentdrown": 100
       }
+    },
+    {
+      "id": 31433,
+      "name": "secret instruction",
+      "slot": "head",
+      "source": "data/items/items.xml",
+      "weight": 20,
+      "ornamental": true,
+      "armor": 0,
+      "questEffectsPending": true,
+      "bonuses": {}
+    },
+    {
+      "id": 52759,
+      "name": "the mariner's compass from the Antoinette",
+      "slot": "ammo",
+      "source": "data/items/items.xml",
+      "weight": 3000,
+      "questEffectsPending": true,
+      "armor": 0,
+      "passiveAmmo": true,
+      "bonuses": {}
+    },
+    {
+      "id": 52781,
+      "name": "stag shield refinement plans",
+      "slot": "ammo",
+      "source": "data/items/items.xml",
+      "weight": 3000,
+      "questEffectsPending": true,
+      "passiveAmmo": true,
+      "bonuses": {}
+    },
+    {
+      "id": 52783,
+      "name": "falcon circlet",
+      "slot": "ammo",
+      "source": "data/items/items.xml",
+      "weight": 3000,
+      "questEffectsPending": true,
+      "armor": 0,
+      "passiveAmmo": true,
+      "bonuses": {}
+    },
+    {
+      "id": 52824,
+      "name": "the broken sword of Eldoran Etzel",
+      "slot": "ammo",
+      "source": "data/items/items.xml",
+      "weight": 3000,
+      "questEffectsPending": true,
+      "armor": 0,
+      "passiveAmmo": true,
+      "bonuses": {}
+    },
+    {
+      "id": 52830,
+      "name": "lit candlestick",
+      "slot": "ammo",
+      "source": "data/items/items.xml",
+      "weight": 680,
+      "lightVisualPending": true,
+      "passiveAmmo": true,
+      "bonuses": {}
     }
   ],
   "deferred": [
@@ -769,11 +739,6 @@
         "transformdeequipto=3097",
         "decayto=0"
       ]
-    },
-    {
-      "id": 3101,
-      "name": "spellbook",
-      "reason": "unverified imbuement compatibility"
     },
     {
       "id": 3245,
@@ -860,11 +825,6 @@
         "transformdeequipto=12669",
         "decayto=0"
       ]
-    },
-    {
-      "id": 14258,
-      "name": "depth galea",
-      "reason": "special behavior in description"
     },
     {
       "id": 17110,
@@ -1127,11 +1087,6 @@
       "reason": "special or other slot"
     },
     {
-      "id": 31433,
-      "name": "secret instruction",
-      "reason": "special or other slot"
-    },
-    {
       "id": 34331,
       "name": "golden magic longsword",
       "reason": "nonstandard melee item"
@@ -1268,31 +1223,6 @@
       "details": [
         "[\"berserk\",\"critical hit chance\",[\"100\"]]"
       ]
-    },
-    {
-      "id": 52759,
-      "name": "the mariner's compass from the Antoinette",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 52781,
-      "name": "stag shield refinement plans",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 52783,
-      "name": "falcon circlet",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 52824,
-      "name": "the broken sword of Eldoran Etzel",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 52830,
-      "name": "lit candlestick",
-      "reason": "special or other slot"
     }
   ],
   "reviewBatches": [
@@ -1461,20 +1391,6 @@
           "slot": "ring"
         },
         {
-          "id": 3101,
-          "name": "spellbook",
-          "reason": "unverified imbuement compatibility",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "spellbooks",
-            "defense": "14",
-            "weight": "1800",
-            "imbuementslot": "1"
-          },
-          "category": "spellbooks",
-          "slot": "shield"
-        },
-        {
           "id": 3245,
           "name": "ring of wishes",
           "reason": "special or other slot",
@@ -1501,12 +1417,7 @@
           },
           "category": null,
           "slot": "feet"
-        }
-      ]
-    },
-    {
-      "batch": 2,
-      "items": [
+        },
         {
           "id": 6107,
           "name": "staff",
@@ -1521,7 +1432,12 @@
           },
           "category": "club weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "items": [
         {
           "id": 8096,
           "name": "hellforged axe",
@@ -1714,21 +1630,6 @@
           "slot": "ring"
         },
         {
-          "id": 14258,
-          "name": "depth galea",
-          "reason": "special behavior in description",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "helmets",
-            "description": "Enables underwater exploration",
-            "absorbpercentdrown": "100",
-            "armor": "8",
-            "weight": "4600"
-          },
-          "category": "helmets",
-          "slot": "head"
-        },
-        {
           "id": 17110,
           "name": "mean paladin spear",
           "reason": "unsupported native modifiers",
@@ -1755,12 +1656,7 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 3,
-      "items": [
+        },
         {
           "id": 17111,
           "name": "sorcerer and druid staff",
@@ -1799,7 +1695,12 @@
           },
           "category": "sword weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 3,
+      "items": [
         {
           "id": 21445,
           "name": "war backpack",
@@ -1979,12 +1880,7 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 4,
-      "items": [
+        },
         {
           "id": 26006,
           "name": "ornate mayhem crossbow",
@@ -2012,7 +1908,12 @@
           },
           "category": "wands",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "items": [
         {
           "id": 26008,
           "name": "valuable mayhem wand",
@@ -2152,12 +2053,7 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 5,
-      "items": [
+        },
         {
           "id": 26037,
           "name": "ornate remedy crossbow",
@@ -2185,7 +2081,12 @@
           },
           "category": "wands",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 5,
+      "items": [
         {
           "id": 26039,
           "name": "valuable remedy wand",
@@ -2325,12 +2226,7 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 6,
-      "items": [
+        },
         {
           "id": 26067,
           "name": "ornate carving crossbow",
@@ -2358,7 +2254,12 @@
           },
           "category": "wands",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 6,
+      "items": [
         {
           "id": 26069,
           "name": "valuable carving wand",
@@ -2495,25 +2396,6 @@
           },
           "category": null,
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 7,
-      "items": [
-        {
-          "id": 31433,
-          "name": "secret instruction",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "description": "You can find the gryphon mask high in the mountains. It will open the gryphon-guarded door",
-            "weight": "20",
-            "script": "moveevent",
-            "slot": "head"
-          },
-          "category": null,
-          "slot": "head"
         },
         {
           "id": 34331,
@@ -2540,7 +2422,12 @@
           },
           "category": "sword weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 7,
+      "items": [
         {
           "id": 40535,
           "name": "broken Iks spear",
@@ -2757,12 +2644,7 @@
           },
           "category": "armors",
           "slot": "body"
-        }
-      ]
-    },
-    {
-      "batch": 8,
-      "items": [
+        },
         {
           "id": 52351,
           "name": "stag legs",
@@ -2840,7 +2722,12 @@
           },
           "category": "boots",
           "slot": "feet"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 8,
+      "items": [
         {
           "id": 52355,
           "name": "stag spellbook",
@@ -2946,79 +2833,6 @@
           },
           "category": "shields",
           "slot": "shield"
-        },
-        {
-          "id": 52759,
-          "name": "the mariner's compass from the Antoinette",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "description": "The compass from the legendary Emmanuelle, flagship of the Bounacean Order of the Lion and pride of Bounac. The signs JT(O~X are engraved in its underside.",
-            "armor": "0",
-            "weight": "3000",
-            "script": "moveevent",
-            "slot": "ammo"
-          },
-          "category": null,
-          "slot": "ammo"
-        },
-        {
-          "id": 52781,
-          "name": "stag shield refinement plans",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "description": "These plans are instructing a blacksmith on how to refine a stag shield.",
-            "weight": "3000",
-            "script": "moveevent",
-            "slot": "ammo"
-          },
-          "category": null,
-          "slot": "ammo"
-        },
-        {
-          "id": 52783,
-          "name": "falcon circlet",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "description": "A high-carat silver copy of the falcon circlet.",
-            "armor": "0",
-            "weight": "3000",
-            "script": "moveevent",
-            "slot": "ammo"
-          },
-          "category": null,
-          "slot": "ammo"
-        },
-        {
-          "id": 52824,
-          "name": "the broken sword of Eldoran Etzel",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "description": "This sword once belonged to Eldoran Etzel who found it on his travels before settling down on the Isle of Ada. It is broken and of no use in battle anymore. It is said that Eldoran found it like that.",
-            "armor": "0",
-            "weight": "3000",
-            "script": "moveevent",
-            "slot": "ammo"
-          },
-          "category": null,
-          "slot": "ammo"
-        },
-        {
-          "id": 52830,
-          "name": "lit candlestick",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "light sources",
-            "weight": "680",
-            "script": "moveevent",
-            "slot": "ammo"
-          },
-          "category": "light sources",
-          "slot": "ammo"
         }
       ]
     }
