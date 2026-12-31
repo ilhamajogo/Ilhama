@@ -25,7 +25,9 @@ jobs:
         with:
           ref: main
           path: source
-          sparse-checkout: data/items
+          sparse-checkout: |
+            data/items
+            src/items
           persist-credentials: false
       - name: Validate equipment and native restrictions
         working-directory: target
