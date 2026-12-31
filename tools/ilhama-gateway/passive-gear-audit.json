@@ -1,12 +1,80 @@
 {
   "uniqueReferences": 1573,
   "references": 1573,
-  "existingIntegrated": 1346,
-  "newIntegrated": 20,
-  "integratedAfter": 1361,
-  "remainingReferenceOnly": 213,
+  "existingIntegrated": 1366,
+  "newIntegrated": 13,
+  "integratedAfter": 1374,
+  "remainingReferenceOnly": 200,
+  "baseOnlyIntegrated": [
+    {
+      "id": 6120,
+      "name": "Dragha's spellbook",
+      "questEffectsPending": true,
+      "lightVisualPending": false
+    },
+    {
+      "id": 7754,
+      "name": "Jerom's family necklace",
+      "questEffectsPending": true,
+      "lightVisualPending": false
+    },
+    {
+      "id": 8048,
+      "name": "girl's dress",
+      "questEffectsPending": true,
+      "lightVisualPending": false
+    },
+    {
+      "id": 10412,
+      "name": "wailing widow's necklace",
+      "questEffectsPending": true,
+      "lightVisualPending": false
+    },
+    {
+      "id": 21745,
+      "name": "Brandon's wedding ring",
+      "questEffectsPending": true,
+      "lightVisualPending": false
+    },
+    {
+      "id": 22170,
+      "name": "house silversun's signet ring",
+      "questEffectsPending": true,
+      "lightVisualPending": false
+    },
+    {
+      "id": 22889,
+      "name": "shield of destiny",
+      "questEffectsPending": true,
+      "lightVisualPending": false
+    },
+    {
+      "id": 30181,
+      "name": "shield of endless search",
+      "questEffectsPending": true,
+      "lightVisualPending": false
+    },
+    {
+      "id": 32100,
+      "name": "traditional gamsbart hat",
+      "questEffectsPending": true,
+      "lightVisualPending": false
+    },
+    {
+      "id": 34016,
+      "name": "lit torch",
+      "questEffectsPending": false,
+      "lightVisualPending": true
+    },
+    {
+      "id": 37611,
+      "name": "Morshabaal's mask",
+      "questEffectsPending": true,
+      "lightVisualPending": false
+    }
+  ],
   "byReason": {
-    "special or other slot": 77,
+    "special or other slot": 64,
     "unsupported native modifiers": 47,
     "unverified imbuement compatibility": 1,
     "nonstandard melee item": 40,
@@ -16,396 +84,144 @@
   },
   "added": [
     {
-      "id": 3230,
-      "name": "full helmet of the ancients",
-      "slot": "head",
+      "id": 6120,
+      "name": "Dragha's spellbook",
+      "slot": "shield",
       "source": "data/items/items.xml",
-      "weight": 2760,
-      "decayMs": 1800000,
-      "decayTo": 3229,
-      "duration": 1800,
-      "armor": 11,
+      "weight": 5800,
+      "ornamental": true,
+      "defense": 0,
+      "questEffectsPending": true,
       "bonuses": {}
     },
     {
-      "id": 3321,
-      "name": "enchanted staff",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 3800,
-      "decayMs": 60000,
-      "decayTo": 3289,
-      "duration": 60,
-      "defense": 45,
-      "attack": 39,
-      "weaponType": "club",
-      "kind": "melee",
-      "range": 1,
-      "twoHanded": true,
-      "bonuses": {}
-    },
-    {
-      "id": 8078,
-      "name": "fiery rainbow shield",
-      "slot": "shield",
-      "source": "data/items/items.xml",
-      "weight": 6900,
-      "decayMs": 1200000,
-      "decayTo": 8077,
-      "duration": 1200,
-      "defense": 36,
-      "level": 100,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "bonuses": {
-        "skillshield": 3
-      }
-    },
-    {
-      "id": 8079,
-      "name": "icy rainbow shield",
-      "slot": "shield",
-      "source": "data/items/items.xml",
-      "weight": 6900,
-      "decayMs": 1200000,
-      "decayTo": 8077,
-      "duration": 1200,
-      "defense": 39,
-      "level": 100,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "bonuses": {}
-    },
-    {
-      "id": 8080,
-      "name": "sparking rainbow shield",
-      "slot": "shield",
-      "source": "data/items/items.xml",
-      "weight": 6900,
-      "decayMs": 1200000,
-      "decayTo": 8077,
-      "duration": 1200,
-      "defense": 36,
-      "level": 100,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "bonuses": {
-        "speed": 10
-      }
-    },
-    {
-      "id": 8081,
-      "name": "terran rainbow shield",
-      "slot": "shield",
-      "source": "data/items/items.xml",
-      "weight": 6900,
-      "decayMs": 1200000,
-      "decayTo": 8077,
-      "duration": 1200,
-      "defense": 37,
-      "level": 100,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "regen": {
-        "hp": 1,
-        "mp": 4,
-        "hpTick": 3000,
-        "mpTick": 3000
-      },
-      "bonuses": {}
-    },
-    {
-      "id": 9803,
-      "name": "friendship amulet",
+      "id": 7754,
+      "name": "Jerom's family necklace",
       "slot": "neck",
       "source": "data/items/items.xml",
-      "weight": 520,
-      "decayMs": 2000,
-      "decayTo": 9802,
-      "duration": 2,
+      "weight": 630,
       "ornamental": true,
+      "questEffectsPending": true,
       "bonuses": {}
     },
     {
-      "id": 12731,
-      "name": "shimmer sword",
-      "slot": "weapon",
+      "id": 8048,
+      "name": "girl's dress",
+      "slot": "body",
       "source": "data/items/items.xml",
-      "weight": 5200,
-      "decayMs": 604800000,
-      "decayTo": 0,
-      "duration": 604800,
-      "defense": 20,
-      "attack": 42,
-      "level": 40,
-      "weaponType": "sword",
-      "kind": "melee",
-      "range": 1,
+      "weight": 1300,
+      "ornamental": true,
+      "armor": 0,
+      "questEffectsPending": true,
       "bonuses": {}
     },
     {
-      "id": 12732,
-      "name": "shimmer rod",
-      "slot": "weapon",
+      "id": 10412,
+      "name": "wailing widow's necklace",
+      "slot": "neck",
       "source": "data/items/items.xml",
-      "weight": 3100,
-      "decayMs": 604800000,
-      "decayTo": 0,
-      "duration": 604800,
-      "level": 40,
-      "voc": [
-        "Druid",
-        "Elder Druid"
-      ],
-      "weaponType": "wand",
-      "kind": "magic",
-      "mana": 13,
-      "min": 56,
-      "max": 74,
-      "range": 4,
-      "element": "ICEDAMAGE",
-      "missile": 37,
+      "weight": 540,
+      "ornamental": true,
+      "questEffectsPending": true,
       "bonuses": {}
     },
     {
-      "id": 12733,
-      "name": "shimmer bow",
-      "slot": "weapon",
+      "id": 11698,
+      "name": "loot bag",
+      "slot": "back",
       "source": "data/items/items.xml",
-      "weight": 4800,
-      "decayMs": 604800000,
-      "decayTo": 0,
-      "duration": 604800,
-      "attack": 1,
-      "level": 40,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "arrow",
-      "hitchance": 7,
-      "weaponType": "distance",
-      "kind": "arrow",
-      "range": 6,
-      "twoHanded": true,
+      "weight": 0,
+      "containersize": 60,
       "bonuses": {}
     },
     {
-      "id": 12741,
-      "name": "shimmer wand",
-      "slot": "weapon",
+      "id": 21745,
+      "name": "Brandon's wedding ring",
+      "slot": "ring",
       "source": "data/items/items.xml",
-      "weight": 3100,
-      "decayMs": 604800000,
-      "decayTo": 0,
-      "duration": 604800,
-      "level": 40,
-      "voc": [
-        "Sorcerer",
-        "Master Sorcerer"
-      ],
-      "weaponType": "wand",
-      "kind": "magic",
-      "mana": 13,
-      "min": 56,
-      "max": 74,
-      "range": 4,
-      "element": "ENERGYDAMAGE",
-      "missile": 5,
+      "weight": 100,
+      "ornamental": true,
+      "questEffectsPending": true,
       "bonuses": {}
     },
     {
-      "id": 22127,
-      "name": "enchanted werewolf helmet",
-      "slot": "head",
+      "id": 22170,
+      "name": "house silversun's signet ring",
+      "slot": "ring",
       "source": "data/items/items.xml",
-      "weight": 2500,
-      "decayMs": 3600000,
-      "decayTo": 22062,
-      "duration": 3600,
-      "armor": 9,
-      "level": 100,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "bonuses": {
-        "skillaxe": 1,
-        "absorbpercentphysical": 4
-      }
-    },
-    {
-      "id": 22128,
-      "name": "enchanted werewolf helmet",
-      "slot": "head",
-      "source": "data/items/items.xml",
-      "weight": 2500,
-      "decayMs": 3600000,
-      "decayTo": 22062,
-      "duration": 3600,
-      "armor": 9,
-      "level": 100,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "bonuses": {
-        "skillclub": 1,
-        "absorbpercentphysical": 4
-      }
-    },
-    {
-      "id": 22129,
-      "name": "enchanted werewolf helmet",
-      "slot": "head",
-      "source": "data/items/items.xml",
-      "weight": 2500,
-      "decayMs": 3600000,
-      "decayTo": 22062,
-      "duration": 3600,
-      "armor": 9,
-      "level": 100,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "bonuses": {
-        "skilldist": 1,
-        "absorbpercentphysical": 4
-      }
-    },
-    {
-      "id": 22130,
-      "name": "enchanted werewolf helmet",
-      "slot": "head",
-      "source": "data/items/items.xml",
-      "weight": 2500,
-      "decayMs": 3600000,
-      "decayTo": 22062,
-      "duration": 3600,
-      "armor": 9,
-      "level": 100,
-      "voc": [
-        "Sorcerer",
-        "Druid",
-        "Master Sorcerer",
-        "Elder Druid"
-      ],
-      "bonuses": {
-        "magiclevelpoints": 1,
-        "absorbpercentphysical": 4
-      }
-    },
-    {
-      "id": 22765,
-      "name": "Ferumbras' staff",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 2900,
-      "decayMs": 86400000,
-      "decayTo": 22764,
-      "duration": 86400,
-      "level": 65,
-      "voc": [
-        "Sorcerer",
-        "Master Sorcerer"
-      ],
-      "weaponType": "wand",
-      "kind": "magic",
-      "mana": 17,
-      "min": 65,
-      "max": 95,
-      "range": 3,
-      "element": "ENERGYDAMAGE",
-      "missile": 5,
+      "weight": 450,
+      "ornamental": true,
+      "questEffectsPending": true,
       "bonuses": {}
     },
     {
-      "id": 22766,
-      "name": "Ferumbras' staff",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 2250,
-      "decayMs": 86400000,
-      "decayTo": 22764,
-      "duration": 86400,
-      "level": 100,
-      "voc": [
-        "Sorcerer",
-        "Master Sorcerer"
-      ],
-      "weaponType": "wand",
-      "kind": "magic",
-      "mana": 19,
-      "min": 80,
-      "max": 110,
-      "range": 4,
-      "element": "ENERGYDAMAGE",
-      "missile": 5,
-      "bonuses": {
-        "magiclevelpoints": 1
-      }
-    },
-    {
-      "id": 25760,
-      "name": "wand of darkness",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 3200,
-      "decayMs": 900000,
-      "decayTo": 0,
-      "duration": 900,
-      "level": 41,
-      "voc": [
-        "Sorcerer",
-        "Master Sorcerer"
-      ],
-      "weaponType": "wand",
-      "kind": "magic",
-      "mana": 15,
-      "min": 80,
-      "max": 100,
-      "range": 4,
-      "element": "DEATHDAMAGE",
-      "missile": 11,
-      "bonuses": {
-        "magiclevelpoints": 2,
-        "criticalhitdamage": 3500,
-        "criticalhitchance": 1000
-      }
-    },
-    {
-      "id": 28916,
-      "name": "adamant shield",
+      "id": 22889,
+      "name": "shield of destiny",
       "slot": "shield",
       "source": "data/items/items.xml",
-      "weight": 9100,
+      "weight": 6800,
+      "ornamental": true,
+      "defense": 0,
+      "questEffectsPending": true,
+      "bonuses": {}
+    },
+    {
+      "id": 22890,
+      "name": "shield of destiny",
+      "slot": "shield",
+      "source": "data/items/items.xml",
+      "weight": 6800,
       "decayMs": 3000,
-      "decayTo": 28917,
+      "decayTo": 22889,
       "duration": 3,
       "ornamental": true,
       "defense": 0,
       "bonuses": {}
     },
     {
-      "id": 28918,
-      "name": "adamant shield",
+      "id": 30181,
+      "name": "shield of endless search",
       "slot": "shield",
       "source": "data/items/items.xml",
-      "weight": 9100,
-      "decayMs": 3000,
-      "decayTo": 28915,
-      "duration": 3,
+      "weight": 1100,
       "ornamental": true,
       "defense": 0,
+      "questEffectsPending": true,
+      "bonuses": {}
+    },
+    {
+      "id": 32100,
+      "name": "traditional gamsbart hat",
+      "slot": "head",
+      "source": "data/items/items.xml",
+      "weight": 250,
+      "ornamental": true,
+      "armor": 0,
+      "questEffectsPending": true,
+      "bonuses": {}
+    },
+    {
+      "id": 34016,
+      "name": "lit torch",
+      "slot": "ammo",
+      "source": "data/items/items.xml",
+      "weight": 500,
+      "lightVisualPending": true,
+      "passiveAmmo": true,
+      "bonuses": {
+        "absorbpercentholy": 2
+      }
+    },
+    {
+      "id": 37611,
+      "name": "Morshabaal's mask",
+      "slot": "shield",
+      "source": "data/items/items.xml",
+      "weight": 4100,
+      "ornamental": true,
+      "defense": 0,
+      "questEffectsPending": true,
+      "level": 150,
       "bonuses": {}
     }
   ],
@@ -504,21 +320,6 @@
       "reason": "nonstandard melee item"
     },
     {
-      "id": 6120,
-      "name": "Dragha's spellbook",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 7754,
-      "name": "Jerom's family necklace",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 8048,
-      "name": "girl's dress",
-      "reason": "special or other slot"
-    },
-    {
       "id": 8096,
       "name": "hellforged axe",
       "reason": "unsupported native modifiers",
@@ -615,11 +416,6 @@
       "reason": "special or other slot"
     },
     {
-      "id": 10412,
-      "name": "wailing widow's necklace",
-      "reason": "special or other slot"
-    },
-    {
       "id": 11542,
       "name": "fish tail",
       "reason": "special or other slot"
@@ -627,11 +423,6 @@
     {
       "id": 11543,
       "name": "fish tail",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 11698,
-      "name": "loot bag",
       "reason": "special or other slot"
     },
     {
@@ -712,11 +503,6 @@
       "reason": "special or other slot"
     },
     {
-      "id": 21745,
-      "name": "Brandon's wedding ring",
-      "reason": "special or other slot"
-    },
-    {
       "id": 22119,
       "name": "burst arrow",
       "reason": "special projectile or test variant"
@@ -724,21 +510,6 @@
     {
       "id": 22132,
       "name": "enchanted werewolf helmet",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 22170,
-      "name": "house silversun's signet ring",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 22889,
-      "name": "shield of destiny",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 22890,
-      "name": "shield of destiny",
       "reason": "special or other slot"
     },
     {
@@ -966,11 +737,6 @@
       "reason": "special or other slot"
     },
     {
-      "id": 30181,
-      "name": "shield of endless search",
-      "reason": "special or other slot"
-    },
-    {
       "id": 30275,
       "name": "crown of the percht queen",
       "reason": "special or other slot"
@@ -1020,16 +786,6 @@
       "reason": "special or other slot"
     },
     {
-      "id": 32100,
-      "name": "traditional gamsbart hat",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 34016,
-      "name": "lit torch",
-      "reason": "special or other slot"
-    },
-    {
       "id": 34154,
       "name": "lion shield",
       "reason": "special or other slot"
@@ -1056,11 +812,6 @@
         "perfectshotdamage=65",
         "perfectshotrange=4"
       ]
-    },
-    {
-      "id": 37611,
-      "name": "Morshabaal's mask",
-      "reason": "special or other slot"
     },
     {
       "id": 38642,
@@ -2012,46 +1763,6 @@
           "slot": "weapon"
         },
         {
-          "id": 6120,
-          "name": "Dragha's spellbook",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "description": "It apparently belonged to someone called Dragha, the apprentice of a voodoomaster",
-            "weight": "5800",
-            "script": "moveevent",
-            "slot": "shield"
-          },
-          "category": null,
-          "slot": "shield"
-        },
-        {
-          "id": 7754,
-          "name": "Jerom's family necklace",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "weight": "630",
-            "script": "moveevent",
-            "slot": "necklace"
-          },
-          "category": null,
-          "slot": "neck"
-        },
-        {
-          "id": 8048,
-          "name": "girl's dress",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "weight": "1300",
-            "script": "moveevent",
-            "slot": "armor"
-          },
-          "category": null,
-          "slot": "body"
-        },
-        {
           "id": 8096,
           "name": "hellforged axe",
           "reason": "unsupported native modifiers",
@@ -2203,12 +1914,7 @@
           },
           "category": "helmets",
           "slot": "head"
-        }
-      ]
-    },
-    {
-      "batch": 3,
-      "items": [
+        },
         {
           "id": 9392,
           "name": "claw of 'The Noxious Spawn'",
@@ -2259,7 +1965,12 @@
           },
           "category": null,
           "slot": "body"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 3,
+      "items": [
         {
           "id": 9447,
           "name": "shield Nevermourn",
@@ -2323,19 +2034,6 @@
           "slot": "weapon"
         },
         {
-          "id": 10412,
-          "name": "wailing widow's necklace",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "weight": "540",
-            "script": "moveevent",
-            "slot": "necklace"
-          },
-          "category": null,
-          "slot": "neck"
-        },
-        {
           "id": 11542,
           "name": "fish tail",
           "reason": "special or other slot",
@@ -2364,20 +2062,6 @@
           },
           "category": "rubbish",
           "slot": "feet"
-        },
-        {
-          "id": 11698,
-          "name": "loot bag",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "containersize": "60",
-            "weight": "0",
-            "script": "moveevent",
-            "slot": "backpack"
-          },
-          "category": null,
-          "slot": "back"
         },
         {
           "id": 12669,
@@ -2428,12 +2112,7 @@
           },
           "category": "rings",
           "slot": "ring"
-        }
-      ]
-    },
-    {
-      "batch": 4,
-      "items": [
+        },
         {
           "id": 12737,
           "name": "broken ring of ending",
@@ -2527,7 +2206,12 @@
           },
           "category": null,
           "slot": "ring"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "items": [
         {
           "id": 20182,
           "name": "ring of ending",
@@ -2605,20 +2289,6 @@
           "slot": "back"
         },
         {
-          "id": 21745,
-          "name": "Brandon's wedding ring",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "description": "It is worn and scratched, with a faint engraving 'To Roswitha, Forever'",
-            "weight": "100",
-            "script": "moveevent",
-            "slot": "ring"
-          },
-          "category": null,
-          "slot": "ring"
-        },
-        {
           "id": 22119,
           "name": "burst arrow",
           "reason": "special projectile or test variant",
@@ -2634,12 +2304,7 @@
           },
           "category": "ammunition",
           "slot": "ammo"
-        }
-      ]
-    },
-    {
-      "batch": 5,
-      "items": [
+        },
         {
           "id": 22132,
           "name": "enchanted werewolf helmet",
@@ -2661,50 +2326,6 @@
           },
           "category": null,
           "slot": "neck"
-        },
-        {
-          "id": 22170,
-          "name": "house silversun's signet ring",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "description": "It depicts a small silver sun with many rays of light",
-            "weight": "450",
-            "script": "moveevent",
-            "slot": "ring"
-          },
-          "category": null,
-          "slot": "ring"
-        },
-        {
-          "id": 22889,
-          "name": "shield of destiny",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "description": "Holding the divine intellect of Uman and the merciless destruction instinct of Zathroth, the eternal balance remains on the hands of its owner. Granted by TibiaRoyal.com",
-            "weight": "6800",
-            "script": "moveevent",
-            "slot": "shield"
-          },
-          "category": null,
-          "slot": "shield"
-        },
-        {
-          "id": 22890,
-          "name": "shield of destiny",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "description": "Holding the divine intellect of Uman and the merciless destruction instinct of Zathroth, the eternal balance remains on the hands of its owner. Granted by TibiaRoyal.com",
-            "duration": "3",
-            "decayto": "22889",
-            "weight": "6800",
-            "script": "moveevent",
-            "slot": "shield"
-          },
-          "category": null,
-          "slot": "shield"
         },
         {
           "id": 25757,
@@ -2801,7 +2422,12 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 5,
+      "items": [
         {
           "id": 26004,
           "name": "plain mayhem crossbow",
@@ -2843,12 +2469,7 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 6,
-      "items": [
+        },
         {
           "id": 26007,
           "name": "plain mayhem wand",
@@ -2974,7 +2595,12 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 6,
+      "items": [
         {
           "id": 26035,
           "name": "plain remedy crossbow",
@@ -3016,12 +2642,7 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 7,
-      "items": [
+        },
         {
           "id": 26038,
           "name": "plain remedy wand",
@@ -3147,7 +2768,12 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 7,
+      "items": [
         {
           "id": 26065,
           "name": "plain carving crossbow",
@@ -3189,12 +2815,7 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 8,
-      "items": [
+        },
         {
           "id": 26068,
           "name": "plain carving wand",
@@ -3318,7 +2939,12 @@
           },
           "category": "wands",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 8,
+      "items": [
         {
           "id": 28478,
           "name": "umbral master bow TEST",
@@ -3346,25 +2972,6 @@
           "category": null,
           "slot": "weapon"
         },
-        {
-          "id": 30181,
-          "name": "shield of endless search",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "description": "This is a tribute to every lost soul in the Tibia land. Awarded by OrcSearch.com",
-            "weight": "1100",
-            "script": "moveevent",
-            "slot": "shield"
-          },
-          "category": null,
-          "slot": "shield"
-        }
-      ]
-    },
-    {
-      "batch": 9,
-      "items": [
         {
           "id": 30275,
           "name": "crown of the percht queen",
@@ -3494,38 +3101,6 @@
           "slot": "head"
         },
         {
-          "id": 32100,
-          "name": "traditional gamsbart hat",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "amulets and necklaces",
-            "description": "This traditional Orcsoberfest gamsbart shows a bit of use but is still in good shape and will clothe any sophisticated ogre just fine",
-            "weight": "250",
-            "script": "moveevent",
-            "slot": "head"
-          },
-          "category": "amulets and necklaces",
-          "slot": "head"
-        },
-        {
-          "id": 34016,
-          "name": "lit torch",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "light sources",
-            "showattributes": "1",
-            "description": "It sparkles slightly",
-            "absorbpercentholy": "2",
-            "weight": "500",
-            "script": "moveevent",
-            "slot": "ammo"
-          },
-          "category": "light sources",
-          "slot": "ammo"
-        },
-        {
           "id": 34154,
           "name": "lion shield",
           "reason": "special or other slot",
@@ -3549,7 +3124,7 @@
       ]
     },
     {
-      "batch": 10,
+      "batch": 9,
       "items": [
         {
           "id": 34331,
@@ -3628,20 +3203,6 @@
           },
           "category": "wands",
           "slot": "weapon"
-        },
-        {
-          "id": 37611,
-          "name": "Morshabaal's mask",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "weight": "4100",
-            "script": "moveevent",
-            "level": "150",
-            "slot": "shield"
-          },
-          "category": null,
-          "slot": "shield"
         },
         {
           "id": 38642,
@@ -3841,12 +3402,7 @@
           },
           "category": "rings",
           "slot": "ring"
-        }
-      ]
-    },
-    {
-      "batch": 11,
-      "items": [
+        },
         {
           "id": 50154,
           "name": "enchanted merudri brooch",
@@ -3869,7 +3425,12 @@
           },
           "category": "amulets and necklaces",
           "slot": "neck"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 10,
+      "items": [
         {
           "id": 50155,
           "name": "enchanted merudri brooch",
@@ -4157,12 +3718,7 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 12,
-      "items": [
+        },
         {
           "id": 50166,
           "name": "simple jo staff",
@@ -4185,7 +3741,12 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 11,
+      "items": [
         {
           "id": 50167,
           "name": "cobra bo",
@@ -4460,12 +4021,7 @@
           },
           "category": "legs",
           "slot": "legs"
-        }
-      ]
-    },
-    {
-      "batch": 13,
-      "items": [
+        },
         {
           "id": 50186,
           "name": "jungle survivor legs",
@@ -4488,7 +4044,12 @@
           },
           "category": "legs",
           "slot": "legs"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 12,
+      "items": [
         {
           "id": 50187,
           "name": "legs of wisdom",
@@ -4752,12 +4313,7 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 14,
-      "items": [
+        },
         {
           "id": 50252,
           "name": "draining inferniarch claws",
@@ -4783,7 +4339,12 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 13,
+      "items": [
         {
           "id": 50253,
           "name": "siphoning inferniarch claws",
@@ -5065,12 +4626,7 @@
           },
           "category": "armors",
           "slot": "body"
-        }
-      ]
-    },
-    {
-      "batch": 15,
-      "items": [
+        },
         {
           "id": 50268,
           "name": "robe of enlightenment",
@@ -5098,7 +4654,12 @@
           },
           "category": "armors",
           "slot": "body"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 14,
+      "items": [
         {
           "id": 50269,
           "name": "legs of enlightenment",
@@ -5385,12 +4946,7 @@
           },
           "category": "armors",
           "slot": "body"
-        }
-      ]
-    },
-    {
-      "batch": 16,
-      "items": [
+        },
         {
           "id": 50280,
           "name": "ice robe",
@@ -5415,7 +4971,12 @@
           },
           "category": "armors",
           "slot": "body"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 15,
+      "items": [
         {
           "id": 50291,
           "name": "iks footwraps",
@@ -5685,12 +5246,7 @@
           },
           "category": "light sources",
           "slot": "ammo"
-        }
-      ]
-    },
-    {
-      "batch": 17,
-      "items": [
+        },
         {
           "id": 52335,
           "name": "crypt strike",
@@ -5715,7 +5271,12 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 16,
+      "items": [
         {
           "id": 52348,
           "name": "stag helmet",
@@ -6000,12 +5561,7 @@
           },
           "category": "shields",
           "slot": "shield"
-        }
-      ]
-    },
-    {
-      "batch": 18,
-      "items": [
+        },
         {
           "id": 52759,
           "name": "the mariner's compass from the Antoinette",
@@ -6020,7 +5576,12 @@
           },
           "category": null,
           "slot": "ammo"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 17,
+      "items": [
         {
           "id": 52781,
           "name": "stag shield refinement plans",
