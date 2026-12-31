@@ -1,5 +1,5 @@
 name: VorviK equipment integration
-# Validate native single-piece ranged equipment and its requirements.
+# Validate original defensive accessories in ammunition slot.
 on:
   push:
     branches: [ilhama-vps-deploy]
