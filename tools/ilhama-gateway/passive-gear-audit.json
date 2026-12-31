@@ -1,13 +1,13 @@
 {
   "uniqueReferences": 1573,
   "references": 1573,
-  "existingIntegrated": 1339,
-  "newIntegrated": 7,
-  "integratedAfter": 1341,
-  "remainingReferenceOnly": 233,
+  "existingIntegrated": 1346,
+  "newIntegrated": 20,
+  "integratedAfter": 1361,
+  "remainingReferenceOnly": 213,
   "byReason": {
-    "special or other slot": 85,
-    "unsupported native modifiers": 59,
+    "special or other slot": 77,
+    "unsupported native modifiers": 47,
     "unverified imbuement compatibility": 1,
     "nonstandard melee item": 40,
     "special behavior in description": 1,
@@ -16,136 +16,396 @@
   },
   "added": [
     {
-      "id": 3449,
-      "name": "burst arrow",
-      "slot": "ammo",
+      "id": 3230,
+      "name": "full helmet of the ancients",
+      "slot": "head",
       "source": "data/items/items.xml",
-      "weight": 90,
-      "attack": 27,
-      "ammotype": "arrow",
-      "maxhitchance": 100,
-      "level": 1,
-      "missile": 7,
-      "projectileArea": {
-        "shape": "square",
-        "element": "PHYSICALDAMAGE",
-        "impact": 5
-      },
-      "nativeScript": "data/scripts/weapons/scripts/burst_arrow.lua",
+      "weight": 2760,
+      "decayMs": 1800000,
+      "decayTo": 3229,
+      "duration": 1800,
+      "armor": 11,
       "bonuses": {}
     },
     {
-      "id": 35901,
-      "name": "diamond arrow",
-      "slot": "ammo",
+      "id": 3321,
+      "name": "enchanted staff",
+      "slot": "weapon",
       "source": "data/items/items.xml",
-      "weight": 80,
-      "attack": 37,
-      "ammotype": "arrow",
-      "maxhitchance": 100,
-      "level": 150,
-      "missile": 57,
-      "projectileArea": {
-        "shape": "wide",
-        "element": "PHYSICALDAMAGE",
-        "impact": 12
-      },
-      "nativeScript": "data/scripts/weapons/scripts/diamond_arrow.lua",
+      "weight": 3800,
+      "decayMs": 60000,
+      "decayTo": 3289,
+      "duration": 60,
+      "defense": 45,
+      "attack": 39,
+      "weaponType": "club",
+      "kind": "melee",
+      "range": 1,
+      "twoHanded": true,
       "bonuses": {}
     },
     {
-      "id": 53168,
-      "name": "shatterstorm arrow",
-      "slot": "ammo",
+      "id": 8078,
+      "name": "fiery rainbow shield",
+      "slot": "shield",
       "source": "data/items/items.xml",
-      "weight": 80,
-      "attack": 27,
-      "ammotype": "arrow",
-      "maxhitchance": 100,
-      "level": 50,
-      "missile": 64,
-      "projectileArea": {
-        "shape": "diamond",
-        "element": "PHYSICALDAMAGE",
-        "impact": 289
-      },
-      "nativeScript": "data/scripts/weapons/scripts/shatterstorm_arrow.lua",
+      "weight": 6900,
+      "decayMs": 1200000,
+      "decayTo": 8077,
+      "duration": 1200,
+      "defense": 36,
+      "level": 100,
+      "voc": [
+        "Knight",
+        "Elite Knight"
+      ],
+      "bonuses": {
+        "skillshield": 3
+      }
+    },
+    {
+      "id": 8079,
+      "name": "icy rainbow shield",
+      "slot": "shield",
+      "source": "data/items/items.xml",
+      "weight": 6900,
+      "decayMs": 1200000,
+      "decayTo": 8077,
+      "duration": 1200,
+      "defense": 39,
+      "level": 100,
+      "voc": [
+        "Knight",
+        "Elite Knight"
+      ],
       "bonuses": {}
     },
     {
-      "id": 53169,
-      "name": "firestorm arrow",
-      "slot": "ammo",
+      "id": 8080,
+      "name": "sparking rainbow shield",
+      "slot": "shield",
       "source": "data/items/items.xml",
-      "weight": 80,
-      "attack": 21,
-      "ammotype": "arrow",
-      "maxhitchance": 100,
-      "level": 125,
-      "missile": 65,
-      "projectileArea": {
-        "shape": "diamond",
-        "element": "FIREDAMAGE",
-        "impact": 16
+      "weight": 6900,
+      "decayMs": 1200000,
+      "decayTo": 8077,
+      "duration": 1200,
+      "defense": 36,
+      "level": 100,
+      "voc": [
+        "Knight",
+        "Elite Knight"
+      ],
+      "bonuses": {
+        "speed": 10
+      }
+    },
+    {
+      "id": 8081,
+      "name": "terran rainbow shield",
+      "slot": "shield",
+      "source": "data/items/items.xml",
+      "weight": 6900,
+      "decayMs": 1200000,
+      "decayTo": 8077,
+      "duration": 1200,
+      "defense": 37,
+      "level": 100,
+      "voc": [
+        "Knight",
+        "Elite Knight"
+      ],
+      "regen": {
+        "hp": 1,
+        "mp": 4,
+        "hpTick": 3000,
+        "mpTick": 3000
       },
-      "nativeScript": "data/scripts/weapons/scripts/firestorm_arrow.lua",
       "bonuses": {}
     },
     {
-      "id": 53170,
-      "name": "terrastorm arrow",
-      "slot": "ammo",
+      "id": 9803,
+      "name": "friendship amulet",
+      "slot": "neck",
       "source": "data/items/items.xml",
-      "weight": 80,
-      "attack": 21,
-      "ammotype": "arrow",
-      "maxhitchance": 100,
-      "level": 125,
-      "missile": 66,
-      "projectileArea": {
-        "shape": "diamond",
-        "element": "EARTHDAMAGE",
-        "impact": 290
-      },
-      "nativeScript": "data/scripts/weapons/scripts/terrastorm_arrow.lua",
+      "weight": 520,
+      "decayMs": 2000,
+      "decayTo": 9802,
+      "duration": 2,
+      "ornamental": true,
       "bonuses": {}
     },
     {
-      "id": 53171,
-      "name": "froststorm arrow",
-      "slot": "ammo",
+      "id": 12731,
+      "name": "shimmer sword",
+      "slot": "weapon",
       "source": "data/items/items.xml",
-      "weight": 80,
-      "attack": 21,
-      "ammotype": "arrow",
-      "maxhitchance": 100,
-      "level": 125,
-      "missile": 67,
-      "projectileArea": {
-        "shape": "diamond",
-        "element": "ICEDAMAGE",
-        "impact": 44
-      },
-      "nativeScript": "data/scripts/weapons/scripts/froststorm_arrow.lua",
+      "weight": 5200,
+      "decayMs": 604800000,
+      "decayTo": 0,
+      "duration": 604800,
+      "defense": 20,
+      "attack": 42,
+      "level": 40,
+      "weaponType": "sword",
+      "kind": "melee",
+      "range": 1,
       "bonuses": {}
     },
     {
-      "id": 53172,
-      "name": "thunderstorm arrow",
-      "slot": "ammo",
+      "id": 12732,
+      "name": "shimmer rod",
+      "slot": "weapon",
       "source": "data/items/items.xml",
-      "weight": 80,
-      "attack": 21,
+      "weight": 3100,
+      "decayMs": 604800000,
+      "decayTo": 0,
+      "duration": 604800,
+      "level": 40,
+      "voc": [
+        "Druid",
+        "Elder Druid"
+      ],
+      "weaponType": "wand",
+      "kind": "magic",
+      "mana": 13,
+      "min": 56,
+      "max": 74,
+      "range": 4,
+      "element": "ICEDAMAGE",
+      "missile": 37,
+      "bonuses": {}
+    },
+    {
+      "id": 12733,
+      "name": "shimmer bow",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 4800,
+      "decayMs": 604800000,
+      "decayTo": 0,
+      "duration": 604800,
+      "attack": 1,
+      "level": 40,
+      "voc": [
+        "Paladin",
+        "Royal Paladin"
+      ],
       "ammotype": "arrow",
-      "maxhitchance": 100,
-      "level": 125,
-      "missile": 68,
-      "projectileArea": {
-        "shape": "diamond",
-        "element": "ENERGYDAMAGE",
-        "impact": 49
-      },
-      "nativeScript": "data/scripts/weapons/scripts/thunderstorm_arrow.lua",
+      "hitchance": 7,
+      "weaponType": "distance",
+      "kind": "arrow",
+      "range": 6,
+      "twoHanded": true,
+      "bonuses": {}
+    },
+    {
+      "id": 12741,
+      "name": "shimmer wand",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 3100,
+      "decayMs": 604800000,
+      "decayTo": 0,
+      "duration": 604800,
+      "level": 40,
+      "voc": [
+        "Sorcerer",
+        "Master Sorcerer"
+      ],
+      "weaponType": "wand",
+      "kind": "magic",
+      "mana": 13,
+      "min": 56,
+      "max": 74,
+      "range": 4,
+      "element": "ENERGYDAMAGE",
+      "missile": 5,
+      "bonuses": {}
+    },
+    {
+      "id": 22127,
+      "name": "enchanted werewolf helmet",
+      "slot": "head",
+      "source": "data/items/items.xml",
+      "weight": 2500,
+      "decayMs": 3600000,
+      "decayTo": 22062,
+      "duration": 3600,
+      "armor": 9,
+      "level": 100,
+      "voc": [
+        "Knight",
+        "Elite Knight"
+      ],
+      "bonuses": {
+        "skillaxe": 1,
+        "absorbpercentphysical": 4
+      }
+    },
+    {
+      "id": 22128,
+      "name": "enchanted werewolf helmet",
+      "slot": "head",
+      "source": "data/items/items.xml",
+      "weight": 2500,
+      "decayMs": 3600000,
+      "decayTo": 22062,
+      "duration": 3600,
+      "armor": 9,
+      "level": 100,
+      "voc": [
+        "Knight",
+        "Elite Knight"
+      ],
+      "bonuses": {
+        "skillclub": 1,
+        "absorbpercentphysical": 4
+      }
+    },
+    {
+      "id": 22129,
+      "name": "enchanted werewolf helmet",
+      "slot": "head",
+      "source": "data/items/items.xml",
+      "weight": 2500,
+      "decayMs": 3600000,
+      "decayTo": 22062,
+      "duration": 3600,
+      "armor": 9,
+      "level": 100,
+      "voc": [
+        "Paladin",
+        "Royal Paladin"
+      ],
+      "bonuses": {
+        "skilldist": 1,
+        "absorbpercentphysical": 4
+      }
+    },
+    {
+      "id": 22130,
+      "name": "enchanted werewolf helmet",
+      "slot": "head",
+      "source": "data/items/items.xml",
+      "weight": 2500,
+      "decayMs": 3600000,
+      "decayTo": 22062,
+      "duration": 3600,
+      "armor": 9,
+      "level": 100,
+      "voc": [
+        "Sorcerer",
+        "Druid",
+        "Master Sorcerer",
+        "Elder Druid"
+      ],
+      "bonuses": {
+        "magiclevelpoints": 1,
+        "absorbpercentphysical": 4
+      }
+    },
+    {
+      "id": 22765,
+      "name": "Ferumbras' staff",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 2900,
+      "decayMs": 86400000,
+      "decayTo": 22764,
+      "duration": 86400,
+      "level": 65,
+      "voc": [
+        "Sorcerer",
+        "Master Sorcerer"
+      ],
+      "weaponType": "wand",
+      "kind": "magic",
+      "mana": 17,
+      "min": 65,
+      "max": 95,
+      "range": 3,
+      "element": "ENERGYDAMAGE",
+      "missile": 5,
+      "bonuses": {}
+    },
+    {
+      "id": 22766,
+      "name": "Ferumbras' staff",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 2250,
+      "decayMs": 86400000,
+      "decayTo": 22764,
+      "duration": 86400,
+      "level": 100,
+      "voc": [
+        "Sorcerer",
+        "Master Sorcerer"
+      ],
+      "weaponType": "wand",
+      "kind": "magic",
+      "mana": 19,
+      "min": 80,
+      "max": 110,
+      "range": 4,
+      "element": "ENERGYDAMAGE",
+      "missile": 5,
+      "bonuses": {
+        "magiclevelpoints": 1
+      }
+    },
+    {
+      "id": 25760,
+      "name": "wand of darkness",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 3200,
+      "decayMs": 900000,
+      "decayTo": 0,
+      "duration": 900,
+      "level": 41,
+      "voc": [
+        "Sorcerer",
+        "Master Sorcerer"
+      ],
+      "weaponType": "wand",
+      "kind": "magic",
+      "mana": 15,
+      "min": 80,
+      "max": 100,
+      "range": 4,
+      "element": "DEATHDAMAGE",
+      "missile": 11,
+      "bonuses": {
+        "magiclevelpoints": 2,
+        "criticalhitdamage": 3500,
+        "criticalhitchance": 1000
+      }
+    },
+    {
+      "id": 28916,
+      "name": "adamant shield",
+      "slot": "shield",
+      "source": "data/items/items.xml",
+      "weight": 9100,
+      "decayMs": 3000,
+      "decayTo": 28917,
+      "duration": 3,
+      "ornamental": true,
+      "defense": 0,
+      "bonuses": {}
+    },
+    {
+      "id": 28918,
+      "name": "adamant shield",
+      "slot": "shield",
+      "source": "data/items/items.xml",
+      "weight": 9100,
+      "decayMs": 3000,
+      "decayTo": 28915,
+      "duration": 3,
+      "ornamental": true,
+      "defense": 0,
       "bonuses": {}
     }
   ],
@@ -229,11 +489,6 @@
       "reason": "unverified imbuement compatibility"
     },
     {
-      "id": 3230,
-      "name": "full helmet of the ancients",
-      "reason": "special or other slot"
-    },
-    {
       "id": 3245,
       "name": "ring of wishes",
       "reason": "special or other slot"
@@ -242,15 +497,6 @@
       "id": 3246,
       "name": "boots of waterwalking",
       "reason": "special or other slot"
-    },
-    {
-      "id": 3321,
-      "name": "enchanted staff",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "duration=60",
-        "decayto=3289"
-      ]
     },
     {
       "id": 6107,
@@ -271,42 +517,6 @@
       "id": 8048,
       "name": "girl's dress",
       "reason": "special or other slot"
-    },
-    {
-      "id": 8078,
-      "name": "fiery rainbow shield",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "duration=1200",
-        "decayto=8077"
-      ]
-    },
-    {
-      "id": 8079,
-      "name": "icy rainbow shield",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "duration=1200",
-        "decayto=8077"
-      ]
-    },
-    {
-      "id": 8080,
-      "name": "sparking rainbow shield",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "duration=1200",
-        "decayto=8077"
-      ]
-    },
-    {
-      "id": 8081,
-      "name": "terran rainbow shield",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "duration=1200",
-        "decayto=8077"
-      ]
     },
     {
       "id": 8096,
@@ -395,15 +605,6 @@
       "reason": "special or other slot"
     },
     {
-      "id": 9803,
-      "name": "friendship amulet",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "duration=2",
-        "decayto=9802"
-      ]
-    },
-    {
       "id": 10389,
       "name": "traditional sai",
       "reason": "special or other slot"
@@ -455,49 +656,9 @@
       ]
     },
     {
-      "id": 12731,
-      "name": "shimmer sword",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "showduration=0",
-        "duration=604800",
-        "decayto=0"
-      ]
-    },
-    {
-      "id": 12732,
-      "name": "shimmer rod",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "showduration=0",
-        "duration=604800",
-        "decayto=0"
-      ]
-    },
-    {
-      "id": 12733,
-      "name": "shimmer bow",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "showduration=0",
-        "duration=604800",
-        "decayto=0"
-      ]
-    },
-    {
       "id": 12737,
       "name": "broken ring of ending",
       "reason": "special or other slot"
-    },
-    {
-      "id": 12741,
-      "name": "shimmer wand",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "showduration=0",
-        "duration=604800",
-        "decayto=0"
-      ]
     },
     {
       "id": 14258,
@@ -561,26 +722,6 @@
       "reason": "special projectile or test variant"
     },
     {
-      "id": 22127,
-      "name": "enchanted werewolf helmet",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 22128,
-      "name": "enchanted werewolf helmet",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 22129,
-      "name": "enchanted werewolf helmet",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 22130,
-      "name": "enchanted werewolf helmet",
-      "reason": "special or other slot"
-    },
-    {
       "id": 22132,
       "name": "enchanted werewolf helmet",
       "reason": "special or other slot"
@@ -588,16 +729,6 @@
     {
       "id": 22170,
       "name": "house silversun's signet ring",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 22765,
-      "name": "Ferumbras' staff",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 22766,
-      "name": "Ferumbras' staff",
       "reason": "special or other slot"
     },
     {
@@ -628,11 +759,6 @@
       "id": 25758,
       "name": "spectral bolt",
       "reason": "special projectile or test variant"
-    },
-    {
-      "id": 25760,
-      "name": "wand of darkness",
-      "reason": "special or other slot"
     },
     {
       "id": 26001,
@@ -838,24 +964,6 @@
       "id": 28479,
       "name": "wand of destruction TEST",
       "reason": "special or other slot"
-    },
-    {
-      "id": 28916,
-      "name": "adamant shield",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "duration=3",
-        "decayto=28917"
-      ]
-    },
-    {
-      "id": 28918,
-      "name": "adamant shield",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "duration=3",
-        "decayto=28915"
-      ]
     },
     {
       "id": 30181,
@@ -1856,28 +1964,6 @@
           "slot": "shield"
         },
         {
-          "id": 3230,
-          "name": "full helmet of the ancients",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "description": "The gem is glowing with power",
-            "duration": "1800",
-            "decayto": "3229",
-            "armor": "11",
-            "weight": "2760",
-            "script": "moveevent",
-            "slot": "head"
-          },
-          "category": null,
-          "slot": "head"
-        }
-      ]
-    },
-    {
-      "batch": 2,
-      "items": [
-        {
           "id": 3245,
           "name": "ring of wishes",
           "reason": "special or other slot",
@@ -1890,7 +1976,12 @@
           },
           "category": null,
           "slot": "ring"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "items": [
         {
           "id": 3246,
           "name": "boots of waterwalking",
@@ -1904,30 +1995,6 @@
           },
           "category": null,
           "slot": "feet"
-        },
-        {
-          "id": 3321,
-          "name": "enchanted staff",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "duration=60",
-            "decayto=3289"
-          ],
-          "nativeAttributes": {
-            "primarytype": "club weapons",
-            "description": "Temporal magic powers enchant this staff",
-            "weapontype": "club",
-            "slottype": "two-handed",
-            "duration": "60",
-            "decayto": "3289",
-            "attack": "39",
-            "defense": "45",
-            "weight": "3800",
-            "script": "moveevent;weapon",
-            "slot": "hand"
-          },
-          "category": "club weapons",
-          "slot": "weapon"
         },
         {
           "id": 6107,
@@ -1985,108 +2052,6 @@
           "slot": "body"
         },
         {
-          "id": 8078,
-          "name": "fiery rainbow shield",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "duration=1200",
-            "decayto=8077"
-          ],
-          "nativeAttributes": {
-            "primarytype": "shields",
-            "description": "It has been temporarily imbued with fire magic and boosts your shielding skill",
-            "weapontype": "shield",
-            "skillshield": "3",
-            "duration": "1200",
-            "decayto": "8077",
-            "defense": "36",
-            "weight": "6900",
-            "script": "moveevent",
-            "level": "100",
-            "slot": "shield",
-            "vocation": "Knight;true, Elite Knight"
-          },
-          "category": "shields",
-          "slot": "shield"
-        },
-        {
-          "id": 8079,
-          "name": "icy rainbow shield",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "duration=1200",
-            "decayto=8077"
-          ],
-          "nativeAttributes": {
-            "primarytype": "shields",
-            "description": "It has been temporarily imbued with ice magic and has a greatly increased shielding value",
-            "weapontype": "shield",
-            "duration": "1200",
-            "decayto": "8077",
-            "defense": "39",
-            "weight": "6900",
-            "script": "moveevent",
-            "level": "100",
-            "slot": "shield",
-            "vocation": "Knight;true, Elite Knight"
-          },
-          "category": "shields",
-          "slot": "shield"
-        },
-        {
-          "id": 8080,
-          "name": "sparking rainbow shield",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "duration=1200",
-            "decayto=8077"
-          ],
-          "nativeAttributes": {
-            "primarytype": "shields",
-            "description": "It has been temporarily imbued with energy magic and increases your speed",
-            "weapontype": "shield",
-            "speed": "10",
-            "duration": "1200",
-            "decayto": "8077",
-            "defense": "36",
-            "weight": "6900",
-            "script": "moveevent",
-            "level": "100",
-            "slot": "shield",
-            "vocation": "Knight;true, Elite Knight"
-          },
-          "category": "shields",
-          "slot": "shield"
-        },
-        {
-          "id": 8081,
-          "name": "terran rainbow shield",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "duration=1200",
-            "decayto=8077"
-          ],
-          "nativeAttributes": {
-            "primarytype": "shields",
-            "description": "It has been temporarily imbued with earth magic and boosts your regeneration",
-            "weapontype": "shield",
-            "manaticks": "3000",
-            "managain": "4",
-            "healthticks": "3000",
-            "healthgain": "1",
-            "duration": "1200",
-            "decayto": "8077",
-            "defense": "37",
-            "weight": "6900",
-            "script": "moveevent",
-            "level": "100",
-            "slot": "shield",
-            "vocation": "Knight;true, Elite Knight"
-          },
-          "category": "shields",
-          "slot": "shield"
-        },
-        {
           "id": 8096,
           "name": "hellforged axe",
           "reason": "unsupported native modifiers",
@@ -2109,12 +2074,7 @@
           },
           "category": "axe weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 3,
-      "items": [
+        },
         {
           "id": 9018,
           "name": "firewalker boots",
@@ -2243,7 +2203,12 @@
           },
           "category": "helmets",
           "slot": "head"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 3,
+      "items": [
         {
           "id": 9392,
           "name": "claw of 'The Noxious Spawn'",
@@ -2314,24 +2279,6 @@
           "slot": "shield"
         },
         {
-          "id": 9803,
-          "name": "friendship amulet",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "duration=2",
-            "decayto=9802"
-          ],
-          "nativeAttributes": {
-            "primarytype": "amulets and necklaces",
-            "description": "It shines as beautifully as a good friendship. This amulet was rewarded by Tibiafriends",
-            "duration": "2",
-            "decayto": "9802",
-            "weight": "520"
-          },
-          "category": "amulets and necklaces",
-          "slot": "neck"
-        },
-        {
           "id": 10389,
           "name": "traditional sai",
           "reason": "special or other slot",
@@ -2352,12 +2299,7 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 4,
-      "items": [
+        },
         {
           "id": 10391,
           "name": "drachaku",
@@ -2486,94 +2428,12 @@
           },
           "category": "rings",
           "slot": "ring"
-        },
-        {
-          "id": 12731,
-          "name": "shimmer sword",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "showduration=0",
-            "duration=604800",
-            "decayto=0"
-          ],
-          "nativeAttributes": {
-            "primarytype": "sword weapons",
-            "weapontype": "sword",
-            "showduration": "0",
-            "duration": "604800",
-            "decayto": "0",
-            "attack": "42",
-            "defense": "20",
-            "weight": "5200",
-            "script": "moveevent;weapon",
-            "level": "40",
-            "unproperly": "true",
-            "slot": "hand"
-          },
-          "category": "sword weapons",
-          "slot": "weapon"
-        },
-        {
-          "id": 12732,
-          "name": "shimmer rod",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "showduration=0",
-            "duration=604800",
-            "decayto=0"
-          ],
-          "nativeAttributes": {
-            "primarytype": "rods",
-            "description": "It feels cold and smooth",
-            "weapontype": "wand",
-            "shoottype": "smallice",
-            "showduration": "0",
-            "duration": "604800",
-            "decayto": "0",
-            "range": "4",
-            "weight": "3100",
-            "script": "moveevent;weapon",
-            "level": "40",
-            "mana": "13",
-            "fromdamage": "56",
-            "todamage": "74",
-            "wandtype": "ice",
-            "vocation": "Druid;true, Elder Druid",
-            "slot": "hand"
-          },
-          "category": "rods",
-          "slot": "weapon"
-        },
-        {
-          "id": 12733,
-          "name": "shimmer bow",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "showduration=0",
-            "duration=604800",
-            "decayto=0"
-          ],
-          "nativeAttributes": {
-            "primarytype": "distance weapons",
-            "description": "This bow seems to be alive but keeps perfectly still",
-            "weapontype": "distance",
-            "slottype": "two-handed",
-            "ammotype": "arrow",
-            "showduration": "0",
-            "hitchance": "7",
-            "duration": "604800",
-            "decayto": "0",
-            "range": "6",
-            "attack": "1",
-            "weight": "4800",
-            "script": "moveevent;weapon",
-            "level": "40",
-            "unproperly": "true",
-            "vocation": "Paladin;true, Royal Paladin"
-          },
-          "category": "distance weapons",
-          "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "items": [
         {
           "id": 12737,
           "name": "broken ring of ending",
@@ -2588,42 +2448,6 @@
           "category": null,
           "slot": "ring"
         },
-        {
-          "id": 12741,
-          "name": "shimmer wand",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "showduration=0",
-            "duration=604800",
-            "decayto=0"
-          ],
-          "nativeAttributes": {
-            "primarytype": "wands",
-            "description": "It feels cold and smooth",
-            "weapontype": "wand",
-            "shoottype": "energy",
-            "showduration": "0",
-            "duration": "604800",
-            "decayto": "0",
-            "range": "4",
-            "weight": "3100",
-            "script": "moveevent;weapon",
-            "level": "40",
-            "mana": "13",
-            "fromdamage": "56",
-            "todamage": "74",
-            "wandtype": "energy",
-            "vocation": "Sorcerer;true, Master Sorcerer",
-            "slot": "hand"
-          },
-          "category": "wands",
-          "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 5,
-      "items": [
         {
           "id": 14258,
           "name": "depth galea",
@@ -2810,99 +2634,12 @@
           },
           "category": "ammunition",
           "slot": "ammo"
-        },
-        {
-          "id": 22127,
-          "name": "enchanted werewolf helmet",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "showduration": "1",
-            "showattributes": "1",
-            "absorbpercentphysical": "4",
-            "skillaxe": "1",
-            "duration": "3600",
-            "decayto": "22062",
-            "armor": "9",
-            "weight": "2500",
-            "script": "moveevent",
-            "level": "100",
-            "slot": "head",
-            "vocation": "Knight;true, Elite Knight"
-          },
-          "category": null,
-          "slot": "head"
         }
       ]
     },
     {
-      "batch": 6,
+      "batch": 5,
       "items": [
-        {
-          "id": 22128,
-          "name": "enchanted werewolf helmet",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "showduration": "1",
-            "showattributes": "1",
-            "absorbpercentphysical": "4",
-            "skillclub": "1",
-            "duration": "3600",
-            "decayto": "22062",
-            "armor": "9",
-            "weight": "2500",
-            "script": "moveevent",
-            "level": "100",
-            "slot": "head",
-            "vocation": "Knight;true, Elite Knight"
-          },
-          "category": null,
-          "slot": "head"
-        },
-        {
-          "id": 22129,
-          "name": "enchanted werewolf helmet",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "showduration": "1",
-            "showattributes": "1",
-            "absorbpercentphysical": "4",
-            "skilldist": "1",
-            "duration": "3600",
-            "decayto": "22062",
-            "armor": "9",
-            "weight": "2500",
-            "script": "moveevent",
-            "level": "100",
-            "slot": "head",
-            "vocation": "Paladin;true, Royal Paladin"
-          },
-          "category": null,
-          "slot": "head"
-        },
-        {
-          "id": 22130,
-          "name": "enchanted werewolf helmet",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "showattributes": "1",
-            "absorbpercentphysical": "4",
-            "magiclevelpoints": "1",
-            "duration": "3600",
-            "decayto": "22062",
-            "armor": "9",
-            "weight": "2500",
-            "script": "moveevent",
-            "level": "100",
-            "slot": "head",
-            "vocation": "Sorcerer;true, Druid;true, Master Sorcerer, Elder Druid"
-          },
-          "category": null,
-          "slot": "head"
-        },
         {
           "id": 22132,
           "name": "enchanted werewolf helmet",
@@ -2938,57 +2675,6 @@
           },
           "category": null,
           "slot": "ring"
-        },
-        {
-          "id": 22765,
-          "name": "Ferumbras' staff",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "description": "It is made of platinum and emeralds and topped by a large F made of gold",
-            "weapontype": "wand",
-            "shoottype": "energy",
-            "duration": "86400",
-            "decayto": "22764",
-            "range": "3",
-            "weight": "2900",
-            "script": "moveevent;weapon",
-            "level": "65",
-            "mana": "17",
-            "fromdamage": "65",
-            "todamage": "95",
-            "wandtype": "energy",
-            "vocation": "Sorcerer;true, Master Sorcerer",
-            "slot": "hand"
-          },
-          "category": null,
-          "slot": "weapon"
-        },
-        {
-          "id": 22766,
-          "name": "Ferumbras' staff",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "description": "It is made of platinum and emeralds and topped by a large F made of gold",
-            "weapontype": "wand",
-            "shoottype": "energy",
-            "magiclevelpoints": "1",
-            "duration": "86400",
-            "decayto": "22764",
-            "range": "4",
-            "weight": "2250",
-            "script": "moveevent;weapon",
-            "level": "100",
-            "mana": "19",
-            "fromdamage": "80",
-            "todamage": "110",
-            "wandtype": "energy",
-            "vocation": "Sorcerer;true, Master Sorcerer",
-            "slot": "hand"
-          },
-          "category": null,
-          "slot": "weapon"
         },
         {
           "id": 22889,
@@ -3075,41 +2761,6 @@
           "slot": "ammo"
         },
         {
-          "id": 25760,
-          "name": "wand of darkness",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "description": "Temporary magic powers enchant this staff.",
-            "weapontype": "wand",
-            "shoottype": "death",
-            "stopduration": "0",
-            "showduration": "1",
-            "magiclevelpoints": "2",
-            "criticalhitdamage": "3500",
-            "criticalhitchance": "1000",
-            "duration": "900",
-            "decayto": "0",
-            "range": "4",
-            "weight": "3200",
-            "script": "moveevent;weapon",
-            "level": "41",
-            "mana": "15",
-            "fromdamage": "80",
-            "todamage": "100",
-            "wandtype": "death",
-            "vocation": "Sorcerer;true, Master Sorcerer",
-            "slot": "hand"
-          },
-          "category": null,
-          "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 7,
-      "items": [
-        {
           "id": 26001,
           "name": "plain mayhem bow",
           "reason": "nonstandard melee item",
@@ -3192,7 +2843,12 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 6,
+      "items": [
         {
           "id": 26007,
           "name": "plain mayhem wand",
@@ -3276,12 +2932,7 @@
           },
           "category": "rods",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 8,
-      "items": [
+        },
         {
           "id": 26032,
           "name": "plain remedy bow",
@@ -3365,7 +3016,12 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 7,
+      "items": [
         {
           "id": 26038,
           "name": "plain remedy wand",
@@ -3449,12 +3105,7 @@
           },
           "category": "rods",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 9,
-      "items": [
+        },
         {
           "id": 26062,
           "name": "plain carving bow",
@@ -3538,7 +3189,12 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 8,
+      "items": [
         {
           "id": 26068,
           "name": "plain carving wand",
@@ -3622,12 +3278,7 @@
           },
           "category": "rods",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 10,
-      "items": [
+        },
         {
           "id": 28464,
           "name": "test weapon for knights ",
@@ -3696,42 +3347,6 @@
           "slot": "weapon"
         },
         {
-          "id": 28916,
-          "name": "adamant shield",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "duration=3",
-            "decayto=28917"
-          ],
-          "nativeAttributes": {
-            "primarytype": "shields",
-            "description": "It was forged with magical diamonds collected during the journey of a true tibian. Awarded by TibiaLife.com.br",
-            "weight": "9100",
-            "duration": "3",
-            "decayto": "28917"
-          },
-          "category": "shields",
-          "slot": "shield"
-        },
-        {
-          "id": 28918,
-          "name": "adamant shield",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "duration=3",
-            "decayto=28915"
-          ],
-          "nativeAttributes": {
-            "primarytype": "shields",
-            "description": "It was forged with magical diamonds collected during the journey of a true tibian. Awarded by TibiaLife.com.br",
-            "weight": "9100",
-            "duration": "3",
-            "decayto": "28915"
-          },
-          "category": "shields",
-          "slot": "shield"
-        },
-        {
           "id": 30181,
           "name": "shield of endless search",
           "reason": "special or other slot",
@@ -3744,7 +3359,12 @@
           },
           "category": null,
           "slot": "shield"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 9,
+      "items": [
         {
           "id": 30275,
           "name": "crown of the percht queen",
@@ -3797,12 +3417,7 @@
           },
           "category": null,
           "slot": "ring"
-        }
-      ]
-    },
-    {
-      "batch": 11,
-      "items": [
+        },
         {
           "id": 31268,
           "name": "jade amulet",
@@ -3930,7 +3545,12 @@
           },
           "category": "shields",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 10,
+      "items": [
         {
           "id": 34331,
           "name": "golden magic longsword",
@@ -4022,12 +3642,7 @@
           },
           "category": null,
           "slot": "shield"
-        }
-      ]
-    },
-    {
-      "batch": 12,
-      "items": [
+        },
         {
           "id": 38642,
           "name": "golden warlord sword",
@@ -4226,7 +3841,12 @@
           },
           "category": "rings",
           "slot": "ring"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 11,
+      "items": [
         {
           "id": 50154,
           "name": "enchanted merudri brooch",
@@ -4331,12 +3951,7 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 13,
-      "items": [
+        },
         {
           "id": 50158,
           "name": "grand sanguine claws",
@@ -4542,7 +4157,12 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 12,
+      "items": [
         {
           "id": 50166,
           "name": "simple jo staff",
@@ -4640,12 +4260,7 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 14,
-      "items": [
+        },
         {
           "id": 50170,
           "name": "gilded eldritch crescent moon spade",
@@ -4845,7 +4460,12 @@
           },
           "category": "legs",
           "slot": "legs"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 13,
+      "items": [
         {
           "id": 50186,
           "name": "jungle survivor legs",
@@ -4943,12 +4563,7 @@
           },
           "category": "helmet",
           "slot": "head"
-        }
-      ]
-    },
-    {
-      "batch": 15,
-      "items": [
+        },
         {
           "id": 50190,
           "name": "dark vision bandana",
@@ -5137,7 +4752,12 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 14,
+      "items": [
         {
           "id": 50252,
           "name": "draining inferniarch claws",
@@ -5243,12 +4863,7 @@
           },
           "category": "armors",
           "slot": "body"
-        }
-      ]
-    },
-    {
-      "batch": 16,
-      "items": [
+        },
         {
           "id": 50257,
           "name": "plain monk robe",
@@ -5450,7 +5065,12 @@
           },
           "category": "armors",
           "slot": "body"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 15,
+      "items": [
         {
           "id": 50268,
           "name": "robe of enlightenment",
@@ -5556,12 +5176,7 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 17,
-      "items": [
+        },
         {
           "id": 50272,
           "name": "sai of enlightenment",
@@ -5770,7 +5385,12 @@
           },
           "category": "armors",
           "slot": "body"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 16,
+      "items": [
         {
           "id": 50280,
           "name": "ice robe",
@@ -5873,12 +5493,7 @@
           },
           "category": "helmets",
           "slot": "head"
-        }
-      ]
-    },
-    {
-      "batch": 18,
-      "items": [
+        },
         {
           "id": 51263,
           "name": "norcferatu bloodhide",
@@ -6070,7 +5685,12 @@
           },
           "category": "light sources",
           "slot": "ammo"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 17,
+      "items": [
         {
           "id": 52335,
           "name": "crypt strike",
@@ -6171,12 +5791,7 @@
           },
           "category": "armors",
           "slot": "body"
-        }
-      ]
-    },
-    {
-      "batch": 19,
-      "items": [
+        },
         {
           "id": 52351,
           "name": "stag legs",
@@ -6385,7 +6000,12 @@
           },
           "category": "shields",
           "slot": "shield"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 18,
+      "items": [
         {
           "id": 52759,
           "name": "the mariner's compass from the Antoinette",
@@ -6444,12 +6064,7 @@
           },
           "category": null,
           "slot": "ammo"
-        }
-      ]
-    },
-    {
-      "batch": 20,
-      "items": [
+        },
         {
           "id": 52830,
           "name": "lit candlestick",
