@@ -1,5 +1,5 @@
 name: VorviK timed equipment integration
-# Validate elemental magic, critical and guaranteed leech effects.
+# Validate native shielding skill modifiers.
 on:
   push:
     branches: [ilhama-vps-deploy]
