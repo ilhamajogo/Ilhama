@@ -40,3 +40,5 @@ jobs:
 # Verify ornamental items and original charged accessory attributes.
 
 # Verify native scripted poison projectiles.
+
+# Validate Lua-defined area ammunition and native level requirements.
