@@ -70,3 +70,5 @@ jobs:
 # Verify one-way equipment transformations and distinguish native consumable items.
 
 # Validate final native defaults and special accessory metadata.
+
+# Verify remaining quest ring bases and reconcile depleted accessory definitions.
