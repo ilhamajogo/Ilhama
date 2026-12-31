@@ -1,116 +1,151 @@
 {
   "uniqueReferences": 1573,
   "references": 1573,
-  "existingIntegrated": 1337,
-  "newIntegrated": 2,
-  "integratedAfter": 1334,
-  "remainingReferenceOnly": 240,
+  "existingIntegrated": 1339,
+  "newIntegrated": 7,
+  "integratedAfter": 1341,
+  "remainingReferenceOnly": 233,
   "byReason": {
     "special or other slot": 85,
     "unsupported native modifiers": 59,
     "unverified imbuement compatibility": 1,
-    "special projectile or test variant": 11,
     "nonstandard melee item": 40,
     "special behavior in description": 1,
+    "special projectile or test variant": 4,
     "unsupported native augment": 39
   },
   "added": [
     {
-      "id": 3448,
-      "name": "poison arrow",
+      "id": 3449,
+      "name": "burst arrow",
+      "slot": "ammo",
+      "source": "data/items/items.xml",
+      "weight": 90,
+      "attack": 27,
+      "ammotype": "arrow",
+      "maxhitchance": 100,
+      "level": 1,
+      "missile": 7,
+      "projectileArea": {
+        "shape": "square",
+        "element": "PHYSICALDAMAGE",
+        "impact": 5
+      },
+      "nativeScript": "data/scripts/weapons/scripts/burst_arrow.lua",
+      "bonuses": {}
+    },
+    {
+      "id": 35901,
+      "name": "diamond arrow",
+      "slot": "ammo",
+      "source": "data/items/items.xml",
+      "weight": 80,
+      "attack": 37,
+      "ammotype": "arrow",
+      "maxhitchance": 100,
+      "level": 150,
+      "missile": 57,
+      "projectileArea": {
+        "shape": "wide",
+        "element": "PHYSICALDAMAGE",
+        "impact": 12
+      },
+      "nativeScript": "data/scripts/weapons/scripts/diamond_arrow.lua",
+      "bonuses": {}
+    },
+    {
+      "id": 53168,
+      "name": "shatterstorm arrow",
+      "slot": "ammo",
+      "source": "data/items/items.xml",
+      "weight": 80,
+      "attack": 27,
+      "ammotype": "arrow",
+      "maxhitchance": 100,
+      "level": 50,
+      "missile": 64,
+      "projectileArea": {
+        "shape": "diamond",
+        "element": "PHYSICALDAMAGE",
+        "impact": 289
+      },
+      "nativeScript": "data/scripts/weapons/scripts/shatterstorm_arrow.lua",
+      "bonuses": {}
+    },
+    {
+      "id": 53169,
+      "name": "firestorm arrow",
       "slot": "ammo",
       "source": "data/items/items.xml",
       "weight": 80,
       "attack": 21,
       "ammotype": "arrow",
-      "maxhitchance": 91,
-      "missile": 6,
-      "poisonTicks": [
-        3,
-        3,
-        3,
-        3,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "nativeScript": "data/scripts/weapons/scripts/poison_arrow.lua",
+      "maxhitchance": 100,
+      "level": 125,
+      "missile": 65,
+      "projectileArea": {
+        "shape": "diamond",
+        "element": "FIREDAMAGE",
+        "impact": 16
+      },
+      "nativeScript": "data/scripts/weapons/scripts/firestorm_arrow.lua",
       "bonuses": {}
     },
     {
-      "id": 7366,
-      "name": "viper star",
-      "slot": "weapon",
+      "id": 53170,
+      "name": "terrastorm arrow",
+      "slot": "ammo",
       "source": "data/items/items.xml",
-      "weight": 200,
-      "attack": 28,
-      "weaponType": "distance",
-      "kind": "spear",
-      "range": 4,
-      "nativeProjectile": true,
-      "breakChance": 9,
-      "missile": 20,
-      "hitchance": 80,
-      "maxhitchance": 76,
-      "poisonTicks": [
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "nativeScript": "data/scripts/weapons/scripts/viper_star.lua",
+      "weight": 80,
+      "attack": 21,
+      "ammotype": "arrow",
+      "maxhitchance": 100,
+      "level": 125,
+      "missile": 66,
+      "projectileArea": {
+        "shape": "diamond",
+        "element": "EARTHDAMAGE",
+        "impact": 290
+      },
+      "nativeScript": "data/scripts/weapons/scripts/terrastorm_arrow.lua",
+      "bonuses": {}
+    },
+    {
+      "id": 53171,
+      "name": "froststorm arrow",
+      "slot": "ammo",
+      "source": "data/items/items.xml",
+      "weight": 80,
+      "attack": 21,
+      "ammotype": "arrow",
+      "maxhitchance": 100,
+      "level": 125,
+      "missile": 67,
+      "projectileArea": {
+        "shape": "diamond",
+        "element": "ICEDAMAGE",
+        "impact": 44
+      },
+      "nativeScript": "data/scripts/weapons/scripts/froststorm_arrow.lua",
+      "bonuses": {}
+    },
+    {
+      "id": 53172,
+      "name": "thunderstorm arrow",
+      "slot": "ammo",
+      "source": "data/items/items.xml",
+      "weight": 80,
+      "attack": 21,
+      "ammotype": "arrow",
+      "maxhitchance": 100,
+      "level": 125,
+      "missile": 68,
+      "projectileArea": {
+        "shape": "diamond",
+        "element": "ENERGYDAMAGE",
+        "impact": 49
+      },
+      "nativeScript": "data/scripts/weapons/scripts/thunderstorm_arrow.lua",
       "bonuses": {}
     }
   ],
@@ -216,11 +251,6 @@
         "duration=60",
         "decayto=3289"
       ]
-    },
-    {
-      "id": 3449,
-      "name": "burst arrow",
-      "reason": "special projectile or test variant"
     },
     {
       "id": 6107,
@@ -900,11 +930,6 @@
       "id": 34331,
       "name": "golden magic longsword",
       "reason": "nonstandard melee item"
-    },
-    {
-      "id": 35901,
-      "name": "diamond arrow",
-      "reason": "special projectile or test variant"
     },
     {
       "id": 36668,
@@ -1636,31 +1661,6 @@
       "id": 52830,
       "name": "lit candlestick",
       "reason": "special or other slot"
-    },
-    {
-      "id": 53168,
-      "name": "shatterstorm arrow",
-      "reason": "special projectile or test variant"
-    },
-    {
-      "id": 53169,
-      "name": "firestorm arrow",
-      "reason": "special projectile or test variant"
-    },
-    {
-      "id": 53170,
-      "name": "terrastorm arrow",
-      "reason": "special projectile or test variant"
-    },
-    {
-      "id": 53171,
-      "name": "froststorm arrow",
-      "reason": "special projectile or test variant"
-    },
-    {
-      "id": 53172,
-      "name": "thunderstorm arrow",
-      "reason": "special projectile or test variant"
     }
   ],
   "reviewBatches": [
@@ -1930,23 +1930,6 @@
           "slot": "weapon"
         },
         {
-          "id": 3449,
-          "name": "burst arrow",
-          "reason": "special projectile or test variant",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "ammunition",
-            "weapontype": "ammunition",
-            "ammotype": "arrow",
-            "shoottype": "burstarrow",
-            "maxhitchance": "100",
-            "attack": "27",
-            "weight": "90"
-          },
-          "category": "ammunition",
-          "slot": "ammo"
-        },
-        {
           "id": 6107,
           "name": "staff",
           "reason": "nonstandard melee item",
@@ -2102,12 +2085,7 @@
           },
           "category": "shields",
           "slot": "shield"
-        }
-      ]
-    },
-    {
-      "batch": 3,
-      "items": [
+        },
         {
           "id": 8096,
           "name": "hellforged axe",
@@ -2131,7 +2109,12 @@
           },
           "category": "axe weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 3,
+      "items": [
         {
           "id": 9018,
           "name": "firewalker boots",
@@ -2347,12 +2330,7 @@
           },
           "category": "amulets and necklaces",
           "slot": "neck"
-        }
-      ]
-    },
-    {
-      "batch": 4,
-      "items": [
+        },
         {
           "id": 10389,
           "name": "traditional sai",
@@ -2374,7 +2352,12 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "items": [
         {
           "id": 10391,
           "name": "drachaku",
@@ -2604,12 +2587,7 @@
           },
           "category": null,
           "slot": "ring"
-        }
-      ]
-    },
-    {
-      "batch": 5,
-      "items": [
+        },
         {
           "id": 12741,
           "name": "shimmer wand",
@@ -2640,7 +2618,12 @@
           },
           "category": "wands",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 5,
+      "items": [
         {
           "id": 14258,
           "name": "depth galea",
@@ -2827,12 +2810,7 @@
           },
           "category": "ammunition",
           "slot": "ammo"
-        }
-      ]
-    },
-    {
-      "batch": 6,
-      "items": [
+        },
         {
           "id": 22127,
           "name": "enchanted werewolf helmet",
@@ -2854,7 +2832,12 @@
           },
           "category": null,
           "slot": "head"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 6,
+      "items": [
         {
           "id": 22128,
           "name": "enchanted werewolf helmet",
@@ -3090,12 +3073,7 @@
           },
           "category": "ammunition",
           "slot": "ammo"
-        }
-      ]
-    },
-    {
-      "batch": 7,
-      "items": [
+        },
         {
           "id": 25760,
           "name": "wand of darkness",
@@ -3125,7 +3103,12 @@
           },
           "category": null,
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 7,
+      "items": [
         {
           "id": 26001,
           "name": "plain mayhem bow",
@@ -3279,12 +3262,7 @@
           },
           "category": "rods",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 8,
-      "items": [
+        },
         {
           "id": 26012,
           "name": "ornate mayhem rod",
@@ -3298,7 +3276,12 @@
           },
           "category": "rods",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 8,
+      "items": [
         {
           "id": 26032,
           "name": "plain remedy bow",
@@ -3452,12 +3435,7 @@
           },
           "category": "rods",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 9,
-      "items": [
+        },
         {
           "id": 26043,
           "name": "ornate remedy rod",
@@ -3471,7 +3449,12 @@
           },
           "category": "rods",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 9,
+      "items": [
         {
           "id": 26062,
           "name": "plain carving bow",
@@ -3625,12 +3608,7 @@
           },
           "category": "rods",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 10,
-      "items": [
+        },
         {
           "id": 26073,
           "name": "ornate carving rod",
@@ -3644,7 +3622,12 @@
           },
           "category": "rods",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 10,
+      "items": [
         {
           "id": 28464,
           "name": "test weapon for knights ",
@@ -3801,12 +3784,7 @@
           },
           "category": "creature products",
           "slot": "ring"
-        }
-      ]
-    },
-    {
-      "batch": 11,
-      "items": [
+        },
         {
           "id": 31263,
           "name": "Ring of Secret Thoughts",
@@ -3819,7 +3797,12 @@
           },
           "category": null,
           "slot": "ring"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 11,
+      "items": [
         {
           "id": 31268,
           "name": "jade amulet",
@@ -3962,23 +3945,6 @@
           "slot": "weapon"
         },
         {
-          "id": 35901,
-          "name": "diamond arrow",
-          "reason": "special projectile or test variant",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "ammunition",
-            "weapontype": "ammunition",
-            "ammotype": "arrow",
-            "shoottype": "diamondarrow",
-            "maxhitchance": "100",
-            "attack": "37",
-            "weight": "80"
-          },
-          "category": "ammunition",
-          "slot": "ammo"
-        },
-        {
           "id": 36668,
           "name": "eldritch wand",
           "reason": "unsupported native modifiers",
@@ -4009,12 +3975,7 @@
           },
           "category": "wands",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 12,
-      "items": [
+        },
         {
           "id": 36669,
           "name": "gilded eldritch wand",
@@ -4061,7 +4022,12 @@
           },
           "category": null,
           "slot": "shield"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 12,
+      "items": [
         {
           "id": 38642,
           "name": "golden warlord sword",
@@ -4315,12 +4281,7 @@
           },
           "category": "amulets and necklaces",
           "slot": "neck"
-        }
-      ]
-    },
-    {
-      "batch": 13,
-      "items": [
+        },
         {
           "id": 50156,
           "name": "merudri brooch",
@@ -4370,7 +4331,12 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 13,
+      "items": [
         {
           "id": 50158,
           "name": "grand sanguine claws",
@@ -4625,12 +4591,7 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 14,
-      "items": [
+        },
         {
           "id": 50168,
           "name": "nunchaku of destruction",
@@ -4679,7 +4640,12 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 14,
+      "items": [
         {
           "id": 50170,
           "name": "gilded eldritch crescent moon spade",
@@ -4925,12 +4891,7 @@
           },
           "category": "legs",
           "slot": "legs"
-        }
-      ]
-    },
-    {
-      "batch": 15,
-      "items": [
+        },
         {
           "id": 50188,
           "name": "ethereal coned hat",
@@ -4982,7 +4943,12 @@
           },
           "category": "helmet",
           "slot": "head"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 15,
+      "items": [
         {
           "id": 50190,
           "name": "dark vision bandana",
@@ -5223,12 +5189,7 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 16,
-      "items": [
+        },
         {
           "id": 50254,
           "name": "soulgarb",
@@ -5282,7 +5243,12 @@
           },
           "category": "armors",
           "slot": "body"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 16,
+      "items": [
         {
           "id": 50257,
           "name": "plain monk robe",
@@ -5538,12 +5504,7 @@
           },
           "category": "legs",
           "slot": "legs"
-        }
-      ]
-    },
-    {
-      "batch": 17,
-      "items": [
+        },
         {
           "id": 50270,
           "name": "bambus jo",
@@ -5595,7 +5556,12 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 17,
+      "items": [
         {
           "id": 50272,
           "name": "sai of enlightenment",
@@ -5854,12 +5820,7 @@
           },
           "category": "boots",
           "slot": "feet"
-        }
-      ]
-    },
-    {
-      "batch": 18,
-      "items": [
+        },
         {
           "id": 51260,
           "name": "norcferatu skullguard",
@@ -5912,7 +5873,12 @@
           },
           "category": "helmets",
           "slot": "head"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 18,
+      "items": [
         {
           "id": 51263,
           "name": "norcferatu bloodhide",
@@ -6155,12 +6121,7 @@
           },
           "category": "helmets",
           "slot": "head"
-        }
-      ]
-    },
-    {
-      "batch": 19,
-      "items": [
+        },
         {
           "id": 52349,
           "name": "stag robe",
@@ -6210,7 +6171,12 @@
           },
           "category": "armors",
           "slot": "body"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 19,
+      "items": [
         {
           "id": 52351,
           "name": "stag legs",
@@ -6448,12 +6414,7 @@
           },
           "category": null,
           "slot": "ammo"
-        }
-      ]
-    },
-    {
-      "batch": 20,
-      "items": [
+        },
         {
           "id": 52783,
           "name": "falcon circlet",
@@ -6483,7 +6444,12 @@
           },
           "category": null,
           "slot": "ammo"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 20,
+      "items": [
         {
           "id": 52830,
           "name": "lit candlestick",
@@ -6496,91 +6462,6 @@
             "slot": "ammo"
           },
           "category": "light sources",
-          "slot": "ammo"
-        },
-        {
-          "id": 53168,
-          "name": "shatterstorm arrow",
-          "reason": "special projectile or test variant",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "ammunition",
-            "weapontype": "ammunition",
-            "ammotype": "arrow",
-            "shoottype": "shatterstormarrow",
-            "maxhitchance": "100",
-            "attack": "27",
-            "weight": "80"
-          },
-          "category": "ammunition",
-          "slot": "ammo"
-        },
-        {
-          "id": 53169,
-          "name": "firestorm arrow",
-          "reason": "special projectile or test variant",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "ammunition",
-            "weapontype": "ammunition",
-            "ammotype": "arrow",
-            "shoottype": "firestormarrow",
-            "maxhitchance": "100",
-            "attack": "21",
-            "weight": "80"
-          },
-          "category": "ammunition",
-          "slot": "ammo"
-        },
-        {
-          "id": 53170,
-          "name": "terrastorm arrow",
-          "reason": "special projectile or test variant",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "ammunition",
-            "weapontype": "ammunition",
-            "ammotype": "arrow",
-            "shoottype": "terrastormarrow",
-            "maxhitchance": "100",
-            "attack": "21",
-            "weight": "80"
-          },
-          "category": "ammunition",
-          "slot": "ammo"
-        },
-        {
-          "id": 53171,
-          "name": "froststorm arrow",
-          "reason": "special projectile or test variant",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "ammunition",
-            "weapontype": "ammunition",
-            "ammotype": "arrow",
-            "shoottype": "froststormarrow",
-            "maxhitchance": "100",
-            "attack": "21",
-            "weight": "80"
-          },
-          "category": "ammunition",
-          "slot": "ammo"
-        },
-        {
-          "id": 53172,
-          "name": "thunderstorm arrow",
-          "reason": "special projectile or test variant",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "ammunition",
-            "weapontype": "ammunition",
-            "ammotype": "arrow",
-            "shoottype": "thunderstormarrow",
-            "maxhitchance": "100",
-            "attack": "21",
-            "weight": "80"
-          },
-          "category": "ammunition",
           "slot": "ammo"
         }
       ]
