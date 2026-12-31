@@ -1,10 +1,10 @@
 {
   "uniqueReferences": 1488,
   "references": 1488,
-  "existingIntegrated": 1427,
-  "newIntegrated": 5,
-  "integratedAfter": 1428,
-  "remainingReferenceOnly": 61,
+  "existingIntegrated": 1432,
+  "newIntegrated": 2,
+  "integratedAfter": 1430,
+  "remainingReferenceOnly": 59,
   "baseOnlyIntegrated": [
     {
       "id": 904,
@@ -18,7 +18,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 907,
@@ -32,7 +33,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 908,
@@ -46,7 +48,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 3006,
@@ -60,7 +63,23 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
+    },
+    {
+      "id": 3057,
+      "name": "amulet of loss",
+      "questEffectsPending": true,
+      "lightVisualPending": false,
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false,
+      "chainPending": false,
+      "bountyEffectsPending": false,
+      "deathProtectionPending": true
     },
     {
       "id": 3101,
@@ -74,7 +93,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 3245,
@@ -88,7 +108,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 3246,
@@ -102,7 +123,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 6120,
@@ -116,7 +138,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 7754,
@@ -130,7 +153,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 8048,
@@ -144,7 +168,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 8096,
@@ -158,7 +183,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": true,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 9018,
@@ -172,7 +198,8 @@
       "fieldProtectionPending": true,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 9019,
@@ -186,7 +213,8 @@
       "fieldProtectionPending": true,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 9215,
@@ -200,7 +228,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 9216,
@@ -214,7 +243,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 9217,
@@ -228,7 +258,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 9221,
@@ -242,7 +273,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 9446,
@@ -256,7 +288,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 9447,
@@ -270,7 +303,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 10412,
@@ -284,7 +318,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 12737,
@@ -298,7 +333,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 14258,
@@ -312,7 +348,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 18935,
@@ -326,7 +363,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 20182,
@@ -340,7 +378,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 20209,
@@ -354,7 +393,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 21439,
@@ -368,7 +408,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 21745,
@@ -382,7 +423,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 22170,
@@ -396,7 +438,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 22889,
@@ -410,7 +453,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 30181,
@@ -424,7 +468,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 30275,
@@ -438,7 +483,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 30276,
@@ -452,7 +498,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 30279,
@@ -466,7 +513,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 31263,
@@ -480,7 +528,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 31268,
@@ -494,7 +543,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 31306,
@@ -508,7 +558,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 31431,
@@ -522,7 +573,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 31433,
@@ -536,7 +588,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 31438,
@@ -550,7 +603,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 32100,
@@ -564,7 +618,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 34016,
@@ -578,7 +633,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 37611,
@@ -592,7 +648,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 39182,
@@ -606,7 +663,8 @@
       "fieldProtectionPending": false,
       "rechargePending": true,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 39185,
@@ -620,7 +678,8 @@
       "fieldProtectionPending": false,
       "rechargePending": true,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 47371,
@@ -641,7 +700,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 51260,
@@ -662,7 +722,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 51263,
@@ -683,7 +744,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 51264,
@@ -704,7 +766,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 51978,
@@ -718,7 +781,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": true
+      "bountyEffectsPending": true,
+      "deathProtectionPending": false
     },
     {
       "id": 52348,
@@ -739,7 +803,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 52350,
@@ -760,7 +825,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 52351,
@@ -781,7 +847,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 52352,
@@ -802,7 +869,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 52353,
@@ -823,7 +891,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 52355,
@@ -844,7 +913,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 52356,
@@ -865,7 +935,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 52357,
@@ -886,7 +957,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 52649,
@@ -907,7 +979,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 52759,
@@ -921,7 +994,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 52781,
@@ -935,7 +1009,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 52783,
@@ -949,7 +1024,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 52824,
@@ -963,7 +1039,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     },
     {
       "id": 52830,
@@ -977,7 +1054,8 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
     }
   ],
   "referenceOnlyNonPlayable": [
@@ -1243,72 +1321,41 @@
       "reason": "consumed by data/scripts/actions/items/costume_bags.lua; not a storage container"
     }
   ],
-  "gameplayReviewRemaining": 10,
+  "gameplayReviewRemaining": 8,
   "byReason": {
-    "special or other slot": 10,
-    "unsupported native modifiers": 6,
+    "special or other slot": 9,
+    "unsupported native modifiers": 5,
     "nonstandard melee item": 40,
     "special projectile or test variant": 2,
     "unsupported native augment": 1
   },
   "added": [
     {
-      "id": 907,
-      "name": "shapeshifter ring",
-      "slot": "ring",
-      "source": "data/items/items.xml",
-      "weight": 80,
-      "ornamental": true,
-      "questEffectsPending": true,
-      "nativeDeclaredDuration": 36000,
-      "bonuses": {}
-    },
-    {
-      "id": 908,
-      "name": "shapeshifter ring",
-      "slot": "ring",
-      "source": "data/items/items.xml",
-      "weight": 80,
-      "ornamental": true,
-      "questEffectsPending": true,
-      "nativeDeclaredDuration": 36000,
-      "bonuses": {}
-    },
-    {
-      "id": 11542,
-      "name": "fish tail",
-      "slot": "feet",
-      "source": "data/items/items.xml",
-      "weight": 250,
-      "ornamental": true,
-      "armor": 0,
-      "equipTransformTo": 11543,
-      "bonuses": {}
-    },
-    {
-      "id": 11543,
-      "name": "fish tail",
-      "slot": "feet",
-      "source": "data/items/items.xml",
-      "weight": 250,
-      "ornamental": true,
-      "armor": 0,
-      "bonuses": {}
-    },
-    {
-      "id": 40535,
-      "name": "broken Iks spear",
+      "id": 2992,
+      "name": "snowball",
       "slot": "weapon",
       "source": "data/items/items.xml",
-      "weight": 1300,
-      "defense": 1,
-      "attack": 1,
+      "weight": 80,
+      "attack": 0,
       "weaponType": "distance",
       "kind": "spear",
-      "range": 3,
+      "range": 6,
       "nativeProjectile": true,
       "breakChance": 0,
-      "missile": 1,
+      "missile": 13,
+      "consumeOnUse": true,
+      "bonuses": {}
+    },
+    {
+      "id": 3057,
+      "name": "amulet of loss",
+      "slot": "neck",
+      "source": "data/items/items.xml",
+      "weight": 420,
+      "ornamental": true,
+      "questEffectsPending": true,
+      "charges": 1,
+      "deathProtectionPending": true,
       "bonuses": {}
     }
   ],
@@ -1321,21 +1368,6 @@
     {
       "id": 655,
       "name": "costume bag",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 2992,
-      "name": "snowball",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "shoottype=snowball",
-        "action=removecount",
-        "conflicting_weapontype=missile"
-      ]
-    },
-    {
-      "id": 3057,
-      "name": "amulet of loss",
       "reason": "special or other slot"
     },
     {
@@ -1677,43 +1709,6 @@
           "slot": "back"
         },
         {
-          "id": 2992,
-          "name": "snowball",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "shoottype=snowball",
-            "action=removecount",
-            "conflicting_weapontype=missile"
-          ],
-          "nativeAttributes": {
-            "primarytype": "distance weapons",
-            "weapontype": "distance",
-            "shoottype": "snowball",
-            "range": "6",
-            "weight": "80",
-            "script": "moveevent;weapon",
-            "action": "removecount",
-            "conflicting_weapontype": "missile",
-            "slot": "hand"
-          },
-          "category": "distance weapons",
-          "slot": "weapon"
-        },
-        {
-          "id": 3057,
-          "name": "amulet of loss",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "charges": "1",
-            "weight": "420",
-            "script": "moveevent",
-            "slot": "necklace"
-          },
-          "category": null,
-          "slot": "neck"
-        },
-        {
           "id": 3097,
           "name": "dwarven ring",
           "reason": "unsupported native modifiers",
@@ -1886,12 +1881,7 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 2,
-      "items": [
+        },
         {
           "id": 17111,
           "name": "sorcerer and druid staff",
@@ -1930,7 +1920,12 @@
           },
           "category": "sword weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "items": [
         {
           "id": 21445,
           "name": "war backpack",
@@ -2073,12 +2068,7 @@
           },
           "category": "wands",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 3,
-      "items": [
+        },
         {
           "id": 26010,
           "name": "plain mayhem rod",
@@ -2106,7 +2096,12 @@
           },
           "category": "rods",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 3,
+      "items": [
         {
           "id": 26012,
           "name": "ornate mayhem rod",
@@ -2246,12 +2241,7 @@
           },
           "category": "wands",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 4,
-      "items": [
+        },
         {
           "id": 26041,
           "name": "plain remedy rod",
@@ -2279,7 +2269,12 @@
           },
           "category": "rods",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "items": [
         {
           "id": 26043,
           "name": "ornate remedy rod",
@@ -2419,12 +2414,7 @@
           },
           "category": "wands",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 5,
-      "items": [
+        },
         {
           "id": 26071,
           "name": "plain carving rod",
@@ -2452,7 +2442,12 @@
           },
           "category": "rods",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 5,
+      "items": [
         {
           "id": 26073,
           "name": "ornate carving rod",
