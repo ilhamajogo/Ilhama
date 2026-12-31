@@ -1,14 +1,42 @@
 {
   "uniqueReferences": 1488,
   "references": 1488,
-  "existingIntegrated": 1422,
+  "existingIntegrated": 1427,
   "newIntegrated": 5,
-  "integratedAfter": 1423,
-  "remainingReferenceOnly": 66,
+  "integratedAfter": 1428,
+  "remainingReferenceOnly": 61,
   "baseOnlyIntegrated": [
     {
       "id": 904,
       "name": "throwing cake",
+      "questEffectsPending": true,
+      "lightVisualPending": false,
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false,
+      "chainPending": false,
+      "bountyEffectsPending": false
+    },
+    {
+      "id": 907,
+      "name": "shapeshifter ring",
+      "questEffectsPending": true,
+      "lightVisualPending": false,
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false,
+      "chainPending": false,
+      "bountyEffectsPending": false
+    },
+    {
+      "id": 908,
+      "name": "shapeshifter ring",
       "questEffectsPending": true,
       "lightVisualPending": false,
       "textWritePending": false,
@@ -1203,74 +1231,84 @@
       "reason": "excluded from current ring catalogue by project requirement"
     }
   ],
-  "gameplayReviewRemaining": 17,
+  "nonEquipmentConsumables": [
+    {
+      "id": 653,
+      "name": "costume bag",
+      "reason": "consumed by data/scripts/actions/items/costume_bags.lua; not a storage container"
+    },
+    {
+      "id": 655,
+      "name": "costume bag",
+      "reason": "consumed by data/scripts/actions/items/costume_bags.lua; not a storage container"
+    }
+  ],
+  "gameplayReviewRemaining": 10,
   "byReason": {
-    "special or other slot": 12,
-    "unsupported native modifiers": 9,
+    "special or other slot": 10,
+    "unsupported native modifiers": 6,
     "nonstandard melee item": 40,
     "special projectile or test variant": 2,
     "unsupported native augment": 1
   },
   "added": [
     {
-      "id": 904,
-      "name": "throwing cake",
+      "id": 907,
+      "name": "shapeshifter ring",
       "slot": "ring",
       "source": "data/items/items.xml",
       "weight": 80,
       "ornamental": true,
       "questEffectsPending": true,
+      "nativeDeclaredDuration": 36000,
       "bonuses": {}
     },
     {
-      "id": 3245,
-      "name": "ring of wishes",
+      "id": 908,
+      "name": "shapeshifter ring",
       "slot": "ring",
       "source": "data/items/items.xml",
-      "weight": 50,
+      "weight": 80,
       "ornamental": true,
       "questEffectsPending": true,
+      "nativeDeclaredDuration": 36000,
       "bonuses": {}
     },
     {
-      "id": 3246,
-      "name": "boots of waterwalking",
+      "id": 11542,
+      "name": "fish tail",
       "slot": "feet",
       "source": "data/items/items.xml",
-      "weight": 770,
+      "weight": 250,
       "ornamental": true,
       "armor": 0,
-      "questEffectsPending": true,
+      "equipTransformTo": 11543,
       "bonuses": {}
     },
     {
-      "id": 8096,
-      "name": "hellforged axe",
-      "slot": "weapon",
+      "id": 11543,
+      "name": "fish tail",
+      "slot": "feet",
       "source": "data/items/items.xml",
-      "weight": 8800,
-      "chainPending": true,
-      "nativeChainValue": 0.9,
-      "defense": 28,
-      "attack": 51,
-      "level": 110,
-      "extradef": 2,
-      "weaponType": "axe",
-      "kind": "melee",
-      "range": 1,
-      "imbuementslot": 1,
-      "bonuses": {
-        "imbuementslot": 1
-      }
+      "weight": 250,
+      "ornamental": true,
+      "armor": 0,
+      "bonuses": {}
     },
     {
-      "id": 51978,
-      "name": "bounty talisman",
-      "slot": "ammo",
+      "id": 40535,
+      "name": "broken Iks spear",
+      "slot": "weapon",
       "source": "data/items/items.xml",
-      "weight": 75,
-      "bountyEffectsPending": true,
-      "passiveAmmo": true,
+      "weight": 1300,
+      "defense": 1,
+      "attack": 1,
+      "weaponType": "distance",
+      "kind": "spear",
+      "range": 3,
+      "nativeProjectile": true,
+      "breakChance": 0,
+      "missile": 1,
       "bonuses": {}
     }
   ],
@@ -1284,22 +1322,6 @@
       "id": 655,
       "name": "costume bag",
       "reason": "special or other slot"
-    },
-    {
-      "id": 907,
-      "name": "shapeshifter ring",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "duration=36000"
-      ]
-    },
-    {
-      "id": 908,
-      "name": "shapeshifter ring",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "duration=36000"
-      ]
     },
     {
       "id": 2992,
@@ -1351,16 +1373,6 @@
     {
       "id": 9394,
       "name": "claw of 'The Noxious Spawn'",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 11542,
-      "name": "fish tail",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 11543,
-      "name": "fish tail",
       "reason": "special or other slot"
     },
     {
@@ -1626,14 +1638,6 @@
       "reason": "nonstandard melee item"
     },
     {
-      "id": 40535,
-      "name": "broken Iks spear",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "shoottype=spear"
-      ]
-    },
-    {
       "id": 51308,
       "name": "transcendent bo",
       "reason": "unsupported native augment",
@@ -1671,42 +1675,6 @@
           },
           "category": null,
           "slot": "back"
-        },
-        {
-          "id": 907,
-          "name": "shapeshifter ring",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "duration=36000"
-          ],
-          "nativeAttributes": {
-            "primarytype": "rings",
-            "description": "It will only work for a few days after the challenge of Kurik has been won",
-            "duration": "36000",
-            "weight": "80",
-            "script": "moveevent",
-            "slot": "ring"
-          },
-          "category": "rings",
-          "slot": "ring"
-        },
-        {
-          "id": 908,
-          "name": "shapeshifter ring",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "duration=36000"
-          ],
-          "nativeAttributes": {
-            "primarytype": "rings",
-            "description": "It will only work for a few days after the challenge of Kurik has been won",
-            "duration": "36000",
-            "weight": "80",
-            "script": "moveevent",
-            "slot": "ring"
-          },
-          "category": "rings",
-          "slot": "ring"
         },
         {
           "id": 2992,
@@ -1842,41 +1810,6 @@
           "slot": "ring"
         },
         {
-          "id": 11542,
-          "name": "fish tail",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "rubbish",
-            "transformequipto": "11543",
-            "weight": "250",
-            "script": "moveevent",
-            "slot": "feet"
-          },
-          "category": "rubbish",
-          "slot": "feet"
-        }
-      ]
-    },
-    {
-      "batch": 2,
-      "items": [
-        {
-          "id": 11543,
-          "name": "fish tail",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "rubbish",
-            "description": "Supposedly the last will of someone. Whatever may have been written on it is long vanished.",
-            "weight": "250",
-            "script": "moveevent",
-            "slot": "feet"
-          },
-          "category": "rubbish",
-          "slot": "feet"
-        },
-        {
           "id": 12669,
           "name": "star ring",
           "reason": "unsupported native modifiers",
@@ -1953,7 +1886,12 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "items": [
         {
           "id": 17111,
           "name": "sorcerer and druid staff",
@@ -2079,12 +2017,7 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 3,
-      "items": [
+        },
         {
           "id": 26006,
           "name": "ornate mayhem crossbow",
@@ -2140,7 +2073,12 @@
           },
           "category": "wands",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 3,
+      "items": [
         {
           "id": 26010,
           "name": "plain mayhem rod",
@@ -2252,12 +2190,7 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 4,
-      "items": [
+        },
         {
           "id": 26037,
           "name": "ornate remedy crossbow",
@@ -2313,7 +2246,12 @@
           },
           "category": "wands",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "items": [
         {
           "id": 26041,
           "name": "plain remedy rod",
@@ -2425,12 +2363,7 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 5,
-      "items": [
+        },
         {
           "id": 26067,
           "name": "ornate carving crossbow",
@@ -2486,7 +2419,12 @@
           },
           "category": "wands",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 5,
+      "items": [
         {
           "id": 26071,
           "name": "plain carving rod",
@@ -2595,12 +2533,7 @@
           },
           "category": null,
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 6,
-      "items": [
+        },
         {
           "id": 34331,
           "name": "golden magic longsword",
@@ -2625,26 +2558,6 @@
             "weight": "6400"
           },
           "category": "sword weapons",
-          "slot": "weapon"
-        },
-        {
-          "id": 40535,
-          "name": "broken Iks spear",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "shoottype=spear"
-          ],
-          "nativeAttributes": {
-            "primarytype": "axe weapons",
-            "description": "This spear was once wielded by the ancient Iks",
-            "weight": "1300",
-            "attack": "1",
-            "defense": "1",
-            "weapontype": "distance",
-            "shoottype": "spear",
-            "range": "3"
-          },
-          "category": "axe weapons",
           "slot": "weapon"
         },
         {
