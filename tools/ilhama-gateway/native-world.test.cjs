@@ -217,3 +217,17 @@ test("twelve native Basic and Intricate protection imbuements reduce only the ma
   const r=rows.find(r=>r.id===32),id=Number(Object.keys(imbuementReference.compatibility).find(id=>imbuementReference.compatibility[id].types[r.category]>=r.tier));ctx.gear[id]={};ctx.nativeEquipmentBonuses[id]={absorbpercentfire:10};const p={equipment:{body:id,head:id},itemSerials:{equipped:{body:{id,uid:"one"},head:{id,uid:"two"}}},itemImbuements:{one:[{recipeId:32,remainingMs:1000}],two:[{recipeId:32,remainingMs:1000}]}};near(ctx.equipmentResistance(p,"FIREDAMAGE"),.92*.9*.92*.9);
   assert.equal(ctx.supportedImbuement(imbuementReference.recipes.find(r=>r.id===33)),false);
 });
+
+
+test("native elemental weapon imbuements convert physical damage rather than increasing base attack",()=>{
+  const fs=require("node:fs"),vm=require("node:vm"),path=require("node:path");
+  const source=fs.readFileSync(path.join(__dirname,"server.cjs"),"utf8"),native=fs.readFileSync(path.join(__dirname,"native-world.js"),"utf8");
+  const imbuementReference=JSON.parse(native.split("/* VORVIK_DATA_IMBUEMENTS_BEGIN\n")[1].split("\nVORVIK_DATA_IMBUEMENTS_END */")[0]);
+  const line=name=>source.split("\n").find(l=>l.trimStart().startsWith("function "+name+"(")).trim();
+  const ctx=vm.createContext({imbuementReference,gear:{3264:{attack:14}}});
+  for(const name of ["imbuementSkillKeys","imbuementProtectionTypes"])vm.runInContext(source.split("\n").find(l=>l.trimStart().startsWith("const "+name+"=")).trim(),ctx);
+  for(const name of ["supportedImbuement","activePieceEffects","imbuementDamageConversion","convertedPhysicalDamage","weaponDamageSplit","projectileDamage"])vm.runInContext(line(name),ctx);
+  const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-10,a+" != "+b);const rows=imbuementReference.recipes.filter(r=>!r.questStorage&&r.effects[0]?.type==="damage");assert.equal(rows.length,10);
+  for(const r of rows){const e=r.effects[0],element=e.combat.toUpperCase()+"DAMAGE",p={equipment:{weapon:3264},itemSerials:{equipped:{weapon:{id:3264,uid:"piece"}}},itemImbuements:{piece:[{recipeId:r.id,remainingMs:1000}]}},c=ctx.imbuementDamageConversion(p);assert.equal(c.element,element);assert.equal(c.percent,e.value);near(ctx.weaponDamageSplit(100,ctx.gear[3264],0,{},c),100);near(ctx.weaponDamageSplit(100,ctx.gear[3264],0,{PHYSICALDAMAGE:100},c),e.value);near(ctx.weaponDamageSplit(100,ctx.gear[3264],0,{[element]:100},c),100-e.value);near(ctx.projectileDamage(100,{...ctx.gear[3264],projectileArea:{element:"HOLYDAMAGE"}},{armor:0,elements:{[element]:100}},c),100);p.itemImbuements.piece[0].remainingMs=0;assert.equal(ctx.imbuementDamageConversion(p),null);p.itemImbuements.piece[0].remainingMs=1000;delete p.equipment.weapon;assert.equal(ctx.imbuementDamageConversion(p),null);}
+  assert.equal(ctx.supportedImbuement(imbuementReference.recipes.find(r=>r.id===3)),false);near(ctx.weaponDamageSplit(100,ctx.gear[3264],20,{},null),90);
+});
