@@ -50,3 +50,5 @@ jobs:
 # Validate corrected native equipment slots and supported Perfect Shot metadata.
 
 # Validate native default wand range and separate noncombat reference entries.
+
+# Reconcile catalog after removing all Monk-exclusive equipment.
