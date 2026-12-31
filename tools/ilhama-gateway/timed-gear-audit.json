@@ -2,49 +2,59 @@
   "newPairs": 1,
   "newIntegrated": 2,
   "expirationTargetsAdded": 0,
-  "integratedAfter": 1289,
-  "remainingReferenceOnly": 285,
+  "integratedAfter": 1332,
+  "remainingReferenceOnly": 242,
   "added": [
     {
-      "inactive": 23474,
-      "active": 23475,
-      "ms": 3600000,
-      "hp": 2,
-      "mp": 8,
+      "inactive": 39186,
+      "active": 39187,
+      "ms": 10800000,
+      "hp": 0,
+      "mp": 0,
       "hpTick": 6000,
       "mpTick": 6000,
       "inactiveGear": {
-        "name": "tiara of power",
-        "slot": "head",
+        "name": "charged arboreal ring",
+        "slot": "ring",
         "source": "data/items/items.xml",
-        "weight": 1150,
-        "level": 100,
+        "weight": 70,
+        "level": 400,
         "voc": [
-          "Sorcerer",
           "Druid",
-          "Master Sorcerer",
           "Elder Druid"
         ],
-        "duration": 3600
+        "duration": 10800
       },
       "activeGear": {
-        "name": "tiara of power",
-        "slot": "head",
+        "name": "charged arboreal ring",
+        "slot": "ring",
         "source": "data/items/items.xml",
-        "weight": 1150,
-        "level": 100,
-        "armor": 7,
+        "weight": 70,
+        "level": 400,
         "voc": [
-          "Sorcerer",
           "Druid",
-          "Master Sorcerer",
           "Elder Druid"
         ],
-        "duration": 3600
+        "duration": 10800
       },
       "bonuses": {
-        "speed": 20,
-        "absorbpercentenergy": 8
+        "magiclevelpoints": 2,
+        "absorbpercentearth": 4,
+        "absorbpercentfire": 4,
+        "absorbpercentice": 4,
+        "absorbpercentenergy": 4,
+        "healingmagiclevelpoints": 2,
+        "manaleechamount": 100,
+        "manaleechchance": 100
+      },
+      "decayTo": 39188,
+      "decayGear": null,
+      "decayBonuses": {
+        "absorbpercentearth": 4,
+        "absorbpercentfire": 4,
+        "absorbpercentice": 4,
+        "absorbpercentenergy": 4,
+        "healingmagiclevelpoints": 2
       }
     }
   ],
@@ -75,12 +85,6 @@
       "id": 12669,
       "name": "star ring",
       "reason": "unsupported regeneration or no verified effect",
-      "details": []
-    },
-    {
-      "id": 39186,
-      "name": "charged arboreal ring",
-      "reason": "native requirements mismatch",
       "details": []
     },
     {
