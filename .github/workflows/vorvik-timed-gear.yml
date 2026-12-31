@@ -38,3 +38,5 @@ jobs:
           node tools/ilhama-gateway/import-timed-gear.cjs ../source/data/items/items.xml --push
 
 # Verify original Arboreal Ring active variant.
+
+# Verify Firewalker duration and uncharged ring passive attributes.
