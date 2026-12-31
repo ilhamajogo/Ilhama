@@ -1,0 +1,39 @@
+{
+  "xmlIds": 37762,
+  "existingIds": 37762,
+  "visibleBefore": 4619,
+  "visibleAfter": 4619,
+  "planned": 0,
+  "categoryCounts": {
+    "gear": 1438,
+    "weapon": 722,
+    "head": 118,
+    "body": 154,
+    "shield": 126,
+    "legs": 66,
+    "feet": 56,
+    "neck": 91,
+    "ring": 58,
+    "ammo": 39,
+    "back": 8,
+    "rune": 65,
+    "potion": 23,
+    "tool": 102,
+    "food": 169,
+    "material": 49,
+    "valuable": 214,
+    "soulcore": 686,
+    "loot": 945,
+    "quest": 756,
+    "utility": 172
+  },
+  "missingUsefulLootIds": [],
+  "nameMismatches": [],
+  "unclassified": [],
+  "addedIds": [],
+  "tests": {
+    "uniqueNewIds": true,
+    "tilesExcluded": true,
+    "pagination": true
+  }
+}
