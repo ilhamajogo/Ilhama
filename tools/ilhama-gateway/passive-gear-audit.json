@@ -1,8 +1,8 @@
 {
   "uniqueReferences": 1488,
   "references": 1488,
-  "existingIntegrated": 1434,
-  "newIntegrated": 2,
+  "existingIntegrated": 1436,
+  "newIntegrated": 0,
   "integratedAfter": 1434,
   "remainingReferenceOnly": 55,
   "baseOnlyIntegrated": [
@@ -1408,35 +1408,7 @@
     "special projectile or test variant": 2,
     "unsupported native augment": 1
   },
-  "added": [
-    {
-      "id": 9392,
-      "name": "claw of 'The Noxious Spawn'",
-      "slot": "ring",
-      "source": "data/items/items.xml",
-      "weight": 500,
-      "ornamental": true,
-      "questEffectsPending": true,
-      "nativeDeequipTransform": 9393,
-      "level": 100,
-      "bonuses": {}
-    },
-    {
-      "id": 9394,
-      "name": "claw of 'The Noxious Spawn'",
-      "slot": "ring",
-      "source": "data/items/items.xml",
-      "weight": 500,
-      "decayMs": 10000,
-      "decayTo": 9392,
-      "duration": 10,
-      "ornamental": true,
-      "questEffectsPending": true,
-      "nativeDeequipTransform": 9393,
-      "level": 100,
-      "bonuses": {}
-    }
-  ],
+  "added": [],
   "deferred": [
     {
       "id": 653,
