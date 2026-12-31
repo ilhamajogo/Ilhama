@@ -1,4 +1,5 @@
 name: VorviK equipment integration
+# Revalidate classification metadata before activation.
 on:
   push:
     branches: [ilhama-vps-deploy]
