@@ -2,75 +2,226 @@
   "uniqueReferences": 1488,
   "references": 1488,
   "existingIntegrated": 1373,
-  "newIntegrated": 0,
-  "integratedAfter": 1368,
-  "remainingReferenceOnly": 121,
+  "newIntegrated": 21,
+  "integratedAfter": 1389,
+  "remainingReferenceOnly": 100,
   "baseOnlyIntegrated": [
+    {
+      "id": 3006,
+      "name": "ring of the sky",
+      "questEffectsPending": true,
+      "lightVisualPending": false,
+      "textWritePending": false
+    },
     {
       "id": 6120,
       "name": "Dragha's spellbook",
       "questEffectsPending": true,
-      "lightVisualPending": false
+      "lightVisualPending": false,
+      "textWritePending": false
     },
     {
       "id": 7754,
       "name": "Jerom's family necklace",
       "questEffectsPending": true,
-      "lightVisualPending": false
+      "lightVisualPending": false,
+      "textWritePending": false
     },
     {
       "id": 8048,
       "name": "girl's dress",
       "questEffectsPending": true,
-      "lightVisualPending": false
+      "lightVisualPending": false,
+      "textWritePending": false
+    },
+    {
+      "id": 9215,
+      "name": "gold medal",
+      "questEffectsPending": false,
+      "lightVisualPending": false,
+      "textWritePending": true
+    },
+    {
+      "id": 9216,
+      "name": "silver medal",
+      "questEffectsPending": false,
+      "lightVisualPending": false,
+      "textWritePending": true
+    },
+    {
+      "id": 9217,
+      "name": "bronze medal",
+      "questEffectsPending": false,
+      "lightVisualPending": false,
+      "textWritePending": true
+    },
+    {
+      "id": 9221,
+      "name": "laurel wreath",
+      "questEffectsPending": false,
+      "lightVisualPending": false,
+      "textWritePending": true
+    },
+    {
+      "id": 9446,
+      "name": "rain coat",
+      "questEffectsPending": true,
+      "lightVisualPending": false,
+      "textWritePending": false
+    },
+    {
+      "id": 9447,
+      "name": "shield Nevermourn",
+      "questEffectsPending": true,
+      "lightVisualPending": false,
+      "textWritePending": false
     },
     {
       "id": 10412,
       "name": "wailing widow's necklace",
       "questEffectsPending": true,
-      "lightVisualPending": false
+      "lightVisualPending": false,
+      "textWritePending": false
+    },
+    {
+      "id": 12737,
+      "name": "broken ring of ending",
+      "questEffectsPending": true,
+      "lightVisualPending": false,
+      "textWritePending": false
+    },
+    {
+      "id": 18935,
+      "name": "vampire's signet ring",
+      "questEffectsPending": true,
+      "lightVisualPending": false,
+      "textWritePending": false
+    },
+    {
+      "id": 20182,
+      "name": "ring of ending",
+      "questEffectsPending": true,
+      "lightVisualPending": false,
+      "textWritePending": false
+    },
+    {
+      "id": 20209,
+      "name": "unstable ring of ending",
+      "questEffectsPending": true,
+      "lightVisualPending": false,
+      "textWritePending": false
+    },
+    {
+      "id": 21439,
+      "name": "Lion's Heart",
+      "questEffectsPending": true,
+      "lightVisualPending": false,
+      "textWritePending": false
     },
     {
       "id": 21745,
       "name": "Brandon's wedding ring",
       "questEffectsPending": true,
-      "lightVisualPending": false
+      "lightVisualPending": false,
+      "textWritePending": false
     },
     {
       "id": 22170,
       "name": "house silversun's signet ring",
       "questEffectsPending": true,
-      "lightVisualPending": false
+      "lightVisualPending": false,
+      "textWritePending": false
     },
     {
       "id": 22889,
       "name": "shield of destiny",
       "questEffectsPending": true,
-      "lightVisualPending": false
+      "lightVisualPending": false,
+      "textWritePending": false
     },
     {
       "id": 30181,
       "name": "shield of endless search",
       "questEffectsPending": true,
-      "lightVisualPending": false
+      "lightVisualPending": false,
+      "textWritePending": false
+    },
+    {
+      "id": 30275,
+      "name": "crown of the percht queen",
+      "questEffectsPending": true,
+      "lightVisualPending": false,
+      "textWritePending": false
+    },
+    {
+      "id": 30276,
+      "name": "crown of the percht queen",
+      "questEffectsPending": true,
+      "lightVisualPending": false,
+      "textWritePending": false
+    },
+    {
+      "id": 30279,
+      "name": "frozen claw",
+      "questEffectsPending": true,
+      "lightVisualPending": false,
+      "textWritePending": false
+    },
+    {
+      "id": 31263,
+      "name": "Ring of Secret Thoughts",
+      "questEffectsPending": true,
+      "lightVisualPending": false,
+      "textWritePending": false
+    },
+    {
+      "id": 31268,
+      "name": "jade amulet",
+      "questEffectsPending": false,
+      "lightVisualPending": false,
+      "textWritePending": true
+    },
+    {
+      "id": 31306,
+      "name": "ring of secret thoughts",
+      "questEffectsPending": true,
+      "lightVisualPending": false,
+      "textWritePending": false
+    },
+    {
+      "id": 31431,
+      "name": "symbol of sun and sea",
+      "questEffectsPending": true,
+      "lightVisualPending": false,
+      "textWritePending": false
+    },
+    {
+      "id": 31438,
+      "name": "sphinx tiara",
+      "questEffectsPending": true,
+      "lightVisualPending": false,
+      "textWritePending": false
     },
     {
       "id": 32100,
       "name": "traditional gamsbart hat",
       "questEffectsPending": true,
-      "lightVisualPending": false
+      "lightVisualPending": false,
+      "textWritePending": false
     },
     {
       "id": 34016,
       "name": "lit torch",
       "questEffectsPending": false,
-      "lightVisualPending": true
+      "lightVisualPending": true,
+      "textWritePending": false
     },
     {
       "id": 37611,
       "name": "Morshabaal's mask",
       "questEffectsPending": true,
-      "lightVisualPending": false
+      "lightVisualPending": false,
+      "textWritePending": false
     }
   ],
   "referenceOnlyNonPlayable": [
@@ -290,17 +441,266 @@
       "reason": "noncombat replica without native weapon registration attributes"
     }
   ],
-  "gameplayReviewRemaining": 78,
+  "gameplayReviewRemaining": 57,
   "byReason": {
-    "special or other slot": 38,
-    "unsupported native modifiers": 18,
+    "special or other slot": 23,
+    "unsupported native modifiers": 13,
     "unverified imbuement compatibility": 1,
     "nonstandard melee item": 40,
     "special behavior in description": 1,
     "special projectile or test variant": 4,
-    "unsupported native augment": 15
+    "unsupported native augment": 14
   },
-  "added": [],
+  "added": [
+    {
+      "id": 3006,
+      "name": "ring of the sky",
+      "slot": "ring",
+      "source": "data/items/items.xml",
+      "weight": 40,
+      "ornamental": true,
+      "questEffectsPending": true,
+      "bonuses": {}
+    },
+    {
+      "id": 9215,
+      "name": "gold medal",
+      "slot": "neck",
+      "source": "data/items/items.xml",
+      "weight": 1240,
+      "ornamental": true,
+      "textWritePending": true,
+      "maxtextlen": 149,
+      "bonuses": {}
+    },
+    {
+      "id": 9216,
+      "name": "silver medal",
+      "slot": "neck",
+      "source": "data/items/items.xml",
+      "weight": 1220,
+      "ornamental": true,
+      "textWritePending": true,
+      "maxtextlen": 149,
+      "bonuses": {}
+    },
+    {
+      "id": 9217,
+      "name": "bronze medal",
+      "slot": "neck",
+      "source": "data/items/items.xml",
+      "weight": 1200,
+      "ornamental": true,
+      "textWritePending": true,
+      "maxtextlen": 149,
+      "bonuses": {}
+    },
+    {
+      "id": 9221,
+      "name": "laurel wreath",
+      "slot": "head",
+      "source": "data/items/items.xml",
+      "weight": 900,
+      "ornamental": true,
+      "armor": 0,
+      "textWritePending": true,
+      "maxtextlen": 149,
+      "bonuses": {}
+    },
+    {
+      "id": 9446,
+      "name": "rain coat",
+      "slot": "body",
+      "source": "data/items/items.xml",
+      "weight": 3200,
+      "decayMs": 300000,
+      "decayTo": 9400,
+      "duration": 300,
+      "questEffectsPending": true,
+      "armor": 1,
+      "bonuses": {}
+    },
+    {
+      "id": 9447,
+      "name": "shield Nevermourn",
+      "slot": "shield",
+      "source": "data/items/items.xml",
+      "weight": 5200,
+      "decayMs": 300000,
+      "decayTo": 9401,
+      "duration": 300,
+      "questEffectsPending": true,
+      "defense": 25,
+      "bonuses": {}
+    },
+    {
+      "id": 12737,
+      "name": "broken ring of ending",
+      "slot": "ring",
+      "source": "data/items/items.xml",
+      "weight": 60,
+      "ornamental": true,
+      "questEffectsPending": true,
+      "bonuses": {}
+    },
+    {
+      "id": 18935,
+      "name": "vampire's signet ring",
+      "slot": "ring",
+      "source": "data/items/items.xml",
+      "weight": 10,
+      "ornamental": true,
+      "questEffectsPending": true,
+      "bonuses": {}
+    },
+    {
+      "id": 20182,
+      "name": "ring of ending",
+      "slot": "ring",
+      "source": "data/items/items.xml",
+      "weight": 0,
+      "ornamental": true,
+      "questEffectsPending": true,
+      "level": 200,
+      "bonuses": {}
+    },
+    {
+      "id": 20209,
+      "name": "unstable ring of ending",
+      "slot": "ring",
+      "source": "data/items/items.xml",
+      "weight": 60,
+      "ornamental": true,
+      "questEffectsPending": true,
+      "bonuses": {}
+    },
+    {
+      "id": 21439,
+      "name": "Lion's Heart",
+      "slot": "neck",
+      "source": "data/items/items.xml",
+      "weight": 200,
+      "ornamental": true,
+      "questEffectsPending": true,
+      "bonuses": {}
+    },
+    {
+      "id": 30275,
+      "name": "crown of the percht queen",
+      "slot": "head",
+      "source": "data/items/items.xml",
+      "weight": 1900,
+      "ornamental": true,
+      "armor": 0,
+      "questEffectsPending": true,
+      "bonuses": {}
+    },
+    {
+      "id": 30276,
+      "name": "crown of the percht queen",
+      "slot": "head",
+      "source": "data/items/items.xml",
+      "weight": 1900,
+      "ornamental": true,
+      "armor": 0,
+      "questEffectsPending": true,
+      "bonuses": {}
+    },
+    {
+      "id": 30279,
+      "name": "frozen claw",
+      "slot": "ring",
+      "source": "data/items/items.xml",
+      "weight": 455,
+      "ornamental": true,
+      "questEffectsPending": true,
+      "bonuses": {}
+    },
+    {
+      "id": 31263,
+      "name": "Ring of Secret Thoughts",
+      "slot": "ring",
+      "source": "data/items/items.xml",
+      "weight": 90,
+      "ornamental": true,
+      "questEffectsPending": true,
+      "bonuses": {}
+    },
+    {
+      "id": 31268,
+      "name": "jade amulet",
+      "slot": "neck",
+      "source": "data/items/items.xml",
+      "weight": 400,
+      "ornamental": true,
+      "textWritePending": true,
+      "maxtextlen": 99,
+      "bonuses": {}
+    },
+    {
+      "id": 31306,
+      "name": "ring of secret thoughts",
+      "slot": "ring",
+      "source": "data/items/items.xml",
+      "weight": 90,
+      "ornamental": true,
+      "questEffectsPending": true,
+      "bonuses": {}
+    },
+    {
+      "id": 31431,
+      "name": "symbol of sun and sea",
+      "slot": "ring",
+      "source": "data/items/items.xml",
+      "weight": 100,
+      "ornamental": true,
+      "questEffectsPending": true,
+      "bonuses": {}
+    },
+    {
+      "id": 31438,
+      "name": "sphinx tiara",
+      "slot": "head",
+      "source": "data/items/items.xml",
+      "weight": 350,
+      "ornamental": true,
+      "armor": 0,
+      "questEffectsPending": true,
+      "bonuses": {}
+    },
+    {
+      "id": 43876,
+      "name": "sanguine legs",
+      "slot": "legs",
+      "source": "data/items/items.xml",
+      "weight": 3800,
+      "armor": 12,
+      "level": 500,
+      "voc": [
+        "Knight",
+        "Elite Knight"
+      ],
+      "augments": [
+        {
+          "spell": "avatar of steel",
+          "type": "cooldown",
+          "value": 900000
+        },
+        {
+          "spell": "fierce berserk",
+          "type": "criticalextradamage",
+          "value": 8
+        }
+      ],
+      "bonuses": {
+        "skillclub": 4,
+        "skillsword": 4,
+        "skillaxe": 4,
+        "absorbpercentphysical": 9,
+        "absorbpercentdeath": 6
+      }
+    }
+  ],
   "deferred": [
     {
       "id": 653,
@@ -342,11 +742,6 @@
         "action=removecount",
         "conflicting_weapontype=missile"
       ]
-    },
-    {
-      "id": 3006,
-      "name": "ring of the sky",
-      "reason": "special or other slot"
     },
     {
       "id": 3057,
@@ -426,42 +821,6 @@
       ]
     },
     {
-      "id": 9215,
-      "name": "gold medal",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "writeable=1",
-        "maxtextlen=149"
-      ]
-    },
-    {
-      "id": 9216,
-      "name": "silver medal",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "writeable=1",
-        "maxtextlen=149"
-      ]
-    },
-    {
-      "id": 9217,
-      "name": "bronze medal",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "writeable=1",
-        "maxtextlen=149"
-      ]
-    },
-    {
-      "id": 9221,
-      "name": "laurel wreath",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "writeable=1",
-        "maxtextlen=149"
-      ]
-    },
-    {
       "id": 9392,
       "name": "claw of 'The Noxious Spawn'",
       "reason": "special or other slot"
@@ -469,16 +828,6 @@
     {
       "id": 9394,
       "name": "claw of 'The Noxious Spawn'",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 9446,
-      "name": "rain coat",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 9447,
-      "name": "shield Nevermourn",
       "reason": "special or other slot"
     },
     {
@@ -513,11 +862,6 @@
       ]
     },
     {
-      "id": 12737,
-      "name": "broken ring of ending",
-      "reason": "special or other slot"
-    },
-    {
       "id": 14258,
       "name": "depth galea",
       "reason": "special behavior in description"
@@ -539,29 +883,9 @@
       "reason": "special or other slot"
     },
     {
-      "id": 18935,
-      "name": "vampire's signet ring",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 20182,
-      "name": "ring of ending",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 20209,
-      "name": "unstable ring of ending",
-      "reason": "special or other slot"
-    },
-    {
       "id": 20341,
       "name": "light rapier",
       "reason": "nonstandard melee item"
-    },
-    {
-      "id": 21439,
-      "name": "Lion's Heart",
-      "reason": "special or other slot"
     },
     {
       "id": 21445,
@@ -803,52 +1127,8 @@
       "reason": "special or other slot"
     },
     {
-      "id": 30275,
-      "name": "crown of the percht queen",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 30276,
-      "name": "crown of the percht queen",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 30279,
-      "name": "frozen claw",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 31263,
-      "name": "Ring of Secret Thoughts",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 31268,
-      "name": "jade amulet",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "writeable=1",
-        "maxtextlen=99"
-      ]
-    },
-    {
-      "id": 31306,
-      "name": "ring of secret thoughts",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 31431,
-      "name": "symbol of sun and sea",
-      "reason": "special or other slot"
-    },
-    {
       "id": 31433,
       "name": "secret instruction",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 31438,
-      "name": "sphinx tiara",
       "reason": "special or other slot"
     },
     {
@@ -867,15 +1147,6 @@
       "reason": "unsupported native modifiers",
       "details": [
         "shoottype=spear"
-      ]
-    },
-    {
-      "id": 43876,
-      "name": "sanguine legs",
-      "reason": "unsupported native augment",
-      "details": [
-        "[\"avatar of steel\",\"cooldown\",[\"900000\"]]",
-        "[\"fierce beserk\",\"critical extra damage\",[\"8\"]]"
       ]
     },
     {
@@ -1129,19 +1400,6 @@
           "slot": "weapon"
         },
         {
-          "id": 3006,
-          "name": "ring of the sky",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "weight": "40",
-            "script": "moveevent",
-            "slot": "ring"
-          },
-          "category": null,
-          "slot": "ring"
-        },
-        {
           "id": 3057,
           "name": "amulet of loss",
           "reason": "special or other slot",
@@ -1229,12 +1487,7 @@
           },
           "category": null,
           "slot": "ring"
-        }
-      ]
-    },
-    {
-      "batch": 2,
-      "items": [
+        },
         {
           "id": 3246,
           "name": "boots of waterwalking",
@@ -1248,7 +1501,12 @@
           },
           "category": null,
           "slot": "feet"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "items": [
         {
           "id": 6107,
           "name": "staff",
@@ -1342,82 +1600,6 @@
           "slot": "feet"
         },
         {
-          "id": 9215,
-          "name": "gold medal",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "writeable=1",
-            "maxtextlen=149"
-          ],
-          "nativeAttributes": {
-            "primarytype": "amulets and necklaces",
-            "writeable": "1",
-            "maxtextlen": "149",
-            "weight": "1240",
-            "script": "moveevent",
-            "slot": "necklace"
-          },
-          "category": "amulets and necklaces",
-          "slot": "neck"
-        },
-        {
-          "id": 9216,
-          "name": "silver medal",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "writeable=1",
-            "maxtextlen=149"
-          ],
-          "nativeAttributes": {
-            "primarytype": "amulets and necklaces",
-            "writeable": "1",
-            "maxtextlen": "149",
-            "weight": "1220",
-            "script": "moveevent",
-            "slot": "necklace"
-          },
-          "category": "amulets and necklaces",
-          "slot": "neck"
-        },
-        {
-          "id": 9217,
-          "name": "bronze medal",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "writeable=1",
-            "maxtextlen=149"
-          ],
-          "nativeAttributes": {
-            "primarytype": "amulets and necklaces",
-            "writeable": "1",
-            "maxtextlen": "149",
-            "weight": "1200",
-            "script": "moveevent",
-            "slot": "necklace"
-          },
-          "category": "amulets and necklaces",
-          "slot": "neck"
-        },
-        {
-          "id": 9221,
-          "name": "laurel wreath",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "writeable=1",
-            "maxtextlen=149"
-          ],
-          "nativeAttributes": {
-            "primarytype": "helmets",
-            "writeable": "1",
-            "maxtextlen": "149",
-            "weight": "900",
-            "script": "moveevent",
-            "slot": "head"
-          },
-          "category": "helmets",
-          "slot": "head"
-        },
-        {
           "id": 9392,
           "name": "claw of 'The Noxious Spawn'",
           "reason": "special or other slot",
@@ -1450,46 +1632,6 @@
           },
           "category": null,
           "slot": "ring"
-        },
-        {
-          "id": 9446,
-          "name": "rain coat",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "description": "The wearer of this cape commands the forces of heaven",
-            "duration": "300",
-            "decayto": "9400",
-            "armor": "1",
-            "weight": "3200",
-            "script": "moveevent",
-            "slot": "armor"
-          },
-          "category": null,
-          "slot": "body"
-        }
-      ]
-    },
-    {
-      "batch": 3,
-      "items": [
-        {
-          "id": 9447,
-          "name": "shield Nevermourn",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "description": "It is said that the wearer of Nevermourn will never mourn. What a powerful shield",
-            "weapontype": "shield",
-            "duration": "300",
-            "decayto": "9401",
-            "defense": "25",
-            "weight": "5200",
-            "script": "moveevent",
-            "slot": "shield"
-          },
-          "category": null,
-          "slot": "shield"
         },
         {
           "id": 11542,
@@ -1572,20 +1714,6 @@
           "slot": "ring"
         },
         {
-          "id": 12737,
-          "name": "broken ring of ending",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "description": "It seems all its former magical power has left this broken carcass of a ring",
-            "weight": "60",
-            "script": "moveevent",
-            "slot": "ring"
-          },
-          "category": null,
-          "slot": "ring"
-        },
-        {
           "id": 14258,
           "name": "depth galea",
           "reason": "special behavior in description",
@@ -1627,7 +1755,12 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 3,
+      "items": [
         {
           "id": 17111,
           "name": "sorcerer and druid staff",
@@ -1652,54 +1785,6 @@
           "slot": "weapon"
         },
         {
-          "id": 18935,
-          "name": "vampire's signet ring",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "description": "A ring with a massive, faintly glowing seal, containing the blood of a vampire",
-            "weight": "10",
-            "script": "moveevent",
-            "slot": "ring"
-          },
-          "category": null,
-          "slot": "ring"
-        },
-        {
-          "id": 20182,
-          "name": "ring of ending",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "description": "This constantly rotating ring is perfectly weightless, yet feels infinitely heavy at the same time",
-            "weight": "0",
-            "script": "moveevent",
-            "level": "200",
-            "slot": "ring"
-          },
-          "category": null,
-          "slot": "ring"
-        },
-        {
-          "id": 20209,
-          "name": "unstable ring of ending",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "description": "Something is happening to this ring",
-            "weight": "60",
-            "script": "moveevent",
-            "slot": "ring"
-          },
-          "category": null,
-          "slot": "ring"
-        }
-      ]
-    },
-    {
-      "batch": 4,
-      "items": [
-        {
           "id": 20341,
           "name": "light rapier",
           "reason": "nonstandard melee item",
@@ -1714,20 +1799,6 @@
           },
           "category": "sword weapons",
           "slot": "weapon"
-        },
-        {
-          "id": 21439,
-          "name": "Lion's Heart",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "description": "The amulet looks like a golden lion's head. A hermit in Carlin might tell you more about it",
-            "weight": "200",
-            "script": "moveevent",
-            "slot": "necklace"
-          },
-          "category": null,
-          "slot": "neck"
         },
         {
           "id": 21445,
@@ -1912,7 +1983,7 @@
       ]
     },
     {
-      "batch": 5,
+      "batch": 4,
       "items": [
         {
           "id": 26006,
@@ -2085,7 +2156,7 @@
       ]
     },
     {
-      "batch": 6,
+      "batch": 5,
       "items": [
         {
           "id": 26037,
@@ -2258,7 +2329,7 @@
       ]
     },
     {
-      "batch": 7,
+      "batch": 6,
       "items": [
         {
           "id": 26067,
@@ -2428,108 +2499,8 @@
       ]
     },
     {
-      "batch": 8,
+      "batch": 7,
       "items": [
-        {
-          "id": 30275,
-          "name": "crown of the percht queen",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "weight": "1900",
-            "script": "moveevent",
-            "slot": "head"
-          },
-          "category": null,
-          "slot": "head"
-        },
-        {
-          "id": 30276,
-          "name": "crown of the percht queen",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "weight": "1900",
-            "script": "moveevent",
-            "slot": "head"
-          },
-          "category": null,
-          "slot": "head"
-        },
-        {
-          "id": 30279,
-          "name": "frozen claw",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "creature products",
-            "weight": "455",
-            "script": "moveevent",
-            "slot": "ring"
-          },
-          "category": "creature products",
-          "slot": "ring"
-        },
-        {
-          "id": 31263,
-          "name": "Ring of Secret Thoughts",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "weight": "90",
-            "script": "moveevent",
-            "slot": "ring"
-          },
-          "category": null,
-          "slot": "ring"
-        },
-        {
-          "id": 31268,
-          "name": "jade amulet",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "writeable=1",
-            "maxtextlen=99"
-          ],
-          "nativeAttributes": {
-            "primarytype": "amulets and necklaces",
-            "description": "Souvenir from Thais Museum",
-            "writeable": "1",
-            "maxtextlen": "99",
-            "weight": "400",
-            "script": "moveevent",
-            "slot": "necklace"
-          },
-          "category": "amulets and necklaces",
-          "slot": "neck"
-        },
-        {
-          "id": 31306,
-          "name": "ring of secret thoughts",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "description": "It is charged with the memories of the Ambassador of Rathleton",
-            "weight": "90",
-            "script": "moveevent",
-            "slot": "ring"
-          },
-          "category": null,
-          "slot": "ring"
-        },
-        {
-          "id": 31431,
-          "name": "symbol of sun and sea",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "weight": "100",
-            "script": "moveevent",
-            "slot": "ring"
-          },
-          "category": null,
-          "slot": "ring"
-        },
         {
           "id": 31433,
           "name": "secret instruction",
@@ -2542,20 +2513,6 @@
             "slot": "head"
           },
           "category": null,
-          "slot": "head"
-        },
-        {
-          "id": 31438,
-          "name": "sphinx tiara",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "creature products",
-            "weight": "350",
-            "script": "moveevent",
-            "slot": "head"
-          },
-          "category": "creature products",
           "slot": "head"
         },
         {
@@ -2603,38 +2560,6 @@
           },
           "category": "axe weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 9,
-      "items": [
-        {
-          "id": 43876,
-          "name": "sanguine legs",
-          "reason": "unsupported native augment",
-          "details": [
-            "[\"avatar of steel\",\"cooldown\",[\"900000\"]]",
-            "[\"fierce beserk\",\"critical extra damage\",[\"8\"]]"
-          ],
-          "nativeAttributes": {
-            "primarytype": "legs",
-            "absorbpercentphysical": "9",
-            "absorbpercentdeath": "6",
-            "skillaxe": "4",
-            "skillclub": "4",
-            "skillsword": "4",
-            "armor": "12",
-            "weight": "3800",
-            "augments": "1",
-            "script": "moveevent",
-            "level": "500",
-            "slot": "legs",
-            "vocation": "Knight;true, Elite Knight",
-            "augment_details": "[[\"avatar of steel\", \"cooldown\", [\"900000\"]], [\"fierce beserk\", \"critical extra damage\", [\"8\"]]]"
-          },
-          "category": "legs",
-          "slot": "legs"
         },
         {
           "id": 47371,
@@ -2832,7 +2757,12 @@
           },
           "category": "armors",
           "slot": "body"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 8,
+      "items": [
         {
           "id": 52351,
           "name": "stag legs",
@@ -2910,12 +2840,7 @@
           },
           "category": "boots",
           "slot": "feet"
-        }
-      ]
-    },
-    {
-      "batch": 10,
-      "items": [
+        },
         {
           "id": 52355,
           "name": "stag spellbook",
