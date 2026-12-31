@@ -42,3 +42,5 @@ jobs:
 # Verify native scripted poison projectiles.
 
 # Validate Lua-defined area ammunition and native level requirements.
+
+# Validate non-pausing timed equipment with native transformation targets.
