@@ -434,5 +434,5 @@ VORVIK_DATA_ITEMS_B_END */
 VORVIK_DATA_EQUIPMENT_END */
 
 /* VORVIK_DATA_PASSIVE_GEAR_BEGIN
-[]
+[[139,{"name":"mining helmet","slot":"head","source":"data/items/items.xml","weight":700,"armor":1}],[40532,{"name":"broken Iks headpiece","slot":"head","source":"data/items/items.xml","weight":900,"armor":1}]]
 VORVIK_DATA_PASSIVE_GEAR_END */
