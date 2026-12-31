@@ -1,5 +1,5 @@
 name: VorviK equipment integration
-# Integrate standard ranged equipment and compatible ammunition.
+# Integrate native resistance accessories with persistent charges.
 on:
   push:
     branches: [ilhama-vps-deploy]
