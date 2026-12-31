@@ -1,10 +1,10 @@
 {
   "uniqueReferences": 1573,
   "references": 1573,
-  "existingIntegrated": 1379,
+  "existingIntegrated": 1381,
   "newIntegrated": 2,
-  "integratedAfter": 1376,
-  "remainingReferenceOnly": 198,
+  "integratedAfter": 1378,
+  "remainingReferenceOnly": 196,
   "baseOnlyIntegrated": [
     {
       "id": 6120,
@@ -73,6 +73,224 @@
       "lightVisualPending": false
     }
   ],
+  "referenceOnlyNonPlayable": [
+    {
+      "id": 26001,
+      "name": "plain mayhem bow",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26002,
+      "name": "valuable mayhem bow",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26003,
+      "name": "ornate mayhem bow",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26004,
+      "name": "plain mayhem crossbow",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26005,
+      "name": "valuable mayhem crossbow",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26006,
+      "name": "ornate mayhem crossbow",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26007,
+      "name": "plain mayhem wand",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26008,
+      "name": "valuable mayhem wand",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26009,
+      "name": "ornate mayhem wand",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26010,
+      "name": "plain mayhem rod",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26011,
+      "name": "valuable mayhem rod",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26012,
+      "name": "ornate mayhem rod",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26032,
+      "name": "plain remedy bow",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26033,
+      "name": "valuable remedy bow",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26034,
+      "name": "ornate remedy bow",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26035,
+      "name": "plain remedy crossbow",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26036,
+      "name": "valuable remedy crossbow",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26037,
+      "name": "ornate remedy crossbow",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26038,
+      "name": "plain remedy wand",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26039,
+      "name": "valuable remedy wand",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26040,
+      "name": "ornate remedy wand",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26041,
+      "name": "plain remedy rod",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26042,
+      "name": "valuable remedy rod",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26043,
+      "name": "ornate remedy rod",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26062,
+      "name": "plain carving bow",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26063,
+      "name": "valuable carving bow",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26064,
+      "name": "ornate carving bow",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26065,
+      "name": "plain carving crossbow",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26066,
+      "name": "valuable carving crossbow",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26067,
+      "name": "ornate carving crossbow",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26068,
+      "name": "plain carving wand",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26069,
+      "name": "valuable carving wand",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26070,
+      "name": "ornate carving wand",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26071,
+      "name": "plain carving rod",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26072,
+      "name": "valuable carving rod",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 26073,
+      "name": "ornate carving rod",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 28464,
+      "name": "test weapon for knights ",
+      "reason": "incomplete internal test weapon"
+    },
+    {
+      "id": 28465,
+      "name": "bow of destruction test",
+      "reason": "incomplete internal test weapon"
+    },
+    {
+      "id": 28466,
+      "name": "sorcerer test weapon TEST",
+      "reason": "incomplete internal test weapon"
+    },
+    {
+      "id": 28478,
+      "name": "umbral master bow TEST",
+      "reason": "incomplete internal test weapon"
+    },
+    {
+      "id": 28479,
+      "name": "wand of destruction TEST",
+      "reason": "incomplete internal test weapon"
+    },
+    {
+      "id": 34331,
+      "name": "golden magic longsword",
+      "reason": "noncombat replica without native weapon registration attributes"
+    },
+    {
+      "id": 38642,
+      "name": "golden warlord sword",
+      "reason": "noncombat replica without native weapon registration attributes"
+    }
+  ],
+  "gameplayReviewRemaining": 153,
   "byReason": {
     "special or other slot": 62,
     "unsupported native modifiers": 45,
@@ -80,53 +298,64 @@
     "nonstandard melee item": 40,
     "special behavior in description": 1,
     "special projectile or test variant": 4,
-    "incomplete native wand data": 2,
     "unsupported native augment": 39
   },
   "added": [
     {
-      "id": 34154,
-      "name": "lion shield",
-      "slot": "shield",
+      "id": 36668,
+      "name": "eldritch wand",
+      "slot": "weapon",
       "source": "data/items/items.xml",
-      "weight": 6500,
-      "defense": 39,
+      "weight": 3600,
       "level": 250,
       "voc": [
-        "Knight",
-        "Elite Knight"
+        "Sorcerer",
+        "Master Sorcerer"
       ],
-      "imbuementslot": 1,
+      "weaponType": "wand",
+      "kind": "magic",
+      "mana": 22,
+      "min": 85,
+      "max": 105,
+      "range": 1,
+      "element": "FIREDAMAGE",
+      "missile": 4,
+      "imbuementslot": 2,
       "bonuses": {
-        "absorbpercentphysical": 7,
-        "absorbpercentpoison": 10,
-        "imbuementslot": 1
+        "perfectshotdamage": 65,
+        "perfectshotrange": 4,
+        "magiclevelpoints": 2,
+        "absorbpercentenergy": 4,
+        "firemagiclevelpoints": 1,
+        "imbuementslot": 2
       }
     },
     {
-      "id": 44636,
-      "name": "stoic iks casque",
-      "slot": "feet",
+      "id": 36669,
+      "name": "gilded eldritch wand",
+      "slot": "weapon",
       "source": "data/items/items.xml",
-      "weight": 3500,
-      "armor": 8,
+      "weight": 3700,
       "level": 250,
       "voc": [
-        "Paladin",
-        "Royal Paladin"
+        "Sorcerer",
+        "Master Sorcerer"
       ],
-      "augments": [
-        {
-          "spell": "divine missile",
-          "type": "basedamage",
-          "value": 6
-        }
-      ],
+      "weaponType": "wand",
+      "kind": "magic",
+      "mana": 22,
+      "min": 85,
+      "max": 105,
+      "range": 1,
+      "element": "FIREDAMAGE",
+      "missile": 4,
       "imbuementslot": 2,
       "bonuses": {
-        "skilldist": 2,
-        "absorbpercentphysical": 3,
-        "absorbpercentenergy": 6,
+        "perfectshotdamage": 65,
+        "perfectshotrange": 4,
+        "magiclevelpoints": 2,
+        "absorbpercentenergy": 4,
+        "firemagiclevelpoints": 1,
         "imbuementslot": 2
       }
     }
@@ -695,16 +924,6 @@
       "id": 34331,
       "name": "golden magic longsword",
       "reason": "nonstandard melee item"
-    },
-    {
-      "id": 36668,
-      "name": "eldritch wand",
-      "reason": "incomplete native wand data"
-    },
-    {
-      "id": 36669,
-      "name": "gilded eldritch wand",
-      "reason": "incomplete native wand data"
     },
     {
       "id": 38642,
@@ -3007,65 +3226,6 @@
       "batch": 9,
       "items": [
         {
-          "id": 36668,
-          "name": "eldritch wand",
-          "reason": "incomplete native wand data",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "wands",
-            "weapontype": "wand",
-            "shoottype": "fire",
-            "absorbpercentenergy": "4",
-            "magiclevelpoints": "2",
-            "firemagiclevelpoints": "1",
-            "perfectshotdamage": "65",
-            "perfectshotrange": "4",
-            "weight": "3600",
-            "imbuementslot": "2",
-            "script": "moveevent;weapon",
-            "level": "250",
-            "mana": "22",
-            "unproperly": "true",
-            "fromdamage": "85",
-            "todamage": "105",
-            "wandtype": "fire",
-            "vocation": "Sorcerer;true, Master Sorcerer",
-            "slot": "hand"
-          },
-          "category": "wands",
-          "slot": "weapon"
-        },
-        {
-          "id": 36669,
-          "name": "gilded eldritch wand",
-          "reason": "incomplete native wand data",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "wands",
-            "description": "Refined by the legendary artisan Gnomaurum",
-            "weapontype": "wand",
-            "shoottype": "fire",
-            "absorbpercentenergy": "4",
-            "magiclevelpoints": "2",
-            "firemagiclevelpoints": "1",
-            "perfectshotdamage": "65",
-            "perfectshotrange": "4",
-            "weight": "3700",
-            "imbuementslot": "2",
-            "script": "moveevent;weapon",
-            "level": "250",
-            "mana": "22",
-            "unproperly": "true",
-            "fromdamage": "85",
-            "todamage": "105",
-            "wandtype": "fire",
-            "vocation": "Sorcerer;true, Master Sorcerer",
-            "slot": "hand"
-          },
-          "category": "wands",
-          "slot": "weapon"
-        },
-        {
           "id": 38642,
           "name": "golden warlord sword",
           "reason": "nonstandard melee item",
@@ -3314,12 +3474,7 @@
           },
           "category": "amulets and necklaces",
           "slot": "neck"
-        }
-      ]
-    },
-    {
-      "batch": 10,
-      "items": [
+        },
         {
           "id": 50157,
           "name": "sanguine claws",
@@ -3381,7 +3536,12 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 10,
+      "items": [
         {
           "id": 50159,
           "name": "soulkamas",
@@ -3628,12 +3788,7 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 11,
-      "items": [
+        },
         {
           "id": 50169,
           "name": "eldritch crescent moon spade",
@@ -3685,7 +3840,12 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 11,
+      "items": [
         {
           "id": 50171,
           "name": "jo staff",
@@ -3930,12 +4090,7 @@
           },
           "category": "helmet",
           "slot": "head"
-        }
-      ]
-    },
-    {
-      "batch": 12,
-      "items": [
+        },
         {
           "id": 50189,
           "name": "demon mengu",
@@ -3985,7 +4140,12 @@
           },
           "category": "helmet",
           "slot": "head"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 12,
+      "items": [
         {
           "id": 50192,
           "name": "enchanted werewolf helmet",
@@ -4229,12 +4389,7 @@
           },
           "category": "armors",
           "slot": "body"
-        }
-      ]
-    },
-    {
-      "batch": 13,
-      "items": [
+        },
         {
           "id": 50255,
           "name": "stoic iks robe",
@@ -4284,7 +4439,12 @@
           },
           "category": "armors",
           "slot": "body"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 13,
+      "items": [
         {
           "id": 50258,
           "name": "monk robe",
@@ -4542,12 +4702,7 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 14,
-      "items": [
+        },
         {
           "id": 50271,
           "name": "fists of enlightenment",
@@ -4604,7 +4759,12 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 14,
+      "items": [
         {
           "id": 50273,
           "name": "nunchaku of enlightenment",
@@ -4860,12 +5020,7 @@
           },
           "category": "helmets",
           "slot": "head"
-        }
-      ]
-    },
-    {
-      "batch": 15,
-      "items": [
+        },
         {
           "id": 51261,
           "name": "norcferatu bonehood",
@@ -4918,7 +5073,12 @@
           },
           "category": "armors",
           "slot": "body"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 15,
+      "items": [
         {
           "id": 51264,
           "name": "norcferatu bonecloak",
@@ -5160,12 +5320,7 @@
           },
           "category": "armors",
           "slot": "body"
-        }
-      ]
-    },
-    {
-      "batch": 16,
-      "items": [
+        },
         {
           "id": 52350,
           "name": "stag plate",
@@ -5217,7 +5372,12 @@
           },
           "category": "legs",
           "slot": "legs"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 16,
+      "items": [
         {
           "id": 52352,
           "name": "stag shinguards",
@@ -5443,12 +5603,7 @@
           },
           "category": null,
           "slot": "ammo"
-        }
-      ]
-    },
-    {
-      "batch": 17,
-      "items": [
+        },
         {
           "id": 52824,
           "name": "the broken sword of Eldoran Etzel",
