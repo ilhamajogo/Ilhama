@@ -1,410 +1,138 @@
 {
-  "newPairs": 10,
-  "newIntegrated": 20,
-  "expirationTargetsAdded": 3,
-  "integratedAfter": 1150,
-  "remainingReferenceOnly": 424,
+  "newPairs": 2,
+  "newIntegrated": 4,
+  "expirationTargetsAdded": 2,
+  "integratedAfter": 1154,
+  "remainingReferenceOnly": 420,
   "added": [
     {
-      "inactive": 6529,
-      "active": 3549,
-      "ms": 14400000,
-      "hp": 3,
-      "mp": 12,
-      "hpTick": 6000,
-      "mpTick": 6000,
-      "inactiveGear": {
-        "name": "pair of soft boots",
-        "slot": "feet",
-        "source": "data/items/items.xml",
-        "weight": 800,
-        "duration": 14400
-      },
-      "activeGear": {
-        "name": "pair of soft boots",
-        "slot": "feet",
-        "source": "data/items/items.xml",
-        "weight": 800,
-        "duration": 14400
-      },
-      "bonuses": {},
-      "decayTo": 6530,
-      "decayGear": {
-        "name": "worn soft boots",
-        "slot": "feet",
-        "source": "data/items/items.xml",
-        "weight": 800,
-        "expiredOnly": true
-      },
-      "decayBonuses": {}
-    },
-    {
-      "inactive": 16114,
-      "active": 16264,
-      "ms": 3600000,
-      "hp": 0,
-      "mp": 0,
-      "hpTick": 6000,
-      "mpTick": 6000,
-      "inactiveGear": {
-        "name": "prismatic ring",
-        "slot": "ring",
-        "source": "data/items/items.xml",
-        "weight": 105,
-        "level": 120,
-        "duration": 3600
-      },
-      "activeGear": {
-        "name": "prismatic ring",
-        "slot": "ring",
-        "source": "data/items/items.xml",
-        "weight": 105,
-        "level": 120,
-        "duration": 3600
-      },
-      "bonuses": {
-        "absorbpercentphysical": 10,
-        "absorbpercentenergy": 8
-      }
-    },
-    {
-      "inactive": 22061,
-      "active": 22134,
-      "ms": 3600000,
-      "hp": 0,
-      "mp": 0,
-      "hpTick": 6000,
-      "mpTick": 6000,
-      "inactiveGear": {
-        "name": "enchanted werewolf amulet",
-        "slot": "neck",
-        "source": "data/items/items.xml",
-        "weight": 550,
-        "duration": 3600
-      },
-      "activeGear": {
-        "name": "enchanted werewolf amulet",
-        "slot": "neck",
-        "source": "data/items/items.xml",
-        "weight": 550,
-        "armor": 3,
-        "duration": 3600
-      },
-      "bonuses": {
-        "absorbpercentphysical": 6
-      },
-      "decayTo": 22060,
-      "decayGear": null,
-      "decayBonuses": {}
-    },
-    {
-      "inactive": 30342,
-      "active": 30343,
-      "ms": 3600000,
-      "hp": 0,
-      "mp": 0,
-      "hpTick": 6000,
-      "mpTick": 6000,
-      "inactiveGear": {
-        "name": "enchanted sleep shawl",
-        "slot": "neck",
-        "source": "data/items/items.xml",
-        "weight": 430,
-        "level": 180,
-        "voc": [
-          "Paladin",
-          "Royal Paladin"
-        ],
-        "duration": 3600
-      },
-      "activeGear": {
-        "name": "enchanted sleep shawl",
-        "slot": "neck",
-        "source": "data/items/items.xml",
-        "weight": 430,
-        "level": 180,
-        "armor": 3,
-        "voc": [
-          "Paladin",
-          "Royal Paladin"
-        ],
-        "duration": 3600
-      },
-      "bonuses": {
-        "skilldist": 3,
-        "absorbpercentphysical": 7,
-        "absorbpercentpoison": 24
-      },
-      "decayTo": 29428,
-      "decayGear": null,
-      "decayBonuses": {}
-    },
-    {
-      "inactive": 30344,
-      "active": 30345,
-      "ms": 7200000,
-      "hp": 0,
-      "mp": 0,
-      "hpTick": 6000,
-      "mpTick": 6000,
-      "inactiveGear": {
-        "name": "enchanted pendulet",
-        "slot": "neck",
-        "source": "data/items/items.xml",
-        "weight": 650,
-        "level": 180,
-        "voc": [
-          "Paladin",
-          "Royal Paladin"
-        ],
-        "duration": 7200
-      },
-      "activeGear": {
-        "name": "enchanted pendulet",
-        "slot": "neck",
-        "source": "data/items/items.xml",
-        "weight": 650,
-        "level": 180,
-        "armor": 2,
-        "voc": [
-          "Paladin",
-          "Royal Paladin"
-        ],
-        "duration": 7200
-      },
-      "bonuses": {
-        "skilldist": 3,
-        "absorbpercentphysical": 5,
-        "absorbpercentenergy": 18
-      },
-      "decayTo": 29429,
-      "decayGear": null,
-      "decayBonuses": {}
-    },
-    {
-      "inactive": 30403,
-      "active": 30402,
-      "ms": 7200000,
-      "hp": 0,
-      "mp": 0,
-      "hpTick": 6000,
-      "mpTick": 6000,
-      "inactiveGear": {
-        "name": "enchanted theurgic amulet",
-        "slot": "neck",
-        "source": "data/items/items.xml",
-        "weight": 500,
-        "level": 220,
-        "voc": [
-          "Sorcerer",
-          "Druid",
-          "Master Sorcerer",
-          "Elder Druid"
-        ],
-        "duration": 7200
-      },
-      "activeGear": {
-        "name": "enchanted theurgic amulet",
-        "slot": "neck",
-        "source": "data/items/items.xml",
-        "weight": 500,
-        "level": 220,
-        "armor": 2,
-        "voc": [
-          "Sorcerer",
-          "Druid",
-          "Master Sorcerer",
-          "Elder Druid"
-        ],
-        "duration": 7200
-      },
-      "bonuses": {
-        "magiclevelpoints": 3,
-        "absorbpercentphysical": 3,
-        "absorbpercentpoison": 14
-      },
-      "decayTo": 30401,
-      "decayGear": {
-        "name": "amulet of theurgy",
-        "slot": "neck",
-        "source": "data/items/items.xml",
-        "weight": 500,
-        "expiredOnly": true,
-        "level": 220,
-        "voc": [
-          "Sorcerer",
-          "Druid",
-          "Master Sorcerer",
-          "Elder Druid"
-        ]
-      },
-      "decayBonuses": {}
-    },
-    {
-      "inactive": 31557,
-      "active": 31616,
-      "ms": 3600000,
-      "hp": 0,
-      "mp": 0,
-      "hpTick": 6000,
-      "mpTick": 6000,
-      "inactiveGear": {
-        "name": "enchanted blister ring",
-        "slot": "ring",
-        "source": "data/items/items.xml",
-        "weight": 90,
-        "level": 220,
-        "duration": 3600
-      },
-      "activeGear": {
-        "name": "enchanted blister ring",
-        "slot": "ring",
-        "source": "data/items/items.xml",
-        "weight": 90,
-        "level": 220,
-        "duration": 3600
-      },
-      "bonuses": {
-        "absorbpercentfire": 6
-      },
-      "decayTo": 31621,
-      "decayGear": null,
-      "decayBonuses": {}
-    },
-    {
-      "inactive": 32621,
-      "active": 32635,
-      "ms": 7200000,
-      "hp": 0,
-      "mp": 0,
-      "hpTick": 6000,
-      "mpTick": 6000,
-      "inactiveGear": {
-        "name": "enchanted ring of souls",
-        "slot": "ring",
-        "source": "data/items/items.xml",
-        "weight": 80,
-        "level": 200,
-        "duration": 7200
-      },
-      "activeGear": {
-        "name": "enchanted ring of souls",
-        "slot": "ring",
-        "source": "data/items/items.xml",
-        "weight": 80,
-        "level": 200,
-        "duration": 7200
-      },
-      "bonuses": {
-        "absorbpercentphysical": 2,
-        "absorbpercentlifedrain": 10
-      },
-      "decayTo": 32636,
-      "decayGear": {
-        "name": "ring of souls",
-        "slot": "ring",
-        "source": "data/items/items.xml",
-        "weight": 80,
-        "expiredOnly": true,
-        "level": 200
-      },
-      "decayBonuses": {}
-    },
-    {
-      "inactive": 39177,
-      "active": 39178,
+      "inactive": 39180,
+      "active": 39181,
       "ms": 10800000,
       "hp": 0,
       "mp": 0,
       "hpTick": 6000,
       "mpTick": 6000,
       "inactiveGear": {
-        "name": "charged spiritthorn ring",
+        "name": "charged alicorn ring",
         "slot": "ring",
         "source": "data/items/items.xml",
-        "weight": 95,
+        "weight": 85,
         "level": 400,
         "voc": [
-          "Knight",
-          "Elite Knight"
+          "Paladin",
+          "Royal Paladin"
         ],
         "duration": 10800
       },
       "activeGear": {
-        "name": "charged spiritthorn ring",
+        "name": "charged alicorn ring",
         "slot": "ring",
         "source": "data/items/items.xml",
-        "weight": 95,
+        "weight": 85,
         "level": 400,
-        "armor": 2,
         "voc": [
-          "Knight",
-          "Elite Knight"
+          "Paladin",
+          "Royal Paladin"
         ],
         "duration": 10800
       },
       "bonuses": {
-        "skillclub": 3,
-        "skillsword": 3,
-        "skillaxe": 3,
-        "absorbpercentphysical": 8,
+        "skilldist": 3,
+        "magiclevelpoints": 1,
         "absorbpercentearth": 4,
         "absorbpercentfire": 4,
         "absorbpercentice": 4,
-        "absorbpercentenergy": 4
+        "absorbpercentenergy": 4,
+        "absorbpercentdeath": 4,
+        "absorbpercentholy": 4,
+        "holymagiclevelpoints": 1
       },
-      "decayTo": 39179,
-      "decayGear": null,
+      "decayTo": 39182,
+      "decayGear": {
+        "name": "alicorn ring",
+        "slot": "ring",
+        "source": "data/items/items.xml",
+        "weight": 85,
+        "expiredOnly": true,
+        "level": 400,
+        "voc": [
+          "Paladin",
+          "Royal Paladin"
+        ]
+      },
       "decayBonuses": {
-        "absorbpercentphysical": 2,
         "absorbpercentearth": 4,
         "absorbpercentfire": 4,
         "absorbpercentice": 4,
-        "absorbpercentenergy": 4
+        "absorbpercentenergy": 4,
+        "holymagiclevelpoints": 1
       }
     },
     {
-      "inactive": 39233,
-      "active": 39234,
-      "ms": 7200000,
+      "inactive": 39183,
+      "active": 39184,
+      "ms": 10800000,
       "hp": 0,
       "mp": 0,
       "hpTick": 6000,
       "mpTick": 6000,
       "inactiveGear": {
-        "name": "enchanted turtle amulet",
-        "slot": "neck",
+        "name": "charged arcanomancer sigil",
+        "slot": "ring",
         "source": "data/items/items.xml",
-        "weight": 480,
-        "level": 200,
+        "weight": 90,
+        "level": 400,
         "voc": [
-          "Knight",
-          "Elite Knight"
+          "Sorcerer",
+          "Master Sorcerer"
         ],
-        "duration": 7200
+        "duration": 10800
       },
       "activeGear": {
-        "name": "enchanted turtle amulet",
-        "slot": "neck",
+        "name": "charged arcanomancer sigil",
+        "slot": "ring",
         "source": "data/items/items.xml",
-        "weight": 480,
-        "level": 200,
+        "weight": 90,
+        "level": 400,
         "voc": [
-          "Knight",
-          "Elite Knight"
+          "Sorcerer",
+          "Master Sorcerer"
         ],
-        "duration": 7200
+        "duration": 10800
       },
       "bonuses": {
-        "skillclub": 3,
-        "skillsword": 3,
-        "skillaxe": 3,
-        "absorbpercentphysical": 7,
-        "absorbpercentice": 15
+        "magiclevelpoints": 2,
+        "absorbpercentearth": 4,
+        "absorbpercentfire": 4,
+        "absorbpercentice": 4,
+        "absorbpercentenergy": 4,
+        "firemagiclevelpoints": 1,
+        "energymagiclevelpoints": 1,
+        "manaleechamount": 100,
+        "manaleechchance": 100
       },
-      "decayTo": 39235,
-      "decayGear": null,
-      "decayBonuses": {}
+      "decayTo": 39185,
+      "decayGear": {
+        "name": "arcanomancer sigil",
+        "slot": "ring",
+        "source": "data/items/items.xml",
+        "weight": 90,
+        "expiredOnly": true,
+        "level": 400,
+        "voc": [
+          "Sorcerer",
+          "Master Sorcerer"
+        ]
+      },
+      "decayBonuses": {
+        "absorbpercentearth": 4,
+        "absorbpercentfire": 4,
+        "absorbpercentice": 4,
+        "absorbpercentenergy": 4,
+        "firemagiclevelpoints": 1,
+        "energymagiclevelpoints": 1
+      }
     }
   ],
   "deferred": [
@@ -445,33 +173,10 @@
       "details": []
     },
     {
-      "id": 39180,
-      "name": "charged alicorn ring",
-      "reason": "unsupported effect",
-      "details": [
-        "holymagiclevelpoints"
-      ]
-    },
-    {
-      "id": 39183,
-      "name": "charged arcanomancer sigil",
-      "reason": "unsupported effect",
-      "details": [
-        "firemagiclevelpoints",
-        "energymagiclevelpoints",
-        "manaleechamount",
-        "manaleechchance"
-      ]
-    },
-    {
       "id": 39186,
       "name": "charged arboreal ring",
-      "reason": "unsupported effect",
-      "details": [
-        "healingmagiclevelpoints",
-        "manaleechamount",
-        "manaleechchance"
-      ]
+      "reason": "native requirements mismatch",
+      "details": []
     },
     {
       "id": 50147,
