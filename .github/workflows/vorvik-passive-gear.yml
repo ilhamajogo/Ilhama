@@ -66,3 +66,5 @@ jobs:
 # Verify original ammunition registrations and timed stack persistence.
 
 # Validate final wearable slots and native base weapon attributes.
+
+# Verify one-way equipment transformations and distinguish native consumable items.
