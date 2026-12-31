@@ -1,5 +1,5 @@
 name: VorviK equipment integration
-# Integrate original extra defense and shielding skill modifiers.
+# Integrate verified magic shield capacity, reflection and wand projectile visuals.
 on:
   push:
     branches: [ilhama-vps-deploy]
