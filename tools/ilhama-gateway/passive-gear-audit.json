@@ -1,36 +1,21 @@
 {
   "uniqueReferences": 1573,
   "references": 1573,
-  "existingIntegrated": 1053,
-  "newIntegrated": 2,
+  "existingIntegrated": 1055,
+  "newIntegrated": 0,
   "integratedAfter": 1055,
   "remainingReferenceOnly": 519,
   "byReason": {
     "special or other slot": 360,
-    "unsupported native modifiers": 142,
+    "unsupported native modifiers": 65,
     "nonstandard melee item": 3,
+    "special native registration": 76,
+    "special behavior in description": 1,
     "extra defense not implemented": 1,
     "nonstandard shield": 6,
     "no native defensive value": 7
   },
-  "added": [
-    {
-      "id": 139,
-      "name": "mining helmet",
-      "slot": "head",
-      "source": "data/items/items.xml",
-      "weight": 700,
-      "armor": 1
-    },
-    {
-      "id": 40532,
-      "name": "broken Iks headpiece",
-      "slot": "head",
-      "source": "data/items/items.xml",
-      "weight": 900,
-      "armor": 1
-    }
-  ],
+  "added": [],
   "deferred": [
     {
       "id": 653,
@@ -197,9 +182,8 @@
       "name": "ice rapier",
       "reason": "unsupported native modifiers",
       "details": [
-        "elementice=18",
         "charges=1",
-        "script=moveevent;weapon"
+        "action=removecharge"
       ]
     },
     {
@@ -218,8 +202,7 @@
       "reason": "unsupported native modifiers",
       "details": [
         "duration=60",
-        "decayto=3289",
-        "script=moveevent;weapon"
+        "decayto=3289"
       ]
     },
     {
@@ -354,8 +337,7 @@
       "details": [
         "skillshield=3",
         "duration=1200",
-        "decayto=8077",
-        "script=moveevent"
+        "decayto=8077"
       ]
     },
     {
@@ -364,8 +346,7 @@
       "reason": "unsupported native modifiers",
       "details": [
         "duration=1200",
-        "decayto=8077",
-        "script=moveevent"
+        "decayto=8077"
       ]
     },
     {
@@ -373,10 +354,8 @@
       "name": "sparking rainbow shield",
       "reason": "unsupported native modifiers",
       "details": [
-        "speed=10",
         "duration=1200",
-        "decayto=8077",
-        "script=moveevent"
+        "decayto=8077"
       ]
     },
     {
@@ -389,17 +368,13 @@
         "healthticks=3000",
         "healthgain=1",
         "duration=1200",
-        "decayto=8077",
-        "script=moveevent"
+        "decayto=8077"
       ]
     },
     {
       "id": 8096,
       "name": "hellforged axe",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 9018,
@@ -410,8 +385,7 @@
         "fieldabsorbpercentfire=90",
         "duration=3600",
         "transformdeequipto=9019",
-        "decayto=9020",
-        "script=moveevent"
+        "decayto=9020"
       ]
     },
     {
@@ -421,8 +395,7 @@
       "details": [
         "stopduration=1",
         "showduration=1",
-        "transformequipto=9018",
-        "script=moveevent"
+        "transformequipto=9018"
       ]
     },
     {
@@ -451,8 +424,7 @@
       "reason": "unsupported native modifiers",
       "details": [
         "writeable=1",
-        "maxtextlen=149",
-        "script=moveevent"
+        "maxtextlen=149"
       ]
     },
     {
@@ -548,13 +520,7 @@
     {
       "id": 12731,
       "name": "shimmer sword",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "showduration=0",
-        "duration=604800",
-        "decayto=0",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 12732,
@@ -594,10 +560,7 @@
     {
       "id": 14258,
       "name": "depth galea",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "absorbpercentdrown=100"
-      ]
+      "reason": "special behavior in description"
     },
     {
       "id": 14768,
@@ -627,20 +590,12 @@
     {
       "id": 16161,
       "name": "crystalline axe",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "skillaxe=1",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 16162,
       "name": "mycological mace",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "skillclub=1",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 16163,
@@ -655,11 +610,7 @@
     {
       "id": 16175,
       "name": "shiny blade",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "skillsword=1",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 16264,
@@ -669,10 +620,7 @@
     {
       "id": 17109,
       "name": "mean knight sword",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 17110,
@@ -702,56 +650,32 @@
     {
       "id": 20066,
       "name": "umbral masterblade",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "skillsword=1",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 20069,
       "name": "umbral master slayer",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "skillsword=3",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 20072,
       "name": "umbral master axe",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "skillaxe=1",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 20075,
       "name": "umbral master chopper",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "skillaxe=3",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 20078,
       "name": "umbral master mace",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "skillclub=1",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 20081,
       "name": "umbral master hammer",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "skillclub=3",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 20082,
@@ -811,32 +735,17 @@
     {
       "id": 21178,
       "name": "glooth club",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "elementearth=26",
-        "charges=2",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 21179,
       "name": "glooth blade",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "elementearth=26",
-        "charges=2",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 21180,
       "name": "glooth axe",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "elementearth=26",
-        "charges=2",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 21183,
@@ -959,16 +868,13 @@
       "reason": "unsupported native modifiers",
       "details": [
         "showduration=1",
-        "absorbpercentenergy=10",
         "manaticks=6000",
         "managain=12",
         "healthticks=6000",
         "healthgain=3",
-        "speed=30",
         "duration=3600",
         "transformdeequipto=23477",
-        "decayto=0",
-        "script=moveevent"
+        "decayto=0"
       ]
     },
     {
@@ -978,8 +884,7 @@
       "details": [
         "stopduration=1",
         "showduration=1",
-        "transformequipto=23476",
-        "script=moveevent"
+        "transformequipto=23476"
       ]
     },
     {
@@ -1305,12 +1210,7 @@
     {
       "id": 28723,
       "name": "falcon longsword",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "absorbpercentpoison=10",
-        "skillsword=4",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 28826,
@@ -1320,38 +1220,22 @@
     {
       "id": 28829,
       "name": "rotten demonbone",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "absorbpercentpoison=3",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 28830,
       "name": "energized demonbone",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "absorbpercentenergy=3",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 28831,
       "name": "unliving demonbone",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "absorbpercentdeath=3",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 28832,
       "name": "sulphurous demonbone",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "absorbpercentfire=3",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 28887,
@@ -1439,11 +1323,7 @@
     {
       "id": 30398,
       "name": "cobra sword",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "skillsword=3",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 30399,
@@ -1608,11 +1488,7 @@
     {
       "id": 35515,
       "name": "throwing axe",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "skillaxe=2",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 35518,
@@ -1659,74 +1535,38 @@
       "name": "eldritch shield",
       "reason": "unsupported native modifiers",
       "details": [
-        "absorbpercentphysical=4",
-        "reflectdamage=42",
-        "script=moveevent"
+        "reflectdamage=42"
       ]
     },
     {
       "id": 36657,
       "name": "eldritch claymore",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "elementfire=50",
-        "skillsword=3",
-        "cleavepercent=3",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 36658,
       "name": "gilded eldritch claymore",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "elementfire=50",
-        "skillsword=3",
-        "cleavepercent=3",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 36659,
       "name": "eldritch warmace",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "elementfire=50",
-        "skillclub=3",
-        "cleavepercent=3",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 36660,
       "name": "gilded eldritch warmace",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "elementfire=50",
-        "skillclub=3",
-        "cleavepercent=3",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 36661,
       "name": "eldritch greataxe",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "skillaxe=3",
-        "cleavepercent=3",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 36662,
       "name": "gilded eldritch greataxe",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "skillaxe=3",
-        "cleavepercent=3",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 36664,
@@ -1808,12 +1648,7 @@
       "name": "spiritthorn armor",
       "reason": "unsupported native modifiers",
       "details": [
-        "absorbpercentphysical=13",
-        "skillsword=4",
-        "skillaxe=4",
-        "skillclub=4",
-        "reflectdamage=19",
-        "script=moveevent"
+        "reflectdamage=19"
       ]
     },
     {
@@ -1821,13 +1656,7 @@
       "name": "spiritthorn helmet",
       "reason": "unsupported native modifiers",
       "details": [
-        "absorbpercentphysical=6",
-        "absorbpercentenergy=10",
-        "skillsword=3",
-        "skillaxe=3",
-        "skillclub=3",
-        "reflectdamage=13",
-        "script=moveevent"
+        "reflectdamage=13"
       ]
     },
     {
@@ -1835,11 +1664,7 @@
       "name": "arcanomancer regalia",
       "reason": "unsupported native modifiers",
       "details": [
-        "absorbpercentphysical=3",
-        "absorbpercentpoison=7",
-        "magiclevelpoints=3",
-        "firemagiclevelpoints=1",
-        "script=moveevent"
+        "firemagiclevelpoints=1"
       ]
     },
     {
@@ -1852,11 +1677,7 @@
       "name": "arboreal crown",
       "reason": "unsupported native modifiers",
       "details": [
-        "absorbpercentice=9",
-        "absorbpercentphysical=2",
-        "magiclevelpoints=3",
-        "healingmagiclevelpoints=1",
-        "script=moveevent"
+        "healingmagiclevelpoints=1"
       ]
     },
     {
@@ -1867,11 +1688,7 @@
     {
       "id": 39157,
       "name": "naga club",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "skillclub=3",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 39159,
@@ -1979,182 +1796,69 @@
     {
       "id": 43864,
       "name": "sanguine blade",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "elementfire=46",
-        "manaleechamount=300",
-        "manaleechchance=100",
-        "lifeleechamount=600",
-        "lifeleechchance=100",
-        "skillsword=5",
-        "augments=1",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 43865,
       "name": "grand sanguine blade",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "elementfire=46",
-        "manaleechamount=300",
-        "manaleechchance=100",
-        "lifeleechamount=600",
-        "lifeleechchance=100",
-        "skillsword=5",
-        "augments=1",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 43866,
       "name": "sanguine cudgel",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "elementdeath=46",
-        "manaleechamount=300",
-        "manaleechchance=100",
-        "lifeleechamount=600",
-        "lifeleechchance=100",
-        "skillclub=5",
-        "augments=1",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 43867,
       "name": "grand sanguine cudgel",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "elementdeath=46",
-        "manaleechamount=300",
-        "manaleechchance=100",
-        "lifeleechamount=600",
-        "lifeleechchance=100",
-        "skillclub=5",
-        "augments=1",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 43868,
       "name": "sanguine hatchet",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "elementfire=46",
-        "manaleechamount=300",
-        "manaleechchance=100",
-        "lifeleechamount=600",
-        "lifeleechchance=100",
-        "skillaxe=5",
-        "augments=1",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 43869,
       "name": "grand sanguine hatchet",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "elementfire=46",
-        "manaleechamount=300",
-        "manaleechchance=100",
-        "lifeleechamount=600",
-        "lifeleechchance=100",
-        "skillaxe=5",
-        "augments=1",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 43870,
       "name": "sanguine razor",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "elementenergy=50",
-        "criticalhitdamage=1000",
-        "skillsword=5",
-        "augments=1",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 43871,
       "name": "grand sanguine razor",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "elementenergy=50",
-        "criticalhitdamage=1200",
-        "criticalhitchance=1000",
-        "skillsword=5",
-        "augments=1",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 43872,
       "name": "sanguine bludgeon",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "elementearth=50",
-        "criticalhitdamage=1200",
-        "criticalhitchance=1000",
-        "skillclub=5",
-        "augments=1",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 43873,
       "name": "grand sanguine bludgeon",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "elementearth=50",
-        "criticalhitdamage=1200",
-        "criticalhitchance=1000",
-        "skillclub=5",
-        "augments=1",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 43874,
       "name": "sanguine battleaxe",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "elementdeath=50",
-        "criticalhitdamage=1200",
-        "criticalhitchance=1000",
-        "skillaxe=5",
-        "augments=1",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 43875,
       "name": "grand sanguine battleaxe",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "elementdeath=50",
-        "criticalhitdamage=1200",
-        "criticalhitchance=1000",
-        "skillaxe=5",
-        "augments=1",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 43876,
       "name": "sanguine legs",
       "reason": "unsupported native modifiers",
       "details": [
-        "absorbpercentphysical=9",
-        "absorbpercentdeath=6",
-        "skillaxe=4",
-        "skillclub=4",
-        "skillsword=4",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
@@ -2182,12 +1886,8 @@
       "name": "sanguine greaves",
       "reason": "unsupported native modifiers",
       "details": [
-        "absorbpercentphysical=7",
-        "absorbpercentenergy=9",
-        "skilldist=4",
         "holymagiclevelpoints=1",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
@@ -2205,13 +1905,8 @@
       "name": "sanguine boots",
       "reason": "unsupported native modifiers",
       "details": [
-        "absorbpercentphysical=2",
-        "absorbpercentice=8",
-        "magiclevelpoints=2",
         "deathmagiclevelpoints=1",
-        "speed=10",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
@@ -2229,13 +1924,8 @@
       "name": "sanguine galoshes",
       "reason": "unsupported native modifiers",
       "details": [
-        "absorbpercentphysical=2",
-        "absorbpercentfire=8",
-        "magiclevelpoints=2",
         "healingmagiclevelpoints=1",
-        "speed=10",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
@@ -2243,10 +1933,7 @@
       "name": "stoic iks cuirass",
       "reason": "unsupported native modifiers",
       "details": [
-        "magiclevelpoints=4",
-        "absorbpercentdeath=5",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
@@ -2255,9 +1942,7 @@
       "reason": "unsupported native modifiers",
       "details": [
         "skillshield=3",
-        "absorbpercentphysical=8",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
@@ -2265,12 +1950,7 @@
       "name": "dauntless dragon scale armor",
       "reason": "unsupported native modifiers",
       "details": [
-        "skillaxe=3",
-        "skillsword=3",
-        "skillclub=3",
-        "absorbpercentphysical=8",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
@@ -2278,12 +1958,8 @@
       "name": "unerring dragon scale armor",
       "reason": "unsupported native modifiers",
       "details": [
-        "skilldist=3",
         "holymagiclevelpoints=1",
-        "absorbpercentenergy=10",
-        "absorbpercentearth=-5",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
@@ -2291,12 +1967,8 @@
       "name": "arcane dragon robe",
       "reason": "unsupported native modifiers",
       "details": [
-        "magiclevelpoints=3",
         "energymagiclevelpoints=1",
-        "absorbpercentfire=-6",
-        "absorbpercentice=12",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
@@ -2304,12 +1976,8 @@
       "name": "mystical dragon robe",
       "reason": "unsupported native modifiers",
       "details": [
-        "magiclevelpoints=3",
         "earthmagiclevelpoints=1",
-        "absorbpercentice=-6",
-        "absorbpercentfire=12",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
@@ -2322,10 +1990,7 @@
       "name": "stoic iks headpiece",
       "reason": "unsupported native modifiers",
       "details": [
-        "magiclevelpoints=2",
-        "absorbpercentdeath=3",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
@@ -2333,13 +1998,7 @@
       "name": "stoic iks culet",
       "reason": "unsupported native modifiers",
       "details": [
-        "skillaxe=2",
-        "skillsword=2",
-        "skillclub=2",
-        "absorbpercentphysical=4",
-        "absorbpercentenergy=2",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
@@ -2347,10 +2006,7 @@
       "name": "stoic iks faulds",
       "reason": "unsupported native modifiers",
       "details": [
-        "magiclevelpoints=2",
-        "absorbpercentfire=6",
-        "augments=2",
-        "script=moveevent"
+        "augments=2"
       ]
     },
     {
@@ -2358,10 +2014,7 @@
       "name": "stoic iks boots",
       "reason": "unsupported native modifiers",
       "details": [
-        "speed=15",
-        "skilldist=1",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
@@ -2369,10 +2022,7 @@
       "name": "stoic iks sandals",
       "reason": "unsupported native modifiers",
       "details": [
-        "magiclevelpoints=1",
-        "absorbpercentice=6",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
@@ -2395,50 +2045,29 @@
       "name": "biscuit barrier",
       "reason": "unsupported native modifiers",
       "details": [
-        "absorbpercentphysical=3",
-        "absorbpercentfire=5",
         "skillshield=2",
         "manaticks=5000",
         "managain=16",
         "healthticks=5000",
         "healthgain=4",
         "lifeleechamount=200",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
       "id": 47368,
       "name": "amber slayer",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "elementdeath=50",
-        "skillsword=4",
-        "augments=1",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 47369,
       "name": "amber greataxe",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "elementearth=50",
-        "skillaxe=4",
-        "augments=1",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 47370,
       "name": "amber bludgeon",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "elementdeath=50",
-        "skillclub=4",
-        "augments=1",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 47371,
@@ -2458,35 +2087,17 @@
     {
       "id": 47374,
       "name": "amber sabre",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "elementenergy=46",
-        "skillsword=4",
-        "augments=1",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 47375,
       "name": "amber axe",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "elementice=46",
-        "skillaxe=4",
-        "augments=1",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 47376,
       "name": "amber cudgel",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "elementfire=46",
-        "skillclub=4",
-        "augments=1",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 47377,
@@ -2518,13 +2129,7 @@
       "name": "maliceforged helmet",
       "reason": "unsupported native modifiers",
       "details": [
-        "absorbpercentdeath=6",
-        "absorbpercentphysical=3",
-        "skillsword=2",
-        "skillaxe=2",
-        "skillclub=2",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
@@ -2532,11 +2137,7 @@
       "name": "hellstalker visor",
       "reason": "unsupported native modifiers",
       "details": [
-        "absorbpercentdeath=6",
-        "absorbpercentphysical=3",
-        "skilldist=2",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
@@ -2544,11 +2145,7 @@
       "name": "dreadfire headpiece",
       "reason": "unsupported native modifiers",
       "details": [
-        "absorbpercentdeath=6",
-        "absorbpercentphysical=2",
-        "magiclevelpoints=2",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
@@ -2556,12 +2153,8 @@
       "name": "demonfang mask",
       "reason": "unsupported native modifiers",
       "details": [
-        "absorbpercentdeath=5",
-        "absorbpercentphysical=2",
-        "magiclevelpoints=2",
         "healingmagiclevelpoints=1",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
@@ -2627,16 +2220,7 @@
     {
       "id": 50146,
       "name": "sanguine trousers",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "mantra=10",
-        "skillfist=4",
-        "magiclevelpoints=2",
-        "absorbpercentphysical=4",
-        "absorbpercentenergy=8",
-        "script=moveevent",
-        "augments=1"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 50147,
@@ -2781,61 +2365,29 @@
     {
       "id": 50184,
       "name": "mutant hide trousers",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "skillfist=2",
-        "magiclevelpoints=1",
-        "absorbpercentphysical=2",
-        "absorbpercentearth=5",
-        "script=moveevent",
-        "mantra=8"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 50185,
       "name": "jade legs",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "mantra=6",
-        "skillfist=1",
-        "magiclevelpoints=1",
-        "absorbpercentice=4",
-        "script=moveevent"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 50186,
       "name": "jungle survivor legs",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "mantra=5",
-        "skillfist=1",
-        "absorbpercentfire=4",
-        "script=moveevent"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 50187,
       "name": "legs of wisdom",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "skillfist=1",
-        "absorbpercentenergy=3",
-        "script=moveevent",
-        "mantra=5"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 50188,
       "name": "ethereal coned hat",
       "reason": "unsupported native modifiers",
       "details": [
-        "mantra=10",
-        "skillfist=3",
-        "magiclevelpoints=2",
-        "absorbpercentphysical=4",
-        "absorbpercentfire=8",
-        "script=moveevent"
+        "mantra=10"
       ]
     },
     {
@@ -2844,12 +2396,7 @@
       "reason": "unsupported native modifiers",
       "details": [
         "mantra=10",
-        "skillfist=2",
-        "magiclevelpoints=1",
-        "absorbpercentphysical=2",
-        "absorbpercentdeath=6",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
@@ -2857,10 +2404,7 @@
       "name": "dark vision bandana",
       "reason": "unsupported native modifiers",
       "details": [
-        "mantra=8",
-        "skillfist=2",
-        "absorbpercentenergy=4",
-        "script=moveevent"
+        "mantra=8"
       ]
     },
     {
@@ -2873,10 +2417,7 @@
       "name": "jade conical hat",
       "reason": "unsupported native modifiers",
       "details": [
-        "mantra=6",
-        "skillfist=2",
-        "absorbpercentice=4",
-        "script=moveevent"
+        "mantra=6"
       ]
     },
     {
@@ -2884,9 +2425,7 @@
       "name": "light bandana",
       "reason": "unsupported native modifiers",
       "details": [
-        "mantra=2",
-        "skillfist=1",
-        "script=moveevent"
+        "mantra=2"
       ]
     },
     {
@@ -2922,146 +2461,62 @@
     {
       "id": 50254,
       "name": "soulgarb",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "mantra=19",
-        "skillfist=4",
-        "magiclevelpoints=2",
-        "absorbpercentphysical=4",
-        "absorbpercentice=8",
-        "script=moveevent"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 50255,
       "name": "stoic iks robe",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "mantra=16",
-        "skillfist=4",
-        "absorbpercentphysical=2",
-        "absorbpercentenergy=5",
-        "script=moveevent",
-        "augments=1"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 50257,
       "name": "plain monk robe",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "mantra=7",
-        "skillfist=1",
-        "script=moveevent"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 50258,
       "name": "monk robe",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "mantra=9",
-        "skillfist=1",
-        "script=moveevent"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 50259,
       "name": "zaoan monk robe",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "mantra=11",
-        "skillfist=1",
-        "script=moveevent",
-        "augments=1"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 50260,
       "name": "death oyoroi",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "skillfist=4",
-        "mantra=16",
-        "magiclevelpoints=1",
-        "absorbpercentdeath=5",
-        "script=moveevent"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 50261,
       "name": "merudri nanbando",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "mantra=13",
-        "skillfist=3",
-        "script=moveevent",
-        "augments=1"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 50262,
       "name": "naga tanko",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "mantra=15",
-        "skillfist=3",
-        "magiclevelpoints=2",
-        "absorbpercentphysical=2",
-        "absorbpercentfire=6",
-        "script=moveevent",
-        "augments=1"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 50263,
       "name": "merudri scale mail",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "mantra=13",
-        "skillfist=2",
-        "absorbpercentfire=4",
-        "script=moveevent"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 50264,
       "name": "merudri battle mail",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "mantra=17",
-        "skillfist=4",
-        "magiclevelpoints=1",
-        "absorbpercentearth=10",
-        "absorbpercentenergy=-5",
-        "script=moveevent",
-        "augments=1"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 50268,
       "name": "robe of enlightenment",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "mantra=15",
-        "skillfist=3",
-        "magiclevelpoints=1",
-        "absorbpercentice=4",
-        "script=moveevent",
-        "augments=1"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 50269,
       "name": "legs of enlightenment",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "mantra=3",
-        "skillfist=1",
-        "absorbpercentearth=3",
-        "script=moveevent",
-        "augments=1"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 50270,
@@ -3089,105 +2544,50 @@
       "reason": "unsupported native modifiers",
       "details": [
         "mantra=4",
-        "skillfist=1",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
       "id": 50275,
       "name": "ghazbaran oyoroi",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "mantra=12",
-        "skillfist=1",
-        "magiclevelpoints=1",
-        "absorbpercentenergy=7",
-        "absorbpercentice=-7",
-        "script=moveevent"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 50276,
       "name": "gnomish cuirass",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "mantra=14",
-        "skillfist=3",
-        "absorbpercentphysical=2",
-        "script=moveevent"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 50277,
       "name": "leaf robe",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "mantra=14",
-        "skillfist=4",
-        "absorbpercentearth=8",
-        "absorbpercentfire=-8",
-        "script=moveevent"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 50278,
       "name": "magma robe",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "skillfist=4",
-        "absorbpercentfire=8",
-        "absorbpercentice=-8",
-        "script=moveevent",
-        "mantra=14"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 50279,
       "name": "energy robe",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "mantra=14",
-        "skillfist=4",
-        "magiclevelpoints=1",
-        "absorbpercentenergy=8",
-        "absorbpercentearth=-8",
-        "script=moveevent"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 50280,
       "name": "ice robe",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "skillfist=4",
-        "mantra=14",
-        "absorbpercentice=8",
-        "absorbpercentenergy=-8",
-        "script=moveevent"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 50291,
       "name": "iks footwraps",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "skillfist=2",
-        "absorbpercentfire=4",
-        "script=moveevent",
-        "augments=1"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 51260,
       "name": "norcferatu skullguard",
       "reason": "unsupported native modifiers",
       "details": [
-        "skilldist=2",
-        "absorbpercentphysical=3",
-        "absorbpercentice=6",
-        "augments=2",
-        "script=moveevent"
+        "augments=2"
       ]
     },
     {
@@ -3196,11 +2596,7 @@
       "reason": "unsupported native modifiers",
       "details": [
         "mantra=8",
-        "skillfist=2",
-        "absorbpercentphysical=2",
-        "absorbpercentice=5",
-        "augments=2",
-        "script=moveevent"
+        "augments=2"
       ]
     },
     {
@@ -3208,12 +2604,7 @@
       "name": "norcferatu tuskplate",
       "reason": "unsupported native modifiers",
       "details": [
-        "skillsword=3",
-        "skillaxe=3",
-        "skillclub=3",
-        "absorbpercentphysical=4",
-        "augments=2",
-        "script=moveevent"
+        "augments=2"
       ]
     },
     {
@@ -3223,9 +2614,7 @@
       "details": [
         "energymagiclevelpoints=6",
         "firemagiclevelpoints=3",
-        "absorbpercentearth=8",
-        "augments=2",
-        "script=moveevent"
+        "augments=2"
       ]
     },
     {
@@ -3235,9 +2624,7 @@
       "details": [
         "earthmagiclevelpoints=6",
         "healingmagiclevelpoints=3",
-        "absorbpercentice=8",
-        "augments=2",
-        "script=moveevent"
+        "augments=2"
       ]
     },
     {
@@ -3245,11 +2632,7 @@
       "name": "norcferatu thornwraps",
       "reason": "unsupported native modifiers",
       "details": [
-        "skilldist=2",
-        "absorbpercentphysical=4",
-        "absorbpercentdeath=4",
-        "augments=2",
-        "script=moveevent"
+        "augments=2"
       ]
     },
     {
@@ -3257,10 +2640,7 @@
       "name": "norcferatu bloodstrider",
       "reason": "unsupported native modifiers",
       "details": [
-        "magiclevelpoints=2",
-        "absorbpercentdeath=4",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
@@ -3269,10 +2649,7 @@
       "reason": "unsupported native modifiers",
       "details": [
         "mantra=6",
-        "skillfist=2",
-        "absorbpercentdeath=4",
-        "augments=2",
-        "script=moveevent"
+        "augments=2"
       ]
     },
     {
@@ -3280,11 +2657,7 @@
       "name": "norcferatu goretrampers",
       "reason": "unsupported native modifiers",
       "details": [
-        "absorbpercentphysical=5",
-        "absorbpercentearth=3",
-        "speed=15",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
@@ -3292,11 +2665,7 @@
       "name": "norcferatu fangstompers",
       "reason": "unsupported native modifiers",
       "details": [
-        "magiclevelpoints=1",
-        "absorbpercentdeath=3",
-        "speed=15",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
@@ -3304,39 +2673,18 @@
       "name": "spirit bind",
       "reason": "unsupported native modifiers",
       "details": [
-        "mantra=12",
-        "skillfist=2",
-        "absorbpercentenergy=5",
-        "absorbpercentice=-5",
-        "script=moveevent"
+        "mantra=12"
       ]
     },
     {
       "id": 51295,
       "name": "genesis serenity armor",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "mantra=17",
-        "skillfist=4",
-        "magiclevelpoints=2",
-        "absorbpercentphysical=4",
-        "absorbpercentice=8",
-        "script=moveevent"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 51299,
       "name": "genesis serenity legs",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "mantra=11",
-        "skillfist=5",
-        "magiclevelpoints=3",
-        "absorbpercentphysical=5",
-        "absorbpercentdeath=5",
-        "augments=1",
-        "script=moveevent"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 51308,
@@ -3361,20 +2709,12 @@
     {
       "id": 52333,
       "name": "crypt splitter",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "skillaxe=4",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 52334,
       "name": "crypt breaker",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "skillclub=4",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 52335,
@@ -3384,11 +2724,7 @@
     {
       "id": 52338,
       "name": "crypt slicer",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "skillsword=4",
-        "script=moveevent;weapon"
-      ]
+      "reason": "special native registration"
     },
     {
       "id": 52348,
@@ -3396,11 +2732,7 @@
       "reason": "unsupported native modifiers",
       "details": [
         "firemagiclevelpoints=2",
-        "absorbpercentenergy=8",
-        "magiclevelpoints=2",
-        "absorbpercentphysical=2",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
@@ -3408,11 +2740,8 @@
       "name": "stag robe",
       "reason": "unsupported native modifiers",
       "details": [
-        "absorbpercentphysical=4",
-        "skillfist=4",
         "mantra=17",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
@@ -3420,11 +2749,8 @@
       "name": "stag plate",
       "reason": "unsupported native modifiers",
       "details": [
-        "absorbpercentphysical=6",
         "skillshield=3",
-        "skilldist=3",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
@@ -3432,14 +2758,8 @@
       "name": "stag legs",
       "reason": "unsupported native modifiers",
       "details": [
-        "absorbpercentfire=7",
-        "absorbpercentphysical=7",
-        "skillsword=3",
-        "skillaxe=3",
-        "skillclub=3",
         "skillshield=2",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
@@ -3447,12 +2767,7 @@
       "name": "stag shinguards",
       "reason": "unsupported native modifiers",
       "details": [
-        "absorbpercentenergy=5",
-        "absorbpercentphysical=2",
-        "speed=10",
-        "skilldist=1",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
@@ -3460,11 +2775,8 @@
       "name": "stag boots",
       "reason": "unsupported native modifiers",
       "details": [
-        "magiclevelpoints=1",
         "earthmagiclevelpoints=1",
-        "absorbpercentenergy=8",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
@@ -3472,11 +2784,7 @@
       "name": "stag footwraps",
       "reason": "unsupported native modifiers",
       "details": [
-        "skillfist=2",
-        "absorbpercentdeath=3",
-        "absorbpercentphysical=2",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
@@ -3494,10 +2802,7 @@
       "name": "stag shield",
       "reason": "unsupported native modifiers",
       "details": [
-        "absorbpercentphysical=5",
-        "absorbpercentice=10",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
@@ -3505,13 +2810,7 @@
       "name": "refined stag shield",
       "reason": "unsupported native modifiers",
       "details": [
-        "absorbpercentphysical=5",
-        "absorbpercentice=12",
-        "skillsword=2",
-        "skillaxe=2",
-        "skillclub=2",
-        "augments=1",
-        "script=moveevent"
+        "augments=1"
       ]
     },
     {
@@ -3573,7 +2872,7 @@
     "assetSize": true
   },
   "limitations": [
-    "Only simple base armor, shields and melee mechanics are enabled. Special effects, item upgrades and unsupported Imbuements are not enabled by this import.",
+    "Only armor, shields, melee and explicitly supported passive modifiers are enabled. Special effects, item upgrades and unsupported Imbuements are not enabled by this import.",
     "No new NPC offers or loot acquisition rules are created."
   ]
 }
