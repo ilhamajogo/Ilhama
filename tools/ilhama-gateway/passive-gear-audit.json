@@ -1,1189 +1,251 @@
 {
   "uniqueReferences": 1573,
   "references": 1573,
-  "existingIntegrated": 1219,
-  "newIntegrated": 47,
-  "integratedAfter": 1261,
-  "remainingReferenceOnly": 313,
+  "existingIntegrated": 1266,
+  "newIntegrated": 26,
+  "integratedAfter": 1287,
+  "remainingReferenceOnly": 287,
   "byReason": {
-    "special or other slot": 100,
-    "special projectile or test variant": 17,
+    "special or other slot": 93,
     "unsupported native modifiers": 77,
-    "nonstandard shield": 7,
-    "no verified passive accessory effect": 13,
-    "nonstandard melee item": 46,
+    "unverified imbuement compatibility": 1,
+    "special projectile or test variant": 12,
+    "no verified passive accessory effect": 7,
+    "nonstandard melee item": 40,
     "special behavior in description": 2,
     "no native defensive value": 7,
-    "unsupported native augment": 39,
-    "unsupported ranged properties": 1
+    "nonstandard shield": 5,
+    "unsupported native augment": 39
   },
   "added": [
     {
-      "id": 43864,
-      "name": "sanguine blade",
-      "slot": "weapon",
+      "id": 761,
+      "name": "flash arrow",
+      "slot": "ammo",
       "source": "data/items/items.xml",
-      "weight": 6100,
-      "defense": 32,
-      "attack": 8,
-      "level": 600,
-      "extradef": 3,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "augments": [
-        {
-          "spell": "fierce berserk",
-          "type": "basedamage",
-          "value": 4
-        }
-      ],
-      "weaponType": "sword",
-      "kind": "melee",
-      "range": 1,
-      "elementAttack": 46,
-      "elementType": "FIREDAMAGE",
-      "imbuementslot": 2,
-      "bonuses": {
-        "skillsword": 5,
-        "lifeleechamount": 600,
-        "lifeleechchance": 100,
-        "manaleechamount": 300,
-        "manaleechchance": 100,
-        "imbuementslot": 2
-      }
-    },
-    {
-      "id": 43865,
-      "name": "grand sanguine blade",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 6000,
-      "defense": 32,
-      "attack": 8,
-      "level": 600,
-      "extradef": 3,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "augments": [
-        {
-          "spell": "fierce berserk",
-          "type": "basedamage",
-          "value": 8
-        }
-      ],
-      "weaponType": "sword",
-      "kind": "melee",
-      "range": 1,
-      "elementAttack": 46,
-      "elementType": "FIREDAMAGE",
-      "imbuementslot": 2,
-      "bonuses": {
-        "skillsword": 5,
-        "lifeleechamount": 600,
-        "lifeleechchance": 100,
-        "manaleechamount": 300,
-        "manaleechchance": 100,
-        "imbuementslot": 2
-      }
-    },
-    {
-      "id": 43866,
-      "name": "sanguine cudgel",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 6900,
-      "defense": 32,
-      "attack": 8,
-      "level": 600,
-      "extradef": 3,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "augments": [
-        {
-          "spell": "fierce berserk",
-          "type": "basedamage",
-          "value": 4
-        }
-      ],
-      "weaponType": "club",
-      "kind": "melee",
-      "range": 1,
-      "elementAttack": 46,
-      "elementType": "DEATHDAMAGE",
-      "imbuementslot": 2,
-      "bonuses": {
-        "skillclub": 5,
-        "lifeleechamount": 600,
-        "lifeleechchance": 100,
-        "manaleechamount": 300,
-        "manaleechchance": 100,
-        "imbuementslot": 2
-      }
-    },
-    {
-      "id": 43867,
-      "name": "grand sanguine cudgel",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 6800,
-      "defense": 32,
-      "attack": 8,
-      "level": 600,
-      "extradef": 3,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "augments": [
-        {
-          "spell": "fierce berserk",
-          "type": "basedamage",
-          "value": 8
-        }
-      ],
-      "weaponType": "club",
-      "kind": "melee",
-      "range": 1,
-      "elementAttack": 46,
-      "elementType": "DEATHDAMAGE",
-      "imbuementslot": 2,
-      "bonuses": {
-        "skillclub": 5,
-        "lifeleechamount": 600,
-        "lifeleechchance": 100,
-        "manaleechamount": 300,
-        "manaleechchance": 100,
-        "imbuementslot": 2
-      }
-    },
-    {
-      "id": 43868,
-      "name": "sanguine hatchet",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 7200,
-      "defense": 32,
-      "attack": 8,
-      "level": 600,
-      "extradef": 3,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "augments": [
-        {
-          "spell": "fierce berserk",
-          "type": "basedamage",
-          "value": 4
-        }
-      ],
-      "weaponType": "axe",
-      "kind": "melee",
-      "range": 1,
-      "elementAttack": 46,
-      "elementType": "FIREDAMAGE",
-      "imbuementslot": 2,
-      "bonuses": {
-        "skillaxe": 5,
-        "lifeleechamount": 600,
-        "lifeleechchance": 100,
-        "manaleechamount": 300,
-        "manaleechchance": 100,
-        "imbuementslot": 2
-      }
-    },
-    {
-      "id": 43869,
-      "name": "grand sanguine hatchet",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 7200,
-      "defense": 32,
-      "attack": 8,
-      "level": 600,
-      "extradef": 3,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "augments": [
-        {
-          "spell": "fierce berserk",
-          "type": "basedamage",
-          "value": 8
-        }
-      ],
-      "weaponType": "axe",
-      "kind": "melee",
-      "range": 1,
-      "elementAttack": 46,
-      "elementType": "FIREDAMAGE",
-      "imbuementslot": 2,
-      "bonuses": {
-        "skillaxe": 5,
-        "lifeleechamount": 600,
-        "lifeleechchance": 100,
-        "manaleechamount": 300,
-        "manaleechchance": 100,
-        "imbuementslot": 2
-      }
-    },
-    {
-      "id": 43870,
-      "name": "sanguine razor",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 8100,
-      "defense": 35,
-      "attack": 8,
-      "level": 600,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "augments": [
-        {
-          "spell": "fierce berserk",
-          "type": "basedamage",
-          "value": 4
-        }
-      ],
-      "weaponType": "sword",
-      "kind": "melee",
-      "range": 1,
-      "twoHanded": true,
-      "elementAttack": 50,
-      "elementType": "ENERGYDAMAGE",
-      "imbuementslot": 3,
-      "bonuses": {
-        "skillsword": 5,
-        "criticalhitdamage": 1000,
-        "imbuementslot": 3
-      }
-    },
-    {
-      "id": 43871,
-      "name": "grand sanguine razor",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 7900,
-      "defense": 35,
-      "attack": 8,
-      "level": 600,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "augments": [
-        {
-          "spell": "fierce berserk",
-          "type": "basedamage",
-          "value": 8
-        }
-      ],
-      "weaponType": "sword",
-      "kind": "melee",
-      "range": 1,
-      "twoHanded": true,
-      "elementAttack": 50,
-      "elementType": "ENERGYDAMAGE",
-      "imbuementslot": 3,
-      "bonuses": {
-        "skillsword": 5,
-        "criticalhitdamage": 1200,
-        "criticalhitchance": 1000,
-        "imbuementslot": 3
-      }
-    },
-    {
-      "id": 43872,
-      "name": "sanguine bludgeon",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 9300,
-      "defense": 35,
-      "attack": 8,
-      "level": 600,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "augments": [
-        {
-          "spell": "fierce berserk",
-          "type": "basedamage",
-          "value": 4
-        }
-      ],
-      "weaponType": "club",
-      "kind": "melee",
-      "range": 1,
-      "twoHanded": true,
-      "elementAttack": 50,
-      "elementType": "EARTHDAMAGE",
-      "imbuementslot": 3,
-      "bonuses": {
-        "skillclub": 5,
-        "criticalhitdamage": 1200,
-        "criticalhitchance": 1000,
-        "imbuementslot": 3
-      }
-    },
-    {
-      "id": 43873,
-      "name": "grand sanguine bludgeon",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 9100,
-      "defense": 35,
-      "attack": 8,
-      "level": 600,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "augments": [
-        {
-          "spell": "fierce berserk",
-          "type": "basedamage",
-          "value": 8
-        }
-      ],
-      "weaponType": "club",
-      "kind": "melee",
-      "range": 1,
-      "twoHanded": true,
-      "elementAttack": 50,
-      "elementType": "EARTHDAMAGE",
-      "imbuementslot": 3,
-      "bonuses": {
-        "skillclub": 5,
-        "criticalhitdamage": 1200,
-        "criticalhitchance": 1000,
-        "imbuementslot": 3
-      }
-    },
-    {
-      "id": 43874,
-      "name": "sanguine battleaxe",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 8500,
-      "defense": 35,
-      "attack": 8,
-      "level": 600,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "augments": [
-        {
-          "spell": "fierce berserk",
-          "type": "basedamage",
-          "value": 4
-        }
-      ],
-      "weaponType": "axe",
-      "kind": "melee",
-      "range": 1,
-      "twoHanded": true,
-      "elementAttack": 50,
-      "elementType": "DEATHDAMAGE",
-      "imbuementslot": 3,
-      "bonuses": {
-        "skillaxe": 5,
-        "criticalhitdamage": 1200,
-        "criticalhitchance": 1000,
-        "imbuementslot": 3
-      }
-    },
-    {
-      "id": 43875,
-      "name": "grand sanguine battleaxe",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 8300,
-      "defense": 35,
-      "attack": 8,
-      "level": 600,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "augments": [
-        {
-          "spell": "fierce berserk",
-          "type": "basedamage",
-          "value": 8
-        }
-      ],
-      "weaponType": "axe",
-      "kind": "melee",
-      "range": 1,
-      "twoHanded": true,
-      "elementAttack": 50,
-      "elementType": "DEATHDAMAGE",
-      "imbuementslot": 3,
-      "bonuses": {
-        "skillaxe": 5,
-        "criticalhitdamage": 1200,
-        "criticalhitchance": 1000,
-        "imbuementslot": 3
-      }
-    },
-    {
-      "id": 43877,
-      "name": "sanguine bow",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 4700,
-      "attack": 9,
-      "level": 600,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "augments": [
-        {
-          "spell": "divine caldera",
-          "type": "basedamage",
-          "value": 4
-        }
-      ],
+      "weight": 70,
+      "attack": 14,
+      "level": 20,
       "ammotype": "arrow",
-      "hitchance": 6,
-      "weaponType": "distance",
-      "kind": "arrow",
-      "range": 6,
-      "twoHanded": true,
-      "imbuementslot": 3,
-      "bonuses": {
-        "skilldist": 4,
-        "absorbpercentearth": 6,
-        "criticalhitdamage": 1200,
-        "criticalhitchance": 1000,
-        "imbuementslot": 3
-      }
+      "maxhitchance": 91,
+      "elementAttack": 14,
+      "elementType": "ENERGYDAMAGE",
+      "missile": 33,
+      "bonuses": {}
     },
     {
-      "id": 43878,
-      "name": "grand sanguine bow",
-      "slot": "weapon",
+      "id": 762,
+      "name": "shiver arrow",
+      "slot": "ammo",
       "source": "data/items/items.xml",
-      "weight": 4700,
-      "attack": 9,
-      "level": 600,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "augments": [
-        {
-          "spell": "divine caldera",
-          "type": "basedamage",
-          "value": 8
-        }
-      ],
+      "weight": 70,
+      "attack": 14,
+      "level": 20,
       "ammotype": "arrow",
-      "hitchance": 6,
-      "weaponType": "distance",
-      "kind": "arrow",
-      "range": 6,
-      "twoHanded": true,
-      "imbuementslot": 3,
-      "bonuses": {
-        "skilldist": 4,
-        "absorbpercentearth": 6,
-        "criticalhitdamage": 1200,
-        "criticalhitchance": 1000,
-        "imbuementslot": 3
-      }
+      "maxhitchance": 91,
+      "elementAttack": 14,
+      "elementType": "ICEDAMAGE",
+      "missile": 35,
+      "bonuses": {}
     },
     {
-      "id": 43879,
-      "name": "sanguine crossbow",
-      "slot": "weapon",
+      "id": 763,
+      "name": "flaming arrow",
+      "slot": "ammo",
       "source": "data/items/items.xml",
-      "weight": 4700,
-      "attack": 10,
-      "level": 600,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "augments": [
-        {
-          "spell": "divine caldera",
-          "type": "basedamage",
-          "value": 4
-        }
-      ],
-      "ammotype": "bolt",
-      "hitchance": 7,
-      "weaponType": "distance",
-      "kind": "bolt",
-      "range": 6,
-      "twoHanded": true,
-      "imbuementslot": 3,
-      "bonuses": {
-        "skilldist": 4,
-        "absorbpercentfire": 6,
-        "criticalhitdamage": 1200,
-        "criticalhitchance": 1000,
-        "imbuementslot": 3
-      }
+      "weight": 70,
+      "attack": 14,
+      "level": 20,
+      "ammotype": "arrow",
+      "maxhitchance": 91,
+      "elementAttack": 14,
+      "elementType": "FIREDAMAGE",
+      "missile": 34,
+      "bonuses": {}
     },
     {
-      "id": 43880,
-      "name": "grand sanguine crossbow",
-      "slot": "weapon",
+      "id": 774,
+      "name": "earth arrow",
+      "slot": "ammo",
       "source": "data/items/items.xml",
-      "weight": 4700,
-      "attack": 10,
-      "level": 600,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "augments": [
-        {
-          "spell": "divine caldera",
-          "type": "basedamage",
-          "value": 8
-        }
-      ],
-      "ammotype": "bolt",
-      "hitchance": 7,
-      "weaponType": "distance",
-      "kind": "bolt",
-      "range": 6,
-      "twoHanded": true,
-      "imbuementslot": 3,
-      "bonuses": {
-        "skilldist": 4,
-        "absorbpercentfire": 6,
-        "criticalhitdamage": 1200,
-        "criticalhitchance": 1000,
-        "imbuementslot": 3
-      }
+      "weight": 70,
+      "attack": 14,
+      "level": 20,
+      "ammotype": "arrow",
+      "maxhitchance": 91,
+      "elementAttack": 14,
+      "elementType": "EARTHDAMAGE",
+      "missile": 40,
+      "bonuses": {}
     },
     {
-      "id": 43881,
-      "name": "sanguine greaves",
-      "slot": "legs",
+      "id": 3244,
+      "name": "old and used backpack",
+      "slot": "back",
       "source": "data/items/items.xml",
-      "weight": 3200,
-      "armor": 11,
-      "level": 500,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "augments": [
-        {
-          "spell": "avatar of light",
-          "type": "cooldown",
-          "value": 900000
-        },
-        {
-          "spell": "divine caldera",
-          "type": "criticalextradamage",
-          "value": 8
-        }
-      ],
-      "bonuses": {
-        "skilldist": 4,
-        "absorbpercentphysical": 7,
-        "absorbpercentenergy": 9,
-        "holymagiclevelpoints": 1
-      }
-    },
-    {
-      "id": 43882,
-      "name": "sanguine coil",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 2200,
-      "level": 600,
-      "voc": [
-        "Sorcerer",
-        "Master Sorcerer"
-      ],
-      "augments": [
-        {
-          "spell": "hell's core",
-          "type": "basedamage",
-          "value": 3
-        },
-        {
-          "spell": "energy wave",
-          "type": "basedamage",
-          "value": 4
-        }
-      ],
-      "weaponType": "wand",
-      "kind": "magic",
-      "mana": 21,
-      "min": 113,
-      "max": 125,
-      "range": 6,
-      "element": "FIREDAMAGE",
-      "missile": 5,
-      "imbuementslot": 2,
-      "bonuses": {
-        "magiclevelpoints": 5,
-        "absorbpercentearth": 7,
-        "firemagiclevelpoints": 1,
-        "energymagiclevelpoints": 1,
-        "lifeleechamount": 200,
-        "lifeleechchance": 100,
-        "manaleechamount": 100,
-        "manaleechchance": 100,
-        "criticalhitdamage": 1200,
-        "criticalhitchance": 1000,
-        "imbuementslot": 2
-      }
-    },
-    {
-      "id": 43883,
-      "name": "grand sanguine coil",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 2100,
-      "level": 600,
-      "voc": [
-        "Sorcerer",
-        "Master Sorcerer"
-      ],
-      "augments": [
-        {
-          "spell": "hell's core",
-          "type": "basedamage",
-          "value": 6
-        },
-        {
-          "spell": "energy wave",
-          "type": "basedamage",
-          "value": 8
-        }
-      ],
-      "weaponType": "wand",
-      "kind": "magic",
-      "mana": 21,
-      "min": 103,
-      "max": 125,
-      "range": 6,
-      "element": "ENERGYDAMAGE",
-      "missile": 5,
-      "imbuementslot": 2,
-      "bonuses": {
-        "magiclevelpoints": 5,
-        "absorbpercentearth": 7,
-        "firemagiclevelpoints": 1,
-        "energymagiclevelpoints": 1,
-        "lifeleechamount": 200,
-        "lifeleechchance": 100,
-        "manaleechamount": 100,
-        "manaleechchance": 100,
-        "criticalhitdamage": 1200,
-        "criticalhitchance": 1000,
-        "imbuementslot": 2
-      }
-    },
-    {
-      "id": 43884,
-      "name": "sanguine boots",
-      "slot": "feet",
-      "source": "data/items/items.xml",
-      "weight": 1900,
-      "armor": 3,
-      "level": 500,
-      "voc": [
-        "Sorcerer",
-        "Master Sorcerer"
-      ],
-      "augments": [
-        {
-          "spell": "avatar of storm",
-          "type": "cooldown",
-          "value": 900000
-        },
-        {
-          "spell": "hell's core",
-          "type": "criticalextradamage",
-          "value": 8
-        },
-        {
-          "spell": "energy wave",
-          "type": "criticalextradamage",
-          "value": 8
-        }
-      ],
+      "weight": 1800,
+      "containersize": 20,
       "imbuementslot": 1,
       "bonuses": {
-        "magiclevelpoints": 2,
-        "speed": 10,
-        "absorbpercentphysical": 2,
-        "absorbpercentice": 8,
-        "deathmagiclevelpoints": 1,
         "imbuementslot": 1
       }
     },
     {
-      "id": 43885,
-      "name": "sanguine rod",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 2500,
-      "level": 600,
-      "voc": [
-        "Druid",
-        "Elder Druid"
-      ],
-      "augments": [
-        {
-          "spell": "eternal winter",
-          "type": "basedamage",
-          "value": 3
-        },
-        {
-          "spell": "terra wave",
-          "type": "basedamage",
-          "value": 4
-        }
-      ],
-      "weaponType": "wand",
-      "kind": "magic",
-      "mana": 20,
-      "min": 100,
-      "max": 124,
-      "range": 6,
-      "element": "EARTHDAMAGE",
-      "missile": 30,
-      "imbuementslot": 2,
-      "bonuses": {
-        "magiclevelpoints": 5,
-        "absorbpercentdeath": 7,
-        "earthmagiclevelpoints": 1,
-        "icemagiclevelpoints": 1,
-        "lifeleechamount": 600,
-        "lifeleechchance": 100,
-        "manaleechamount": 300,
-        "manaleechchance": 100,
-        "criticalhitdamage": 500,
-        "criticalhitchance": 1000,
-        "imbuementslot": 2
-      }
-    },
-    {
-      "id": 43886,
-      "name": "grand sanguine rod",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 2400,
-      "level": 600,
-      "voc": [
-        "Druid",
-        "Elder Druid"
-      ],
-      "augments": [
-        {
-          "spell": "eternal winter",
-          "type": "basedamage",
-          "value": 6
-        },
-        {
-          "spell": "terra wave",
-          "type": "basedamage",
-          "value": 8
-        }
-      ],
-      "weaponType": "wand",
-      "kind": "magic",
-      "mana": 20,
-      "min": 100,
-      "max": 124,
-      "range": 6,
-      "element": "EARTHDAMAGE",
-      "missile": 30,
-      "imbuementslot": 2,
-      "bonuses": {
-        "magiclevelpoints": 5,
-        "absorbpercentdeath": 7,
-        "earthmagiclevelpoints": 1,
-        "icemagiclevelpoints": 1,
-        "lifeleechamount": 600,
-        "lifeleechchance": 100,
-        "manaleechamount": 300,
-        "manaleechchance": 100,
-        "criticalhitdamage": 500,
-        "criticalhitchance": 1000,
-        "imbuementslot": 2
-      }
-    },
-    {
-      "id": 43887,
-      "name": "sanguine galoshes",
-      "slot": "feet",
-      "source": "data/items/items.xml",
-      "weight": 1700,
-      "armor": 3,
-      "level": 500,
-      "voc": [
-        "Druid",
-        "Elder Druid"
-      ],
-      "augments": [
-        {
-          "spell": "avatar of nature",
-          "type": "cooldown",
-          "value": 900000
-        },
-        {
-          "spell": "eternal winter",
-          "type": "criticalextradamage",
-          "value": 8
-        },
-        {
-          "spell": "terra wave",
-          "type": "criticalextradamage",
-          "value": 8
-        }
-      ],
-      "imbuementslot": 1,
-      "bonuses": {
-        "magiclevelpoints": 2,
-        "speed": 10,
-        "absorbpercentphysical": 2,
-        "absorbpercentfire": 8,
-        "healingmagiclevelpoints": 1,
-        "imbuementslot": 1
-      }
-    },
-    {
-      "id": 44619,
-      "name": "stoic iks cuirass",
-      "slot": "body",
-      "source": "data/items/items.xml",
-      "weight": 4400,
-      "armor": 15,
-      "level": 250,
-      "voc": [
-        "Druid",
-        "Elder Druid"
-      ],
-      "augments": [
-        {
-          "spell": "wrath of nature",
-          "type": "basedamage",
-          "value": 8
-        }
-      ],
-      "imbuementslot": 2,
-      "bonuses": {
-        "magiclevelpoints": 4,
-        "absorbpercentdeath": 5,
-        "imbuementslot": 2
-      }
-    },
-    {
-      "id": 44620,
-      "name": "stoic iks chestplate",
-      "slot": "body",
-      "source": "data/items/items.xml",
-      "weight": 14200,
-      "armor": 16,
-      "level": 250,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "augments": [
-        {
-          "spell": "intense wound cleansing",
-          "type": "cooldown",
-          "value": 120000
-        }
-      ],
-      "imbuementslot": 2,
-      "bonuses": {
-        "skillshield": 3,
-        "absorbpercentphysical": 8,
-        "imbuementslot": 2
-      }
-    },
-    {
-      "id": 44621,
-      "name": "dauntless dragon scale armor",
-      "slot": "body",
-      "source": "data/items/items.xml",
-      "weight": 15200,
-      "armor": 18,
-      "level": 300,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "augments": [
-        {
-          "spell": "front sweep",
-          "type": "lifeleech",
-          "value": 4
-        }
-      ],
-      "imbuementslot": 2,
-      "bonuses": {
-        "skillclub": 3,
-        "skillsword": 3,
-        "skillaxe": 3,
-        "absorbpercentphysical": 8,
-        "imbuementslot": 2
-      }
-    },
-    {
-      "id": 44622,
-      "name": "unerring dragon scale armor",
-      "slot": "body",
-      "source": "data/items/items.xml",
-      "weight": 13500,
-      "armor": 17,
-      "level": 300,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "augments": [
-        {
-          "spell": "strong ethereal spear",
-          "type": "lifeleech",
-          "value": 4
-        }
-      ],
-      "imbuementslot": 2,
-      "bonuses": {
-        "skilldist": 3,
-        "absorbpercentearth": -5,
-        "absorbpercentenergy": 10,
-        "holymagiclevelpoints": 1,
-        "imbuementslot": 2
-      }
-    },
-    {
-      "id": 44623,
-      "name": "arcane dragon robe",
-      "slot": "body",
-      "source": "data/items/items.xml",
-      "weight": 4300,
-      "armor": 15,
-      "level": 300,
-      "voc": [
-        "Sorcerer",
-        "Master Sorcerer"
-      ],
-      "augments": [
-        {
-          "spell": "energy wave",
-          "type": "lifeleech",
-          "value": 5
-        }
-      ],
-      "imbuementslot": 1,
-      "bonuses": {
-        "magiclevelpoints": 3,
-        "absorbpercentfire": -6,
-        "absorbpercentice": 12,
-        "energymagiclevelpoints": 1,
-        "imbuementslot": 1
-      }
-    },
-    {
-      "id": 44624,
-      "name": "mystical dragon robe",
-      "slot": "body",
-      "source": "data/items/items.xml",
-      "weight": 3800,
-      "armor": 15,
-      "level": 300,
-      "voc": [
-        "Druid",
-        "Elder Druid"
-      ],
-      "augments": [
-        {
-          "spell": "terra wave",
-          "type": "lifeleech",
-          "value": 3
-        }
-      ],
-      "imbuementslot": 1,
-      "bonuses": {
-        "magiclevelpoints": 3,
-        "absorbpercentfire": 12,
-        "absorbpercentice": -6,
-        "earthmagiclevelpoints": 1,
-        "imbuementslot": 1
-      }
-    },
-    {
-      "id": 44637,
-      "name": "stoic iks headpiece",
-      "slot": "head",
-      "source": "data/items/items.xml",
-      "weight": 2100,
-      "armor": 8,
-      "level": 250,
-      "voc": [
-        "Druid",
-        "Elder Druid"
-      ],
-      "augments": [
-        {
-          "spell": "wrath of nature",
-          "type": "criticalextradamage",
-          "value": 5
-        }
-      ],
-      "imbuementslot": 2,
-      "bonuses": {
-        "magiclevelpoints": 2,
-        "absorbpercentdeath": 3,
-        "imbuementslot": 2
-      }
-    },
-    {
-      "id": 44642,
-      "name": "stoic iks culet",
-      "slot": "legs",
-      "source": "data/items/items.xml",
-      "weight": 5100,
-      "armor": 9,
-      "level": 250,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "augments": [
-        {
-          "spell": "intense wound cleansing",
-          "type": "basehealing",
-          "value": 50
-        }
-      ],
-      "bonuses": {
-        "skillclub": 2,
-        "skillsword": 2,
-        "skillaxe": 2,
-        "absorbpercentphysical": 4,
-        "absorbpercentenergy": 2
-      }
-    },
-    {
-      "id": 44643,
-      "name": "stoic iks faulds",
-      "slot": "legs",
-      "source": "data/items/items.xml",
-      "weight": 3400,
-      "armor": 8,
-      "level": 250,
-      "voc": [
-        "Sorcerer",
-        "Master Sorcerer"
-      ],
-      "augments": [
-        {
-          "spell": "great energy beam",
-          "type": "basedamage",
-          "value": 7
-        },
-        {
-          "spell": "great death beam",
-          "type": "basedamage",
-          "value": 7
-        }
-      ],
-      "bonuses": {
-        "magiclevelpoints": 2,
-        "absorbpercentfire": 6
-      }
-    },
-    {
-      "id": 44648,
-      "name": "stoic iks boots",
-      "slot": "feet",
+      "id": 3253,
+      "name": "backpack of holding",
+      "slot": "back",
       "source": "data/items/items.xml",
       "weight": 1500,
-      "armor": 2,
-      "level": 250,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "augments": [
-        {
-          "spell": "divine missile",
-          "type": "criticalextradamage",
-          "value": 5
-        }
-      ],
+      "containersize": 24,
       "imbuementslot": 1,
       "bonuses": {
-        "skilldist": 1,
-        "speed": 15,
         "imbuementslot": 1
       }
     },
     {
-      "id": 44649,
-      "name": "stoic iks sandals",
-      "slot": "feet",
+      "id": 9151,
+      "name": "bag of screws",
+      "slot": "back",
       "source": "data/items/items.xml",
-      "weight": 900,
-      "armor": 2,
+      "weight": 800,
+      "containersize": 8,
+      "bonuses": {}
+    },
+    {
+      "id": 9303,
+      "name": "leviathan's amulet",
+      "slot": "neck",
+      "source": "data/items/items.xml",
+      "weight": 700,
+      "level": 80,
+      "charges": 5,
+      "chargeResistance": true,
+      "bonuses": {
+        "absorbpercentphysical": 60,
+        "absorbpercentice": 40
+      }
+    },
+    {
+      "id": 13990,
+      "name": "necklace of the deep",
+      "slot": "neck",
+      "source": "data/items/items.xml",
+      "weight": 509,
+      "level": 120,
+      "charges": 50,
+      "chargeResistance": true,
+      "bonuses": {
+        "absorbpercentlifedrain": 50
+      }
+    },
+    {
+      "id": 16143,
+      "name": "envenomed arrow",
+      "slot": "ammo",
+      "source": "data/items/items.xml",
+      "weight": 70,
+      "attack": 27,
+      "level": 70,
+      "ammotype": "arrow",
+      "maxhitchance": 93,
+      "elementAttack": 27,
+      "elementType": "EARTHDAMAGE",
+      "missile": 51,
+      "bonuses": {}
+    },
+    {
+      "id": 21429,
+      "name": "broken wooden shield",
+      "slot": "shield",
+      "source": "data/items/items.xml",
+      "weight": 4000,
+      "defense": 11,
+      "bonuses": {}
+    },
+    {
+      "id": 35604,
+      "name": "sapphire necklace",
+      "slot": "neck",
+      "source": "data/items/items.xml",
+      "weight": 600,
+      "bonuses": {}
+    },
+    {
+      "id": 35605,
+      "name": "emerald necklace",
+      "slot": "neck",
+      "source": "data/items/items.xml",
+      "weight": 450,
+      "bonuses": {}
+    },
+    {
+      "id": 35606,
+      "name": "garnet necklace",
+      "slot": "neck",
+      "source": "data/items/items.xml",
+      "weight": 500,
+      "bonuses": {}
+    },
+    {
+      "id": 35607,
+      "name": "diamond necklace",
+      "slot": "neck",
+      "source": "data/items/items.xml",
+      "weight": 500,
+      "bonuses": {}
+    },
+    {
+      "id": 35608,
+      "name": "rhodolith necklace",
+      "slot": "neck",
+      "source": "data/items/items.xml",
+      "weight": 550,
+      "bonuses": {}
+    },
+    {
+      "id": 35609,
+      "name": "amethyst necklace",
+      "slot": "neck",
+      "source": "data/items/items.xml",
+      "weight": 430,
+      "bonuses": {}
+    },
+    {
+      "id": 40594,
+      "name": "alchemist's notepad",
+      "slot": "shield",
+      "source": "data/items/items.xml",
+      "weight": 1300,
+      "defense": 20,
       "level": 250,
       "voc": [
         "Sorcerer",
         "Master Sorcerer"
       ],
-      "augments": [
-        {
-          "spell": "great energy beam",
-          "type": "criticalextradamage",
-          "value": 5
-        },
-        {
-          "spell": "great death beam",
-          "type": "criticalextradamage",
-          "value": 5
-        }
-      ],
       "imbuementslot": 1,
       "bonuses": {
-        "magiclevelpoints": 1,
-        "absorbpercentice": 6,
+        "magiclevelpoints": 2,
+        "absorbpercentdeath": 5,
+        "firemagiclevelpoints": 2,
+        "energymagiclevelpoints": 2,
         "imbuementslot": 1
       }
     },
     {
-      "id": 45640,
-      "name": "creamy grimoire",
+      "id": 45639,
+      "name": "cocoa grimoire",
       "slot": "shield",
       "source": "data/items/items.xml",
-      "weight": 1700,
+      "weight": 1500,
       "defense": 19,
       "level": 200,
       "voc": [
-        "Druid",
-        "Elder Druid"
+        "Sorcerer",
+        "Master Sorcerer"
       ],
       "augments": [
         {
-          "spell": "ultimate ice strike",
+          "spell": "ultimate flame strike",
           "type": "basedamage",
           "value": 33
         }
@@ -1191,362 +253,257 @@
       "imbuementslot": 1,
       "bonuses": {
         "magiclevelpoints": 3,
-        "absorbpercentphysical": 2,
-        "absorbpercentfire": 5,
-        "healingmagiclevelpoints": 1,
+        "firemagiclevelpoints": 1,
         "magicshieldcapacityflat": 150,
         "magicshieldcapacitypercent": 3,
         "imbuementslot": 1
       }
     },
     {
-      "id": 47372,
-      "name": "amber wand",
+      "id": 47368,
+      "name": "amber slayer",
       "slot": "weapon",
       "source": "data/items/items.xml",
-      "weight": 2000,
+      "weight": 7200,
+      "defense": 34,
+      "attack": 0,
       "level": 330,
       "voc": [
-        "Sorcerer",
-        "Master Sorcerer"
+        "Knight",
+        "Elite Knight"
       ],
       "augments": [
         {
-          "spell": "rage of the skies",
+          "spell": "annihilation",
+          "type": "cooldown",
+          "value": 8000
+        },
+        {
+          "spell": "annihilation",
           "type": "criticalextradamage",
-          "value": 10
+          "value": 14
         }
       ],
-      "weaponType": "wand",
-      "kind": "magic",
-      "mana": 20,
-      "min": 82,
-      "max": 95,
-      "range": 5,
-      "element": "ENERGYDAMAGE",
-      "missile": 5,
+      "weaponType": "sword",
+      "kind": "melee",
+      "range": 1,
+      "twoHanded": true,
+      "elementAttack": 50,
+      "elementType": "DEATHDAMAGE",
       "imbuementslot": 2,
       "bonuses": {
-        "magiclevelpoints": 3,
-        "absorbpercentice": 6,
-        "energymagiclevelpoints": 2,
+        "skillsword": 4,
         "imbuementslot": 2
       }
     },
     {
-      "id": 47373,
-      "name": "amber rod",
+      "id": 47369,
+      "name": "amber greataxe",
       "slot": "weapon",
       "source": "data/items/items.xml",
-      "weight": 1800,
+      "weight": 5900,
+      "defense": 34,
+      "attack": 0,
       "level": 330,
       "voc": [
-        "Druid",
-        "Elder Druid"
+        "Knight",
+        "Elite Knight"
       ],
       "augments": [
         {
-          "spell": "strong ice wave",
+          "spell": "annihilation",
+          "type": "cooldown",
+          "value": 8000
+        },
+        {
+          "spell": "annihilation",
           "type": "criticalextradamage",
-          "value": 6
+          "value": 14
         }
       ],
-      "weaponType": "wand",
-      "kind": "magic",
-      "mana": 20,
-      "min": 80,
-      "max": 95,
-      "range": 5,
-      "element": "ICEDAMAGE",
-      "missile": 29,
+      "weaponType": "axe",
+      "kind": "melee",
+      "range": 1,
+      "twoHanded": true,
+      "elementAttack": 50,
+      "elementType": "EARTHDAMAGE",
       "imbuementslot": 2,
       "bonuses": {
-        "magiclevelpoints": 3,
-        "absorbpercentfire": 6,
-        "icemagiclevelpoints": 2,
+        "skillaxe": 4,
         "imbuementslot": 2
       }
     },
     {
-      "id": 47377,
-      "name": "amber crossbow",
+      "id": 47370,
+      "name": "amber bludgeon",
       "slot": "weapon",
       "source": "data/items/items.xml",
-      "weight": 3900,
+      "weight": 7300,
+      "defense": 34,
+      "attack": 0,
+      "level": 330,
+      "voc": [
+        "Knight",
+        "Elite Knight"
+      ],
+      "augments": [
+        {
+          "spell": "annihilation",
+          "type": "cooldown",
+          "value": 8000
+        },
+        {
+          "spell": "annihilation",
+          "type": "criticalextradamage",
+          "value": 14
+        }
+      ],
+      "weaponType": "club",
+      "kind": "melee",
+      "range": 1,
+      "twoHanded": true,
+      "elementAttack": 50,
+      "elementType": "DEATHDAMAGE",
+      "imbuementslot": 2,
+      "bonuses": {
+        "skillclub": 4,
+        "imbuementslot": 2
+      }
+    },
+    {
+      "id": 47374,
+      "name": "amber sabre",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 5000,
+      "defense": 32,
+      "attack": 0,
+      "level": 330,
+      "extradef": 3,
+      "voc": [
+        "Knight",
+        "Elite Knight"
+      ],
+      "augments": [
+        {
+          "spell": "annihilation",
+          "type": "cooldown",
+          "value": 8000
+        },
+        {
+          "spell": "annihilation",
+          "type": "criticalextradamage",
+          "value": 14
+        }
+      ],
+      "weaponType": "sword",
+      "kind": "melee",
+      "range": 1,
+      "elementAttack": 46,
+      "elementType": "ENERGYDAMAGE",
+      "imbuementslot": 2,
+      "bonuses": {
+        "skillsword": 4,
+        "imbuementslot": 2
+      }
+    },
+    {
+      "id": 47375,
+      "name": "amber axe",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 5300,
+      "defense": 32,
+      "attack": 0,
+      "level": 330,
+      "extradef": 3,
+      "voc": [
+        "Knight",
+        "Elite Knight"
+      ],
+      "augments": [
+        {
+          "spell": "annihilation",
+          "type": "cooldown",
+          "value": 8000
+        },
+        {
+          "spell": "annihilation",
+          "type": "criticalextradamage",
+          "value": 14
+        }
+      ],
+      "weaponType": "axe",
+      "kind": "melee",
+      "range": 1,
+      "elementAttack": 46,
+      "elementType": "ICEDAMAGE",
+      "imbuementslot": 2,
+      "bonuses": {
+        "skillaxe": 4,
+        "imbuementslot": 2
+      }
+    },
+    {
+      "id": 47376,
+      "name": "amber cudgel",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 5800,
+      "defense": 32,
+      "attack": 0,
+      "level": 330,
+      "extradef": 3,
+      "voc": [
+        "Knight",
+        "Elite Knight"
+      ],
+      "augments": [
+        {
+          "spell": "annihilation",
+          "type": "cooldown",
+          "value": 8000
+        },
+        {
+          "spell": "annihilation",
+          "type": "criticalextradamage",
+          "value": 14
+        }
+      ],
+      "weaponType": "club",
+      "kind": "melee",
+      "range": 1,
+      "elementAttack": 46,
+      "elementType": "FIREDAMAGE",
+      "imbuementslot": 2,
+      "bonuses": {
+        "skillclub": 4,
+        "imbuementslot": 2
+      }
+    },
+    {
+      "id": 49522,
+      "name": "inferniarch arbalest",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 4000,
       "attack": 8,
-      "level": 330,
+      "level": 300,
       "voc": [
         "Paladin",
         "Royal Paladin"
       ],
-      "augments": [
-        {
-          "spell": "divine missile",
-          "type": "criticalextradamage",
-          "value": 5
-        }
-      ],
       "ammotype": "bolt",
-      "hitchance": 7,
+      "hitchance": 6,
       "weaponType": "distance",
       "kind": "bolt",
-      "range": 6,
+      "range": 8,
       "twoHanded": true,
       "imbuementslot": 3,
       "bonuses": {
-        "skilldist": 3,
-        "absorbpercentenergy": 5,
+        "skilldist": 2,
+        "absorbpercentice": 4,
         "imbuementslot": 3
-      }
-    },
-    {
-      "id": 49531,
-      "name": "maliceforged helmet",
-      "slot": "head",
-      "source": "data/items/items.xml",
-      "weight": 2400,
-      "armor": 10,
-      "level": 300,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "augments": [
-        {
-          "spell": "front sweep",
-          "type": "manaleech",
-          "value": 3
-        }
-      ],
-      "imbuementslot": 2,
-      "bonuses": {
-        "skillclub": 2,
-        "skillsword": 2,
-        "skillaxe": 2,
-        "absorbpercentphysical": 3,
-        "absorbpercentdeath": 6,
-        "imbuementslot": 2
-      }
-    },
-    {
-      "id": 49532,
-      "name": "hellstalker visor",
-      "slot": "head",
-      "source": "data/items/items.xml",
-      "weight": 3600,
-      "armor": 10,
-      "level": 300,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "augments": [
-        {
-          "spell": "strong ethereal spear",
-          "type": "manaleech",
-          "value": 3
-        }
-      ],
-      "imbuementslot": 2,
-      "bonuses": {
-        "skilldist": 2,
-        "absorbpercentphysical": 3,
-        "absorbpercentdeath": 6,
-        "imbuementslot": 2
-      }
-    },
-    {
-      "id": 49533,
-      "name": "dreadfire headpiece",
-      "slot": "head",
-      "source": "data/items/items.xml",
-      "weight": 1600,
-      "armor": 8,
-      "level": 300,
-      "voc": [
-        "Sorcerer",
-        "Master Sorcerer"
-      ],
-      "augments": [
-        {
-          "spell": "energy wave",
-          "type": "manaleech",
-          "value": 4
-        }
-      ],
-      "imbuementslot": 2,
-      "bonuses": {
-        "magiclevelpoints": 2,
-        "absorbpercentphysical": 2,
-        "absorbpercentdeath": 6,
-        "imbuementslot": 2
-      }
-    },
-    {
-      "id": 49534,
-      "name": "demonfang mask",
-      "slot": "head",
-      "source": "data/items/items.xml",
-      "weight": 1500,
-      "armor": 8,
-      "level": 300,
-      "voc": [
-        "Druid",
-        "Elder Druid"
-      ],
-      "augments": [
-        {
-          "spell": "terra wave",
-          "type": "manaleech",
-          "value": 2
-        }
-      ],
-      "imbuementslot": 2,
-      "bonuses": {
-        "magiclevelpoints": 2,
-        "absorbpercentphysical": 2,
-        "absorbpercentdeath": 5,
-        "healingmagiclevelpoints": 1,
-        "imbuementslot": 2
-      }
-    },
-    {
-      "id": 51262,
-      "name": "norcferatu tuskplate",
-      "slot": "body",
-      "source": "data/items/items.xml",
-      "weight": 14800,
-      "armor": 22,
-      "level": 270,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "augments": [
-        {
-          "spell": "brutal strike",
-          "type": "cooldown",
-          "value": 2000
-        },
-        {
-          "spell": "brutal strike",
-          "type": "criticalextradamage",
-          "value": 10
-        }
-      ],
-      "bonuses": {
-        "skillclub": 3,
-        "skillsword": 3,
-        "skillaxe": 3,
-        "absorbpercentphysical": 4
-      }
-    },
-    {
-      "id": 51265,
-      "name": "norcferatu thornwraps",
-      "slot": "legs",
-      "source": "data/items/items.xml",
-      "weight": 1150,
-      "armor": 9,
-      "level": 270,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "augments": [
-        {
-          "spell": "ethereal spear",
-          "type": "basedamage",
-          "value": 40
-        },
-        {
-          "spell": "ethereal spear",
-          "type": "criticalextradamage",
-          "value": 8
-        }
-      ],
-      "bonuses": {
-        "skilldist": 2,
-        "absorbpercentphysical": 4,
-        "absorbpercentdeath": 4
-      }
-    },
-    {
-      "id": 51266,
-      "name": "norcferatu bloodstrider",
-      "slot": "legs",
-      "source": "data/items/items.xml",
-      "weight": 1150,
-      "armor": 8,
-      "level": 270,
-      "voc": [
-        "Druid",
-        "Elder Druid"
-      ],
-      "augments": [
-        {
-          "spell": "ultimate terra strike",
-          "type": "basedamage",
-          "value": 33
-        }
-      ],
-      "bonuses": {
-        "magiclevelpoints": 2,
-        "absorbpercentdeath": 4
-      }
-    },
-    {
-      "id": 51268,
-      "name": "norcferatu goretrampers",
-      "slot": "feet",
-      "source": "data/items/items.xml",
-      "weight": 1250,
-      "armor": 3,
-      "level": 270,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "augments": [
-        {
-          "spell": "brutal strike",
-          "type": "basedamage",
-          "value": 33
-        }
-      ],
-      "imbuementslot": 1,
-      "bonuses": {
-        "speed": 15,
-        "absorbpercentphysical": 5,
-        "absorbpercentearth": 3,
-        "imbuementslot": 1
-      }
-    },
-    {
-      "id": 51269,
-      "name": "norcferatu fangstompers",
-      "slot": "feet",
-      "source": "data/items/items.xml",
-      "weight": 1250,
-      "armor": 2,
-      "level": 270,
-      "voc": [
-        "Sorcerer",
-        "Master Sorcerer"
-      ],
-      "augments": [
-        {
-          "spell": "ultimate energy strike",
-          "type": "basedamage",
-          "value": 33
-        }
-      ],
-      "imbuementslot": 1,
-      "bonuses": {
-        "magiclevelpoints": 1,
-        "speed": 15,
-        "absorbpercentdeath": 3,
-        "imbuementslot": 1
       }
     }
   ],
@@ -1560,26 +517,6 @@
       "id": 655,
       "name": "costume bag",
       "reason": "special or other slot"
-    },
-    {
-      "id": 761,
-      "name": "flash arrow",
-      "reason": "special projectile or test variant"
-    },
-    {
-      "id": 762,
-      "name": "shiver arrow",
-      "reason": "special projectile or test variant"
-    },
-    {
-      "id": 763,
-      "name": "flaming arrow",
-      "reason": "special projectile or test variant"
-    },
-    {
-      "id": 774,
-      "name": "earth arrow",
-      "reason": "special projectile or test variant"
     },
     {
       "id": 904,
@@ -1658,16 +595,11 @@
     {
       "id": 3101,
       "name": "spellbook",
-      "reason": "nonstandard shield"
+      "reason": "unverified imbuement compatibility"
     },
     {
       "id": 3230,
       "name": "full helmet of the ancients",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 3244,
-      "name": "old and used backpack",
       "reason": "special or other slot"
     },
     {
@@ -1678,11 +610,6 @@
     {
       "id": 3246,
       "name": "boots of waterwalking",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 3253,
-      "name": "backpack of holding",
       "reason": "special or other slot"
     },
     {
@@ -1890,11 +817,6 @@
       ]
     },
     {
-      "id": 9151,
-      "name": "bag of screws",
-      "reason": "special or other slot"
-    },
-    {
       "id": 9215,
       "name": "gold medal",
       "reason": "unsupported native modifiers",
@@ -1929,11 +851,6 @@
         "writeable=1",
         "maxtextlen=149"
       ]
-    },
-    {
-      "id": 9303,
-      "name": "leviathan's amulet",
-      "reason": "special or other slot"
     },
     {
       "id": 9304,
@@ -2071,19 +988,9 @@
       ]
     },
     {
-      "id": 13990,
-      "name": "necklace of the deep",
-      "reason": "special or other slot"
-    },
-    {
       "id": 14258,
       "name": "depth galea",
       "reason": "special behavior in description"
-    },
-    {
-      "id": 16143,
-      "name": "envenomed arrow",
-      "reason": "special projectile or test variant"
     },
     {
       "id": 17110,
@@ -2167,11 +1074,6 @@
       "id": 21379,
       "name": "strange amulet",
       "reason": "no verified passive accessory effect"
-    },
-    {
-      "id": 21429,
-      "name": "broken wooden shield",
-      "reason": "nonstandard shield"
     },
     {
       "id": 21439,
@@ -2662,36 +1564,6 @@
       "reason": "nonstandard melee item"
     },
     {
-      "id": 35604,
-      "name": "sapphire necklace",
-      "reason": "no verified passive accessory effect"
-    },
-    {
-      "id": 35605,
-      "name": "emerald necklace",
-      "reason": "no verified passive accessory effect"
-    },
-    {
-      "id": 35606,
-      "name": "garnet necklace",
-      "reason": "no verified passive accessory effect"
-    },
-    {
-      "id": 35607,
-      "name": "diamond necklace",
-      "reason": "no verified passive accessory effect"
-    },
-    {
-      "id": 35608,
-      "name": "rhodolith necklace",
-      "reason": "no verified passive accessory effect"
-    },
-    {
-      "id": 35609,
-      "name": "amethyst necklace",
-      "reason": "no verified passive accessory effect"
-    },
-    {
       "id": 35901,
       "name": "diamond arrow",
       "reason": "special projectile or test variant"
@@ -2779,11 +1651,6 @@
       ]
     },
     {
-      "id": 40594,
-      "name": "alchemist's notepad",
-      "reason": "special or other slot"
-    },
-    {
       "id": 43740,
       "name": "scarab ocarina",
       "reason": "special or other slot"
@@ -2808,11 +1675,6 @@
       "reason": "special or other slot"
     },
     {
-      "id": 45639,
-      "name": "cocoa grimoire",
-      "reason": "special or other slot"
-    },
-    {
       "id": 45643,
       "name": "biscuit barrier",
       "reason": "unsupported native modifiers",
@@ -2824,47 +1686,12 @@
       ]
     },
     {
-      "id": 47368,
-      "name": "amber slayer",
-      "reason": "nonstandard melee item"
-    },
-    {
-      "id": 47369,
-      "name": "amber greataxe",
-      "reason": "nonstandard melee item"
-    },
-    {
-      "id": 47370,
-      "name": "amber bludgeon",
-      "reason": "nonstandard melee item"
-    },
-    {
       "id": 47371,
       "name": "amber bow",
       "reason": "unsupported native augment",
       "details": [
         "[\"divine grenade\",\"critical extra damage\",[\"8\"]]"
       ]
-    },
-    {
-      "id": 47374,
-      "name": "amber sabre",
-      "reason": "nonstandard melee item"
-    },
-    {
-      "id": 47375,
-      "name": "amber axe",
-      "reason": "nonstandard melee item"
-    },
-    {
-      "id": 47376,
-      "name": "amber cudgel",
-      "reason": "nonstandard melee item"
-    },
-    {
-      "id": 49522,
-      "name": "inferniarch arbalest",
-      "reason": "unsupported ranged properties"
     },
     {
       "id": 50146,
@@ -3596,102 +2423,6 @@
           "slot": "back"
         },
         {
-          "id": 761,
-          "name": "flash arrow",
-          "reason": "special projectile or test variant",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "ammunition",
-            "weapontype": "ammunition",
-            "ammotype": "arrow",
-            "shoottype": "flasharrow",
-            "elementenergy": "14",
-            "maxhitchance": "91",
-            "attack": "14",
-            "weight": "70",
-            "script": "moveevent;weapon",
-            "action": "removecount",
-            "level": "20",
-            "unproperly": "true",
-            "conflicting_weapontype": "ammo",
-            "slot": "ammo"
-          },
-          "category": "ammunition",
-          "slot": "ammo"
-        },
-        {
-          "id": 762,
-          "name": "shiver arrow",
-          "reason": "special projectile or test variant",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "ammunition",
-            "weapontype": "ammunition",
-            "ammotype": "arrow",
-            "shoottype": "shiverarrow",
-            "elementice": "14",
-            "maxhitchance": "91",
-            "attack": "14",
-            "weight": "70",
-            "script": "moveevent;weapon",
-            "action": "removecount",
-            "level": "20",
-            "unproperly": "true",
-            "conflicting_weapontype": "ammo",
-            "slot": "ammo"
-          },
-          "category": "ammunition",
-          "slot": "ammo"
-        },
-        {
-          "id": 763,
-          "name": "flaming arrow",
-          "reason": "special projectile or test variant",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "ammunition",
-            "weapontype": "ammunition",
-            "ammotype": "arrow",
-            "shoottype": "flammingarrow",
-            "elementfire": "14",
-            "maxhitchance": "91",
-            "attack": "14",
-            "weight": "70",
-            "script": "moveevent;weapon",
-            "action": "removecount",
-            "level": "20",
-            "unproperly": "true",
-            "conflicting_weapontype": "ammo",
-            "slot": "ammo"
-          },
-          "category": "ammunition",
-          "slot": "ammo"
-        },
-        {
-          "id": 774,
-          "name": "earth arrow",
-          "reason": "special projectile or test variant",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "ammunition",
-            "weapontype": "ammunition",
-            "ammotype": "arrow",
-            "shoottype": "eartharrow",
-            "elementearth": "14",
-            "maxhitchance": "91",
-            "attack": "14",
-            "weight": "70",
-            "script": "moveevent;weapon",
-            "action": "removecount",
-            "level": "20",
-            "unproperly": "true",
-            "conflicting_weapontype": "ammo",
-            "slot": "ammo"
-          },
-          "category": "ammunition",
-          "slot": "ammo"
-        },
-        {
           "id": 904,
           "name": "throwing cake",
           "reason": "special or other slot",
@@ -3803,12 +2534,7 @@
           },
           "category": null,
           "slot": "ring"
-        }
-      ]
-    },
-    {
-      "batch": 2,
-      "items": [
+        },
         {
           "id": 3057,
           "name": "amulet of loss",
@@ -3873,7 +2599,7 @@
         {
           "id": 3101,
           "name": "spellbook",
-          "reason": "nonstandard shield",
+          "reason": "unverified imbuement compatibility",
           "details": [],
           "nativeAttributes": {
             "primarytype": "spellbooks",
@@ -3883,7 +2609,12 @@
           },
           "category": "spellbooks",
           "slot": "shield"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "items": [
         {
           "id": 3230,
           "name": "full helmet of the ancients",
@@ -3900,22 +2631,6 @@
           },
           "category": null,
           "slot": "head"
-        },
-        {
-          "id": 3244,
-          "name": "old and used backpack",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "description": "A label on the backpack reads: Property of Sam, Thais",
-            "containersize": "20",
-            "weight": "1800",
-            "imbuementslot": "1",
-            "script": "moveevent",
-            "slot": "backpack"
-          },
-          "category": null,
-          "slot": "back"
         },
         {
           "id": 3245,
@@ -3944,21 +2659,6 @@
           },
           "category": null,
           "slot": "feet"
-        },
-        {
-          "id": 3253,
-          "name": "backpack of holding",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "containersize": "24",
-            "weight": "1500",
-            "imbuementslot": "1",
-            "script": "moveevent",
-            "slot": "backpack"
-          },
-          "category": null,
-          "slot": "back"
         },
         {
           "id": 3284,
@@ -4035,12 +2735,7 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 3,
-      "items": [
+        },
         {
           "id": 3321,
           "name": "enchanted staff",
@@ -4152,7 +2847,12 @@
           },
           "category": "rings",
           "slot": "ring"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 3,
+      "items": [
         {
           "id": 6107,
           "name": "staff",
@@ -4289,12 +2989,7 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 4,
-      "items": [
+        },
         {
           "id": 7754,
           "name": "Jerom's family necklace",
@@ -4426,7 +3121,12 @@
           },
           "category": "shields",
           "slot": "shield"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "items": [
         {
           "id": 8096,
           "name": "hellforged axe",
@@ -4505,20 +3205,6 @@
           "slot": "feet"
         },
         {
-          "id": 9151,
-          "name": "bag of screws",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "containersize": "8",
-            "weight": "800",
-            "script": "moveevent",
-            "slot": "backpack"
-          },
-          "category": null,
-          "slot": "back"
-        },
-        {
           "id": 9215,
           "name": "gold medal",
           "reason": "unsupported native modifiers",
@@ -4555,12 +3241,7 @@
           },
           "category": "amulets and necklaces",
           "slot": "neck"
-        }
-      ]
-    },
-    {
-      "batch": 5,
-      "items": [
+        },
         {
           "id": 9217,
           "name": "bronze medal",
@@ -4598,26 +3279,6 @@
           },
           "category": "helmets",
           "slot": "head"
-        },
-        {
-          "id": 9303,
-          "name": "leviathan's amulet",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "showattributes": "1",
-            "description": "It holds the last breath of Leviathan",
-            "showcharges": "1",
-            "absorbpercentphysical": "60",
-            "absorbpercentice": "40",
-            "charges": "5",
-            "weight": "700",
-            "script": "moveevent",
-            "level": "80",
-            "slot": "necklace"
-          },
-          "category": null,
-          "slot": "neck"
         },
         {
           "id": 9304,
@@ -4708,7 +3369,12 @@
           },
           "category": null,
           "slot": "shield"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 5,
+      "items": [
         {
           "id": 9802,
           "name": "friendship amulet",
@@ -4783,12 +3449,7 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 6,
-      "items": [
+        },
         {
           "id": 10412,
           "name": "wailing widow's necklace",
@@ -4952,7 +3613,12 @@
           },
           "category": "rods",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 6,
+      "items": [
         {
           "id": 12733,
           "name": "shimmer bow",
@@ -5029,29 +3695,6 @@
           "slot": "weapon"
         },
         {
-          "id": 13990,
-          "name": "necklace of the deep",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "showcharges": "1",
-            "showattributes": "1",
-            "absorbpercentlifedrain": "50",
-            "charges": "50",
-            "weight": "509",
-            "script": "moveevent",
-            "level": "120",
-            "slot": "necklace"
-          },
-          "category": null,
-          "slot": "neck"
-        }
-      ]
-    },
-    {
-      "batch": 7,
-      "items": [
-        {
           "id": 14258,
           "name": "depth galea",
           "reason": "special behavior in description",
@@ -5065,30 +3708,6 @@
           },
           "category": "helmets",
           "slot": "head"
-        },
-        {
-          "id": 16143,
-          "name": "envenomed arrow",
-          "reason": "special projectile or test variant",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "ammunition",
-            "weapontype": "ammunition",
-            "ammotype": "arrow",
-            "shoottype": "envenomedarrow",
-            "elementearth": "27",
-            "maxhitchance": "93",
-            "attack": "27",
-            "weight": "70",
-            "script": "moveevent;weapon",
-            "action": "removecount",
-            "level": "70",
-            "unproperly": "true",
-            "conflicting_weapontype": "ammo",
-            "slot": "ammo"
-          },
-          "category": "ammunition",
-          "slot": "ammo"
         },
         {
           "id": 17110,
@@ -5238,7 +3857,12 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 7,
+      "items": [
         {
           "id": 21178,
           "name": "glooth club",
@@ -5290,12 +3914,7 @@
           },
           "category": "sword weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 8,
-      "items": [
+        },
         {
           "id": 21180,
           "name": "glooth axe",
@@ -5334,19 +3953,6 @@
           },
           "category": "amulets and necklaces",
           "slot": "neck"
-        },
-        {
-          "id": 21429,
-          "name": "broken wooden shield",
-          "reason": "nonstandard shield",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "shields",
-            "defense": "11",
-            "weight": "4000"
-          },
-          "category": "shields",
-          "slot": "shield"
         },
         {
           "id": 21439,
@@ -5496,7 +4102,12 @@
           },
           "category": null,
           "slot": "head"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 8,
+      "items": [
         {
           "id": 22132,
           "name": "enchanted werewolf helmet",
@@ -5518,12 +4129,7 @@
           },
           "category": null,
           "slot": "neck"
-        }
-      ]
-    },
-    {
-      "batch": 9,
-      "items": [
+        },
         {
           "id": 22170,
           "name": "house silversun's signet ring",
@@ -5777,7 +4383,12 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 9,
+      "items": [
         {
           "id": 25760,
           "name": "wand of darkness",
@@ -5807,12 +4418,7 @@
           },
           "category": null,
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 10,
-      "items": [
+        },
         {
           "id": 25975,
           "name": "moon mirror",
@@ -5972,7 +4578,12 @@
           },
           "category": "wands",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 10,
+      "items": [
         {
           "id": 26009,
           "name": "ornate mayhem wand",
@@ -5986,12 +4597,7 @@
           },
           "category": "wands",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 11,
-      "items": [
+        },
         {
           "id": 26010,
           "name": "plain mayhem rod",
@@ -6145,7 +4751,12 @@
           },
           "category": "wands",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 11,
+      "items": [
         {
           "id": 26040,
           "name": "ornate remedy wand",
@@ -6159,12 +4770,7 @@
           },
           "category": "wands",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 12,
-      "items": [
+        },
         {
           "id": 26041,
           "name": "plain remedy rod",
@@ -6318,7 +4924,12 @@
           },
           "category": "wands",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 12,
+      "items": [
         {
           "id": 26070,
           "name": "ornate carving wand",
@@ -6332,12 +4943,7 @@
           },
           "category": "wands",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 13,
-      "items": [
+        },
         {
           "id": 26071,
           "name": "plain carving rod",
@@ -6488,7 +5094,12 @@
           },
           "category": "shields",
           "slot": "shield"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 13,
+      "items": [
         {
           "id": 28915,
           "name": "adamant shield",
@@ -6501,12 +5112,7 @@
           },
           "category": "shields",
           "slot": "shield"
-        }
-      ]
-    },
-    {
-      "batch": 14,
-      "items": [
+        },
         {
           "id": 28916,
           "name": "adamant shield",
@@ -6669,7 +5275,12 @@
           },
           "category": "helmets",
           "slot": "head"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 14,
+      "items": [
         {
           "id": 31431,
           "name": "symbol of sun and sea",
@@ -6682,12 +5293,7 @@
           },
           "category": null,
           "slot": "ring"
-        }
-      ]
-    },
-    {
-      "batch": 15,
-      "items": [
+        },
         {
           "id": 31433,
           "name": "secret instruction",
@@ -6834,83 +5440,6 @@
           "slot": "weapon"
         },
         {
-          "id": 35604,
-          "name": "sapphire necklace",
-          "reason": "no verified passive accessory effect",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "amulets and necklaces",
-            "weight": "600"
-          },
-          "category": "amulets and necklaces",
-          "slot": "neck"
-        },
-        {
-          "id": 35605,
-          "name": "emerald necklace",
-          "reason": "no verified passive accessory effect",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "amulets and necklaces",
-            "weight": "450"
-          },
-          "category": "amulets and necklaces",
-          "slot": "neck"
-        }
-      ]
-    },
-    {
-      "batch": 16,
-      "items": [
-        {
-          "id": 35606,
-          "name": "garnet necklace",
-          "reason": "no verified passive accessory effect",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "amulets and necklaces",
-            "weight": "500"
-          },
-          "category": "amulets and necklaces",
-          "slot": "neck"
-        },
-        {
-          "id": 35607,
-          "name": "diamond necklace",
-          "reason": "no verified passive accessory effect",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "amulets and necklaces",
-            "weight": "500"
-          },
-          "category": "amulets and necklaces",
-          "slot": "neck"
-        },
-        {
-          "id": 35608,
-          "name": "rhodolith necklace",
-          "reason": "no verified passive accessory effect",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "amulets and necklaces",
-            "weight": "550"
-          },
-          "category": "amulets and necklaces",
-          "slot": "neck"
-        },
-        {
-          "id": 35609,
-          "name": "amethyst necklace",
-          "reason": "no verified passive accessory effect",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "amulets and necklaces",
-            "weight": "430"
-          },
-          "category": "amulets and necklaces",
-          "slot": "neck"
-        },
-        {
           "id": 35901,
           "name": "diamond arrow",
           "reason": "special projectile or test variant",
@@ -6926,7 +5455,12 @@
           },
           "category": "ammunition",
           "slot": "ammo"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 15,
+      "items": [
         {
           "id": 36668,
           "name": "eldritch wand",
@@ -7054,12 +5588,7 @@
           },
           "category": "helmets",
           "slot": "head"
-        }
-      ]
-    },
-    {
-      "batch": 17,
-      "items": [
+        },
         {
           "id": 37611,
           "name": "Morshabaal's mask",
@@ -7163,29 +5692,12 @@
           },
           "category": "axe weapons",
           "slot": "weapon"
-        },
-        {
-          "id": 40594,
-          "name": "alchemist's notepad",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "weapontype": "shield",
-            "absorbpercentdeath": "5",
-            "magiclevelpoints": "2",
-            "firemagiclevelpoints": "2",
-            "energymagiclevelpoints": "2",
-            "defense": "20",
-            "weight": "1300",
-            "imbuementslot": "1",
-            "script": "moveevent",
-            "level": "250",
-            "slot": "shield",
-            "vocation": "Sorcerer;true, Master Sorcerer"
-          },
-          "category": null,
-          "slot": "shield"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 16,
+      "items": [
         {
           "id": 43740,
           "name": "scarab ocarina",
@@ -7270,32 +5782,6 @@
           "slot": "feet"
         },
         {
-          "id": 45639,
-          "name": "cocoa grimoire",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "weapontype": "spellbook",
-            "description": "This spellbook was made from rich dark chocolate and is filled with powerful knowledge.",
-            "showattributes": "1",
-            "magiclevelpoints": "3",
-            "firemagiclevelpoints": "1",
-            "magicshieldcapacityflat": "150",
-            "magicshieldcapacitypercent": "3",
-            "defense": "19",
-            "weight": "1500",
-            "imbuementslot": "1",
-            "augments": "1",
-            "script": "moveevent",
-            "level": "200",
-            "slot": "shield",
-            "vocation": "Sorcerer;true, Master Sorcerer",
-            "augment_details": "[[\"ultimate flame strike\", \"base damage\", [\"33\"]]]"
-          },
-          "category": null,
-          "slot": "shield"
-        },
-        {
           "id": 45643,
           "name": "biscuit barrier",
           "reason": "unsupported native modifiers",
@@ -7329,83 +5815,6 @@
           },
           "category": "shields",
           "slot": "shield"
-        }
-      ]
-    },
-    {
-      "batch": 18,
-      "items": [
-        {
-          "id": 47368,
-          "name": "amber slayer",
-          "reason": "nonstandard melee item",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "sword weapons",
-            "weapontype": "sword",
-            "slottype": "two-handed",
-            "elementdeath": "50",
-            "defense": "34",
-            "skillsword": "4",
-            "weight": "7200",
-            "imbuementslot": "2",
-            "augments": "1",
-            "script": "moveevent;weapon",
-            "level": "330",
-            "unproperly": "true",
-            "vocation": "Knight;true, Elite Knight",
-            "augment_details": "[[\"annihilation\", \"cooldown\", [\"8000\"]], [\"annihilation\", \"critical extra damage\", [\"14\"]]]"
-          },
-          "category": "sword weapons",
-          "slot": "weapon"
-        },
-        {
-          "id": 47369,
-          "name": "amber greataxe",
-          "reason": "nonstandard melee item",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "axe weapons",
-            "weapontype": "axe",
-            "slottype": "two-handed",
-            "elementearth": "50",
-            "defense": "34",
-            "skillaxe": "4",
-            "weight": "5900",
-            "imbuementslot": "2",
-            "augments": "1",
-            "script": "moveevent;weapon",
-            "level": "330",
-            "unproperly": "true",
-            "vocation": "Knight;true, Elite Knight",
-            "augment_details": "[[\"annihilation\", \"cooldown\", [\"8000\"]], [\"annihilation\", \"critical extra damage\", [\"14\"]]]"
-          },
-          "category": "axe weapons",
-          "slot": "weapon"
-        },
-        {
-          "id": 47370,
-          "name": "amber bludgeon",
-          "reason": "nonstandard melee item",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "club weapons",
-            "weapontype": "club",
-            "slottype": "two-handed",
-            "elementdeath": "50",
-            "defense": "34",
-            "skillclub": "4",
-            "weight": "7300",
-            "imbuementslot": "2",
-            "augments": "1",
-            "script": "moveevent;weapon",
-            "level": "330",
-            "unproperly": "true",
-            "vocation": "Knight;true, Elite Knight",
-            "augment_details": "[[\"annihilation\", \"cooldown\", [\"8000\"]], [\"annihilation\", \"critical extra damage\", [\"14\"]]]"
-          },
-          "category": "club weapons",
-          "slot": "weapon"
         },
         {
           "id": 47371,
@@ -7432,105 +5841,6 @@
             "unproperly": "true",
             "vocation": "Paladin;true, Royal Paladin",
             "augment_details": "[[\"divine grenade\", \"critical extra damage\", [\"8\"]]]"
-          },
-          "category": "distance weapons",
-          "slot": "weapon"
-        },
-        {
-          "id": 47374,
-          "name": "amber sabre",
-          "reason": "nonstandard melee item",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "sword weapons",
-            "weapontype": "sword",
-            "elementenergy": "46",
-            "defense": "32",
-            "extradef": "3",
-            "skillsword": "4",
-            "weight": "5000",
-            "imbuementslot": "2",
-            "augments": "1",
-            "script": "moveevent;weapon",
-            "level": "330",
-            "unproperly": "true",
-            "vocation": "Knight;true, Elite Knight",
-            "slot": "hand",
-            "augment_details": "[[\"annihilation\", \"cooldown\", [\"8000\"]], [\"annihilation\", \"critical extra damage\", [\"14\"]]]"
-          },
-          "category": "sword weapons",
-          "slot": "weapon"
-        },
-        {
-          "id": 47375,
-          "name": "amber axe",
-          "reason": "nonstandard melee item",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "axe weapons",
-            "weapontype": "axe",
-            "elementice": "46",
-            "defense": "32",
-            "extradef": "3",
-            "skillaxe": "4",
-            "weight": "5300",
-            "imbuementslot": "2",
-            "augments": "1",
-            "script": "moveevent;weapon",
-            "level": "330",
-            "unproperly": "true",
-            "vocation": "Knight;true, Elite Knight",
-            "slot": "hand",
-            "augment_details": "[[\"annihilation\", \"cooldown\", [\"8000\"]], [\"annihilation\", \"critical extra damage\", [\"14\"]]]"
-          },
-          "category": "axe weapons",
-          "slot": "weapon"
-        },
-        {
-          "id": 47376,
-          "name": "amber cudgel",
-          "reason": "nonstandard melee item",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "club weapons",
-            "weapontype": "club",
-            "elementfire": "46",
-            "defense": "32",
-            "extradef": "3",
-            "skillclub": "4",
-            "weight": "5800",
-            "imbuementslot": "2",
-            "augments": "1",
-            "script": "moveevent;weapon",
-            "level": "330",
-            "unproperly": "true",
-            "vocation": "Knight;true, Elite Knight",
-            "slot": "hand",
-            "augment_details": "[[\"annihilation\", \"cooldown\", [\"8000\"]], [\"annihilation\", \"critical extra damage\", [\"14\"]]]"
-          },
-          "category": "club weapons",
-          "slot": "weapon"
-        },
-        {
-          "id": 49522,
-          "name": "inferniarch arbalest",
-          "reason": "unsupported ranged properties",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "distance weapons",
-            "weapontype": "distance",
-            "slottype": "two-handed",
-            "ammotype": "bolt",
-            "range": "8",
-            "attack": "8",
-            "hitchance": "6",
-            "absorbpercentice": "4",
-            "skilldist": "2",
-            "weight": "4000",
-            "imbuementslot": "3",
-            "script": "moveevent;weapon",
-            "level": "300",
-            "vocation": "Paladin;true, Royal Paladin"
           },
           "category": "distance weapons",
           "slot": "weapon"
@@ -7644,12 +5954,7 @@
           },
           "category": "amulets and necklaces",
           "slot": "neck"
-        }
-      ]
-    },
-    {
-      "batch": 19,
-      "items": [
+        },
         {
           "id": 50155,
           "name": "enchanted merudri brooch",
@@ -7700,7 +6005,12 @@
           },
           "category": "amulets and necklaces",
           "slot": "neck"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 17,
+      "items": [
         {
           "id": 50157,
           "name": "sanguine claws",
@@ -7960,12 +6270,7 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 20,
-      "items": [
+        },
         {
           "id": 50167,
           "name": "cobra bo",
@@ -8014,7 +6319,12 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 18,
+      "items": [
         {
           "id": 50169,
           "name": "eldritch crescent moon spade",
@@ -8263,12 +6573,7 @@
           },
           "category": "legs",
           "slot": "legs"
-        }
-      ]
-    },
-    {
-      "batch": 21,
-      "items": [
+        },
         {
           "id": 50187,
           "name": "legs of wisdom",
@@ -8316,7 +6621,12 @@
           },
           "category": "helmet",
           "slot": "head"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 19,
+      "items": [
         {
           "id": 50189,
           "name": "demon mengu",
@@ -8558,12 +6868,7 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 22,
-      "items": [
+        },
         {
           "id": 50253,
           "name": "siphoning inferniarch claws",
@@ -8615,7 +6920,12 @@
           },
           "category": "armors",
           "slot": "body"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 20,
+      "items": [
         {
           "id": 50255,
           "name": "stoic iks robe",
@@ -8873,12 +7183,7 @@
           },
           "category": "armors",
           "slot": "body"
-        }
-      ]
-    },
-    {
-      "batch": 23,
-      "items": [
+        },
         {
           "id": 50269,
           "name": "legs of enlightenment",
@@ -8928,7 +7233,12 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 21,
+      "items": [
         {
           "id": 50271,
           "name": "fists of enlightenment",
@@ -9190,12 +7500,7 @@
           },
           "category": "armors",
           "slot": "body"
-        }
-      ]
-    },
-    {
-      "batch": 24,
-      "items": [
+        },
         {
           "id": 50291,
           "name": "iks footwraps",
@@ -9246,7 +7551,12 @@
           },
           "category": "helmets",
           "slot": "head"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 22,
+      "items": [
         {
           "id": 51261,
           "name": "norcferatu bonehood",
@@ -9490,12 +7800,7 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 25,
-      "items": [
+        },
         {
           "id": 52348,
           "name": "stag helmet",
@@ -9546,7 +7851,12 @@
           },
           "category": "armors",
           "slot": "body"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 23,
+      "items": [
         {
           "id": 52350,
           "name": "stag plate",
@@ -9795,12 +8105,7 @@
           },
           "category": null,
           "slot": "ammo"
-        }
-      ]
-    },
-    {
-      "batch": 26,
-      "items": [
+        },
         {
           "id": 52781,
           "name": "stag shield refinement plans",
@@ -9829,7 +8134,12 @@
           },
           "category": null,
           "slot": "ammo"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 24,
+      "items": [
         {
           "id": 52824,
           "name": "the broken sword of Eldoran Etzel",
