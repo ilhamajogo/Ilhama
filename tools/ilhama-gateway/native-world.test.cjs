@@ -183,3 +183,20 @@ test("Stag Legs preserve native Fierce Berserk critical extra damage without cha
   assert.equal(crit(p,f(p,{name:"Berserk"})),1.5);assert.equal(crit(p,f({equipment:{}},{name:"Fierce Berserk"})),1.5);
   random=0.11;assert.equal(crit(p,a),1);chance=0;random=0;assert.equal(crit(p,a),1);
 });
+
+
+test("native gem restoration is atomic, preserves identity and handles timed equipment",()=>{
+  const fs=require("node:fs"),vm=require("node:vm"),path=require("node:path");
+  const source=fs.readFileSync(path.join(__dirname,"server.cjs"),"utf8");
+  const line=name=>source.split("\n").find(l=>l.trimStart().startsWith("function "+name+"(")).trim();
+  const uid="00000000-0000-0000-0000-000000000001",fresh="00000000-0000-0000-0000-000000000002";
+  const ctx=vm.createContext({gear:{9020:{slot:"feet"},9019:{slot:"feet",name:"firewalker boots"},3229:{slot:"head"},3230:{slot:"head",name:"full helmet of the ancients",decayMs:1800000}},crypto:{randomUUID:()=>fresh},clock:()=>10000,vorvikExcludedEquipment:new Set(),storageLimit:()=>20});
+  for(const name of ["emptyPieceLedger","validPieceUid","clonePieceLedger","takePieceUids","putPieceUids","capacityFits","addStored","rechargeGear"])vm.runInContext(line(name),ctx);
+  const apply=ctx.rechargeGear,player=()=>({characterId:1,hp:100,bag:{676:1},loot:{9020:1},itemSerials:{equipped:{},bag:{},backpack:{9020:[uid]},personal:{},ammo:[]}});
+  let p=player();assert.equal(apply(p,9020,"backpack"),true);assert.equal(p.loot[9019],1);assert.equal(p.loot[9020],undefined);assert.equal(p.bag[676],undefined);assert.equal(p.itemSerials.backpack[9019][0],uid);
+  p=player();p.bag={};const before=JSON.stringify(p.loot);assert.equal(apply(p,9020,"backpack"),false);assert.equal(JSON.stringify(p.loot),before);
+  p=player();p.questTrial=true;assert.equal(apply(p,9020,"backpack"),false);assert.equal(p.bag[676],1);
+  p=player();p.loot={3229:1,3030:1};p.itemSerials.backpack={3229:[uid]};assert.equal(apply(p,3229,"backpack"),true);assert.equal(p.loot[3230],1);assert.equal(p.loot[3030],undefined);assert.equal(p.itemSerials.backpack[3230][0],uid+"~t1810000");
+  p=player();p.loot[9020]=2;for(let i=1;i<=19;i++)p.loot[10000+i]=1;assert.equal(apply(p,9020,"backpack"),false);assert.equal(p.loot[9020],2);assert.equal(p.bag[676],1);
+  assert.equal(apply(player(),9019,"backpack"),false);assert.equal(apply(player(),9020,"personal"),false);
+});

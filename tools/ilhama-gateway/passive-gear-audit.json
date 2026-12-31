@@ -2542,5 +2542,23 @@
   "limitations": [
     "Only equipment with supported base mechanics, wands, standard bows and ammunition, resistance accessories with native charges, and explicitly supported passive modifiers are enabled. Level restrictions remain mandatory even for native unproperly weapons. Explicit native spell augments are enabled only where their spell and effect are supported. Other special effects and unsupported Imbuements remain deferred.",
     "No new NPC offers or loot acquisition rules are created."
+  ],
+  "rechargeOperations": [
+    {
+      "target": 9020,
+      "material": 676,
+      "result": 9019,
+      "source": "data-otservbr-global/scripts/actions/other/enchanting.lua",
+      "durationBehavior": "one hour of equipped use",
+      "interface": "inventory action"
+    },
+    {
+      "target": 3229,
+      "material": 3030,
+      "result": 3230,
+      "source": "data-otservbr-global/scripts/actions/other/enchanting.lua",
+      "durationBehavior": "30 minutes from restoration",
+      "interface": "inventory action"
+    }
   ]
 }
