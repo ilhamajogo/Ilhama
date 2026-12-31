@@ -1,5 +1,5 @@
 name: VorviK equipment integration
-# Integrate accessories, containers and wands with verified native rules.
+# Integrate standard ranged equipment and compatible ammunition.
 on:
   push:
     branches: [ilhama-vps-deploy]
