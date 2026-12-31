@@ -877,28 +877,6 @@
       "deathProtectionPending": false
     },
     {
-      "id": 52351,
-      "name": "stag legs",
-      "questEffectsPending": false,
-      "lightVisualPending": false,
-      "textWritePending": false,
-      "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false,
-      "pendingAugments": [
-        {
-          "spell": "fierce berserk",
-          "type": "criticalextradamage",
-          "value": 1000,
-          "reason": "native value exceeds verified percentage range"
-        }
-      ],
-      "fieldProtectionPending": false,
-      "rechargePending": false,
-      "chainPending": false,
-      "bountyEffectsPending": false,
-      "deathProtectionPending": false
-    },
-    {
       "id": 52352,
       "name": "stag shinguards",
       "questEffectsPending": false,

@@ -164,3 +164,22 @@ test("Firewalker Boots protect only from field-origin fire, preserving inactive 
   assert.ok(source.includes("tickFields(now,{hit:(p,amount,at,element)=>absorbHit(p,nativeFieldDamage(p,amount,element),at,element)"));
   assert.equal(source.match(/nativeFieldDamage\(/g).length,2);
 });
+
+
+test("Stag Legs preserve native Fierce Berserk critical extra damage without changing critical chance or other spells",()=>{
+  const fs=require("node:fs"),vm=require("node:vm"),path=require("node:path");
+  const source=fs.readFileSync(path.join(__dirname,"server.cjs"),"utf8");
+  const assets=fs.readFileSync(path.join(__dirname,"central-assets.js"),"utf8");
+  const rows=JSON.parse(assets.split("/* VORVIK_DATA_PASSIVE_GEAR_BEGIN\n")[1].split("\nVORVIK_DATA_PASSIVE_GEAR_END */")[0]);
+  const [,g]=rows.find(r=>r[0]===52351);assert.equal(g.level,350);assert.deepEqual(g.voc,["Knight","Elite Knight"]);
+  assert.deepEqual(g.augments,[{spell:"fierce berserk",type:"criticalextradamage",value:1000}]);
+  assert.equal(g.pendingAugments,undefined);
+  const line=name=>source.split("\n").find(l=>l.trimStart().startsWith("function "+name+"(")).trim();
+  let chance=1000,baseDamage=5000,random=0;
+  const ctx={gear:{52351:g},equipmentBonus:(_p,key)=>key==="criticalhitchance"?chance:baseDamage,rng:()=>random};
+  const f=vm.runInNewContext("("+line("nativeSpellAugments")+")",ctx),crit=vm.runInNewContext("("+line("equipmentCritical")+")",ctx);
+  const p={equipment:{legs:52351}},a=f(p,{name:"Fierce Berserk"});
+  assert.equal(a.criticalextradamage,1000);assert.equal(crit(p,a),11.5);
+  assert.equal(crit(p,f(p,{name:"Berserk"})),1.5);assert.equal(crit(p,f({equipment:{}},{name:"Fierce Berserk"})),1.5);
+  random=0.11;assert.equal(crit(p,a),1);chance=0;random=0;assert.equal(crit(p,a),1);
+});
