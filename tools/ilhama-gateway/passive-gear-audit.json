@@ -1,0 +1,3766 @@
+{
+  "references": 1573,
+  "existingIntegrated": 1053,
+  "newIntegrated": 0,
+  "integratedAfter": 1053,
+  "remainingReferenceOnly": 521,
+  "byReason": {
+    "unsupported native modifiers": 161,
+    "special or other slot": 360
+  },
+  "added": [],
+  "deferred": [
+    {
+      "id": 139,
+      "name": "mining helmet",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype"
+      ]
+    },
+    {
+      "id": 653,
+      "name": "costume bag",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 655,
+      "name": "costume bag",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 761,
+      "name": "flash arrow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 762,
+      "name": "shiver arrow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 763,
+      "name": "flaming arrow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 774,
+      "name": "earth arrow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 814,
+      "name": "terra amulet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 815,
+      "name": "glacier amulet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 816,
+      "name": "lightning pendant",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 817,
+      "name": "magma amulet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 904,
+      "name": "throwing cake",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 907,
+      "name": "shapeshifter ring",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 908,
+      "name": "shapeshifter ring",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 1781,
+      "name": "small stone",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 2992,
+      "name": "snowball",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 3006,
+      "name": "ring of the sky",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 3045,
+      "name": "strange talisman",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 3048,
+      "name": "might ring",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 3057,
+      "name": "amulet of loss",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 3081,
+      "name": "stone skin amulet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 3082,
+      "name": "elven amulet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 3083,
+      "name": "garlic necklace",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 3084,
+      "name": "protection amulet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 3085,
+      "name": "dragon necklace",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 3097,
+      "name": "dwarven ring",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 3099,
+      "name": "dwarven ring",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 3101,
+      "name": "spellbook",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 3230,
+      "name": "full helmet of the ancients",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 3244,
+      "name": "old and used backpack",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 3245,
+      "name": "ring of wishes",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 3246,
+      "name": "boots of waterwalking",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 3253,
+      "name": "backpack of holding",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 3284,
+      "name": "ice rapier",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "elementice",
+        "charges",
+        "script"
+      ]
+    },
+    {
+      "id": 3287,
+      "name": "throwing star",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 3298,
+      "name": "throwing knife",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 3321,
+      "name": "enchanted staff",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "duration",
+        "decayto",
+        "script"
+      ]
+    },
+    {
+      "id": 3347,
+      "name": "hunting spear",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 3448,
+      "name": "poison arrow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 3449,
+      "name": "burst arrow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 3549,
+      "name": "pair of soft boots",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 5803,
+      "name": "arbalest",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 5940,
+      "name": "wolf tooth chain",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 6093,
+      "name": "crystal ring",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 6107,
+      "name": "staff",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype"
+      ]
+    },
+    {
+      "id": 6120,
+      "name": "Dragha's spellbook",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 6299,
+      "name": "death ring",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 6300,
+      "name": "death ring",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 6529,
+      "name": "pair of soft boots",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 7366,
+      "name": "viper star",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 7367,
+      "name": "enchanted spear",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 7368,
+      "name": "assassin star",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 7378,
+      "name": "royal spear",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 7438,
+      "name": "elvish bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 7754,
+      "name": "Jerom's family necklace",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 8021,
+      "name": "modified crossbow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 8022,
+      "name": "chain bolter",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 8023,
+      "name": "royal crossbow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 8026,
+      "name": "warsinger bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 8027,
+      "name": "composite hornbow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 8029,
+      "name": "silkweaver bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 8048,
+      "name": "girl's dress",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 8078,
+      "name": "fiery rainbow shield",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "skillshield",
+        "duration",
+        "decayto",
+        "script"
+      ]
+    },
+    {
+      "id": 8079,
+      "name": "icy rainbow shield",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "duration",
+        "decayto",
+        "script"
+      ]
+    },
+    {
+      "id": 8080,
+      "name": "sparking rainbow shield",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "speed",
+        "duration",
+        "decayto",
+        "script"
+      ]
+    },
+    {
+      "id": 8081,
+      "name": "terran rainbow shield",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "manaticks",
+        "managain",
+        "healthticks",
+        "healthgain",
+        "duration",
+        "decayto",
+        "script"
+      ]
+    },
+    {
+      "id": 8096,
+      "name": "hellforged axe",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "script"
+      ]
+    },
+    {
+      "id": 9018,
+      "name": "firewalker boots",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "showduration",
+        "fieldabsorbpercentfire",
+        "duration",
+        "transformdeequipto",
+        "decayto",
+        "script"
+      ]
+    },
+    {
+      "id": 9019,
+      "name": "firewalker boots",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "stopduration",
+        "showduration",
+        "transformequipto",
+        "script"
+      ]
+    },
+    {
+      "id": 9151,
+      "name": "bag of screws",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 9215,
+      "name": "gold medal",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 9216,
+      "name": "silver medal",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 9217,
+      "name": "bronze medal",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 9221,
+      "name": "laurel wreath",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "writeable",
+        "maxtextlen",
+        "script"
+      ]
+    },
+    {
+      "id": 9301,
+      "name": "bonfire amulet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 9302,
+      "name": "sacred tree amulet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 9303,
+      "name": "leviathan's amulet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 9304,
+      "name": "shockwave amulet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 9392,
+      "name": "claw of 'The Noxious Spawn'",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 9394,
+      "name": "claw of 'The Noxious Spawn'",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 9446,
+      "name": "rain coat",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 9447,
+      "name": "shield Nevermourn",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 9802,
+      "name": "friendship amulet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 9803,
+      "name": "friendship amulet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 10389,
+      "name": "traditional sai",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 10391,
+      "name": "drachaku",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 10412,
+      "name": "wailing widow's necklace",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 11542,
+      "name": "fish tail",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 11543,
+      "name": "fish tail",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 11698,
+      "name": "loot bag",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 12669,
+      "name": "star ring",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 12670,
+      "name": "star ring",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 12731,
+      "name": "shimmer sword",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "showduration",
+        "duration",
+        "decayto",
+        "script"
+      ]
+    },
+    {
+      "id": 12732,
+      "name": "shimmer rod",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 12733,
+      "name": "shimmer bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 12737,
+      "name": "broken ring of ending",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 12741,
+      "name": "shimmer wand",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 13990,
+      "name": "necklace of the deep",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 14246,
+      "name": "hive bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 14247,
+      "name": "ornate crossbow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 14258,
+      "name": "depth galea",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "absorbpercentdrown"
+      ]
+    },
+    {
+      "id": 14768,
+      "name": "thorn spitter",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 16108,
+      "name": "gill necklace",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 16113,
+      "name": "prismatic necklace",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 16114,
+      "name": "prismatic ring",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 16143,
+      "name": "envenomed arrow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 16161,
+      "name": "crystalline axe",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "skillaxe",
+        "script"
+      ]
+    },
+    {
+      "id": 16162,
+      "name": "mycological mace",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "skillclub",
+        "script"
+      ]
+    },
+    {
+      "id": 16163,
+      "name": "crystal crossbow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 16164,
+      "name": "mycological bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 16175,
+      "name": "shiny blade",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "skillsword",
+        "script"
+      ]
+    },
+    {
+      "id": 16264,
+      "name": "prismatic ring",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 17109,
+      "name": "mean knight sword",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "script"
+      ]
+    },
+    {
+      "id": 17110,
+      "name": "mean paladin spear",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 17111,
+      "name": "sorcerer and druid staff",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 18935,
+      "name": "vampire's signet ring",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 19356,
+      "name": "triple bolt crossbow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 19362,
+      "name": "icicle bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 20066,
+      "name": "umbral masterblade",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "skillsword",
+        "script"
+      ]
+    },
+    {
+      "id": 20069,
+      "name": "umbral master slayer",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "skillsword",
+        "script"
+      ]
+    },
+    {
+      "id": 20072,
+      "name": "umbral master axe",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "skillaxe",
+        "script"
+      ]
+    },
+    {
+      "id": 20075,
+      "name": "umbral master chopper",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "skillaxe",
+        "script"
+      ]
+    },
+    {
+      "id": 20078,
+      "name": "umbral master mace",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "skillclub",
+        "script"
+      ]
+    },
+    {
+      "id": 20081,
+      "name": "umbral master hammer",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "skillclub",
+        "script"
+      ]
+    },
+    {
+      "id": 20082,
+      "name": "crude umbral bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 20083,
+      "name": "umbral bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 20084,
+      "name": "umbral master bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 20085,
+      "name": "crude umbral crossbow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 20086,
+      "name": "umbral crossbow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 20087,
+      "name": "umbral master crossbow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 20182,
+      "name": "ring of ending",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 20209,
+      "name": "unstable ring of ending",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 20341,
+      "name": "light rapier",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype"
+      ]
+    },
+    {
+      "id": 20342,
+      "name": "jade amulet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 21158,
+      "name": "glooth spear",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 21178,
+      "name": "glooth club",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "elementearth",
+        "charges",
+        "script"
+      ]
+    },
+    {
+      "id": 21179,
+      "name": "glooth blade",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "elementearth",
+        "charges",
+        "script"
+      ]
+    },
+    {
+      "id": 21180,
+      "name": "glooth axe",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "elementearth",
+        "charges",
+        "script"
+      ]
+    },
+    {
+      "id": 21183,
+      "name": "glooth amulet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 21379,
+      "name": "strange amulet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 21429,
+      "name": "broken wooden shield",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype"
+      ]
+    },
+    {
+      "id": 21439,
+      "name": "Lion's Heart",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 21445,
+      "name": "war backpack",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 21745,
+      "name": "Brandon's wedding ring",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 22061,
+      "name": "enchanted werewolf amulet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 22119,
+      "name": "burst arrow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 22127,
+      "name": "enchanted werewolf helmet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 22128,
+      "name": "enchanted werewolf helmet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 22129,
+      "name": "enchanted werewolf helmet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 22130,
+      "name": "enchanted werewolf helmet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 22132,
+      "name": "enchanted werewolf helmet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 22134,
+      "name": "enchanted werewolf amulet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 22170,
+      "name": "house silversun's signet ring",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 22765,
+      "name": "Ferumbras' staff",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 22766,
+      "name": "Ferumbras' staff",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 22866,
+      "name": "rift bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 22867,
+      "name": "rift crossbow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 22889,
+      "name": "shield of destiny",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 22890,
+      "name": "shield of destiny",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 23474,
+      "name": "tiara of power",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 23475,
+      "name": "tiara of power",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 23476,
+      "name": "void boots",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "showduration",
+        "absorbpercentenergy",
+        "manaticks",
+        "managain",
+        "healthticks",
+        "healthgain",
+        "speed",
+        "duration",
+        "transformdeequipto",
+        "decayto",
+        "script"
+      ]
+    },
+    {
+      "id": 23477,
+      "name": "void boots",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "stopduration",
+        "showduration",
+        "transformequipto",
+        "script"
+      ]
+    },
+    {
+      "id": 23526,
+      "name": "collar of blue plasma",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 23527,
+      "name": "collar of green plasma",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 23528,
+      "name": "collar of red plasma",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 23529,
+      "name": "ring of blue plasma",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 23530,
+      "name": "ring of blue plasma",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 23531,
+      "name": "ring of green plasma",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 23532,
+      "name": "ring of green plasma",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 23533,
+      "name": "ring of red plasma",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 23534,
+      "name": "ring of red plasma",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 23542,
+      "name": "collar of blue plasma",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 23543,
+      "name": "collar of green plasma",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 23544,
+      "name": "collar of red plasma",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 25735,
+      "name": "leaf star",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 25757,
+      "name": "diamond arrow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 25758,
+      "name": "spectral bolt",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 25759,
+      "name": "royal star",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 25760,
+      "name": "wand of darkness",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 25975,
+      "name": "moon mirror",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 25976,
+      "name": "starlight vial",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 25977,
+      "name": "sun catcher",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26001,
+      "name": "plain mayhem bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26002,
+      "name": "valuable mayhem bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26003,
+      "name": "ornate mayhem bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26004,
+      "name": "plain mayhem crossbow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26005,
+      "name": "valuable mayhem crossbow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26006,
+      "name": "ornate mayhem crossbow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26007,
+      "name": "plain mayhem wand",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26008,
+      "name": "valuable mayhem wand",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26009,
+      "name": "ornate mayhem wand",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26010,
+      "name": "plain mayhem rod",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26011,
+      "name": "valuable mayhem rod",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26012,
+      "name": "ornate mayhem rod",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26032,
+      "name": "plain remedy bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26033,
+      "name": "valuable remedy bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26034,
+      "name": "ornate remedy bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26035,
+      "name": "plain remedy crossbow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26036,
+      "name": "valuable remedy crossbow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26037,
+      "name": "ornate remedy crossbow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26038,
+      "name": "plain remedy wand",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26039,
+      "name": "valuable remedy wand",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26040,
+      "name": "ornate remedy wand",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26041,
+      "name": "plain remedy rod",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26042,
+      "name": "valuable remedy rod",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26043,
+      "name": "ornate remedy rod",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26062,
+      "name": "plain carving bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26063,
+      "name": "valuable carving bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26064,
+      "name": "ornate carving bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26065,
+      "name": "plain carving crossbow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26066,
+      "name": "valuable carving crossbow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26067,
+      "name": "ornate carving crossbow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26068,
+      "name": "plain carving wand",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26069,
+      "name": "valuable carving wand",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26070,
+      "name": "ornate carving wand",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26071,
+      "name": "plain carving rod",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26072,
+      "name": "valuable carving rod",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 26073,
+      "name": "ornate carving rod",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 28464,
+      "name": "test weapon for knights ",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 28465,
+      "name": "bow of destruction test",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 28466,
+      "name": "sorcerer test weapon TEST",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 28478,
+      "name": "umbral master bow TEST",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 28479,
+      "name": "wand of destruction TEST",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 28493,
+      "name": "bone fiddle",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 28494,
+      "name": "silver chimes",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype"
+      ]
+    },
+    {
+      "id": 28718,
+      "name": "falcon bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 28723,
+      "name": "falcon longsword",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "absorbpercentpoison",
+        "skillsword",
+        "script"
+      ]
+    },
+    {
+      "id": 28826,
+      "name": "deepling fork",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 28829,
+      "name": "rotten demonbone",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "absorbpercentpoison",
+        "script"
+      ]
+    },
+    {
+      "id": 28830,
+      "name": "energized demonbone",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "absorbpercentenergy",
+        "script"
+      ]
+    },
+    {
+      "id": 28831,
+      "name": "unliving demonbone",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "absorbpercentdeath",
+        "script"
+      ]
+    },
+    {
+      "id": 28832,
+      "name": "sulphurous demonbone",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "absorbpercentfire",
+        "script"
+      ]
+    },
+    {
+      "id": 28887,
+      "name": "journal shield",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype"
+      ]
+    },
+    {
+      "id": 28915,
+      "name": "adamant shield",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype"
+      ]
+    },
+    {
+      "id": 28916,
+      "name": "adamant shield",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "duration",
+        "decayto"
+      ]
+    },
+    {
+      "id": 28917,
+      "name": "adamant shield",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype"
+      ]
+    },
+    {
+      "id": 28918,
+      "name": "adamant shield",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "duration",
+        "decayto"
+      ]
+    },
+    {
+      "id": 29417,
+      "name": "living vine bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 30181,
+      "name": "shield of endless search",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 30275,
+      "name": "crown of the percht queen",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 30276,
+      "name": "crown of the percht queen",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 30279,
+      "name": "frozen claw",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 30342,
+      "name": "enchanted sleep shawl",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 30343,
+      "name": "enchanted sleep shawl",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 30344,
+      "name": "enchanted pendulet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 30345,
+      "name": "enchanted pendulet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 30393,
+      "name": "cobra crossbow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 30398,
+      "name": "cobra sword",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "skillsword",
+        "script"
+      ]
+    },
+    {
+      "id": 30399,
+      "name": "cobra wand",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 30400,
+      "name": "cobra rod",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 30401,
+      "name": "amulet of theurgy",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 30402,
+      "name": "enchanted theurgic amulet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 30403,
+      "name": "enchanted theurgic amulet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 31263,
+      "name": "Ring of Secret Thoughts",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 31268,
+      "name": "jade amulet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 31306,
+      "name": "ring of secret thoughts",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 31369,
+      "name": "gryphon mask",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype"
+      ]
+    },
+    {
+      "id": 31431,
+      "name": "symbol of sun and sea",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 31433,
+      "name": "secret instruction",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 31438,
+      "name": "sphinx tiara",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 31557,
+      "name": "enchanted blister ring",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 31616,
+      "name": "enchanted blister ring",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 32100,
+      "name": "traditional gamsbart hat",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 32101,
+      "name": "traditional neckerchief",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 32102,
+      "name": "traditional stein",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype"
+      ]
+    },
+    {
+      "id": 32621,
+      "name": "enchanted ring of souls",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 32635,
+      "name": "enchanted ring of souls",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 32636,
+      "name": "ring of souls",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 32925,
+      "name": "golden crown",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype"
+      ]
+    },
+    {
+      "id": 33935,
+      "name": "crown",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype"
+      ]
+    },
+    {
+      "id": 34016,
+      "name": "lit torch",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 34088,
+      "name": "soulbleeder",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 34089,
+      "name": "soulpiercer",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 34090,
+      "name": "soultainter",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 34091,
+      "name": "soulhexer",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 34150,
+      "name": "lion longbow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 34151,
+      "name": "lion rod",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 34152,
+      "name": "lion wand",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 34154,
+      "name": "lion shield",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 34331,
+      "name": "golden magic longsword",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype"
+      ]
+    },
+    {
+      "id": 35515,
+      "name": "throwing axe",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "skillaxe",
+        "script"
+      ]
+    },
+    {
+      "id": 35518,
+      "name": "jungle bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 35604,
+      "name": "sapphire necklace",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 35605,
+      "name": "emerald necklace",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 35606,
+      "name": "garnet necklace",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 35607,
+      "name": "diamond necklace",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 35608,
+      "name": "rhodolith necklace",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 35609,
+      "name": "amethyst necklace",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 35901,
+      "name": "diamond arrow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 36656,
+      "name": "eldritch shield",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "absorbpercentphysical",
+        "reflectdamage",
+        "script"
+      ]
+    },
+    {
+      "id": 36657,
+      "name": "eldritch claymore",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "elementfire",
+        "skillsword",
+        "cleavepercent",
+        "script"
+      ]
+    },
+    {
+      "id": 36658,
+      "name": "gilded eldritch claymore",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "elementfire",
+        "skillsword",
+        "cleavepercent",
+        "script"
+      ]
+    },
+    {
+      "id": 36659,
+      "name": "eldritch warmace",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "elementfire",
+        "skillclub",
+        "cleavepercent",
+        "script"
+      ]
+    },
+    {
+      "id": 36660,
+      "name": "gilded eldritch warmace",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "elementfire",
+        "skillclub",
+        "cleavepercent",
+        "script"
+      ]
+    },
+    {
+      "id": 36661,
+      "name": "eldritch greataxe",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "skillaxe",
+        "cleavepercent",
+        "script"
+      ]
+    },
+    {
+      "id": 36662,
+      "name": "gilded eldritch greataxe",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "skillaxe",
+        "cleavepercent",
+        "script"
+      ]
+    },
+    {
+      "id": 36664,
+      "name": "eldritch bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 36665,
+      "name": "gilded eldritch bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 36668,
+      "name": "eldritch wand",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 36669,
+      "name": "gilded eldritch wand",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 36672,
+      "name": "eldritch folio",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 36673,
+      "name": "eldritch tome",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 36674,
+      "name": "eldritch rod",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 36675,
+      "name": "gilded eldritch rod",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 36994,
+      "name": "golden blessed shield",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype"
+      ]
+    },
+    {
+      "id": 37059,
+      "name": "lucky clover amulet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 37164,
+      "name": "golden horned helmet",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype"
+      ]
+    },
+    {
+      "id": 37336,
+      "name": "bridal wreath",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype"
+      ]
+    },
+    {
+      "id": 37604,
+      "name": "brass button",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype"
+      ]
+    },
+    {
+      "id": 37611,
+      "name": "Morshabaal's mask",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 38642,
+      "name": "golden warlord sword",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype"
+      ]
+    },
+    {
+      "id": 39147,
+      "name": "spiritthorn armor",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "absorbpercentphysical",
+        "skillsword",
+        "skillaxe",
+        "skillclub",
+        "reflectdamage",
+        "script"
+      ]
+    },
+    {
+      "id": 39148,
+      "name": "spiritthorn helmet",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "absorbpercentphysical",
+        "absorbpercentenergy",
+        "skillsword",
+        "skillaxe",
+        "skillclub",
+        "reflectdamage",
+        "script"
+      ]
+    },
+    {
+      "id": 39151,
+      "name": "arcanomancer regalia",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "absorbpercentphysical",
+        "absorbpercentpoison",
+        "magiclevelpoints",
+        "firemagiclevelpoints",
+        "script"
+      ]
+    },
+    {
+      "id": 39152,
+      "name": "arcanomancer folio",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 39153,
+      "name": "arboreal crown",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "absorbpercentice",
+        "absorbpercentphysical",
+        "magiclevelpoints",
+        "healingmagiclevelpoints",
+        "script"
+      ]
+    },
+    {
+      "id": 39154,
+      "name": "arboreal tome",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 39157,
+      "name": "naga club",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "skillclub",
+        "script"
+      ]
+    },
+    {
+      "id": 39159,
+      "name": "naga crossbow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 39162,
+      "name": "naga wand",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 39163,
+      "name": "naga rod",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 39177,
+      "name": "charged spiritthorn ring",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 39178,
+      "name": "charged spiritthorn ring",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 39180,
+      "name": "charged alicorn ring",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 39181,
+      "name": "charged alicorn ring",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 39182,
+      "name": "alicorn ring",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 39183,
+      "name": "charged arcanomancer sigil",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 39184,
+      "name": "charged arcanomancer sigil",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 39185,
+      "name": "arcanomancer sigil",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 39186,
+      "name": "charged arboreal ring",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 39187,
+      "name": "charged arboreal ring",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 39188,
+      "name": "arboreal ring",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 39233,
+      "name": "enchanted turtle amulet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 39234,
+      "name": "enchanted turtle amulet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 40532,
+      "name": "broken Iks headpiece",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype"
+      ]
+    },
+    {
+      "id": 40535,
+      "name": "broken Iks spear",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "shoottype"
+      ]
+    },
+    {
+      "id": 40594,
+      "name": "alchemist's notepad",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 43740,
+      "name": "scarab ocarina",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 43863,
+      "name": "conch shell horn",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 43864,
+      "name": "sanguine blade",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "elementfire",
+        "manaleechamount",
+        "manaleechchance",
+        "lifeleechamount",
+        "lifeleechchance",
+        "skillsword",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 43865,
+      "name": "grand sanguine blade",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "elementfire",
+        "manaleechamount",
+        "manaleechchance",
+        "lifeleechamount",
+        "lifeleechchance",
+        "skillsword",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 43866,
+      "name": "sanguine cudgel",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "elementdeath",
+        "manaleechamount",
+        "manaleechchance",
+        "lifeleechamount",
+        "lifeleechchance",
+        "skillclub",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 43867,
+      "name": "grand sanguine cudgel",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "elementdeath",
+        "manaleechamount",
+        "manaleechchance",
+        "lifeleechamount",
+        "lifeleechchance",
+        "skillclub",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 43868,
+      "name": "sanguine hatchet",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "elementfire",
+        "manaleechamount",
+        "manaleechchance",
+        "lifeleechamount",
+        "lifeleechchance",
+        "skillaxe",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 43869,
+      "name": "grand sanguine hatchet",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "elementfire",
+        "manaleechamount",
+        "manaleechchance",
+        "lifeleechamount",
+        "lifeleechchance",
+        "skillaxe",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 43870,
+      "name": "sanguine razor",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "elementenergy",
+        "criticalhitdamage",
+        "skillsword",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 43871,
+      "name": "grand sanguine razor",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "elementenergy",
+        "criticalhitdamage",
+        "criticalhitchance",
+        "skillsword",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 43872,
+      "name": "sanguine bludgeon",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "elementearth",
+        "criticalhitdamage",
+        "criticalhitchance",
+        "skillclub",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 43873,
+      "name": "grand sanguine bludgeon",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "elementearth",
+        "criticalhitdamage",
+        "criticalhitchance",
+        "skillclub",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 43874,
+      "name": "sanguine battleaxe",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "elementdeath",
+        "criticalhitdamage",
+        "criticalhitchance",
+        "skillaxe",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 43875,
+      "name": "grand sanguine battleaxe",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "elementdeath",
+        "criticalhitdamage",
+        "criticalhitchance",
+        "skillaxe",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 43876,
+      "name": "sanguine legs",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "absorbpercentphysical",
+        "absorbpercentdeath",
+        "skillaxe",
+        "skillclub",
+        "skillsword",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 43877,
+      "name": "sanguine bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 43878,
+      "name": "grand sanguine bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 43879,
+      "name": "sanguine crossbow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 43880,
+      "name": "grand sanguine crossbow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 43881,
+      "name": "sanguine greaves",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "absorbpercentphysical",
+        "absorbpercentenergy",
+        "skilldist",
+        "holymagiclevelpoints",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 43882,
+      "name": "sanguine coil",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 43883,
+      "name": "grand sanguine coil",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 43884,
+      "name": "sanguine boots",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "absorbpercentphysical",
+        "absorbpercentice",
+        "magiclevelpoints",
+        "deathmagiclevelpoints",
+        "speed",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 43885,
+      "name": "sanguine rod",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 43886,
+      "name": "grand sanguine rod",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 43887,
+      "name": "sanguine galoshes",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "absorbpercentphysical",
+        "absorbpercentfire",
+        "magiclevelpoints",
+        "healingmagiclevelpoints",
+        "speed",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 44619,
+      "name": "stoic iks cuirass",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "magiclevelpoints",
+        "absorbpercentdeath",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 44620,
+      "name": "stoic iks chestplate",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "skillshield",
+        "absorbpercentphysical",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 44621,
+      "name": "dauntless dragon scale armor",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "skillaxe",
+        "skillsword",
+        "skillclub",
+        "absorbpercentphysical",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 44622,
+      "name": "unerring dragon scale armor",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "skilldist",
+        "holymagiclevelpoints",
+        "absorbpercentenergy",
+        "absorbpercentearth",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 44623,
+      "name": "arcane dragon robe",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "magiclevelpoints",
+        "energymagiclevelpoints",
+        "absorbpercentfire",
+        "absorbpercentice",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 44624,
+      "name": "mystical dragon robe",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "magiclevelpoints",
+        "earthmagiclevelpoints",
+        "absorbpercentice",
+        "absorbpercentfire",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 44636,
+      "name": "stoic iks casque",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 44637,
+      "name": "stoic iks headpiece",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "magiclevelpoints",
+        "absorbpercentdeath",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 44642,
+      "name": "stoic iks culet",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "skillaxe",
+        "skillsword",
+        "skillclub",
+        "absorbpercentphysical",
+        "absorbpercentenergy",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 44643,
+      "name": "stoic iks faulds",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "magiclevelpoints",
+        "absorbpercentfire",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 44648,
+      "name": "stoic iks boots",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "speed",
+        "skilldist",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 44649,
+      "name": "stoic iks sandals",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "magiclevelpoints",
+        "absorbpercentice",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 45639,
+      "name": "cocoa grimoire",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 45640,
+      "name": "creamy grimoire",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 45642,
+      "name": "ring of temptation",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 45643,
+      "name": "biscuit barrier",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "absorbpercentphysical",
+        "absorbpercentfire",
+        "skillshield",
+        "manaticks",
+        "managain",
+        "healthticks",
+        "healthgain",
+        "lifeleechamount",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 47368,
+      "name": "amber slayer",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "elementdeath",
+        "skillsword",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 47369,
+      "name": "amber greataxe",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "elementearth",
+        "skillaxe",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 47370,
+      "name": "amber bludgeon",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "elementdeath",
+        "skillclub",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 47371,
+      "name": "amber bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 47372,
+      "name": "amber wand",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 47373,
+      "name": "amber rod",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 47374,
+      "name": "amber sabre",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "elementenergy",
+        "skillsword",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 47375,
+      "name": "amber axe",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "elementice",
+        "skillaxe",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 47376,
+      "name": "amber cudgel",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "elementfire",
+        "skillclub",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 47377,
+      "name": "amber crossbow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 49520,
+      "name": "inferniarch bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 49522,
+      "name": "inferniarch arbalest",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 49528,
+      "name": "inferniarch wand",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 49529,
+      "name": "inferniarch rod",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 49531,
+      "name": "maliceforged helmet",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "absorbpercentdeath",
+        "absorbpercentphysical",
+        "skillsword",
+        "skillaxe",
+        "skillclub",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 49532,
+      "name": "hellstalker visor",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "absorbpercentdeath",
+        "absorbpercentphysical",
+        "skilldist",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 49533,
+      "name": "dreadfire headpiece",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "absorbpercentdeath",
+        "absorbpercentphysical",
+        "magiclevelpoints",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 49534,
+      "name": "demonfang mask",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "absorbpercentdeath",
+        "absorbpercentphysical",
+        "magiclevelpoints",
+        "healingmagiclevelpoints",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 49858,
+      "name": "rending inferniarch bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 49859,
+      "name": "draining inferniarch bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 49860,
+      "name": "siphoning inferniarch bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 49861,
+      "name": "rending inferniarch arbalest",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 49862,
+      "name": "draining inferniarch arbalest",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 49863,
+      "name": "siphoning inferniarch arbalest",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 49882,
+      "name": "rending inferniarch wand",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 49883,
+      "name": "draining inferniarch wand",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 49884,
+      "name": "siphoning inferniarch wand",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 49885,
+      "name": "rending inferniarch rod",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 49886,
+      "name": "draining inferniarch rod",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 49887,
+      "name": "siphoning inferniarch rod",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50146,
+      "name": "sanguine trousers",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "mantra",
+        "skillfist",
+        "magiclevelpoints",
+        "absorbpercentphysical",
+        "absorbpercentenergy",
+        "script",
+        "augments"
+      ]
+    },
+    {
+      "id": 50147,
+      "name": "charged ethereal ring",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50148,
+      "name": "charged ethereal ring",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50150,
+      "name": "ring of orange plasma",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50151,
+      "name": "ring of orange plasma",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50152,
+      "name": "collar of orange plasma",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50153,
+      "name": "collar of orange plasma",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50154,
+      "name": "enchanted merudri brooch",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50155,
+      "name": "enchanted merudri brooch",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50156,
+      "name": "merudri brooch",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50157,
+      "name": "sanguine claws",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50158,
+      "name": "grand sanguine claws",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50159,
+      "name": "soulkamas",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50160,
+      "name": "naga katar",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50161,
+      "name": "falcon sai",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50162,
+      "name": "lion claws",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50163,
+      "name": "crude umbral katar",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50164,
+      "name": "umbral katar",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50165,
+      "name": "umbral master katar",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50166,
+      "name": "simple jo staff",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50167,
+      "name": "cobra bo",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50168,
+      "name": "nunchaku of destruction",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50169,
+      "name": "eldritch crescent moon spade",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50170,
+      "name": "gilded eldritch crescent moon spade",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50171,
+      "name": "jo staff",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50176,
+      "name": "depth claws",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50181,
+      "name": "pair of monk fists",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50182,
+      "name": "nunchaku",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50183,
+      "name": "sai",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50184,
+      "name": "mutant hide trousers",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "skillfist",
+        "magiclevelpoints",
+        "absorbpercentphysical",
+        "absorbpercentearth",
+        "script",
+        "mantra"
+      ]
+    },
+    {
+      "id": 50185,
+      "name": "jade legs",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "mantra",
+        "skillfist",
+        "magiclevelpoints",
+        "absorbpercentice",
+        "script"
+      ]
+    },
+    {
+      "id": 50186,
+      "name": "jungle survivor legs",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "mantra",
+        "skillfist",
+        "absorbpercentfire",
+        "script"
+      ]
+    },
+    {
+      "id": 50187,
+      "name": "legs of wisdom",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "skillfist",
+        "absorbpercentenergy",
+        "script",
+        "mantra"
+      ]
+    },
+    {
+      "id": 50188,
+      "name": "ethereal coned hat",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "mantra",
+        "skillfist",
+        "magiclevelpoints",
+        "absorbpercentphysical",
+        "absorbpercentfire",
+        "script"
+      ]
+    },
+    {
+      "id": 50189,
+      "name": "demon mengu",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "mantra",
+        "skillfist",
+        "magiclevelpoints",
+        "absorbpercentphysical",
+        "absorbpercentdeath",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 50190,
+      "name": "dark vision bandana",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "mantra",
+        "skillfist",
+        "absorbpercentenergy",
+        "script"
+      ]
+    },
+    {
+      "id": 50192,
+      "name": "enchanted werewolf helmet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50193,
+      "name": "jade conical hat",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "mantra",
+        "skillfist",
+        "absorbpercentice",
+        "script"
+      ]
+    },
+    {
+      "id": 50194,
+      "name": "light bandana",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "mantra",
+        "skillfist",
+        "script"
+      ]
+    },
+    {
+      "id": 50195,
+      "name": "harmony amulet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50239,
+      "name": "amber kusarigama",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50250,
+      "name": "inferniarch claws",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50251,
+      "name": "rending inferniarch claws",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50252,
+      "name": "draining inferniarch claws",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50253,
+      "name": "siphoning inferniarch claws",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50254,
+      "name": "soulgarb",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "mantra",
+        "skillfist",
+        "magiclevelpoints",
+        "absorbpercentphysical",
+        "absorbpercentice",
+        "script"
+      ]
+    },
+    {
+      "id": 50255,
+      "name": "stoic iks robe",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "mantra",
+        "skillfist",
+        "absorbpercentphysical",
+        "absorbpercentenergy",
+        "script",
+        "augments"
+      ]
+    },
+    {
+      "id": 50257,
+      "name": "plain monk robe",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "mantra",
+        "skillfist",
+        "script"
+      ]
+    },
+    {
+      "id": 50258,
+      "name": "monk robe",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "mantra",
+        "skillfist",
+        "script"
+      ]
+    },
+    {
+      "id": 50259,
+      "name": "zaoan monk robe",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "mantra",
+        "skillfist",
+        "script",
+        "augments"
+      ]
+    },
+    {
+      "id": 50260,
+      "name": "death oyoroi",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "skillfist",
+        "mantra",
+        "magiclevelpoints",
+        "absorbpercentdeath",
+        "script"
+      ]
+    },
+    {
+      "id": 50261,
+      "name": "merudri nanbando",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "mantra",
+        "skillfist",
+        "script",
+        "augments"
+      ]
+    },
+    {
+      "id": 50262,
+      "name": "naga tanko",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "mantra",
+        "skillfist",
+        "magiclevelpoints",
+        "absorbpercentphysical",
+        "absorbpercentfire",
+        "script",
+        "augments"
+      ]
+    },
+    {
+      "id": 50263,
+      "name": "merudri scale mail",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "mantra",
+        "skillfist",
+        "absorbpercentfire",
+        "script"
+      ]
+    },
+    {
+      "id": 50264,
+      "name": "merudri battle mail",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "mantra",
+        "skillfist",
+        "magiclevelpoints",
+        "absorbpercentearth",
+        "absorbpercentenergy",
+        "script",
+        "augments"
+      ]
+    },
+    {
+      "id": 50268,
+      "name": "robe of enlightenment",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "mantra",
+        "skillfist",
+        "magiclevelpoints",
+        "absorbpercentice",
+        "script",
+        "augments"
+      ]
+    },
+    {
+      "id": 50269,
+      "name": "legs of enlightenment",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "mantra",
+        "skillfist",
+        "absorbpercentearth",
+        "script",
+        "augments"
+      ]
+    },
+    {
+      "id": 50270,
+      "name": "bambus jo",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50271,
+      "name": "fists of enlightenment",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50272,
+      "name": "sai of enlightenment",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50273,
+      "name": "nunchaku of enlightenment",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 50274,
+      "name": "coned hat of enlightenment",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "mantra",
+        "skillfist",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 50275,
+      "name": "ghazbaran oyoroi",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "mantra",
+        "skillfist",
+        "magiclevelpoints",
+        "absorbpercentenergy",
+        "absorbpercentice",
+        "script"
+      ]
+    },
+    {
+      "id": 50276,
+      "name": "gnomish cuirass",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "mantra",
+        "skillfist",
+        "absorbpercentphysical",
+        "script"
+      ]
+    },
+    {
+      "id": 50277,
+      "name": "leaf robe",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "mantra",
+        "skillfist",
+        "absorbpercentearth",
+        "absorbpercentfire",
+        "script"
+      ]
+    },
+    {
+      "id": 50278,
+      "name": "magma robe",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "skillfist",
+        "absorbpercentfire",
+        "absorbpercentice",
+        "script",
+        "mantra"
+      ]
+    },
+    {
+      "id": 50279,
+      "name": "energy robe",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "mantra",
+        "skillfist",
+        "magiclevelpoints",
+        "absorbpercentenergy",
+        "absorbpercentearth",
+        "script"
+      ]
+    },
+    {
+      "id": 50280,
+      "name": "ice robe",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "skillfist",
+        "mantra",
+        "absorbpercentice",
+        "absorbpercentenergy",
+        "script"
+      ]
+    },
+    {
+      "id": 50291,
+      "name": "iks footwraps",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "skillfist",
+        "absorbpercentfire",
+        "script",
+        "augments"
+      ]
+    },
+    {
+      "id": 51260,
+      "name": "norcferatu skullguard",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "skilldist",
+        "absorbpercentphysical",
+        "absorbpercentice",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 51261,
+      "name": "norcferatu bonehood",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "mantra",
+        "skillfist",
+        "absorbpercentphysical",
+        "absorbpercentice",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 51262,
+      "name": "norcferatu tuskplate",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "skillsword",
+        "skillaxe",
+        "skillclub",
+        "absorbpercentphysical",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 51263,
+      "name": "norcferatu bloodhide",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "energymagiclevelpoints",
+        "firemagiclevelpoints",
+        "absorbpercentearth",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 51264,
+      "name": "norcferatu bonecloak",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "earthmagiclevelpoints",
+        "healingmagiclevelpoints",
+        "absorbpercentice",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 51265,
+      "name": "norcferatu thornwraps",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "skilldist",
+        "absorbpercentphysical",
+        "absorbpercentdeath",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 51266,
+      "name": "norcferatu bloodstrider",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "magiclevelpoints",
+        "absorbpercentdeath",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 51267,
+      "name": "norcferatu fleshguards",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "mantra",
+        "skillfist",
+        "absorbpercentdeath",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 51268,
+      "name": "norcferatu goretrampers",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "absorbpercentphysical",
+        "absorbpercentearth",
+        "speed",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 51269,
+      "name": "norcferatu fangstompers",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "magiclevelpoints",
+        "absorbpercentdeath",
+        "speed",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 51294,
+      "name": "spirit bind",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "mantra",
+        "skillfist",
+        "absorbpercentenergy",
+        "absorbpercentice",
+        "script"
+      ]
+    },
+    {
+      "id": 51295,
+      "name": "genesis serenity armor",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "mantra",
+        "skillfist",
+        "magiclevelpoints",
+        "absorbpercentphysical",
+        "absorbpercentice",
+        "script"
+      ]
+    },
+    {
+      "id": 51299,
+      "name": "genesis serenity legs",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "mantra",
+        "skillfist",
+        "magiclevelpoints",
+        "absorbpercentphysical",
+        "absorbpercentdeath",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 51308,
+      "name": "transcendent bo",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 51760,
+      "name": "refined bow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 51978,
+      "name": "bounty talisman",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 52332,
+      "name": "crypt spine",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 52333,
+      "name": "crypt splitter",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "skillaxe",
+        "script"
+      ]
+    },
+    {
+      "id": 52334,
+      "name": "crypt breaker",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "skillclub",
+        "script"
+      ]
+    },
+    {
+      "id": 52335,
+      "name": "crypt strike",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 52338,
+      "name": "crypt slicer",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "skillsword",
+        "script"
+      ]
+    },
+    {
+      "id": 52348,
+      "name": "stag helmet",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "firemagiclevelpoints",
+        "absorbpercentenergy",
+        "magiclevelpoints",
+        "absorbpercentphysical",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 52349,
+      "name": "stag robe",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "absorbpercentphysical",
+        "skillfist",
+        "mantra",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 52350,
+      "name": "stag plate",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "absorbpercentphysical",
+        "skillshield",
+        "skilldist",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 52351,
+      "name": "stag legs",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "absorbpercentfire",
+        "absorbpercentphysical",
+        "skillsword",
+        "skillaxe",
+        "skillclub",
+        "skillshield",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 52352,
+      "name": "stag shinguards",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "absorbpercentenergy",
+        "absorbpercentphysical",
+        "speed",
+        "skilldist",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 52353,
+      "name": "stag boots",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "magiclevelpoints",
+        "earthmagiclevelpoints",
+        "absorbpercentenergy",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 52354,
+      "name": "stag footwraps",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "skillfist",
+        "absorbpercentdeath",
+        "absorbpercentphysical",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 52355,
+      "name": "stag spellbook",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 52356,
+      "name": "stag scrolls",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 52357,
+      "name": "stag shield",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "absorbpercentphysical",
+        "absorbpercentice",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 52649,
+      "name": "refined stag shield",
+      "reason": "unsupported native modifiers",
+      "details": [
+        "primarytype",
+        "absorbpercentphysical",
+        "absorbpercentice",
+        "skillsword",
+        "skillaxe",
+        "skillclub",
+        "augments",
+        "script"
+      ]
+    },
+    {
+      "id": 52759,
+      "name": "the mariner's compass from the Antoinette",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 52781,
+      "name": "stag shield refinement plans",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 52783,
+      "name": "falcon circlet",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 52824,
+      "name": "the broken sword of Eldoran Etzel",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 52830,
+      "name": "lit candlestick",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 53168,
+      "name": "shatterstorm arrow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 53169,
+      "name": "firestorm arrow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 53170,
+      "name": "terrastorm arrow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 53171,
+      "name": "froststorm arrow",
+      "reason": "special or other slot"
+    },
+    {
+      "id": 53172,
+      "name": "thunderstorm arrow",
+      "reason": "special or other slot"
+    }
+  ],
+  "tests": {
+    "nativeSource": true,
+    "levelAndVocation": true,
+    "uniqueIds": true,
+    "syntax": true,
+    "assetSize": true
+  },
+  "limitations": [
+    "Only simple base armor, shields and melee mechanics are enabled. Special effects, item upgrades and unsupported Imbuements are not enabled by this import.",
+    "No new NPC offers or loot acquisition rules are created."
+  ]
+}
