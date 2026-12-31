@@ -44,3 +44,5 @@ jobs:
 # Validate Lua-defined area ammunition and native level requirements.
 
 # Validate non-pausing timed equipment with native transformation targets.
+
+# Validate native wearable slots, loot bag and separately audit incomplete quest effects.
