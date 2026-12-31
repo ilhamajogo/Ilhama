@@ -1,5 +1,5 @@
 name: VorviK timed equipment integration
-# Validate original expiration destinations.
+# Validate elemental magic, critical and guaranteed leech effects.
 on:
   push:
     branches: [ilhama-vps-deploy]
