@@ -1,5 +1,5 @@
 name: VorviK equipment integration
-# Validate elemental projectiles, weapons and native accessory slots.
+# Validate charged weapons and permanent equipment regeneration.
 on:
   push:
     branches: [ilhama-vps-deploy]
