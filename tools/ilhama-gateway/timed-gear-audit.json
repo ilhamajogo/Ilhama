@@ -1,61 +1,50 @@
 {
   "newPairs": 1,
   "newIntegrated": 2,
-  "expirationTargetsAdded": 0,
-  "integratedAfter": 1332,
-  "remainingReferenceOnly": 242,
+  "upgradedDecay": [],
+  "expirationTargetsAdded": 1,
+  "integratedAfter": 1414,
+  "remainingReferenceOnly": 75,
   "added": [
     {
-      "inactive": 39186,
-      "active": 39187,
-      "ms": 10800000,
+      "inactive": 9019,
+      "active": 9018,
+      "ms": 3600000,
       "hp": 0,
       "mp": 0,
       "hpTick": 6000,
       "mpTick": 6000,
       "inactiveGear": {
-        "name": "charged arboreal ring",
-        "slot": "ring",
+        "name": "firewalker boots",
+        "slot": "feet",
         "source": "data/items/items.xml",
-        "weight": 70,
-        "level": 400,
-        "voc": [
-          "Druid",
-          "Elder Druid"
-        ],
-        "duration": 10800
+        "weight": 950,
+        "level": 130,
+        "armor": 2,
+        "duration": 3600,
+        "fieldProtectionPending": true
       },
       "activeGear": {
-        "name": "charged arboreal ring",
-        "slot": "ring",
+        "name": "firewalker boots",
+        "slot": "feet",
         "source": "data/items/items.xml",
-        "weight": 70,
-        "level": 400,
-        "voc": [
-          "Druid",
-          "Elder Druid"
-        ],
-        "duration": 10800
+        "weight": 950,
+        "level": 130,
+        "armor": 2,
+        "duration": 3600,
+        "fieldProtectionPending": true,
+        "fieldAbsorbPercentFire": 90
       },
-      "bonuses": {
-        "magiclevelpoints": 2,
-        "absorbpercentearth": 4,
-        "absorbpercentfire": 4,
-        "absorbpercentice": 4,
-        "absorbpercentenergy": 4,
-        "healingmagiclevelpoints": 2,
-        "manaleechamount": 100,
-        "manaleechchance": 100
+      "bonuses": {},
+      "decayTo": 9020,
+      "decayGear": {
+        "name": "worn firewalker boots",
+        "slot": "feet",
+        "source": "data/items/items.xml",
+        "weight": 950,
+        "expiredOnly": true
       },
-      "decayTo": 39188,
-      "decayGear": null,
-      "decayBonuses": {
-        "absorbpercentearth": 4,
-        "absorbpercentfire": 4,
-        "absorbpercentice": 4,
-        "absorbpercentenergy": 4,
-        "healingmagiclevelpoints": 2
-      }
+      "decayBonuses": {}
     }
   ],
   "deferred": [
@@ -65,14 +54,6 @@
       "reason": "unsupported effect",
       "details": [
         "suppressdrunk"
-      ]
-    },
-    {
-      "id": 9019,
-      "name": "firewalker boots",
-      "reason": "unsupported effect",
-      "details": [
-        "fieldabsorbpercentfire"
       ]
     },
     {
@@ -86,22 +67,6 @@
       "name": "star ring",
       "reason": "unsupported regeneration or no verified effect",
       "details": []
-    },
-    {
-      "id": 50147,
-      "name": "charged ethereal ring",
-      "reason": "unsupported effect",
-      "details": [
-        "mantra"
-      ]
-    },
-    {
-      "id": 50154,
-      "name": "enchanted merudri brooch",
-      "reason": "unsupported effect",
-      "details": [
-        "mantra"
-      ]
     }
   ],
   "limitations": [
