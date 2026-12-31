@@ -1,5 +1,5 @@
 name: VorviK equipment integration
-# Validate charged weapons and permanent equipment regeneration.
+# Validate native single-piece ranged equipment and its requirements.
 on:
   push:
     branches: [ilhama-vps-deploy]
