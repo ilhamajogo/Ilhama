@@ -277,7 +277,7 @@ function createQuestRuntime(api){
    if(a.length){const dx=target.x-m.x,dy=target.y-m.y,sx=Math.abs(dx)>=Math.abs(dy)?Math.sign(dx):0,sy=sx?0:Math.sign(dy);if(!sx&&!sy)continue;victims=targets.filter(p=>{const x=p.x-m.x,y=p.y-m.y,forward=x*sx+y*sy;return forward>0&&forward<=a.length&&(sx?y===0:x===0)&&ctx.line(m,p);});}
    else if(a.radius){const center=a.target?target:m;victims=targets.filter(p=>radiusContains(center,p,a.radius)&&ctx.line(center,p)&&ctx.line(m,p));}
    else victims=[target];
-   for(const p of victims){if(p.hp<=0||p.zone!==ROOM||p.questSessionId!==m.questSessionId||!ctx.line(m,p))continue;if(a.name==="speed"){p.questSlowUntil=now+a.duration;p.questSlowAmount=a.speedChange;ctx.emit(ROOM,"magic",m,p,0,now);}
+   for(const p of victims){if(p.hp<=0||p.zone!==ROOM||p.questSessionId!==m.questSessionId||!ctx.line(m,p))continue;if(a.name==="speed"){if(ctx.slow){ctx.slow(p,now,a.duration,a.speedChange);}else{p.questSlowUntil=now+a.duration;p.questSlowAmount=a.speedChange;}ctx.emit(ROOM,"magic",m,p,0,now);}
     else if(a.type==="COMBAT_MANADRAIN"){const amount=Math.min(p.mp,Math.max(0,Math.round(magnitude(a)*ctx.resistance(p,"MANADRAIN"))));p.mp-=amount;p.autoActionDirty=true;ctx.emit(ROOM,"magic",m,p,amount,now);}
     else if(a.type?.startsWith("COMBAT_")){const amount=ctx.hit(p,magnitude(a),now,a.type.slice(7));p.hp-=amount;p.lastDamage=amount;ctx.emit(ROOM,"magic",m,p,amount,now);if(p.hp===0)ctx.death(p);}
    }

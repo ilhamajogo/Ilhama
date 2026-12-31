@@ -231,3 +231,15 @@ test("native elemental weapon imbuements convert physical damage rather than inc
   for(const r of rows){const e=r.effects[0],element=e.combat.toUpperCase()+"DAMAGE",p={equipment:{weapon:3264},itemSerials:{equipped:{weapon:{id:3264,uid:"piece"}}},itemImbuements:{piece:[{recipeId:r.id,remainingMs:1000}]}},c=ctx.imbuementDamageConversion(p);assert.equal(c.element,element);assert.equal(c.percent,e.value);near(ctx.weaponDamageSplit(100,ctx.gear[3264],0,{},c),100);near(ctx.weaponDamageSplit(100,ctx.gear[3264],0,{PHYSICALDAMAGE:100},c),e.value);near(ctx.weaponDamageSplit(100,ctx.gear[3264],0,{[element]:100},c),100-e.value);near(ctx.projectileDamage(100,{...ctx.gear[3264],projectileArea:{element:"HOLYDAMAGE"}},{armor:0,elements:{[element]:100}},c),100);p.itemImbuements.piece[0].remainingMs=0;assert.equal(ctx.imbuementDamageConversion(p),null);p.itemImbuements.piece[0].remainingMs=1000;delete p.equipment.weapon;assert.equal(ctx.imbuementDamageConversion(p),null);}
   assert.equal(ctx.supportedImbuement(imbuementReference.recipes.find(r=>r.id===3)),false);near(ctx.weaponDamageSplit(100,ctx.gear[3264],20,{},null),90);
 });
+
+
+test("Vibrancy uses native removal chances on repeated PvE paralysis",()=>{
+  const fs=require("node:fs"),vm=require("node:vm"),path=require("node:path");
+  const source=fs.readFileSync(path.join(__dirname,"server.cjs"),"utf8"),native=fs.readFileSync(path.join(__dirname,"native-world.js"),"utf8");
+  const imbuementReference=JSON.parse(native.split("/* VORVIK_DATA_IMBUEMENTS_BEGIN\n")[1].split("\nVORVIK_DATA_IMBUEMENTS_END */")[0]);
+  const line=name=>source.split("\n").find(l=>l.trimStart().startsWith("function "+name+"(")).trim();
+  let random=0;const id=813,ctx=vm.createContext({imbuementReference,gear:{[id]:{slot:"feet"}},rng:()=>random});
+  for(const name of ["imbuementSkillKeys","imbuementProtectionTypes"])vm.runInContext(source.split("\n").find(l=>l.trimStart().startsWith("const "+name+"=")).trim(),ctx);
+  for(const name of ["supportedImbuement","activePieceEffects","imbuementVibrancyChance","refreshQuestSlow"])vm.runInContext(line(name),ctx);
+  for(const [recipeId,chance] of [[46,15],[47,25],[48,50]]){const p={equipment:{feet:id},itemSerials:{equipped:{feet:{id,uid:"piece"}}},itemImbuements:{piece:[{recipeId,remainingMs:1000}]}};assert.equal(ctx.imbuementVibrancyChance(p),chance);random=0;assert.equal(ctx.refreshQuestSlow(p,1000,5000,-200),true);assert.equal(p.questSlowUntil,6000);random=(chance-1)/100;assert.equal(ctx.refreshQuestSlow(p,2000,5000,-200),false);assert.equal(p.questSlowUntil,0);assert.equal(p.questSlowAmount,0);ctx.refreshQuestSlow(p,3000,5000,-200);random=chance/100;assert.equal(ctx.refreshQuestSlow(p,4000,5000,-200),true);assert.equal(p.questSlowUntil,9000);p.itemImbuements.piece[0].remainingMs=0;assert.equal(ctx.imbuementVibrancyChance(p),0);random=0;assert.equal(ctx.refreshQuestSlow(p,5000,5000,-200),true);delete p.equipment.feet;assert.equal(ctx.imbuementVibrancyChance(p),0);}
+});

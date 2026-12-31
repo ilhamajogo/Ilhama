@@ -2748,5 +2748,34 @@
       "Powerful recipes with questStorage remain locked.",
       "Existing VORVIK_IMBUEMENT_ALPHA feature gate retained. Sound effect not implemented."
     ]
+  },
+  "imbuementVibrancyIntegration": {
+    "recipes": [
+      {
+        "id": 46,
+        "name": "Basic Vibrancy",
+        "tier": 1,
+        "chance": 15
+      },
+      {
+        "id": 47,
+        "name": "Intricate Vibrancy",
+        "tier": 2,
+        "chance": 25
+      },
+      {
+        "id": 48,
+        "name": "Powerful Vibrancy",
+        "tier": 3,
+        "chance": 50
+      }
+    ],
+    "compatibleSourceItems": 43,
+    "source": "src/creatures/combat/condition.cpp (ConditionSpeed::addCondition; handleParalyzeVibrancy)",
+    "limitations": [
+      "PvE: removal chance applies on repeated paralysis only, matching native condition refresh behavior.",
+      "PvP deflection remains unimplemented until PvP exists.",
+      "Existing VORVIK_IMBUEMENT_ALPHA feature gate retained."
+    ]
   }
 }
