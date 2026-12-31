@@ -58,3 +58,5 @@ jobs:
 # Revalidate with the excluded equipment registry in the test harness.
 
 # Verify remaining native defensive bases and explicitly tracked quest accessories.
+
+# Validate base equipment with explicitly audited unresolved native spell augments.
