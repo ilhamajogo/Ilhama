@@ -1,10 +1,10 @@
 {
   "uniqueReferences": 1573,
   "references": 1573,
-  "existingIntegrated": 1366,
-  "newIntegrated": 13,
-  "integratedAfter": 1374,
-  "remainingReferenceOnly": 200,
+  "existingIntegrated": 1379,
+  "newIntegrated": 2,
+  "integratedAfter": 1376,
+  "remainingReferenceOnly": 198,
   "baseOnlyIntegrated": [
     {
       "id": 6120,
@@ -74,155 +74,61 @@
     }
   ],
   "byReason": {
-    "special or other slot": 64,
-    "unsupported native modifiers": 47,
+    "special or other slot": 62,
+    "unsupported native modifiers": 45,
     "unverified imbuement compatibility": 1,
     "nonstandard melee item": 40,
     "special behavior in description": 1,
     "special projectile or test variant": 4,
+    "incomplete native wand data": 2,
     "unsupported native augment": 39
   },
   "added": [
     {
-      "id": 6120,
-      "name": "Dragha's spellbook",
+      "id": 34154,
+      "name": "lion shield",
       "slot": "shield",
       "source": "data/items/items.xml",
-      "weight": 5800,
-      "ornamental": true,
-      "defense": 0,
-      "questEffectsPending": true,
-      "bonuses": {}
-    },
-    {
-      "id": 7754,
-      "name": "Jerom's family necklace",
-      "slot": "neck",
-      "source": "data/items/items.xml",
-      "weight": 630,
-      "ornamental": true,
-      "questEffectsPending": true,
-      "bonuses": {}
-    },
-    {
-      "id": 8048,
-      "name": "girl's dress",
-      "slot": "body",
-      "source": "data/items/items.xml",
-      "weight": 1300,
-      "ornamental": true,
-      "armor": 0,
-      "questEffectsPending": true,
-      "bonuses": {}
-    },
-    {
-      "id": 10412,
-      "name": "wailing widow's necklace",
-      "slot": "neck",
-      "source": "data/items/items.xml",
-      "weight": 540,
-      "ornamental": true,
-      "questEffectsPending": true,
-      "bonuses": {}
-    },
-    {
-      "id": 11698,
-      "name": "loot bag",
-      "slot": "back",
-      "source": "data/items/items.xml",
-      "weight": 0,
-      "containersize": 60,
-      "bonuses": {}
-    },
-    {
-      "id": 21745,
-      "name": "Brandon's wedding ring",
-      "slot": "ring",
-      "source": "data/items/items.xml",
-      "weight": 100,
-      "ornamental": true,
-      "questEffectsPending": true,
-      "bonuses": {}
-    },
-    {
-      "id": 22170,
-      "name": "house silversun's signet ring",
-      "slot": "ring",
-      "source": "data/items/items.xml",
-      "weight": 450,
-      "ornamental": true,
-      "questEffectsPending": true,
-      "bonuses": {}
-    },
-    {
-      "id": 22889,
-      "name": "shield of destiny",
-      "slot": "shield",
-      "source": "data/items/items.xml",
-      "weight": 6800,
-      "ornamental": true,
-      "defense": 0,
-      "questEffectsPending": true,
-      "bonuses": {}
-    },
-    {
-      "id": 22890,
-      "name": "shield of destiny",
-      "slot": "shield",
-      "source": "data/items/items.xml",
-      "weight": 6800,
-      "decayMs": 3000,
-      "decayTo": 22889,
-      "duration": 3,
-      "ornamental": true,
-      "defense": 0,
-      "bonuses": {}
-    },
-    {
-      "id": 30181,
-      "name": "shield of endless search",
-      "slot": "shield",
-      "source": "data/items/items.xml",
-      "weight": 1100,
-      "ornamental": true,
-      "defense": 0,
-      "questEffectsPending": true,
-      "bonuses": {}
-    },
-    {
-      "id": 32100,
-      "name": "traditional gamsbart hat",
-      "slot": "head",
-      "source": "data/items/items.xml",
-      "weight": 250,
-      "ornamental": true,
-      "armor": 0,
-      "questEffectsPending": true,
-      "bonuses": {}
-    },
-    {
-      "id": 34016,
-      "name": "lit torch",
-      "slot": "ammo",
-      "source": "data/items/items.xml",
-      "weight": 500,
-      "lightVisualPending": true,
-      "passiveAmmo": true,
+      "weight": 6500,
+      "defense": 39,
+      "level": 250,
+      "voc": [
+        "Knight",
+        "Elite Knight"
+      ],
+      "imbuementslot": 1,
       "bonuses": {
-        "absorbpercentholy": 2
+        "absorbpercentphysical": 7,
+        "absorbpercentpoison": 10,
+        "imbuementslot": 1
       }
     },
     {
-      "id": 37611,
-      "name": "Morshabaal's mask",
-      "slot": "shield",
+      "id": 44636,
+      "name": "stoic iks casque",
+      "slot": "feet",
       "source": "data/items/items.xml",
-      "weight": 4100,
-      "ornamental": true,
-      "defense": 0,
-      "questEffectsPending": true,
-      "level": 150,
-      "bonuses": {}
+      "weight": 3500,
+      "armor": 8,
+      "level": 250,
+      "voc": [
+        "Paladin",
+        "Royal Paladin"
+      ],
+      "augments": [
+        {
+          "spell": "divine missile",
+          "type": "basedamage",
+          "value": 6
+        }
+      ],
+      "imbuementslot": 2,
+      "bonuses": {
+        "skilldist": 2,
+        "absorbpercentphysical": 3,
+        "absorbpercentenergy": 6,
+        "imbuementslot": 2
+      }
     }
   ],
   "deferred": [
@@ -786,11 +692,6 @@
       "reason": "special or other slot"
     },
     {
-      "id": 34154,
-      "name": "lion shield",
-      "reason": "special or other slot"
-    },
-    {
       "id": 34331,
       "name": "golden magic longsword",
       "reason": "nonstandard melee item"
@@ -798,20 +699,12 @@
     {
       "id": 36668,
       "name": "eldritch wand",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "perfectshotdamage=65",
-        "perfectshotrange=4"
-      ]
+      "reason": "incomplete native wand data"
     },
     {
       "id": 36669,
       "name": "gilded eldritch wand",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "perfectshotdamage=65",
-        "perfectshotrange=4"
-      ]
+      "reason": "incomplete native wand data"
     },
     {
       "id": 38642,
@@ -834,11 +727,6 @@
         "[\"avatar of steel\",\"cooldown\",[\"900000\"]]",
         "[\"fierce beserk\",\"critical extra damage\",[\"8\"]]"
       ]
-    },
-    {
-      "id": 44636,
-      "name": "stoic iks casque",
-      "reason": "special or other slot"
     },
     {
       "id": 47371,
@@ -3101,32 +2989,6 @@
           "slot": "head"
         },
         {
-          "id": 34154,
-          "name": "lion shield",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "shields",
-            "weapontype": "shield",
-            "absorbpercentphysical": "7",
-            "absorbpercentpoison": "10",
-            "defense": "39",
-            "weight": "6500",
-            "imbuementslot": "1",
-            "script": "moveevent",
-            "level": "250",
-            "slot": "hand",
-            "vocation": "Knight;true, Elite Knight"
-          },
-          "category": "shields",
-          "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 9,
-      "items": [
-        {
           "id": 34331,
           "name": "golden magic longsword",
           "reason": "nonstandard melee item",
@@ -3138,15 +3000,17 @@
           },
           "category": "sword weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 9,
+      "items": [
         {
           "id": 36668,
           "name": "eldritch wand",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "perfectshotdamage=65",
-            "perfectshotrange=4"
-          ],
+          "reason": "incomplete native wand data",
+          "details": [],
           "nativeAttributes": {
             "primarytype": "wands",
             "weapontype": "wand",
@@ -3174,11 +3038,8 @@
         {
           "id": 36669,
           "name": "gilded eldritch wand",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "perfectshotdamage=65",
-            "perfectshotrange=4"
-          ],
+          "reason": "incomplete native wand data",
+          "details": [],
           "nativeAttributes": {
             "primarytype": "wands",
             "description": "Refined by the legendary artisan Gnomaurum",
@@ -3263,29 +3124,6 @@
           },
           "category": "legs",
           "slot": "legs"
-        },
-        {
-          "id": 44636,
-          "name": "stoic iks casque",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "helmets",
-            "armor": "8",
-            "skilldist": "2",
-            "absorbpercentphysical": "3",
-            "absorbpercentenergy": "6",
-            "weight": "3500",
-            "imbuementslot": "2",
-            "augments": "1",
-            "script": "moveevent",
-            "level": "250",
-            "slot": "feet",
-            "vocation": "Paladin;true, Royal Paladin",
-            "augment_details": "[[\"divine missile\", \"base damage\", [\"6\"]]]"
-          },
-          "category": "helmets",
-          "slot": "feet"
         },
         {
           "id": 47371,
@@ -3425,12 +3263,7 @@
           },
           "category": "amulets and necklaces",
           "slot": "neck"
-        }
-      ]
-    },
-    {
-      "batch": 10,
-      "items": [
+        },
         {
           "id": 50155,
           "name": "enchanted merudri brooch",
@@ -3481,7 +3314,12 @@
           },
           "category": "amulets and necklaces",
           "slot": "neck"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 10,
+      "items": [
         {
           "id": 50157,
           "name": "sanguine claws",
@@ -3741,12 +3579,7 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 11,
-      "items": [
+        },
         {
           "id": 50167,
           "name": "cobra bo",
@@ -3795,7 +3628,12 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 11,
+      "items": [
         {
           "id": 50169,
           "name": "eldritch crescent moon spade",
@@ -4044,12 +3882,7 @@
           },
           "category": "legs",
           "slot": "legs"
-        }
-      ]
-    },
-    {
-      "batch": 12,
-      "items": [
+        },
         {
           "id": 50187,
           "name": "legs of wisdom",
@@ -4097,7 +3930,12 @@
           },
           "category": "helmet",
           "slot": "head"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 12,
+      "items": [
         {
           "id": 50189,
           "name": "demon mengu",
@@ -4339,12 +4177,7 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 13,
-      "items": [
+        },
         {
           "id": 50253,
           "name": "siphoning inferniarch claws",
@@ -4396,7 +4229,12 @@
           },
           "category": "armors",
           "slot": "body"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 13,
+      "items": [
         {
           "id": 50255,
           "name": "stoic iks robe",
@@ -4654,12 +4492,7 @@
           },
           "category": "armors",
           "slot": "body"
-        }
-      ]
-    },
-    {
-      "batch": 14,
-      "items": [
+        },
         {
           "id": 50269,
           "name": "legs of enlightenment",
@@ -4709,7 +4542,12 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 14,
+      "items": [
         {
           "id": 50271,
           "name": "fists of enlightenment",
@@ -4971,12 +4809,7 @@
           },
           "category": "armors",
           "slot": "body"
-        }
-      ]
-    },
-    {
-      "batch": 15,
-      "items": [
+        },
         {
           "id": 50291,
           "name": "iks footwraps",
@@ -5027,7 +4860,12 @@
           },
           "category": "helmets",
           "slot": "head"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 15,
+      "items": [
         {
           "id": 51261,
           "name": "norcferatu bonehood",
@@ -5271,12 +5109,7 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 16,
-      "items": [
+        },
         {
           "id": 52348,
           "name": "stag helmet",
@@ -5327,7 +5160,12 @@
           },
           "category": "armors",
           "slot": "body"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 16,
+      "items": [
         {
           "id": 52350,
           "name": "stag plate",
@@ -5576,12 +5414,7 @@
           },
           "category": null,
           "slot": "ammo"
-        }
-      ]
-    },
-    {
-      "batch": 17,
-      "items": [
+        },
         {
           "id": 52781,
           "name": "stag shield refinement plans",
@@ -5610,7 +5443,12 @@
           },
           "category": null,
           "slot": "ammo"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 17,
+      "items": [
         {
           "id": 52824,
           "name": "the broken sword of Eldoran Etzel",
