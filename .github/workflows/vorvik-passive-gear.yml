@@ -1,5 +1,5 @@
 name: VorviK equipment integration
-# Revalidate classification metadata before activation.
+# Revalidate native equip events and supported passive modifiers.
 on:
   push:
     branches: [ilhama-vps-deploy]
