@@ -20,9 +20,9 @@
   "uniqueReferences": 1488,
   "references": 1488,
   "existingIntegrated": 1436,
-  "newIntegrated": 2,
-  "integratedAfter": 1436,
-  "remainingReferenceOnly": 53,
+  "newIntegrated": 3,
+  "integratedAfter": 1437,
+  "remainingReferenceOnly": 52,
   "baseOnlyIntegrated": [
     {
       "id": 904,
@@ -428,6 +428,21 @@
       "chainPending": false,
       "bountyEffectsPending": false,
       "deathProtectionPending": false
+    },
+    {
+      "id": 21445,
+      "name": "war backpack",
+      "questEffectsPending": false,
+      "lightVisualPending": false,
+      "textWritePending": true,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false,
+      "fieldProtectionPending": false,
+      "rechargePending": false,
+      "chainPending": false,
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false,
+      "pendingAugments": []
     },
     {
       "id": 21745,
@@ -1355,9 +1370,9 @@
       "reason": "requires unimplemented dual wielding, elemental bond and Monk spell; not asserted to be exclusively vocation-locked"
     }
   ],
-  "gameplayReviewRemaining": 2,
+  "gameplayReviewRemaining": 1,
   "byReason": {
-    "special or other slot": 7,
+    "special or other slot": 6,
     "unsupported native modifiers": 5,
     "nonstandard melee item": 38,
     "special projectile or test variant": 2,
@@ -1391,6 +1406,17 @@
       "weaponType": "sword",
       "kind": "melee",
       "range": 1,
+      "bonuses": {}
+    },
+    {
+      "id": 21445,
+      "name": "war backpack",
+      "slot": "back",
+      "source": "data/items/items.xml",
+      "weight": 1800,
+      "ornamental": true,
+      "textWritePending": true,
+      "maxtextlen": 99,
       "bonuses": {}
     }
   ],
@@ -1462,11 +1488,6 @@
     {
       "id": 17111,
       "name": "sorcerer and druid staff",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 21445,
-      "name": "war backpack",
       "reason": "special or other slot"
     },
     {
@@ -1872,23 +1893,6 @@
           "slot": "weapon"
         },
         {
-          "id": 21445,
-          "name": "war backpack",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "fansite items",
-            "description": "Carry all you need for battle in it. Sponsored by TibiaWars.com",
-            "writeable": "1",
-            "maxtextlen": "99",
-            "weight": "1800",
-            "script": "moveevent",
-            "slot": "backpack"
-          },
-          "category": "fansite items",
-          "slot": "back"
-        },
-        {
           "id": 26001,
           "name": "plain mayhem bow",
           "reason": "nonstandard melee item",
@@ -1929,12 +1933,7 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 2,
-      "items": [
+        },
         {
           "id": 26004,
           "name": "plain mayhem crossbow",
@@ -1948,7 +1947,12 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "items": [
         {
           "id": 26005,
           "name": "valuable mayhem crossbow",
@@ -2102,12 +2106,7 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 3,
-      "items": [
+        },
         {
           "id": 26035,
           "name": "plain remedy crossbow",
@@ -2121,7 +2120,12 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 3,
+      "items": [
         {
           "id": 26036,
           "name": "valuable remedy crossbow",
@@ -2275,12 +2279,7 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 4,
-      "items": [
+        },
         {
           "id": 26065,
           "name": "plain carving crossbow",
@@ -2294,7 +2293,12 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "items": [
         {
           "id": 26066,
           "name": "valuable carving crossbow",
@@ -2446,12 +2450,7 @@
           },
           "category": "wands",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 5,
-      "items": [
+        },
         {
           "id": 28478,
           "name": "umbral master bow TEST",
@@ -2465,7 +2464,12 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 5,
+      "items": [
         {
           "id": 28479,
           "name": "wand of destruction TEST",
@@ -2777,5 +2781,30 @@
       "PvP deflection remains unimplemented until PvP exists.",
       "Existing VORVIK_IMBUEMENT_ALPHA feature gate retained."
     ]
+  },
+  "warBackpackIntegration": {
+    "id": 21445,
+    "source": "data/items/items.xml",
+    "nativeContainer": false,
+    "behavior": "Equippable ornamental back-slot item; no item-specific storage capacity. Existing default player inventory capacity is preserved.",
+    "textWriting": "pending"
+  },
+  "featherweightReview": {
+    "recipes": [
+      {
+        "id": 70,
+        "percent": 3
+      },
+      {
+        "id": 71,
+        "percent": 8
+      },
+      {
+        "id": 72,
+        "percent": 15
+      }
+    ],
+    "source": "src/creatures/players/player.cpp (Player::getFreeCapacity and imbuement bonusCapacity)",
+    "reason": "Native effects increase weight capacity, not container slots; weight-based pickup capacity is not implemented in the current web gateway. Do not substitute increased slot count."
   }
 }

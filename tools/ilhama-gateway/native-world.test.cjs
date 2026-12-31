@@ -243,3 +243,14 @@ test("Vibrancy uses native removal chances on repeated PvE paralysis",()=>{
   for(const name of ["supportedImbuement","activePieceEffects","imbuementVibrancyChance","refreshQuestSlow"])vm.runInContext(line(name),ctx);
   for(const [recipeId,chance] of [[46,15],[47,25],[48,50]]){const p={equipment:{feet:id},itemSerials:{equipped:{feet:{id,uid:"piece"}}},itemImbuements:{piece:[{recipeId,remainingMs:1000}]}};assert.equal(ctx.imbuementVibrancyChance(p),chance);random=0;assert.equal(ctx.refreshQuestSlow(p,1000,5000,-200),true);assert.equal(p.questSlowUntil,6000);random=(chance-1)/100;assert.equal(ctx.refreshQuestSlow(p,2000,5000,-200),false);assert.equal(p.questSlowUntil,0);assert.equal(p.questSlowAmount,0);ctx.refreshQuestSlow(p,3000,5000,-200);random=chance/100;assert.equal(ctx.refreshQuestSlow(p,4000,5000,-200),true);assert.equal(p.questSlowUntil,9000);p.itemImbuements.piece[0].remainingMs=0;assert.equal(ctx.imbuementVibrancyChance(p),0);random=0;assert.equal(ctx.refreshQuestSlow(p,5000,5000,-200),true);delete p.equipment.feet;assert.equal(ctx.imbuementVibrancyChance(p),0);}
 });
+
+
+test("War Backpack is a native ornamental back-slot item without invented container capacity",()=>{
+  const fs=require("node:fs"),vm=require("node:vm"),path=require("node:path");
+  const source=fs.readFileSync(path.join(__dirname,"server.cjs"),"utf8"),assets=fs.readFileSync(path.join(__dirname,"central-assets.js"),"utf8");
+  const rows=JSON.parse(assets.split("/* VORVIK_DATA_PASSIVE_GEAR_BEGIN\n")[1].split("\nVORVIK_DATA_PASSIVE_GEAR_END */")[0]);
+  const [,g,bonuses]=rows.find(r=>r[0]===21445);assert.equal(g.slot,"back");assert.equal(g.weight,1800);assert.equal(g.ornamental,true);assert.equal(g.containersize,undefined);assert.equal(g.maxtextlen,99);assert.deepEqual(bonuses,{});
+  const fn=source.split("\n").find(l=>l.trimStart().startsWith("function storageLimit("));
+  const limit=vm.runInNewContext("("+fn.trim()+")",{gear:{21445:g,2853:{containersize:8}}});
+  assert.equal(limit({equipment:{back:21445}},"backpack"),limit({equipment:{}},"backpack"));assert.equal(limit({equipment:{back:2853}},"backpack"),8);assert.equal(limit({equipment:{back:21445}},"bag"),15);
+});
