@@ -48,3 +48,5 @@ jobs:
 # Validate native wearable slots, loot bag and separately audit incomplete quest effects.
 
 # Validate corrected native equipment slots and supported Perfect Shot metadata.
+
+# Validate native default wand range and separate noncombat reference entries.
