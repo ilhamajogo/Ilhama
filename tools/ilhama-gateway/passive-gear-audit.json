@@ -1,197 +1,735 @@
 {
   "uniqueReferences": 1573,
   "references": 1573,
-  "existingIntegrated": 1055,
-  "newIntegrated": 8,
-  "integratedAfter": 1063,
-  "remainingReferenceOnly": 511,
+  "existingIntegrated": 1063,
+  "newIntegrated": 32,
+  "integratedAfter": 1095,
+  "remainingReferenceOnly": 479,
   "byReason": {
-    "special or other slot": 229,
-    "unsupported native modifiers": 218,
+    "special or other slot": 131,
+    "special projectile or test variant": 17,
+    "unsupported native modifiers": 249,
     "nonstandard shield": 7,
     "no verified passive accessory effect": 13,
-    "nonstandard melee item": 21,
+    "nonstandard melee item": 39,
     "special behavior in description": 1,
     "extra defense not implemented": 14,
-    "native rule or weight mismatch": 1,
-    "no native defensive value": 7
+    "no native defensive value": 7,
+    "unsupported ranged properties": 1
   },
   "added": [
     {
-      "id": 17109,
-      "name": "mean knight sword",
+      "id": 5803,
+      "name": "arbalest",
       "slot": "weapon",
       "source": "data/items/items.xml",
-      "weight": 2000,
-      "defense": 7,
-      "attack": 14,
+      "weight": 9500,
+      "attack": 2,
+      "level": 75,
       "voc": [
-        "None"
+        "Paladin",
+        "Royal Paladin"
       ],
-      "weaponType": "sword",
-      "kind": "melee",
-      "range": 1,
+      "ammotype": "bolt",
+      "hitchance": 2,
+      "weaponType": "distance",
+      "kind": "bolt",
+      "range": 6,
+      "twoHanded": true,
       "bonuses": {}
     },
     {
-      "id": 20069,
-      "name": "umbral master slayer",
+      "id": 7438,
+      "name": "elvish bow",
       "slot": "weapon",
       "source": "data/items/items.xml",
-      "weight": 9000,
-      "defense": 35,
-      "attack": 54,
+      "weight": 3900,
+      "ammotype": "arrow",
+      "hitchance": 5,
+      "weaponType": "distance",
+      "kind": "arrow",
+      "range": 6,
+      "twoHanded": true,
+      "imbuementslot": 3,
+      "bonuses": {
+        "imbuementslot": 3
+      }
+    },
+    {
+      "id": 8021,
+      "name": "modified crossbow",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 3500,
+      "level": 45,
+      "voc": [
+        "Paladin",
+        "Royal Paladin"
+      ],
+      "ammotype": "bolt",
+      "hitchance": 1,
+      "weaponType": "distance",
+      "kind": "bolt",
+      "range": 5,
+      "twoHanded": true,
+      "imbuementslot": 3,
+      "bonuses": {
+        "imbuementslot": 3
+      }
+    },
+    {
+      "id": 8022,
+      "name": "chain bolter",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 5500,
+      "attack": 4,
+      "level": 60,
+      "voc": [
+        "Paladin",
+        "Royal Paladin"
+      ],
+      "ammotype": "bolt",
+      "weaponType": "distance",
+      "kind": "bolt",
+      "range": 3,
+      "twoHanded": true,
+      "imbuementslot": 3,
+      "bonuses": {
+        "imbuementslot": 3
+      }
+    },
+    {
+      "id": 8023,
+      "name": "royal crossbow",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 12000,
+      "attack": 5,
+      "level": 130,
+      "voc": [
+        "Paladin",
+        "Royal Paladin"
+      ],
+      "ammotype": "bolt",
+      "hitchance": 3,
+      "weaponType": "distance",
+      "kind": "bolt",
+      "range": 6,
+      "twoHanded": true,
+      "imbuementslot": 3,
+      "bonuses": {
+        "imbuementslot": 3
+      }
+    },
+    {
+      "id": 8026,
+      "name": "warsinger bow",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 4500,
+      "attack": 3,
+      "level": 80,
+      "voc": [
+        "Paladin",
+        "Royal Paladin"
+      ],
+      "ammotype": "arrow",
+      "hitchance": 5,
+      "weaponType": "distance",
+      "kind": "arrow",
+      "range": 7,
+      "twoHanded": true,
+      "imbuementslot": 3,
+      "bonuses": {
+        "imbuementslot": 3
+      }
+    },
+    {
+      "id": 8027,
+      "name": "composite hornbow",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 5200,
+      "attack": 3,
+      "level": 50,
+      "voc": [
+        "Paladin",
+        "Royal Paladin"
+      ],
+      "ammotype": "arrow",
+      "hitchance": 2,
+      "weaponType": "distance",
+      "kind": "arrow",
+      "range": 6,
+      "twoHanded": true,
+      "imbuementslot": 3,
+      "bonuses": {
+        "imbuementslot": 3
+      }
+    },
+    {
+      "id": 8029,
+      "name": "silkweaver bow",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 2500,
+      "level": 40,
+      "voc": [
+        "Paladin",
+        "Royal Paladin"
+      ],
+      "ammotype": "arrow",
+      "hitchance": 3,
+      "weaponType": "distance",
+      "kind": "arrow",
+      "range": 6,
+      "twoHanded": true,
+      "imbuementslot": 3,
+      "bonuses": {
+        "imbuementslot": 3
+      }
+    },
+    {
+      "id": 14246,
+      "name": "hive bow",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 4600,
+      "attack": 2,
+      "level": 85,
+      "voc": [
+        "Paladin",
+        "Royal Paladin"
+      ],
+      "ammotype": "arrow",
+      "hitchance": 5,
+      "weaponType": "distance",
+      "kind": "arrow",
+      "range": 6,
+      "twoHanded": true,
+      "imbuementslot": 3,
+      "bonuses": {
+        "imbuementslot": 3
+      }
+    },
+    {
+      "id": 14247,
+      "name": "ornate crossbow",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 9100,
+      "attack": 1,
+      "level": 50,
+      "voc": [
+        "Paladin",
+        "Royal Paladin"
+      ],
+      "ammotype": "bolt",
+      "hitchance": 2,
+      "weaponType": "distance",
+      "kind": "bolt",
+      "range": 6,
+      "twoHanded": true,
+      "bonuses": {}
+    },
+    {
+      "id": 14768,
+      "name": "thorn spitter",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 12600,
+      "attack": 9,
+      "level": 150,
+      "voc": [
+        "Paladin",
+        "Royal Paladin"
+      ],
+      "ammotype": "bolt",
+      "hitchance": 1,
+      "weaponType": "distance",
+      "kind": "bolt",
+      "range": 6,
+      "twoHanded": true,
+      "imbuementslot": 3,
+      "bonuses": {
+        "imbuementslot": 3
+      }
+    },
+    {
+      "id": 16163,
+      "name": "crystal crossbow",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 8400,
+      "attack": 4,
+      "level": 90,
+      "voc": [
+        "Paladin",
+        "Royal Paladin"
+      ],
+      "ammotype": "bolt",
+      "hitchance": 3,
+      "weaponType": "distance",
+      "kind": "bolt",
+      "range": 6,
+      "twoHanded": true,
+      "bonuses": {}
+    },
+    {
+      "id": 16164,
+      "name": "mycological bow",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 4900,
+      "attack": 4,
+      "level": 105,
+      "voc": [
+        "Paladin",
+        "Royal Paladin"
+      ],
+      "ammotype": "arrow",
+      "hitchance": 4,
+      "weaponType": "distance",
+      "kind": "arrow",
+      "range": 6,
+      "twoHanded": true,
+      "imbuementslot": 3,
+      "bonuses": {
+        "imbuementslot": 3
+      }
+    },
+    {
+      "id": 19356,
+      "name": "triple bolt crossbow",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 6200,
+      "attack": 3,
+      "level": 70,
+      "voc": [
+        "Paladin",
+        "Royal Paladin"
+      ],
+      "ammotype": "bolt",
+      "hitchance": 2,
+      "weaponType": "distance",
+      "kind": "bolt",
+      "range": 5,
+      "twoHanded": true,
+      "imbuementslot": 3,
+      "bonuses": {
+        "imbuementslot": 3
+      }
+    },
+    {
+      "id": 19362,
+      "name": "icicle bow",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 4200,
+      "attack": 1,
+      "ammotype": "arrow",
+      "hitchance": 4,
+      "weaponType": "distance",
+      "kind": "arrow",
+      "range": 6,
+      "twoHanded": true,
+      "imbuementslot": 3,
+      "bonuses": {
+        "imbuementslot": 3
+      }
+    },
+    {
+      "id": 20082,
+      "name": "crude umbral bow",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 5000,
+      "attack": 2,
+      "level": 75,
+      "voc": [
+        "Paladin",
+        "Royal Paladin"
+      ],
+      "ammotype": "arrow",
+      "hitchance": 5,
+      "weaponType": "distance",
+      "kind": "arrow",
+      "range": 7,
+      "twoHanded": true,
+      "bonuses": {}
+    },
+    {
+      "id": 20083,
+      "name": "umbral bow",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 4500,
+      "attack": 4,
+      "level": 120,
+      "voc": [
+        "Paladin",
+        "Royal Paladin"
+      ],
+      "ammotype": "arrow",
+      "hitchance": 5,
+      "weaponType": "distance",
+      "kind": "arrow",
+      "range": 7,
+      "twoHanded": true,
+      "imbuementslot": 1,
+      "bonuses": {
+        "imbuementslot": 1
+      }
+    },
+    {
+      "id": 20084,
+      "name": "umbral master bow",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 4000,
+      "attack": 6,
       "level": 250,
       "voc": [
-        "Knight",
-        "Elite Knight"
+        "Paladin",
+        "Royal Paladin"
       ],
-      "weaponType": "sword",
-      "kind": "melee",
-      "range": 1,
+      "ammotype": "arrow",
+      "hitchance": 5,
+      "weaponType": "distance",
+      "kind": "arrow",
+      "range": 7,
       "twoHanded": true,
       "imbuementslot": 2,
       "bonuses": {
-        "skillsword": 3,
+        "skilldist": 3,
         "imbuementslot": 2
       }
     },
     {
-      "id": 20075,
-      "name": "umbral master chopper",
+      "id": 20085,
+      "name": "crude umbral crossbow",
       "slot": "weapon",
       "source": "data/items/items.xml",
-      "weight": 11000,
-      "defense": 34,
-      "attack": 54,
+      "weight": 13000,
+      "attack": 3,
+      "level": 75,
+      "voc": [
+        "Paladin",
+        "Royal Paladin"
+      ],
+      "ammotype": "bolt",
+      "hitchance": 1,
+      "weaponType": "distance",
+      "kind": "bolt",
+      "range": 5,
+      "twoHanded": true,
+      "bonuses": {}
+    },
+    {
+      "id": 20086,
+      "name": "umbral crossbow",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 12500,
+      "attack": 6,
+      "level": 120,
+      "voc": [
+        "Paladin",
+        "Royal Paladin"
+      ],
+      "ammotype": "bolt",
+      "hitchance": 2,
+      "weaponType": "distance",
+      "kind": "bolt",
+      "range": 5,
+      "twoHanded": true,
+      "imbuementslot": 1,
+      "bonuses": {
+        "imbuementslot": 1
+      }
+    },
+    {
+      "id": 20087,
+      "name": "umbral master crossbow",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 12000,
+      "attack": 9,
       "level": 250,
       "voc": [
-        "Knight",
-        "Elite Knight"
+        "Paladin",
+        "Royal Paladin"
       ],
-      "weaponType": "axe",
-      "kind": "melee",
-      "range": 1,
+      "ammotype": "bolt",
+      "hitchance": 4,
+      "weaponType": "distance",
+      "kind": "bolt",
+      "range": 5,
       "twoHanded": true,
       "imbuementslot": 2,
       "bonuses": {
-        "skillaxe": 3,
+        "skilldist": 3,
         "imbuementslot": 2
       }
     },
     {
-      "id": 20081,
-      "name": "umbral master hammer",
+      "id": 22866,
+      "name": "rift bow",
       "slot": "weapon",
       "source": "data/items/items.xml",
-      "weight": 16000,
-      "defense": 34,
-      "attack": 55,
-      "level": 250,
+      "weight": 4100,
+      "attack": 5,
+      "level": 120,
       "voc": [
-        "Knight",
-        "Elite Knight"
+        "Paladin",
+        "Royal Paladin"
       ],
-      "weaponType": "club",
-      "kind": "melee",
-      "range": 1,
+      "ammotype": "arrow",
+      "hitchance": 3,
+      "weaponType": "distance",
+      "kind": "arrow",
+      "range": 7,
       "twoHanded": true,
-      "imbuementslot": 2,
+      "imbuementslot": 3,
       "bonuses": {
-        "skillclub": 3,
-        "imbuementslot": 2
+        "imbuementslot": 3
       }
     },
     {
-      "id": 28723,
-      "name": "falcon longsword",
+      "id": 22867,
+      "name": "rift crossbow",
       "slot": "weapon",
       "source": "data/items/items.xml",
-      "weight": 8200,
-      "defense": 34,
-      "attack": 56,
+      "weight": 13000,
+      "attack": 5,
+      "level": 120,
+      "voc": [
+        "Paladin",
+        "Royal Paladin"
+      ],
+      "ammotype": "bolt",
+      "hitchance": 4,
+      "weaponType": "distance",
+      "kind": "bolt",
+      "range": 5,
+      "twoHanded": true,
+      "imbuementslot": 3,
+      "bonuses": {
+        "imbuementslot": 3
+      }
+    },
+    {
+      "id": 28718,
+      "name": "falcon bow",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 3500,
+      "attack": 7,
       "level": 300,
       "voc": [
-        "Knight",
-        "Elite Knight"
+        "Paladin",
+        "Royal Paladin"
       ],
-      "weaponType": "sword",
-      "kind": "melee",
-      "range": 1,
+      "ammotype": "arrow",
+      "hitchance": 5,
+      "weaponType": "distance",
+      "kind": "arrow",
+      "range": 6,
+      "twoHanded": true,
+      "imbuementslot": 3,
+      "bonuses": {
+        "skilldist": 2,
+        "absorbpercentfire": 5,
+        "imbuementslot": 3
+      }
+    },
+    {
+      "id": 29417,
+      "name": "living vine bow",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 3800,
+      "attack": 6,
+      "level": 220,
+      "voc": [
+        "Paladin",
+        "Royal Paladin"
+      ],
+      "ammotype": "arrow",
+      "hitchance": 4,
+      "weaponType": "distance",
+      "kind": "arrow",
+      "range": 6,
+      "twoHanded": true,
+      "imbuementslot": 3,
+      "bonuses": {
+        "skilldist": 1,
+        "absorbpercentpoison": 4,
+        "imbuementslot": 3
+      }
+    },
+    {
+      "id": 30393,
+      "name": "cobra crossbow",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 4000,
+      "attack": 7,
+      "level": 220,
+      "voc": [
+        "Paladin",
+        "Royal Paladin"
+      ],
+      "ammotype": "bolt",
+      "hitchance": 6,
+      "weaponType": "distance",
+      "kind": "bolt",
+      "range": 6,
       "twoHanded": true,
       "imbuementslot": 2,
       "bonuses": {
-        "skillsword": 4,
-        "absorbpercentpoison": 10,
+        "skilldist": 2,
         "imbuementslot": 2
       }
     },
     {
-      "id": 52333,
-      "name": "crypt splitter",
+      "id": 34150,
+      "name": "lion longbow",
       "slot": "weapon",
       "source": "data/items/items.xml",
-      "weight": 8000,
-      "defense": 33,
-      "attack": 58,
-      "level": 450,
+      "weight": 4800,
+      "attack": 6,
+      "level": 270,
       "voc": [
-        "Knight",
-        "Elite Knight"
+        "Paladin",
+        "Royal Paladin"
       ],
-      "weaponType": "axe",
-      "kind": "melee",
-      "range": 1,
+      "ammotype": "arrow",
+      "hitchance": 6,
+      "weaponType": "distance",
+      "kind": "arrow",
+      "range": 6,
       "twoHanded": true,
       "imbuementslot": 3,
       "bonuses": {
-        "skillaxe": 4,
+        "skilldist": 2,
+        "absorbpercentice": 5,
         "imbuementslot": 3
       }
     },
     {
-      "id": 52334,
-      "name": "crypt breaker",
+      "id": 35518,
+      "name": "jungle bow",
       "slot": "weapon",
       "source": "data/items/items.xml",
-      "weight": 8000,
-      "defense": 33,
-      "attack": 58,
-      "level": 450,
+      "weight": 4700,
+      "attack": 6,
+      "level": 150,
       "voc": [
-        "Knight",
-        "Elite Knight"
+        "Paladin",
+        "Royal Paladin"
       ],
-      "weaponType": "club",
-      "kind": "melee",
-      "range": 1,
+      "ammotype": "arrow",
+      "hitchance": 5,
+      "weaponType": "distance",
+      "kind": "arrow",
+      "range": 6,
+      "twoHanded": true,
+      "imbuementslot": 2,
+      "bonuses": {
+        "skilldist": 1,
+        "absorbpercentphysical": 3,
+        "imbuementslot": 2
+      }
+    },
+    {
+      "id": 39159,
+      "name": "naga crossbow",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 10200,
+      "attack": 8,
+      "level": 300,
+      "voc": [
+        "Paladin",
+        "Royal Paladin"
+      ],
+      "ammotype": "bolt",
+      "hitchance": 6,
+      "weaponType": "distance",
+      "kind": "bolt",
+      "range": 6,
       "twoHanded": true,
       "imbuementslot": 3,
       "bonuses": {
-        "skillclub": 4,
+        "skilldist": 2,
+        "absorbpercentpoison": 4,
         "imbuementslot": 3
       }
     },
     {
-      "id": 52338,
-      "name": "crypt slicer",
+      "id": 49520,
+      "name": "inferniarch bow",
       "slot": "weapon",
       "source": "data/items/items.xml",
-      "weight": 8000,
-      "defense": 33,
-      "attack": 58,
-      "level": 450,
+      "weight": 5600,
+      "attack": 7,
+      "level": 300,
       "voc": [
-        "Knight",
-        "Elite Knight"
+        "Paladin",
+        "Royal Paladin"
       ],
-      "weaponType": "sword",
-      "kind": "melee",
-      "range": 1,
+      "ammotype": "arrow",
+      "hitchance": 5,
+      "weaponType": "distance",
+      "kind": "arrow",
+      "range": 6,
       "twoHanded": true,
       "imbuementslot": 3,
       "bonuses": {
-        "skillsword": 4,
+        "skilldist": 2,
+        "absorbpercentearth": 5,
+        "imbuementslot": 3
+      }
+    },
+    {
+      "id": 51760,
+      "name": "refined bow",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 3250,
+      "ammotype": "arrow",
+      "hitchance": 1,
+      "weaponType": "distance",
+      "kind": "arrow",
+      "range": 6,
+      "twoHanded": true,
+      "bonuses": {}
+    },
+    {
+      "id": 52332,
+      "name": "crypt spine",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 4400,
+      "attack": 8,
+      "level": 450,
+      "voc": [
+        "Paladin",
+        "Royal Paladin"
+      ],
+      "ammotype": "arrow",
+      "hitchance": 5,
+      "weaponType": "distance",
+      "kind": "arrow",
+      "range": 6,
+      "twoHanded": true,
+      "imbuementslot": 3,
+      "bonuses": {
+        "skilldist": 3,
+        "absorbpercentice": 5,
         "imbuementslot": 3
       }
     }
@@ -210,22 +748,22 @@
     {
       "id": 761,
       "name": "flash arrow",
-      "reason": "special or other slot"
+      "reason": "special projectile or test variant"
     },
     {
       "id": 762,
       "name": "shiver arrow",
-      "reason": "special or other slot"
+      "reason": "special projectile or test variant"
     },
     {
       "id": 763,
       "name": "flaming arrow",
-      "reason": "special or other slot"
+      "reason": "special projectile or test variant"
     },
     {
       "id": 774,
       "name": "earth arrow",
-      "reason": "special or other slot"
+      "reason": "special projectile or test variant"
     },
     {
       "id": 814,
@@ -287,12 +825,23 @@
     {
       "id": 1781,
       "name": "small stone",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=smallstone",
+        "maxhitchance=76",
+        "breakchance=3",
+        "conflicting_weapontype=missile"
+      ]
     },
     {
       "id": 2992,
       "name": "snowball",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=snowball",
+        "action=removecount",
+        "conflicting_weapontype=missile"
+      ]
     },
     {
       "id": 3006,
@@ -431,12 +980,24 @@
     {
       "id": 3287,
       "name": "throwing star",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=throwingstar",
+        "maxhitchance=76",
+        "breakchance=10",
+        "conflicting_weapontype=missile"
+      ]
     },
     {
       "id": 3298,
       "name": "throwing knife",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=throwingknife",
+        "maxhitchance=76",
+        "breakchance=7",
+        "conflicting_weapontype=missile"
+      ]
     },
     {
       "id": 3321,
@@ -450,26 +1011,27 @@
     {
       "id": 3347,
       "name": "hunting spear",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=huntingspear",
+        "maxhitchance=80",
+        "breakchance=6",
+        "conflicting_weapontype=missile"
+      ]
     },
     {
       "id": 3448,
       "name": "poison arrow",
-      "reason": "special or other slot"
+      "reason": "special projectile or test variant"
     },
     {
       "id": 3449,
       "name": "burst arrow",
-      "reason": "special or other slot"
+      "reason": "special projectile or test variant"
     },
     {
       "id": 3549,
       "name": "pair of soft boots",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 5803,
-      "name": "arbalest",
       "reason": "special or other slot"
     },
     {
@@ -522,61 +1084,49 @@
     {
       "id": 7366,
       "name": "viper star",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=greenstar",
+        "maxhitchance=76",
+        "hitchance=80"
+      ]
     },
     {
       "id": 7367,
       "name": "enchanted spear",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=enchantedspear",
+        "maxhitchance=80",
+        "breakchance=1",
+        "conflicting_weapontype=missile"
+      ]
     },
     {
       "id": 7368,
       "name": "assassin star",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=redstar",
+        "maxhitchance=96",
+        "breakchance=33",
+        "conflicting_weapontype=missile"
+      ]
     },
     {
       "id": 7378,
       "name": "royal spear",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 7438,
-      "name": "elvish bow",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=royalspear",
+        "maxhitchance=80",
+        "breakchance=3",
+        "conflicting_weapontype=missile"
+      ]
     },
     {
       "id": 7754,
       "name": "Jerom's family necklace",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 8021,
-      "name": "modified crossbow",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 8022,
-      "name": "chain bolter",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 8023,
-      "name": "royal crossbow",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 8026,
-      "name": "warsinger bow",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 8027,
-      "name": "composite hornbow",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 8029,
-      "name": "silkweaver bow",
       "reason": "special or other slot"
     },
     {
@@ -837,7 +1387,12 @@
     {
       "id": 12733,
       "name": "shimmer bow",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "showduration=0",
+        "duration=604800",
+        "decayto=0"
+      ]
     },
     {
       "id": 12737,
@@ -861,24 +1416,9 @@
       "reason": "special or other slot"
     },
     {
-      "id": 14246,
-      "name": "hive bow",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 14247,
-      "name": "ornate crossbow",
-      "reason": "special or other slot"
-    },
-    {
       "id": 14258,
       "name": "depth galea",
       "reason": "special behavior in description"
-    },
-    {
-      "id": 14768,
-      "name": "thorn spitter",
-      "reason": "special or other slot"
     },
     {
       "id": 16108,
@@ -911,7 +1451,7 @@
     {
       "id": 16143,
       "name": "envenomed arrow",
-      "reason": "special or other slot"
+      "reason": "special projectile or test variant"
     },
     {
       "id": 16161,
@@ -922,16 +1462,6 @@
       "id": 16162,
       "name": "mycological mace",
       "reason": "extra defense not implemented"
-    },
-    {
-      "id": 16163,
-      "name": "crystal crossbow",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 16164,
-      "name": "mycological bow",
-      "reason": "special or other slot"
     },
     {
       "id": 16175,
@@ -952,7 +1482,13 @@
     {
       "id": 17110,
       "name": "mean paladin spear",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=spear",
+        "maxhitchance=76",
+        "breakchance=3",
+        "conflicting_weapontype=missile"
+      ]
     },
     {
       "id": 17111,
@@ -962,16 +1498,6 @@
     {
       "id": 18935,
       "name": "vampire's signet ring",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 19356,
-      "name": "triple bolt crossbow",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 19362,
-      "name": "icicle bow",
       "reason": "special or other slot"
     },
     {
@@ -988,36 +1514,6 @@
       "id": 20078,
       "name": "umbral master mace",
       "reason": "extra defense not implemented"
-    },
-    {
-      "id": 20082,
-      "name": "crude umbral bow",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 20083,
-      "name": "umbral bow",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 20084,
-      "name": "umbral master bow",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 20085,
-      "name": "crude umbral crossbow",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 20086,
-      "name": "umbral crossbow",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 20087,
-      "name": "umbral master crossbow",
-      "reason": "special or other slot"
     },
     {
       "id": 20182,
@@ -1042,7 +1538,12 @@
     {
       "id": 21158,
       "name": "glooth spear",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=gloothspear",
+        "breakchance=2",
+        "conflicting_weapontype=missile"
+      ]
     },
     {
       "id": 21178,
@@ -1118,7 +1619,7 @@
     {
       "id": 22119,
       "name": "burst arrow",
-      "reason": "special or other slot"
+      "reason": "special projectile or test variant"
     },
     {
       "id": 22127,
@@ -1169,16 +1670,6 @@
     {
       "id": 22766,
       "name": "Ferumbras' staff",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 22866,
-      "name": "rift bow",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 22867,
-      "name": "rift crossbow",
       "reason": "special or other slot"
     },
     {
@@ -1289,22 +1780,43 @@
     {
       "id": 25735,
       "name": "leaf star",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=leafstar",
+        "maxhitchance=86",
+        "hitchance=90",
+        "breakchance=40",
+        "conflicting_weapontype=missile"
+      ]
     },
     {
       "id": 25757,
       "name": "diamond arrow",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "ammotype=arrow",
+        "decayto=0",
+        "duration=3600",
+        "maxhitchance=100",
+        "shoottype=diamondarrow",
+        "stopduration=0",
+        "showduration=1"
+      ]
     },
     {
       "id": 25758,
       "name": "spectral bolt",
-      "reason": "special or other slot"
+      "reason": "special projectile or test variant"
     },
     {
       "id": 25759,
       "name": "royal star",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=royalstar",
+        "maxhitchance=100",
+        "breakchance=30"
+      ]
     },
     {
       "id": 25760,
@@ -1329,32 +1841,32 @@
     {
       "id": 26001,
       "name": "plain mayhem bow",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26002,
       "name": "valuable mayhem bow",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26003,
       "name": "ornate mayhem bow",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26004,
       "name": "plain mayhem crossbow",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26005,
       "name": "valuable mayhem crossbow",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26006,
       "name": "ornate mayhem crossbow",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26007,
@@ -1389,32 +1901,32 @@
     {
       "id": 26032,
       "name": "plain remedy bow",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26033,
       "name": "valuable remedy bow",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26034,
       "name": "ornate remedy bow",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26035,
       "name": "plain remedy crossbow",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26036,
       "name": "valuable remedy crossbow",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26037,
       "name": "ornate remedy crossbow",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26038,
@@ -1449,32 +1961,32 @@
     {
       "id": 26062,
       "name": "plain carving bow",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26063,
       "name": "valuable carving bow",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26064,
       "name": "ornate carving bow",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26065,
       "name": "plain carving crossbow",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26066,
       "name": "valuable carving crossbow",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26067,
       "name": "ornate carving crossbow",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26068,
@@ -1519,12 +2031,12 @@
     {
       "id": 28466,
       "name": "sorcerer test weapon TEST",
-      "reason": "native rule or weight mismatch"
+      "reason": "special projectile or test variant"
     },
     {
       "id": 28478,
       "name": "umbral master bow TEST",
-      "reason": "special or other slot"
+      "reason": "special projectile or test variant"
     },
     {
       "id": 28479,
@@ -1540,11 +2052,6 @@
       "id": 28494,
       "name": "silver chimes",
       "reason": "no native defensive value"
-    },
-    {
-      "id": 28718,
-      "name": "falcon bow",
-      "reason": "special or other slot"
     },
     {
       "id": 28826,
@@ -1610,11 +2117,6 @@
       ]
     },
     {
-      "id": 29417,
-      "name": "living vine bow",
-      "reason": "special or other slot"
-    },
-    {
       "id": 30181,
       "name": "shield of endless search",
       "reason": "special or other slot"
@@ -1675,11 +2177,6 @@
         "duration=7200",
         "decayto=29429"
       ]
-    },
-    {
-      "id": 30393,
-      "name": "cobra crossbow",
-      "reason": "special or other slot"
     },
     {
       "id": 30398,
@@ -1840,12 +2337,19 @@
     {
       "id": 34088,
       "name": "soulbleeder",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "criticalhitdamage=1000",
+        "criticalhitchance=1000"
+      ]
     },
     {
       "id": 34089,
       "name": "soulpiercer",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "criticalhitdamage=1000"
+      ]
     },
     {
       "id": 34090,
@@ -1867,11 +2371,6 @@
         "lifeleechamount=500",
         "lifeleechchance=100"
       ]
-    },
-    {
-      "id": 34150,
-      "name": "lion longbow",
-      "reason": "special or other slot"
     },
     {
       "id": 34151,
@@ -1909,11 +2408,6 @@
       "reason": "extra defense not implemented"
     },
     {
-      "id": 35518,
-      "name": "jungle bow",
-      "reason": "special or other slot"
-    },
-    {
       "id": 35604,
       "name": "sapphire necklace",
       "reason": "no verified passive accessory effect"
@@ -1946,7 +2440,7 @@
     {
       "id": 35901,
       "name": "diamond arrow",
-      "reason": "special or other slot"
+      "reason": "special projectile or test variant"
     },
     {
       "id": 36656,
@@ -2007,12 +2501,18 @@
     {
       "id": 36664,
       "name": "eldritch bow",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "holymagiclevelpoints=1"
+      ]
     },
     {
       "id": 36665,
       "name": "gilded eldritch bow",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "holymagiclevelpoints=1"
+      ]
     },
     {
       "id": 36668,
@@ -2163,11 +2663,6 @@
       "id": 39157,
       "name": "naga club",
       "reason": "extra defense not implemented"
-    },
-    {
-      "id": 39159,
-      "name": "naga crossbow",
-      "reason": "special or other slot"
     },
     {
       "id": 39162,
@@ -2490,22 +2985,42 @@
     {
       "id": 43877,
       "name": "sanguine bow",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "criticalhitdamage=1200",
+        "criticalhitchance=1000",
+        "augments=1"
+      ]
     },
     {
       "id": 43878,
       "name": "grand sanguine bow",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "criticalhitdamage=1200",
+        "criticalhitchance=1000",
+        "augments=1"
+      ]
     },
     {
       "id": 43879,
       "name": "sanguine crossbow",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "criticalhitdamage=1200",
+        "criticalhitchance=1000",
+        "augments=1"
+      ]
     },
     {
       "id": 43880,
       "name": "grand sanguine crossbow",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "criticalhitdamage=1200",
+        "criticalhitchance=1000",
+        "augments=1"
+      ]
     },
     {
       "id": 43881,
@@ -2765,7 +3280,10 @@
     {
       "id": 47371,
       "name": "amber bow",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "augments=1"
+      ]
     },
     {
       "id": 47372,
@@ -2814,17 +3332,15 @@
     {
       "id": 47377,
       "name": "amber crossbow",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 49520,
-      "name": "inferniarch bow",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "augments=1"
+      ]
     },
     {
       "id": 49522,
       "name": "inferniarch arbalest",
-      "reason": "special or other slot"
+      "reason": "unsupported ranged properties"
     },
     {
       "id": 49528,
@@ -2880,32 +3396,52 @@
     {
       "id": 49858,
       "name": "rending inferniarch bow",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "criticalhitchance=1000",
+        "criticalhitdamage=5800"
+      ]
     },
     {
       "id": 49859,
       "name": "draining inferniarch bow",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "lifeleechamount=2900"
+      ]
     },
     {
       "id": 49860,
       "name": "siphoning inferniarch bow",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "manaleechamount=1000"
+      ]
     },
     {
       "id": 49861,
       "name": "rending inferniarch arbalest",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "criticalhitchance=1000",
+        "criticalhitdamage=5800"
+      ]
     },
     {
       "id": 49862,
       "name": "draining inferniarch arbalest",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "lifeleechamount=2900"
+      ]
     },
     {
       "id": 49863,
       "name": "siphoning inferniarch arbalest",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "manaleechamount=1000"
+      ]
     },
     {
       "id": 49882,
@@ -3561,18 +4097,8 @@
       "reason": "special or other slot"
     },
     {
-      "id": 51760,
-      "name": "refined bow",
-      "reason": "special or other slot"
-    },
-    {
       "id": 51978,
       "name": "bounty talisman",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 52332,
-      "name": "crypt spine",
       "reason": "special or other slot"
     },
     {
@@ -3701,27 +4227,27 @@
     {
       "id": 53168,
       "name": "shatterstorm arrow",
-      "reason": "special or other slot"
+      "reason": "special projectile or test variant"
     },
     {
       "id": 53169,
       "name": "firestorm arrow",
-      "reason": "special or other slot"
+      "reason": "special projectile or test variant"
     },
     {
       "id": 53170,
       "name": "terrastorm arrow",
-      "reason": "special or other slot"
+      "reason": "special projectile or test variant"
     },
     {
       "id": 53171,
       "name": "froststorm arrow",
-      "reason": "special or other slot"
+      "reason": "special projectile or test variant"
     },
     {
       "id": 53172,
       "name": "thunderstorm arrow",
-      "reason": "special or other slot"
+      "reason": "special projectile or test variant"
     }
   ],
   "tests": {
@@ -3732,7 +4258,7 @@
     "assetSize": true
   },
   "limitations": [
-    "Only equipment with supported base mechanics, wands and explicitly supported passive modifiers are enabled. Level restrictions remain mandatory even for native unproperly weapons. Special effects, item upgrades and unsupported Imbuements are not enabled by this import.",
+    "Only equipment with supported base mechanics, wands, standard bows and ammunition, and explicitly supported passive modifiers are enabled. Level restrictions remain mandatory even for native unproperly weapons. Special effects, item upgrades and unsupported Imbuements are not enabled by this import.",
     "No new NPC offers or loot acquisition rules are created."
   ]
 }
