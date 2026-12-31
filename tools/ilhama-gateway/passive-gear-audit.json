@@ -2,20 +2,200 @@
   "uniqueReferences": 1573,
   "references": 1573,
   "existingIntegrated": 1055,
-  "newIntegrated": 0,
-  "integratedAfter": 1055,
-  "remainingReferenceOnly": 519,
+  "newIntegrated": 8,
+  "integratedAfter": 1063,
+  "remainingReferenceOnly": 511,
   "byReason": {
-    "special or other slot": 360,
-    "unsupported native modifiers": 65,
-    "nonstandard melee item": 3,
-    "special native registration": 76,
+    "special or other slot": 229,
+    "unsupported native modifiers": 218,
+    "nonstandard shield": 7,
+    "no verified passive accessory effect": 13,
+    "nonstandard melee item": 21,
     "special behavior in description": 1,
-    "extra defense not implemented": 1,
-    "nonstandard shield": 6,
+    "extra defense not implemented": 14,
+    "native rule or weight mismatch": 1,
     "no native defensive value": 7
   },
-  "added": [],
+  "added": [
+    {
+      "id": 17109,
+      "name": "mean knight sword",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 2000,
+      "defense": 7,
+      "attack": 14,
+      "voc": [
+        "None"
+      ],
+      "weaponType": "sword",
+      "kind": "melee",
+      "range": 1,
+      "bonuses": {}
+    },
+    {
+      "id": 20069,
+      "name": "umbral master slayer",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 9000,
+      "defense": 35,
+      "attack": 54,
+      "level": 250,
+      "voc": [
+        "Knight",
+        "Elite Knight"
+      ],
+      "weaponType": "sword",
+      "kind": "melee",
+      "range": 1,
+      "twoHanded": true,
+      "imbuementslot": 2,
+      "bonuses": {
+        "skillsword": 3,
+        "imbuementslot": 2
+      }
+    },
+    {
+      "id": 20075,
+      "name": "umbral master chopper",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 11000,
+      "defense": 34,
+      "attack": 54,
+      "level": 250,
+      "voc": [
+        "Knight",
+        "Elite Knight"
+      ],
+      "weaponType": "axe",
+      "kind": "melee",
+      "range": 1,
+      "twoHanded": true,
+      "imbuementslot": 2,
+      "bonuses": {
+        "skillaxe": 3,
+        "imbuementslot": 2
+      }
+    },
+    {
+      "id": 20081,
+      "name": "umbral master hammer",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 16000,
+      "defense": 34,
+      "attack": 55,
+      "level": 250,
+      "voc": [
+        "Knight",
+        "Elite Knight"
+      ],
+      "weaponType": "club",
+      "kind": "melee",
+      "range": 1,
+      "twoHanded": true,
+      "imbuementslot": 2,
+      "bonuses": {
+        "skillclub": 3,
+        "imbuementslot": 2
+      }
+    },
+    {
+      "id": 28723,
+      "name": "falcon longsword",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 8200,
+      "defense": 34,
+      "attack": 56,
+      "level": 300,
+      "voc": [
+        "Knight",
+        "Elite Knight"
+      ],
+      "weaponType": "sword",
+      "kind": "melee",
+      "range": 1,
+      "twoHanded": true,
+      "imbuementslot": 2,
+      "bonuses": {
+        "skillsword": 4,
+        "absorbpercentpoison": 10,
+        "imbuementslot": 2
+      }
+    },
+    {
+      "id": 52333,
+      "name": "crypt splitter",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 8000,
+      "defense": 33,
+      "attack": 58,
+      "level": 450,
+      "voc": [
+        "Knight",
+        "Elite Knight"
+      ],
+      "weaponType": "axe",
+      "kind": "melee",
+      "range": 1,
+      "twoHanded": true,
+      "imbuementslot": 3,
+      "bonuses": {
+        "skillaxe": 4,
+        "imbuementslot": 3
+      }
+    },
+    {
+      "id": 52334,
+      "name": "crypt breaker",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 8000,
+      "defense": 33,
+      "attack": 58,
+      "level": 450,
+      "voc": [
+        "Knight",
+        "Elite Knight"
+      ],
+      "weaponType": "club",
+      "kind": "melee",
+      "range": 1,
+      "twoHanded": true,
+      "imbuementslot": 3,
+      "bonuses": {
+        "skillclub": 4,
+        "imbuementslot": 3
+      }
+    },
+    {
+      "id": 52338,
+      "name": "crypt slicer",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 8000,
+      "defense": 33,
+      "attack": 58,
+      "level": 450,
+      "voc": [
+        "Knight",
+        "Elite Knight"
+      ],
+      "weaponType": "sword",
+      "kind": "melee",
+      "range": 1,
+      "twoHanded": true,
+      "imbuementslot": 3,
+      "bonuses": {
+        "skillsword": 4,
+        "imbuementslot": 3
+      }
+    }
+  ],
   "deferred": [
     {
       "id": 653,
@@ -50,22 +230,38 @@
     {
       "id": 814,
       "name": "terra amulet",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "showcharges=1",
+        "charges=200"
+      ]
     },
     {
       "id": 815,
       "name": "glacier amulet",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "showcharges=1",
+        "charges=200"
+      ]
     },
     {
       "id": 816,
       "name": "lightning pendant",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "showcharges=1",
+        "charges=200"
+      ]
     },
     {
       "id": 817,
       "name": "magma amulet",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "showcharges=1",
+        "charges=200"
+      ]
     },
     {
       "id": 904,
@@ -75,12 +271,18 @@
     {
       "id": 907,
       "name": "shapeshifter ring",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "duration=36000"
+      ]
     },
     {
       "id": 908,
       "name": "shapeshifter ring",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "duration=36000"
+      ]
     },
     {
       "id": 1781,
@@ -100,12 +302,20 @@
     {
       "id": 3045,
       "name": "strange talisman",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "showcharges=1",
+        "charges=200"
+      ]
     },
     {
       "id": 3048,
       "name": "might ring",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "showcharges=1",
+        "charges=20"
+      ]
     },
     {
       "id": 3057,
@@ -115,42 +325,74 @@
     {
       "id": 3081,
       "name": "stone skin amulet",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "showcharges=1",
+        "charges=5"
+      ]
     },
     {
       "id": 3082,
       "name": "elven amulet",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "showcharges=1",
+        "charges=50"
+      ]
     },
     {
       "id": 3083,
       "name": "garlic necklace",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "showcharges=1",
+        "charges=150"
+      ]
     },
     {
       "id": 3084,
       "name": "protection amulet",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "showcharges=1",
+        "charges=250"
+      ]
     },
     {
       "id": 3085,
       "name": "dragon necklace",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "showcharges=1",
+        "charges=200"
+      ]
     },
     {
       "id": 3097,
       "name": "dwarven ring",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "stopduration=1",
+        "showduration=1",
+        "transformequipto=3099"
+      ]
     },
     {
       "id": 3099,
       "name": "dwarven ring",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "suppressdrunk=1",
+        "showduration=1",
+        "duration=3600",
+        "transformdeequipto=3097",
+        "decayto=0"
+      ]
     },
     {
       "id": 3101,
       "name": "spellbook",
-      "reason": "special or other slot"
+      "reason": "nonstandard shield"
     },
     {
       "id": 3230,
@@ -233,12 +475,12 @@
     {
       "id": 5940,
       "name": "wolf tooth chain",
-      "reason": "special or other slot"
+      "reason": "no verified passive accessory effect"
     },
     {
       "id": 6093,
       "name": "crystal ring",
-      "reason": "special or other slot"
+      "reason": "no verified passive accessory effect"
     },
     {
       "id": 6107,
@@ -253,12 +495,24 @@
     {
       "id": 6299,
       "name": "death ring",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "stopduration=1",
+        "showduration=1",
+        "transformequipto=6300"
+      ]
     },
     {
       "id": 6300,
       "name": "death ring",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "showduration=1",
+        "skillshield=-10",
+        "duration=480",
+        "transformdeequipto=6299",
+        "decayto=0"
+      ]
     },
     {
       "id": 6529,
@@ -374,7 +628,10 @@
     {
       "id": 8096,
       "name": "hellforged axe",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "chain=0.9"
+      ]
     },
     {
       "id": 9018,
@@ -406,17 +663,29 @@
     {
       "id": 9215,
       "name": "gold medal",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "writeable=1",
+        "maxtextlen=149"
+      ]
     },
     {
       "id": 9216,
       "name": "silver medal",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "writeable=1",
+        "maxtextlen=149"
+      ]
     },
     {
       "id": 9217,
       "name": "bronze medal",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "writeable=1",
+        "maxtextlen=149"
+      ]
     },
     {
       "id": 9221,
@@ -430,12 +699,20 @@
     {
       "id": 9301,
       "name": "bonfire amulet",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "showcharges=1",
+        "charges=5"
+      ]
     },
     {
       "id": 9302,
       "name": "sacred tree amulet",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "showcharges=1",
+        "charges=5"
+      ]
     },
     {
       "id": 9303,
@@ -445,7 +722,11 @@
     {
       "id": 9304,
       "name": "shockwave amulet",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "showcharges=1",
+        "charges=5"
+      ]
     },
     {
       "id": 9392,
@@ -470,12 +751,16 @@
     {
       "id": 9802,
       "name": "friendship amulet",
-      "reason": "special or other slot"
+      "reason": "no verified passive accessory effect"
     },
     {
       "id": 9803,
       "name": "friendship amulet",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "duration=2",
+        "decayto=9802"
+      ]
     },
     {
       "id": 10389,
@@ -510,22 +795,44 @@
     {
       "id": 12669,
       "name": "star ring",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "stopduration=1",
+        "showduration=1",
+        "transformequipto=12670"
+      ]
     },
     {
       "id": 12670,
       "name": "star ring",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "showduration=1",
+        "duration=600",
+        "transformdeequipto=12669",
+        "decayto=0"
+      ]
     },
     {
       "id": 12731,
       "name": "shimmer sword",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "showduration=0",
+        "duration=604800",
+        "decayto=0"
+      ]
     },
     {
       "id": 12732,
       "name": "shimmer rod",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=smallice",
+        "showduration=0",
+        "duration=604800",
+        "decayto=0"
+      ]
     },
     {
       "id": 12733,
@@ -540,7 +847,13 @@
     {
       "id": 12741,
       "name": "shimmer wand",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=energy",
+        "showduration=0",
+        "duration=604800",
+        "decayto=0"
+      ]
     },
     {
       "id": 13990,
@@ -570,17 +883,30 @@
     {
       "id": 16108,
       "name": "gill necklace",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "showcharges=1",
+        "charges=750"
+      ]
     },
     {
       "id": 16113,
       "name": "prismatic necklace",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "showcharges=1",
+        "charges=750"
+      ]
     },
     {
       "id": 16114,
       "name": "prismatic ring",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "stopduration=1",
+        "showduration=1",
+        "transformequipto=16264"
+      ]
     },
     {
       "id": 16143,
@@ -590,12 +916,12 @@
     {
       "id": 16161,
       "name": "crystalline axe",
-      "reason": "special native registration"
+      "reason": "extra defense not implemented"
     },
     {
       "id": 16162,
       "name": "mycological mace",
-      "reason": "special native registration"
+      "reason": "extra defense not implemented"
     },
     {
       "id": 16163,
@@ -610,17 +936,18 @@
     {
       "id": 16175,
       "name": "shiny blade",
-      "reason": "special native registration"
+      "reason": "extra defense not implemented"
     },
     {
       "id": 16264,
       "name": "prismatic ring",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 17109,
-      "name": "mean knight sword",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "showduration=1",
+        "duration=3600",
+        "transformdeequipto=16114",
+        "decayto=0"
+      ]
     },
     {
       "id": 17110,
@@ -650,32 +977,17 @@
     {
       "id": 20066,
       "name": "umbral masterblade",
-      "reason": "special native registration"
-    },
-    {
-      "id": 20069,
-      "name": "umbral master slayer",
-      "reason": "special native registration"
+      "reason": "extra defense not implemented"
     },
     {
       "id": 20072,
       "name": "umbral master axe",
-      "reason": "special native registration"
-    },
-    {
-      "id": 20075,
-      "name": "umbral master chopper",
-      "reason": "special native registration"
+      "reason": "extra defense not implemented"
     },
     {
       "id": 20078,
       "name": "umbral master mace",
-      "reason": "special native registration"
-    },
-    {
-      "id": 20081,
-      "name": "umbral master hammer",
-      "reason": "special native registration"
+      "reason": "extra defense not implemented"
     },
     {
       "id": 20082,
@@ -725,7 +1037,7 @@
     {
       "id": 20342,
       "name": "jade amulet",
-      "reason": "special or other slot"
+      "reason": "no verified passive accessory effect"
     },
     {
       "id": 21158,
@@ -735,27 +1047,43 @@
     {
       "id": 21178,
       "name": "glooth club",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "charges=2",
+        "action=removecharge"
+      ]
     },
     {
       "id": 21179,
       "name": "glooth blade",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "charges=2",
+        "action=removecharge"
+      ]
     },
     {
       "id": 21180,
       "name": "glooth axe",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "charges=2",
+        "action=removecharge"
+      ]
     },
     {
       "id": 21183,
       "name": "glooth amulet",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "showcharges=1",
+        "charges=20"
+      ]
     },
     {
       "id": 21379,
       "name": "strange amulet",
-      "reason": "special or other slot"
+      "reason": "no verified passive accessory effect"
     },
     {
       "id": 21429,
@@ -780,7 +1108,12 @@
     {
       "id": 22061,
       "name": "enchanted werewolf amulet",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "stopduration=1",
+        "showduration=1",
+        "transformequipto=22134"
+      ]
     },
     {
       "id": 22119,
@@ -815,7 +1148,13 @@
     {
       "id": 22134,
       "name": "enchanted werewolf amulet",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "showduration=1",
+        "duration=3600",
+        "decayto=22060",
+        "transformdeequipto=22061"
+      ]
     },
     {
       "id": 22170,
@@ -1020,32 +1359,32 @@
     {
       "id": 26007,
       "name": "plain mayhem wand",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26008,
       "name": "valuable mayhem wand",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26009,
       "name": "ornate mayhem wand",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26010,
       "name": "plain mayhem rod",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26011,
       "name": "valuable mayhem rod",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26012,
       "name": "ornate mayhem rod",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26032,
@@ -1080,32 +1419,32 @@
     {
       "id": 26038,
       "name": "plain remedy wand",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26039,
       "name": "valuable remedy wand",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26040,
       "name": "ornate remedy wand",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26041,
       "name": "plain remedy rod",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26042,
       "name": "valuable remedy rod",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26043,
       "name": "ornate remedy rod",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26062,
@@ -1140,32 +1479,32 @@
     {
       "id": 26068,
       "name": "plain carving wand",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26069,
       "name": "valuable carving wand",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26070,
       "name": "ornate carving wand",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26071,
       "name": "plain carving rod",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26072,
       "name": "valuable carving rod",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 26073,
       "name": "ornate carving rod",
-      "reason": "special or other slot"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 28464,
@@ -1180,7 +1519,7 @@
     {
       "id": 28466,
       "name": "sorcerer test weapon TEST",
-      "reason": "special or other slot"
+      "reason": "native rule or weight mismatch"
     },
     {
       "id": 28478,
@@ -1208,34 +1547,34 @@
       "reason": "special or other slot"
     },
     {
-      "id": 28723,
-      "name": "falcon longsword",
-      "reason": "special native registration"
-    },
-    {
       "id": 28826,
       "name": "deepling fork",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=smallice",
+        "criticalhitdamage=2500",
+        "criticalhitchance=1000"
+      ]
     },
     {
       "id": 28829,
       "name": "rotten demonbone",
-      "reason": "special native registration"
+      "reason": "extra defense not implemented"
     },
     {
       "id": 28830,
       "name": "energized demonbone",
-      "reason": "special native registration"
+      "reason": "extra defense not implemented"
     },
     {
       "id": 28831,
       "name": "unliving demonbone",
-      "reason": "special native registration"
+      "reason": "extra defense not implemented"
     },
     {
       "id": 28832,
       "name": "sulphurous demonbone",
-      "reason": "special native registration"
+      "reason": "extra defense not implemented"
     },
     {
       "id": 28887,
@@ -1298,22 +1637,44 @@
     {
       "id": 30342,
       "name": "enchanted sleep shawl",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "showduration=1",
+        "stopduration=1",
+        "transformequipto=30343"
+      ]
     },
     {
       "id": 30343,
       "name": "enchanted sleep shawl",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "showduration=1",
+        "transformdeequipto=30342",
+        "duration=3600",
+        "decayto=29428"
+      ]
     },
     {
       "id": 30344,
       "name": "enchanted pendulet",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "showduration=1",
+        "stopduration=1",
+        "transformequipto=30345"
+      ]
     },
     {
       "id": 30345,
       "name": "enchanted pendulet",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "showduration=1",
+        "transformdeequipto=30344",
+        "duration=7200",
+        "decayto=29429"
+      ]
     },
     {
       "id": 30393,
@@ -1323,17 +1684,27 @@
     {
       "id": 30398,
       "name": "cobra sword",
-      "reason": "special native registration"
+      "reason": "extra defense not implemented"
     },
     {
       "id": 30399,
       "name": "cobra wand",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=energy",
+        "criticalhitdamage=3500",
+        "criticalhitchance=1000"
+      ]
     },
     {
       "id": 30400,
       "name": "cobra rod",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=smallearth",
+        "lifeleechamount=1800",
+        "lifeleechchance=100"
+      ]
     },
     {
       "id": 30401,
@@ -1343,12 +1714,23 @@
     {
       "id": 30402,
       "name": "enchanted theurgic amulet",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "transformdeequipto=30403",
+        "showduration=1",
+        "duration=7200",
+        "decayto=30401"
+      ]
     },
     {
       "id": 30403,
       "name": "enchanted theurgic amulet",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "transformequipto=30402",
+        "stopduration=1",
+        "showduration=1"
+      ]
     },
     {
       "id": 31263,
@@ -1358,7 +1740,11 @@
     {
       "id": 31268,
       "name": "jade amulet",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "writeable=1",
+        "maxtextlen=99"
+      ]
     },
     {
       "id": 31306,
@@ -1388,12 +1774,23 @@
     {
       "id": 31557,
       "name": "enchanted blister ring",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "stopduration=1",
+        "showduration=1",
+        "transformequipto=31616"
+      ]
     },
     {
       "id": 31616,
       "name": "enchanted blister ring",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "showduration=1",
+        "duration=3600",
+        "transformdeequipto=31557",
+        "decayto=31621"
+      ]
     },
     {
       "id": 32100,
@@ -1403,7 +1800,7 @@
     {
       "id": 32101,
       "name": "traditional neckerchief",
-      "reason": "special or other slot"
+      "reason": "no verified passive accessory effect"
     },
     {
       "id": 32102,
@@ -1453,12 +1850,23 @@
     {
       "id": 34090,
       "name": "soultainter",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=suddendeath",
+        "criticalhitdamage=1000"
+      ]
     },
     {
       "id": 34091,
       "name": "soulhexer",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=smallice",
+        "manaleechamount=300",
+        "manaleechchance=100",
+        "lifeleechamount=500",
+        "lifeleechchance=100"
+      ]
     },
     {
       "id": 34150,
@@ -1468,12 +1876,22 @@
     {
       "id": 34151,
       "name": "lion rod",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=smallice",
+        "criticalhitdamage=3500",
+        "criticalhitchance=1000"
+      ]
     },
     {
       "id": 34152,
       "name": "lion wand",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=smallice",
+        "lifeleechamount=1800",
+        "lifeleechchance=100"
+      ]
     },
     {
       "id": 34154,
@@ -1488,7 +1906,7 @@
     {
       "id": 35515,
       "name": "throwing axe",
-      "reason": "special native registration"
+      "reason": "extra defense not implemented"
     },
     {
       "id": 35518,
@@ -1498,32 +1916,32 @@
     {
       "id": 35604,
       "name": "sapphire necklace",
-      "reason": "special or other slot"
+      "reason": "no verified passive accessory effect"
     },
     {
       "id": 35605,
       "name": "emerald necklace",
-      "reason": "special or other slot"
+      "reason": "no verified passive accessory effect"
     },
     {
       "id": 35606,
       "name": "garnet necklace",
-      "reason": "special or other slot"
+      "reason": "no verified passive accessory effect"
     },
     {
       "id": 35607,
       "name": "diamond necklace",
-      "reason": "special or other slot"
+      "reason": "no verified passive accessory effect"
     },
     {
       "id": 35608,
       "name": "rhodolith necklace",
-      "reason": "special or other slot"
+      "reason": "no verified passive accessory effect"
     },
     {
       "id": 35609,
       "name": "amethyst necklace",
-      "reason": "special or other slot"
+      "reason": "no verified passive accessory effect"
     },
     {
       "id": 35901,
@@ -1541,32 +1959,50 @@
     {
       "id": 36657,
       "name": "eldritch claymore",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "cleavepercent=3"
+      ]
     },
     {
       "id": 36658,
       "name": "gilded eldritch claymore",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "cleavepercent=3"
+      ]
     },
     {
       "id": 36659,
       "name": "eldritch warmace",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "cleavepercent=3"
+      ]
     },
     {
       "id": 36660,
       "name": "gilded eldritch warmace",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "cleavepercent=3"
+      ]
     },
     {
       "id": 36661,
       "name": "eldritch greataxe",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "cleavepercent=3"
+      ]
     },
     {
       "id": 36662,
       "name": "gilded eldritch greataxe",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "cleavepercent=3"
+      ]
     },
     {
       "id": 36664,
@@ -1581,32 +2017,62 @@
     {
       "id": 36668,
       "name": "eldritch wand",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=fire",
+        "firemagiclevelpoints=1",
+        "perfectshotdamage=65",
+        "perfectshotrange=4"
+      ]
     },
     {
       "id": 36669,
       "name": "gilded eldritch wand",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=fire",
+        "firemagiclevelpoints=1",
+        "perfectshotdamage=65",
+        "perfectshotrange=4"
+      ]
     },
     {
       "id": 36672,
       "name": "eldritch folio",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "deathmagiclevelpoints=1",
+        "magicshieldcapacityflat=80",
+        "magicshieldcapacitypercent=8"
+      ]
     },
     {
       "id": 36673,
       "name": "eldritch tome",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "earthmagiclevelpoints=1",
+        "magicshieldcapacityflat=80",
+        "magicshieldcapacitypercent=8"
+      ]
     },
     {
       "id": 36674,
       "name": "eldritch rod",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=ice",
+        "healingmagiclevelpoints=2"
+      ]
     },
     {
       "id": 36675,
       "name": "gilded eldritch rod",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=ice",
+        "healingmagiclevelpoints=2"
+      ]
     },
     {
       "id": 36994,
@@ -1616,7 +2082,7 @@
     {
       "id": 37059,
       "name": "lucky clover amulet",
-      "reason": "special or other slot"
+      "reason": "no verified passive accessory effect"
     },
     {
       "id": 37164,
@@ -1670,7 +2136,11 @@
     {
       "id": 39152,
       "name": "arcanomancer folio",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "firemagiclevelpoints=1",
+        "energymagiclevelpoints=1"
+      ]
     },
     {
       "id": 39153,
@@ -1683,12 +2153,16 @@
     {
       "id": 39154,
       "name": "arboreal tome",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "healingmagiclevelpoints=1",
+        "icemagiclevelpoints=1"
+      ]
     },
     {
       "id": 39157,
       "name": "naga club",
-      "reason": "special native registration"
+      "reason": "extra defense not implemented"
     },
     {
       "id": 39159,
@@ -1698,77 +2172,158 @@
     {
       "id": 39162,
       "name": "naga wand",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=energy",
+        "energymagiclevelpoints=2"
+      ]
     },
     {
       "id": 39163,
       "name": "naga rod",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=smallice",
+        "icemagiclevelpoints=2"
+      ]
     },
     {
       "id": 39177,
       "name": "charged spiritthorn ring",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "transformequipto=39178",
+        "stopduration=1",
+        "showduration=1"
+      ]
     },
     {
       "id": 39178,
       "name": "charged spiritthorn ring",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "transformdeequipto=39177",
+        "showduration=1",
+        "duration=10800",
+        "decayto=39179"
+      ]
     },
     {
       "id": 39180,
       "name": "charged alicorn ring",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "transformequipto=39181",
+        "stopduration=1",
+        "showduration=1"
+      ]
     },
     {
       "id": 39181,
       "name": "charged alicorn ring",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "holymagiclevelpoints=1",
+        "transformdeequipto=39180",
+        "showduration=1",
+        "duration=10800",
+        "decayto=39182"
+      ]
     },
     {
       "id": 39182,
       "name": "alicorn ring",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "holymagiclevelpoints=1"
+      ]
     },
     {
       "id": 39183,
       "name": "charged arcanomancer sigil",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "transformequipto=39184",
+        "stopduration=1",
+        "showduration=1"
+      ]
     },
     {
       "id": 39184,
       "name": "charged arcanomancer sigil",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "firemagiclevelpoints=1",
+        "energymagiclevelpoints=1",
+        "manaleechamount=100",
+        "manaleechchance=100",
+        "transformdeequipto=39183",
+        "showduration=1",
+        "duration=10800",
+        "decayto=39185"
+      ]
     },
     {
       "id": 39185,
       "name": "arcanomancer sigil",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "firemagiclevelpoints=1",
+        "energymagiclevelpoints=1"
+      ]
     },
     {
       "id": 39186,
       "name": "charged arboreal ring",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "transformequipto=39187",
+        "stopduration=1",
+        "showduration=1"
+      ]
     },
     {
       "id": 39187,
       "name": "charged arboreal ring",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "healingmagiclevelpoints=2",
+        "manaleechamount=100",
+        "manaleechchance=100",
+        "transformdeequipto=39186",
+        "showduration=1",
+        "duration=10800",
+        "decayto=39188"
+      ]
     },
     {
       "id": 39188,
       "name": "arboreal ring",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "healingmagiclevelpoints=2"
+      ]
     },
     {
       "id": 39233,
       "name": "enchanted turtle amulet",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "transformequipto=39234",
+        "stopduration=1",
+        "showduration=1"
+      ]
     },
     {
       "id": 39234,
       "name": "enchanted turtle amulet",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "transformdeequipto=39233",
+        "showduration=1",
+        "duration=7200",
+        "decayto=39235"
+      ]
     },
     {
       "id": 40535,
@@ -1796,62 +2351,133 @@
     {
       "id": 43864,
       "name": "sanguine blade",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "manaleechamount=300",
+        "manaleechchance=100",
+        "lifeleechamount=600",
+        "lifeleechchance=100",
+        "augments=1"
+      ]
     },
     {
       "id": 43865,
       "name": "grand sanguine blade",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "manaleechamount=300",
+        "manaleechchance=100",
+        "lifeleechamount=600",
+        "lifeleechchance=100",
+        "augments=1"
+      ]
     },
     {
       "id": 43866,
       "name": "sanguine cudgel",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "manaleechamount=300",
+        "manaleechchance=100",
+        "lifeleechamount=600",
+        "lifeleechchance=100",
+        "augments=1"
+      ]
     },
     {
       "id": 43867,
       "name": "grand sanguine cudgel",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "manaleechamount=300",
+        "manaleechchance=100",
+        "lifeleechamount=600",
+        "lifeleechchance=100",
+        "augments=1"
+      ]
     },
     {
       "id": 43868,
       "name": "sanguine hatchet",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "manaleechamount=300",
+        "manaleechchance=100",
+        "lifeleechamount=600",
+        "lifeleechchance=100",
+        "augments=1"
+      ]
     },
     {
       "id": 43869,
       "name": "grand sanguine hatchet",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "manaleechamount=300",
+        "manaleechchance=100",
+        "lifeleechamount=600",
+        "lifeleechchance=100",
+        "augments=1"
+      ]
     },
     {
       "id": 43870,
       "name": "sanguine razor",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "criticalhitdamage=1000",
+        "augments=1"
+      ]
     },
     {
       "id": 43871,
       "name": "grand sanguine razor",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "criticalhitdamage=1200",
+        "criticalhitchance=1000",
+        "augments=1"
+      ]
     },
     {
       "id": 43872,
       "name": "sanguine bludgeon",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "criticalhitdamage=1200",
+        "criticalhitchance=1000",
+        "augments=1"
+      ]
     },
     {
       "id": 43873,
       "name": "grand sanguine bludgeon",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "criticalhitdamage=1200",
+        "criticalhitchance=1000",
+        "augments=1"
+      ]
     },
     {
       "id": 43874,
       "name": "sanguine battleaxe",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "criticalhitdamage=1200",
+        "criticalhitchance=1000",
+        "augments=1"
+      ]
     },
     {
       "id": 43875,
       "name": "grand sanguine battleaxe",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "criticalhitdamage=1200",
+        "criticalhitchance=1000",
+        "augments=1"
+      ]
     },
     {
       "id": 43876,
@@ -1893,12 +2519,36 @@
     {
       "id": 43882,
       "name": "sanguine coil",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=energy",
+        "manaleechamount=100",
+        "manaleechchance=100",
+        "lifeleechamount=200",
+        "lifeleechchance=100",
+        "firemagiclevelpoints=1",
+        "energymagiclevelpoints=1",
+        "criticalhitdamage=1200",
+        "criticalhitchance=1000",
+        "augments=2"
+      ]
     },
     {
       "id": 43883,
       "name": "grand sanguine coil",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=energy",
+        "manaleechamount=100",
+        "manaleechchance=100",
+        "lifeleechamount=200",
+        "lifeleechchance=100",
+        "firemagiclevelpoints=1",
+        "energymagiclevelpoints=1",
+        "criticalhitdamage=1200",
+        "criticalhitchance=1000",
+        "augments=2"
+      ]
     },
     {
       "id": 43884,
@@ -1912,12 +2562,36 @@
     {
       "id": 43885,
       "name": "sanguine rod",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=earth",
+        "manaleechamount=300",
+        "manaleechchance=100",
+        "lifeleechamount=600",
+        "lifeleechchance=100",
+        "earthmagiclevelpoints=1",
+        "icemagiclevelpoints=1",
+        "criticalhitdamage=500",
+        "criticalhitchance=1000",
+        "augments=2"
+      ]
     },
     {
       "id": 43886,
       "name": "grand sanguine rod",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=earth",
+        "manaleechamount=300",
+        "manaleechchance=100",
+        "lifeleechamount=600",
+        "lifeleechchance=100",
+        "earthmagiclevelpoints=1",
+        "icemagiclevelpoints=1",
+        "criticalhitdamage=500",
+        "criticalhitchance=1000",
+        "augments=2"
+      ]
     },
     {
       "id": 43887,
@@ -2033,12 +2707,22 @@
     {
       "id": 45640,
       "name": "creamy grimoire",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "healingmagiclevelpoints=1",
+        "magicshieldcapacityflat=150",
+        "magicshieldcapacitypercent=3",
+        "augments=1"
+      ]
     },
     {
       "id": 45642,
       "name": "ring of temptation",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "showcharges=1",
+        "charges=200"
+      ]
     },
     {
       "id": 45643,
@@ -2057,17 +2741,26 @@
     {
       "id": 47368,
       "name": "amber slayer",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "augments=1"
+      ]
     },
     {
       "id": 47369,
       "name": "amber greataxe",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "augments=1"
+      ]
     },
     {
       "id": 47370,
       "name": "amber bludgeon",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "augments=1"
+      ]
     },
     {
       "id": 47371,
@@ -2077,27 +2770,46 @@
     {
       "id": 47372,
       "name": "amber wand",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=energy",
+        "energymagiclevelpoints=2",
+        "augments=1"
+      ]
     },
     {
       "id": 47373,
       "name": "amber rod",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=ice",
+        "icemagiclevelpoints=2",
+        "augments=1"
+      ]
     },
     {
       "id": 47374,
       "name": "amber sabre",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "augments=1"
+      ]
     },
     {
       "id": 47375,
       "name": "amber axe",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "augments=1"
+      ]
     },
     {
       "id": 47376,
       "name": "amber cudgel",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "augments=1"
+      ]
     },
     {
       "id": 47377,
@@ -2117,12 +2829,20 @@
     {
       "id": 49528,
       "name": "inferniarch wand",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=death",
+        "firemagiclevelpoints=1"
+      ]
     },
     {
       "id": 49529,
       "name": "inferniarch rod",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=earth",
+        "earthmagiclevelpoints=1"
+      ]
     },
     {
       "id": 49531,
@@ -2190,47 +2910,95 @@
     {
       "id": 49882,
       "name": "rending inferniarch wand",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=death",
+        "firemagiclevelpoints=1",
+        "criticalhitchance=1000",
+        "criticalhitdamage=5800"
+      ]
     },
     {
       "id": 49883,
       "name": "draining inferniarch wand",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=death",
+        "firemagiclevelpoints=1",
+        "lifeleechamount=2900"
+      ]
     },
     {
       "id": 49884,
       "name": "siphoning inferniarch wand",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=death",
+        "firemagiclevelpoints=1",
+        "manaleechamount=1000"
+      ]
     },
     {
       "id": 49885,
       "name": "rending inferniarch rod",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=earth",
+        "earthmagiclevelpoints=1",
+        "criticalhitchance=1000",
+        "criticalhitdamage=5800"
+      ]
     },
     {
       "id": 49886,
       "name": "draining inferniarch rod",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=earth",
+        "earthmagiclevelpoints=1",
+        "lifeleechamount=2900"
+      ]
     },
     {
       "id": 49887,
       "name": "siphoning inferniarch rod",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "shoottype=earth",
+        "earthmagiclevelpoints=1",
+        "manaleechamount=1000"
+      ]
     },
     {
       "id": 50146,
       "name": "sanguine trousers",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "mantra=10",
+        "augments=1"
+      ]
     },
     {
       "id": 50147,
       "name": "charged ethereal ring",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "transformequipto=50148",
+        "stopduration=1",
+        "showduration=1"
+      ]
     },
     {
       "id": 50148,
       "name": "charged ethereal ring",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "mantra=2",
+        "transformdeequipto=50147",
+        "showduration=1",
+        "duration=10800",
+        "decayto=39182"
+      ]
     },
     {
       "id": 50150,
@@ -2255,17 +3023,32 @@
     {
       "id": 50154,
       "name": "enchanted merudri brooch",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "transformequipto=50155",
+        "stopduration=1",
+        "showduration=1"
+      ]
     },
     {
       "id": 50155,
       "name": "enchanted merudri brooch",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "mantra=2",
+        "transformdeequipto=50154",
+        "showduration=1",
+        "duration=7200",
+        "decayto=50156"
+      ]
     },
     {
       "id": 50156,
       "name": "merudri brooch",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "mantra=2"
+      ]
     },
     {
       "id": 50157,
@@ -2365,22 +3148,34 @@
     {
       "id": 50184,
       "name": "mutant hide trousers",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "mantra=8"
+      ]
     },
     {
       "id": 50185,
       "name": "jade legs",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "mantra=6"
+      ]
     },
     {
       "id": 50186,
       "name": "jungle survivor legs",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "mantra=5"
+      ]
     },
     {
       "id": 50187,
       "name": "legs of wisdom",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "mantra=5"
+      ]
     },
     {
       "id": 50188,
@@ -2431,7 +3226,10 @@
     {
       "id": 50195,
       "name": "harmony amulet",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "mantra=2"
+      ]
     },
     {
       "id": 50239,
@@ -2461,62 +3259,105 @@
     {
       "id": 50254,
       "name": "soulgarb",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "mantra=19"
+      ]
     },
     {
       "id": 50255,
       "name": "stoic iks robe",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "mantra=16",
+        "augments=1"
+      ]
     },
     {
       "id": 50257,
       "name": "plain monk robe",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "mantra=7"
+      ]
     },
     {
       "id": 50258,
       "name": "monk robe",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "mantra=9"
+      ]
     },
     {
       "id": 50259,
       "name": "zaoan monk robe",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "mantra=11",
+        "augments=1"
+      ]
     },
     {
       "id": 50260,
       "name": "death oyoroi",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "mantra=16"
+      ]
     },
     {
       "id": 50261,
       "name": "merudri nanbando",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "mantra=13",
+        "augments=1"
+      ]
     },
     {
       "id": 50262,
       "name": "naga tanko",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "mantra=15",
+        "augments=1"
+      ]
     },
     {
       "id": 50263,
       "name": "merudri scale mail",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "mantra=13"
+      ]
     },
     {
       "id": 50264,
       "name": "merudri battle mail",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "mantra=17",
+        "augments=1"
+      ]
     },
     {
       "id": 50268,
       "name": "robe of enlightenment",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "mantra=15",
+        "augments=1"
+      ]
     },
     {
       "id": 50269,
       "name": "legs of enlightenment",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "mantra=3",
+        "augments=1"
+      ]
     },
     {
       "id": 50270,
@@ -2550,37 +3391,58 @@
     {
       "id": 50275,
       "name": "ghazbaran oyoroi",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "mantra=12"
+      ]
     },
     {
       "id": 50276,
       "name": "gnomish cuirass",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "mantra=14"
+      ]
     },
     {
       "id": 50277,
       "name": "leaf robe",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "mantra=14"
+      ]
     },
     {
       "id": 50278,
       "name": "magma robe",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "mantra=14"
+      ]
     },
     {
       "id": 50279,
       "name": "energy robe",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "mantra=14"
+      ]
     },
     {
       "id": 50280,
       "name": "ice robe",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "mantra=14"
+      ]
     },
     {
       "id": 50291,
       "name": "iks footwraps",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "augments=1"
+      ]
     },
     {
       "id": 51260,
@@ -2679,12 +3541,19 @@
     {
       "id": 51295,
       "name": "genesis serenity armor",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "mantra=17"
+      ]
     },
     {
       "id": 51299,
       "name": "genesis serenity legs",
-      "reason": "special native registration"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "mantra=11",
+        "augments=1"
+      ]
     },
     {
       "id": 51308,
@@ -2707,24 +3576,9 @@
       "reason": "special or other slot"
     },
     {
-      "id": 52333,
-      "name": "crypt splitter",
-      "reason": "special native registration"
-    },
-    {
-      "id": 52334,
-      "name": "crypt breaker",
-      "reason": "special native registration"
-    },
-    {
       "id": 52335,
       "name": "crypt strike",
       "reason": "special or other slot"
-    },
-    {
-      "id": 52338,
-      "name": "crypt slicer",
-      "reason": "special native registration"
     },
     {
       "id": 52348,
@@ -2790,12 +3644,18 @@
     {
       "id": 52355,
       "name": "stag spellbook",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "augments=1"
+      ]
     },
     {
       "id": 52356,
       "name": "stag scrolls",
-      "reason": "special or other slot"
+      "reason": "unsupported native modifiers",
+      "details": [
+        "augments=1"
+      ]
     },
     {
       "id": 52357,
@@ -2872,7 +3732,7 @@
     "assetSize": true
   },
   "limitations": [
-    "Only armor, shields, melee and explicitly supported passive modifiers are enabled. Special effects, item upgrades and unsupported Imbuements are not enabled by this import.",
+    "Only equipment with supported base mechanics, wands and explicitly supported passive modifiers are enabled. Level restrictions remain mandatory even for native unproperly weapons. Special effects, item upgrades and unsupported Imbuements are not enabled by this import.",
     "No new NPC offers or loot acquisition rules are created."
   ]
 }
