@@ -1,5 +1,5 @@
 name: VorviK equipment integration
-# Integrate verified magic shield capacity, reflection and wand projectile visuals.
+# Integrate native melee cleave effects and validate equipment.
 on:
   push:
     branches: [ilhama-vps-deploy]
