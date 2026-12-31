@@ -62,3 +62,5 @@ jobs:
 # Validate base equipment with explicitly audited unresolved native spell augments.
 
 # Reconcile timed equipment and current-vocation exclusions in the final audit.
+
+# Verify original ammunition registrations and timed stack persistence.
