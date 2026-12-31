@@ -1,52 +1,14 @@
 {
-  "newPairs": 1,
+  "newPairs": 0,
   "newIntegrated": 2,
-  "upgradedDecay": [],
-  "expirationTargetsAdded": 1,
-  "integratedAfter": 1414,
-  "remainingReferenceOnly": 75,
-  "added": [
-    {
-      "inactive": 9019,
-      "active": 9018,
-      "ms": 3600000,
-      "hp": 0,
-      "mp": 0,
-      "hpTick": 6000,
-      "mpTick": 6000,
-      "inactiveGear": {
-        "name": "firewalker boots",
-        "slot": "feet",
-        "source": "data/items/items.xml",
-        "weight": 950,
-        "level": 130,
-        "armor": 2,
-        "duration": 3600,
-        "fieldProtectionPending": true
-      },
-      "activeGear": {
-        "name": "firewalker boots",
-        "slot": "feet",
-        "source": "data/items/items.xml",
-        "weight": 950,
-        "level": 130,
-        "armor": 2,
-        "duration": 3600,
-        "fieldProtectionPending": true,
-        "fieldAbsorbPercentFire": 90
-      },
-      "bonuses": {},
-      "decayTo": 9020,
-      "decayGear": {
-        "name": "worn firewalker boots",
-        "slot": "feet",
-        "source": "data/items/items.xml",
-        "weight": 950,
-        "expiredOnly": true
-      },
-      "decayBonuses": {}
-    }
+  "upgradedDecay": [
+    30401,
+    32636
   ],
+  "expirationTargetsAdded": 0,
+  "integratedAfter": 1432,
+  "remainingReferenceOnly": 57,
+  "added": [],
   "deferred": [
     {
       "id": 3097,
@@ -55,12 +17,6 @@
       "details": [
         "suppressdrunk"
       ]
-    },
-    {
-      "id": 11542,
-      "name": "fish tail",
-      "reason": "pair mismatch or unsupported stop behavior",
-      "details": []
     },
     {
       "id": 12669,
