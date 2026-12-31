@@ -1,5 +1,5 @@
 name: VorviK timed equipment integration
-# Validate native shielding skill modifiers.
+# Validate reversible timed armor and shield pairs.
 on:
   push:
     branches: [ilhama-vps-deploy]
