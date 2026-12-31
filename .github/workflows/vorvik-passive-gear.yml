@@ -1,5 +1,5 @@
 name: VorviK equipment integration
-# Import supported native spell augments and audit every remaining record in batches of twelve.
+# Validate elemental projectiles, weapons and native accessory slots.
 on:
   push:
     branches: [ilhama-vps-deploy]
