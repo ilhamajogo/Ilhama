@@ -1,736 +1,268 @@
 {
   "uniqueReferences": 1573,
   "references": 1573,
-  "existingIntegrated": 1063,
-  "newIntegrated": 32,
-  "integratedAfter": 1095,
-  "remainingReferenceOnly": 479,
+  "existingIntegrated": 1095,
+  "newIntegrated": 17,
+  "integratedAfter": 1112,
+  "remainingReferenceOnly": 462,
   "byReason": {
     "special or other slot": 131,
     "special projectile or test variant": 17,
-    "unsupported native modifiers": 249,
+    "unsupported native modifiers": 231,
     "nonstandard shield": 7,
     "no verified passive accessory effect": 13,
     "nonstandard melee item": 39,
-    "special behavior in description": 1,
+    "special behavior in description": 2,
     "extra defense not implemented": 14,
     "no native defensive value": 7,
     "unsupported ranged properties": 1
   },
   "added": [
     {
-      "id": 5803,
-      "name": "arbalest",
-      "slot": "weapon",
+      "id": 814,
+      "name": "terra amulet",
+      "slot": "neck",
       "source": "data/items/items.xml",
-      "weight": 9500,
-      "attack": 2,
-      "level": 75,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "bolt",
-      "hitchance": 2,
-      "weaponType": "distance",
-      "kind": "bolt",
-      "range": 6,
-      "twoHanded": true,
-      "bonuses": {}
-    },
-    {
-      "id": 7438,
-      "name": "elvish bow",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 3900,
-      "ammotype": "arrow",
-      "hitchance": 5,
-      "weaponType": "distance",
-      "kind": "arrow",
-      "range": 6,
-      "twoHanded": true,
-      "imbuementslot": 3,
-      "bonuses": {
-        "imbuementslot": 3
-      }
-    },
-    {
-      "id": 8021,
-      "name": "modified crossbow",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 3500,
-      "level": 45,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "bolt",
-      "hitchance": 1,
-      "weaponType": "distance",
-      "kind": "bolt",
-      "range": 5,
-      "twoHanded": true,
-      "imbuementslot": 3,
-      "bonuses": {
-        "imbuementslot": 3
-      }
-    },
-    {
-      "id": 8022,
-      "name": "chain bolter",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 5500,
-      "attack": 4,
+      "weight": 500,
       "level": 60,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "bolt",
-      "weaponType": "distance",
-      "kind": "bolt",
-      "range": 3,
-      "twoHanded": true,
-      "imbuementslot": 3,
+      "charges": 200,
+      "chargeResistance": true,
       "bonuses": {
-        "imbuementslot": 3
+        "absorbpercentpoison": 20,
+        "absorbpercentfire": -10
       }
     },
     {
-      "id": 8023,
-      "name": "royal crossbow",
-      "slot": "weapon",
+      "id": 815,
+      "name": "glacier amulet",
+      "slot": "neck",
       "source": "data/items/items.xml",
-      "weight": 12000,
-      "attack": 5,
-      "level": 130,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "bolt",
-      "hitchance": 3,
-      "weaponType": "distance",
-      "kind": "bolt",
-      "range": 6,
-      "twoHanded": true,
-      "imbuementslot": 3,
+      "weight": 500,
+      "level": 60,
+      "charges": 200,
+      "chargeResistance": true,
       "bonuses": {
-        "imbuementslot": 3
+        "absorbpercentice": 20,
+        "absorbpercentenergy": -10
       }
     },
     {
-      "id": 8026,
-      "name": "warsinger bow",
-      "slot": "weapon",
+      "id": 816,
+      "name": "lightning pendant",
+      "slot": "neck",
       "source": "data/items/items.xml",
-      "weight": 4500,
-      "attack": 3,
-      "level": 80,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "arrow",
-      "hitchance": 5,
-      "weaponType": "distance",
-      "kind": "arrow",
-      "range": 7,
-      "twoHanded": true,
-      "imbuementslot": 3,
+      "weight": 500,
+      "level": 60,
+      "charges": 200,
+      "chargeResistance": true,
       "bonuses": {
-        "imbuementslot": 3
+        "absorbpercentpoison": -10,
+        "absorbpercentenergy": 20
       }
     },
     {
-      "id": 8027,
-      "name": "composite hornbow",
-      "slot": "weapon",
+      "id": 817,
+      "name": "magma amulet",
+      "slot": "neck",
       "source": "data/items/items.xml",
-      "weight": 5200,
-      "attack": 3,
-      "level": 50,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "arrow",
-      "hitchance": 2,
-      "weaponType": "distance",
-      "kind": "arrow",
-      "range": 6,
-      "twoHanded": true,
-      "imbuementslot": 3,
+      "weight": 500,
+      "level": 60,
+      "charges": 200,
+      "chargeResistance": true,
       "bonuses": {
-        "imbuementslot": 3
+        "absorbpercentfire": 20,
+        "absorbpercentice": -10
       }
     },
     {
-      "id": 8029,
-      "name": "silkweaver bow",
-      "slot": "weapon",
+      "id": 3045,
+      "name": "strange talisman",
+      "slot": "neck",
       "source": "data/items/items.xml",
-      "weight": 2500,
-      "level": 40,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "arrow",
-      "hitchance": 3,
-      "weaponType": "distance",
-      "kind": "arrow",
-      "range": 6,
-      "twoHanded": true,
-      "imbuementslot": 3,
+      "weight": 290,
+      "charges": 200,
+      "chargeResistance": true,
       "bonuses": {
-        "imbuementslot": 3
+        "absorbpercentenergy": 10
       }
     },
     {
-      "id": 14246,
-      "name": "hive bow",
-      "slot": "weapon",
+      "id": 3048,
+      "name": "might ring",
+      "slot": "ring",
       "source": "data/items/items.xml",
-      "weight": 4600,
-      "attack": 2,
-      "level": 85,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "arrow",
-      "hitchance": 5,
-      "weaponType": "distance",
-      "kind": "arrow",
-      "range": 6,
-      "twoHanded": true,
-      "imbuementslot": 3,
+      "weight": 100,
+      "charges": 20,
+      "chargeResistance": true,
       "bonuses": {
-        "imbuementslot": 3
+        "absorbpercentphysical": 20,
+        "absorbpercentpoison": 20,
+        "absorbpercentfire": 20,
+        "absorbpercentice": 20,
+        "absorbpercentenergy": 20,
+        "absorbpercentdeath": 20,
+        "absorbpercentholy": 20
       }
     },
     {
-      "id": 14247,
-      "name": "ornate crossbow",
-      "slot": "weapon",
+      "id": 3081,
+      "name": "stone skin amulet",
+      "slot": "neck",
       "source": "data/items/items.xml",
-      "weight": 9100,
-      "attack": 1,
-      "level": 50,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "bolt",
-      "hitchance": 2,
-      "weaponType": "distance",
-      "kind": "bolt",
-      "range": 6,
-      "twoHanded": true,
-      "bonuses": {}
-    },
-    {
-      "id": 14768,
-      "name": "thorn spitter",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 12600,
-      "attack": 9,
-      "level": 150,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "bolt",
-      "hitchance": 1,
-      "weaponType": "distance",
-      "kind": "bolt",
-      "range": 6,
-      "twoHanded": true,
-      "imbuementslot": 3,
+      "weight": 700,
+      "charges": 5,
+      "chargeResistance": true,
       "bonuses": {
-        "imbuementslot": 3
+        "absorbpercentphysical": 80,
+        "absorbpercentdeath": 80
       }
     },
     {
-      "id": 16163,
-      "name": "crystal crossbow",
-      "slot": "weapon",
+      "id": 3082,
+      "name": "elven amulet",
+      "slot": "neck",
       "source": "data/items/items.xml",
-      "weight": 8400,
-      "attack": 4,
-      "level": 90,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "bolt",
-      "hitchance": 3,
-      "weaponType": "distance",
-      "kind": "bolt",
-      "range": 6,
-      "twoHanded": true,
-      "bonuses": {}
-    },
-    {
-      "id": 16164,
-      "name": "mycological bow",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 4900,
-      "attack": 4,
-      "level": 105,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "arrow",
-      "hitchance": 4,
-      "weaponType": "distance",
-      "kind": "arrow",
-      "range": 6,
-      "twoHanded": true,
-      "imbuementslot": 3,
+      "weight": 270,
+      "charges": 50,
+      "chargeResistance": true,
       "bonuses": {
-        "imbuementslot": 3
-      }
-    },
-    {
-      "id": 19356,
-      "name": "triple bolt crossbow",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 6200,
-      "attack": 3,
-      "level": 70,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "bolt",
-      "hitchance": 2,
-      "weaponType": "distance",
-      "kind": "bolt",
-      "range": 5,
-      "twoHanded": true,
-      "imbuementslot": 3,
-      "bonuses": {
-        "imbuementslot": 3
-      }
-    },
-    {
-      "id": 19362,
-      "name": "icicle bow",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 4200,
-      "attack": 1,
-      "ammotype": "arrow",
-      "hitchance": 4,
-      "weaponType": "distance",
-      "kind": "arrow",
-      "range": 6,
-      "twoHanded": true,
-      "imbuementslot": 3,
-      "bonuses": {
-        "imbuementslot": 3
-      }
-    },
-    {
-      "id": 20082,
-      "name": "crude umbral bow",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 5000,
-      "attack": 2,
-      "level": 75,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "arrow",
-      "hitchance": 5,
-      "weaponType": "distance",
-      "kind": "arrow",
-      "range": 7,
-      "twoHanded": true,
-      "bonuses": {}
-    },
-    {
-      "id": 20083,
-      "name": "umbral bow",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 4500,
-      "attack": 4,
-      "level": 120,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "arrow",
-      "hitchance": 5,
-      "weaponType": "distance",
-      "kind": "arrow",
-      "range": 7,
-      "twoHanded": true,
-      "imbuementslot": 1,
-      "bonuses": {
-        "imbuementslot": 1
-      }
-    },
-    {
-      "id": 20084,
-      "name": "umbral master bow",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 4000,
-      "attack": 6,
-      "level": 250,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "arrow",
-      "hitchance": 5,
-      "weaponType": "distance",
-      "kind": "arrow",
-      "range": 7,
-      "twoHanded": true,
-      "imbuementslot": 2,
-      "bonuses": {
-        "skilldist": 3,
-        "imbuementslot": 2
-      }
-    },
-    {
-      "id": 20085,
-      "name": "crude umbral crossbow",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 13000,
-      "attack": 3,
-      "level": 75,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "bolt",
-      "hitchance": 1,
-      "weaponType": "distance",
-      "kind": "bolt",
-      "range": 5,
-      "twoHanded": true,
-      "bonuses": {}
-    },
-    {
-      "id": 20086,
-      "name": "umbral crossbow",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 12500,
-      "attack": 6,
-      "level": 120,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "bolt",
-      "hitchance": 2,
-      "weaponType": "distance",
-      "kind": "bolt",
-      "range": 5,
-      "twoHanded": true,
-      "imbuementslot": 1,
-      "bonuses": {
-        "imbuementslot": 1
-      }
-    },
-    {
-      "id": 20087,
-      "name": "umbral master crossbow",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 12000,
-      "attack": 9,
-      "level": 250,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "bolt",
-      "hitchance": 4,
-      "weaponType": "distance",
-      "kind": "bolt",
-      "range": 5,
-      "twoHanded": true,
-      "imbuementslot": 2,
-      "bonuses": {
-        "skilldist": 3,
-        "imbuementslot": 2
-      }
-    },
-    {
-      "id": 22866,
-      "name": "rift bow",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 4100,
-      "attack": 5,
-      "level": 120,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "arrow",
-      "hitchance": 3,
-      "weaponType": "distance",
-      "kind": "arrow",
-      "range": 7,
-      "twoHanded": true,
-      "imbuementslot": 3,
-      "bonuses": {
-        "imbuementslot": 3
-      }
-    },
-    {
-      "id": 22867,
-      "name": "rift crossbow",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 13000,
-      "attack": 5,
-      "level": 120,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "bolt",
-      "hitchance": 4,
-      "weaponType": "distance",
-      "kind": "bolt",
-      "range": 5,
-      "twoHanded": true,
-      "imbuementslot": 3,
-      "bonuses": {
-        "imbuementslot": 3
-      }
-    },
-    {
-      "id": 28718,
-      "name": "falcon bow",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 3500,
-      "attack": 7,
-      "level": 300,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "arrow",
-      "hitchance": 5,
-      "weaponType": "distance",
-      "kind": "arrow",
-      "range": 6,
-      "twoHanded": true,
-      "imbuementslot": 3,
-      "bonuses": {
-        "skilldist": 2,
+        "absorbpercentphysical": 5,
+        "absorbpercentpoison": 5,
         "absorbpercentfire": 5,
-        "imbuementslot": 3
-      }
-    },
-    {
-      "id": 29417,
-      "name": "living vine bow",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 3800,
-      "attack": 6,
-      "level": 220,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "arrow",
-      "hitchance": 4,
-      "weaponType": "distance",
-      "kind": "arrow",
-      "range": 6,
-      "twoHanded": true,
-      "imbuementslot": 3,
-      "bonuses": {
-        "skilldist": 1,
-        "absorbpercentpoison": 4,
-        "imbuementslot": 3
-      }
-    },
-    {
-      "id": 30393,
-      "name": "cobra crossbow",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 4000,
-      "attack": 7,
-      "level": 220,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "bolt",
-      "hitchance": 6,
-      "weaponType": "distance",
-      "kind": "bolt",
-      "range": 6,
-      "twoHanded": true,
-      "imbuementslot": 2,
-      "bonuses": {
-        "skilldist": 2,
-        "imbuementslot": 2
-      }
-    },
-    {
-      "id": 34150,
-      "name": "lion longbow",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 4800,
-      "attack": 6,
-      "level": 270,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "arrow",
-      "hitchance": 6,
-      "weaponType": "distance",
-      "kind": "arrow",
-      "range": 6,
-      "twoHanded": true,
-      "imbuementslot": 3,
-      "bonuses": {
-        "skilldist": 2,
         "absorbpercentice": 5,
-        "imbuementslot": 3
+        "absorbpercentenergy": 5,
+        "absorbpercentdeath": 5,
+        "absorbpercentholy": 5
       }
     },
     {
-      "id": 35518,
-      "name": "jungle bow",
-      "slot": "weapon",
+      "id": 3083,
+      "name": "garlic necklace",
+      "slot": "neck",
       "source": "data/items/items.xml",
-      "weight": 4700,
-      "attack": 6,
+      "weight": 380,
+      "charges": 150,
+      "chargeResistance": true,
+      "bonuses": {
+        "absorbpercentlifedrain": 20
+      }
+    },
+    {
+      "id": 3084,
+      "name": "protection amulet",
+      "slot": "neck",
+      "source": "data/items/items.xml",
+      "weight": 550,
+      "charges": 250,
+      "chargeResistance": true,
+      "bonuses": {
+        "absorbpercentphysical": 6
+      }
+    },
+    {
+      "id": 3085,
+      "name": "dragon necklace",
+      "slot": "neck",
+      "source": "data/items/items.xml",
+      "weight": 630,
+      "charges": 200,
+      "chargeResistance": true,
+      "bonuses": {
+        "absorbpercentfire": 8
+      }
+    },
+    {
+      "id": 9301,
+      "name": "bonfire amulet",
+      "slot": "neck",
+      "source": "data/items/items.xml",
+      "weight": 700,
+      "level": 80,
+      "charges": 5,
+      "chargeResistance": true,
+      "bonuses": {
+        "absorbpercentphysical": 60,
+        "absorbpercentfire": 40
+      }
+    },
+    {
+      "id": 9302,
+      "name": "sacred tree amulet",
+      "slot": "neck",
+      "source": "data/items/items.xml",
+      "weight": 700,
+      "level": 80,
+      "charges": 5,
+      "chargeResistance": true,
+      "bonuses": {
+        "absorbpercentphysical": 60,
+        "absorbpercentpoison": 40
+      }
+    },
+    {
+      "id": 16108,
+      "name": "gill necklace",
+      "slot": "neck",
+      "source": "data/items/items.xml",
+      "weight": 410,
       "level": 150,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "arrow",
-      "hitchance": 5,
-      "weaponType": "distance",
-      "kind": "arrow",
-      "range": 6,
-      "twoHanded": true,
-      "imbuementslot": 2,
+      "charges": 750,
+      "chargeResistance": true,
       "bonuses": {
-        "skilldist": 1,
-        "absorbpercentphysical": 3,
-        "imbuementslot": 2
+        "absorbpercentphysical": 15,
+        "absorbpercentpoison": 10
       }
     },
     {
-      "id": 39159,
-      "name": "naga crossbow",
-      "slot": "weapon",
+      "id": 16113,
+      "name": "prismatic necklace",
+      "slot": "neck",
       "source": "data/items/items.xml",
-      "weight": 10200,
-      "attack": 8,
-      "level": 300,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "bolt",
-      "hitchance": 6,
-      "weaponType": "distance",
-      "kind": "bolt",
-      "range": 6,
-      "twoHanded": true,
-      "imbuementslot": 3,
+      "weight": 650,
+      "level": 150,
+      "charges": 750,
+      "chargeResistance": true,
       "bonuses": {
-        "skilldist": 2,
-        "absorbpercentpoison": 4,
-        "imbuementslot": 3
+        "absorbpercentphysical": 10,
+        "absorbpercentenergy": 15
       }
     },
     {
-      "id": 49520,
-      "name": "inferniarch bow",
-      "slot": "weapon",
+      "id": 21183,
+      "name": "glooth amulet",
+      "slot": "neck",
       "source": "data/items/items.xml",
-      "weight": 5600,
-      "attack": 7,
-      "level": 300,
+      "weight": 220,
+      "level": 75,
       "voc": [
-        "Paladin",
-        "Royal Paladin"
+        "Sorcerer",
+        "Druid",
+        "Master Sorcerer",
+        "Elder Druid"
       ],
-      "ammotype": "arrow",
-      "hitchance": 5,
-      "weaponType": "distance",
-      "kind": "arrow",
-      "range": 6,
-      "twoHanded": true,
-      "imbuementslot": 3,
+      "charges": 20,
+      "chargeResistance": true,
       "bonuses": {
-        "skilldist": 2,
-        "absorbpercentearth": 5,
-        "imbuementslot": 3
+        "absorbpercentphysical": 10,
+        "absorbpercentpoison": 10,
+        "absorbpercentfire": 10,
+        "absorbpercentice": 10,
+        "absorbpercentenergy": 10,
+        "absorbpercentdeath": 10,
+        "absorbpercentholy": 10
       }
     },
     {
-      "id": 51760,
-      "name": "refined bow",
-      "slot": "weapon",
+      "id": 45642,
+      "name": "ring of temptation",
+      "slot": "ring",
       "source": "data/items/items.xml",
-      "weight": 3250,
-      "ammotype": "arrow",
-      "hitchance": 1,
-      "weaponType": "distance",
-      "kind": "arrow",
-      "range": 6,
-      "twoHanded": true,
-      "bonuses": {}
-    },
-    {
-      "id": 52332,
-      "name": "crypt spine",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 4400,
-      "attack": 8,
-      "level": 450,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "arrow",
-      "hitchance": 5,
-      "weaponType": "distance",
-      "kind": "arrow",
-      "range": 6,
-      "twoHanded": true,
-      "imbuementslot": 3,
+      "weight": 80,
+      "level": 100,
+      "charges": 200,
+      "chargeResistance": true,
       "bonuses": {
-        "skilldist": 3,
-        "absorbpercentice": 5,
-        "imbuementslot": 3
+        "absorbpercentmanadrain": 30
       }
     }
   ],
@@ -764,42 +296,6 @@
       "id": 774,
       "name": "earth arrow",
       "reason": "special projectile or test variant"
-    },
-    {
-      "id": 814,
-      "name": "terra amulet",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "showcharges=1",
-        "charges=200"
-      ]
-    },
-    {
-      "id": 815,
-      "name": "glacier amulet",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "showcharges=1",
-        "charges=200"
-      ]
-    },
-    {
-      "id": 816,
-      "name": "lightning pendant",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "showcharges=1",
-        "charges=200"
-      ]
-    },
-    {
-      "id": 817,
-      "name": "magma amulet",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "showcharges=1",
-        "charges=200"
-      ]
     },
     {
       "id": 904,
@@ -849,72 +345,9 @@
       "reason": "special or other slot"
     },
     {
-      "id": 3045,
-      "name": "strange talisman",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "showcharges=1",
-        "charges=200"
-      ]
-    },
-    {
-      "id": 3048,
-      "name": "might ring",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "showcharges=1",
-        "charges=20"
-      ]
-    },
-    {
       "id": 3057,
       "name": "amulet of loss",
       "reason": "special or other slot"
-    },
-    {
-      "id": 3081,
-      "name": "stone skin amulet",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "showcharges=1",
-        "charges=5"
-      ]
-    },
-    {
-      "id": 3082,
-      "name": "elven amulet",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "showcharges=1",
-        "charges=50"
-      ]
-    },
-    {
-      "id": 3083,
-      "name": "garlic necklace",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "showcharges=1",
-        "charges=150"
-      ]
-    },
-    {
-      "id": 3084,
-      "name": "protection amulet",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "showcharges=1",
-        "charges=250"
-      ]
-    },
-    {
-      "id": 3085,
-      "name": "dragon necklace",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "showcharges=1",
-        "charges=200"
-      ]
     },
     {
       "id": 3097,
@@ -1247,24 +680,6 @@
       ]
     },
     {
-      "id": 9301,
-      "name": "bonfire amulet",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "showcharges=1",
-        "charges=5"
-      ]
-    },
-    {
-      "id": 9302,
-      "name": "sacred tree amulet",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "showcharges=1",
-        "charges=5"
-      ]
-    },
-    {
       "id": 9303,
       "name": "leviathan's amulet",
       "reason": "special or other slot"
@@ -1272,11 +687,7 @@
     {
       "id": 9304,
       "name": "shockwave amulet",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "showcharges=1",
-        "charges=5"
-      ]
+      "reason": "special behavior in description"
     },
     {
       "id": 9392,
@@ -1421,24 +832,6 @@
       "reason": "special behavior in description"
     },
     {
-      "id": 16108,
-      "name": "gill necklace",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "showcharges=1",
-        "charges=750"
-      ]
-    },
-    {
-      "id": 16113,
-      "name": "prismatic necklace",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "showcharges=1",
-        "charges=750"
-      ]
-    },
-    {
       "id": 16114,
       "name": "prismatic ring",
       "reason": "unsupported native modifiers",
@@ -1570,15 +963,6 @@
       "details": [
         "charges=2",
         "action=removecharge"
-      ]
-    },
-    {
-      "id": 21183,
-      "name": "glooth amulet",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "showcharges=1",
-        "charges=20"
       ]
     },
     {
@@ -3231,15 +2615,6 @@
       ]
     },
     {
-      "id": 45642,
-      "name": "ring of temptation",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "showcharges=1",
-        "charges=200"
-      ]
-    },
-    {
       "id": 45643,
       "name": "biscuit barrier",
       "reason": "unsupported native modifiers",
@@ -4258,7 +3633,7 @@
     "assetSize": true
   },
   "limitations": [
-    "Only equipment with supported base mechanics, wands, standard bows and ammunition, and explicitly supported passive modifiers are enabled. Level restrictions remain mandatory even for native unproperly weapons. Special effects, item upgrades and unsupported Imbuements are not enabled by this import.",
+    "Only equipment with supported base mechanics, wands, standard bows and ammunition, resistance accessories with native charges, and explicitly supported passive modifiers are enabled. Level restrictions remain mandatory even for native unproperly weapons. Special effects, item upgrades and unsupported Imbuements are not enabled by this import.",
     "No new NPC offers or loot acquisition rules are created."
   ]
 }
