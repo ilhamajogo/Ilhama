@@ -1,13 +1,13 @@
 {
   "uniqueReferences": 1573,
   "references": 1573,
-  "existingIntegrated": 1294,
-  "newIntegrated": 5,
-  "integratedAfter": 1294,
-  "remainingReferenceOnly": 280,
+  "existingIntegrated": 1299,
+  "newIntegrated": 10,
+  "integratedAfter": 1304,
+  "remainingReferenceOnly": 270,
   "byReason": {
     "special or other slot": 91,
-    "unsupported native modifiers": 72,
+    "unsupported native modifiers": 62,
     "unverified imbuement compatibility": 1,
     "special projectile or test variant": 12,
     "no verified passive accessory effect": 7,
@@ -19,124 +19,175 @@
   },
   "added": [
     {
-      "id": 3284,
-      "name": "ice rapier",
+      "id": 1781,
+      "name": "small stone",
       "slot": "weapon",
       "source": "data/items/items.xml",
-      "weight": 1500,
-      "defense": 1,
-      "attack": 42,
-      "weaponType": "sword",
-      "kind": "melee",
-      "range": 1,
-      "elementAttack": 18,
-      "elementType": "ICEDAMAGE",
-      "charges": 1,
-      "attackCharges": true,
+      "weight": 360,
+      "attack": 5,
+      "weaponType": "distance",
+      "kind": "spear",
+      "range": 4,
+      "nativeProjectile": true,
+      "breakChance": 3,
+      "missile": 10,
+      "maxhitchance": 76,
       "bonuses": {}
     },
     {
-      "id": 21178,
-      "name": "glooth club",
+      "id": 3287,
+      "name": "throwing star",
       "slot": "weapon",
       "source": "data/items/items.xml",
-      "weight": 1900,
-      "defense": 1,
-      "attack": 39,
-      "level": 75,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "weaponType": "club",
-      "kind": "melee",
-      "range": 1,
-      "twoHanded": true,
-      "elementAttack": 26,
+      "weight": 200,
+      "attack": 30,
+      "weaponType": "distance",
+      "kind": "spear",
+      "range": 4,
+      "nativeProjectile": true,
+      "breakChance": 10,
+      "missile": 8,
+      "maxhitchance": 76,
+      "bonuses": {}
+    },
+    {
+      "id": 3298,
+      "name": "throwing knife",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 500,
+      "attack": 25,
+      "weaponType": "distance",
+      "kind": "spear",
+      "range": 4,
+      "nativeProjectile": true,
+      "breakChance": 7,
+      "missile": 9,
+      "maxhitchance": 76,
+      "bonuses": {}
+    },
+    {
+      "id": 3347,
+      "name": "hunting spear",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 2200,
+      "attack": 32,
+      "level": 20,
+      "weaponType": "distance",
+      "kind": "spear",
+      "range": 3,
+      "nativeProjectile": true,
+      "breakChance": 6,
+      "missile": 17,
+      "maxhitchance": 80,
+      "bonuses": {}
+    },
+    {
+      "id": 7367,
+      "name": "enchanted spear",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 2000,
+      "attack": 38,
+      "level": 42,
+      "weaponType": "distance",
+      "kind": "spear",
+      "range": 4,
+      "nativeProjectile": true,
+      "breakChance": 1,
+      "missile": 18,
+      "maxhitchance": 80,
+      "bonuses": {}
+    },
+    {
+      "id": 7368,
+      "name": "assassin star",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 200,
+      "attack": 65,
+      "level": 80,
+      "weaponType": "distance",
+      "kind": "spear",
+      "range": 4,
+      "nativeProjectile": true,
+      "breakChance": 33,
+      "missile": 19,
+      "maxhitchance": 96,
+      "bonuses": {}
+    },
+    {
+      "id": 7378,
+      "name": "royal spear",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 2500,
+      "attack": 35,
+      "level": 25,
+      "weaponType": "distance",
+      "kind": "spear",
+      "range": 3,
+      "nativeProjectile": true,
+      "breakChance": 3,
+      "missile": 21,
+      "maxhitchance": 80,
+      "bonuses": {}
+    },
+    {
+      "id": 21158,
+      "name": "glooth spear",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 2600,
+      "attack": 55,
+      "level": 60,
+      "weaponType": "distance",
+      "kind": "spear",
+      "range": 3,
+      "nativeProjectile": true,
+      "breakChance": 2,
+      "missile": 53,
+      "bonuses": {}
+    },
+    {
+      "id": 25735,
+      "name": "leaf star",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 200,
+      "attack": 48,
+      "level": 60,
+      "weaponType": "distance",
+      "kind": "spear",
+      "range": 5,
+      "nativeProjectile": true,
+      "breakChance": 40,
+      "missile": 56,
+      "hitchance": 90,
+      "maxhitchance": 86,
+      "elementAttack": 2,
       "elementType": "EARTHDAMAGE",
-      "charges": 2,
-      "attackCharges": true,
       "bonuses": {}
     },
     {
-      "id": 21179,
-      "name": "glooth blade",
+      "id": 25759,
+      "name": "royal star",
       "slot": "weapon",
       "source": "data/items/items.xml",
-      "weight": 1900,
-      "defense": 1,
-      "attack": 39,
-      "level": 75,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "weaponType": "sword",
-      "kind": "melee",
-      "range": 1,
-      "twoHanded": true,
-      "elementAttack": 26,
-      "elementType": "EARTHDAMAGE",
-      "charges": 2,
-      "attackCharges": true,
+      "weight": 220,
+      "attack": 64,
+      "level": 120,
+      "weaponType": "distance",
+      "kind": "spear",
+      "range": 5,
+      "nativeProjectile": true,
+      "breakChance": 30,
+      "missile": 59,
+      "maxhitchance": 100,
+      "elementAttack": 2,
+      "elementType": "FIREDAMAGE",
       "bonuses": {}
-    },
-    {
-      "id": 21180,
-      "name": "glooth axe",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 1900,
-      "defense": 1,
-      "attack": 39,
-      "level": 75,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "weaponType": "axe",
-      "kind": "melee",
-      "range": 1,
-      "twoHanded": true,
-      "elementAttack": 26,
-      "elementType": "EARTHDAMAGE",
-      "charges": 2,
-      "attackCharges": true,
-      "bonuses": {}
-    },
-    {
-      "id": 45643,
-      "name": "biscuit barrier",
-      "slot": "shield",
-      "source": "data/items/items.xml",
-      "weight": 5200,
-      "defense": 36,
-      "level": 200,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "augments": [
-        {
-          "spell": "wound cleansing",
-          "type": "basehealing",
-          "value": 17
-        }
-      ],
-      "regen": {
-        "hp": 4,
-        "mp": 16,
-        "hpTick": 5000,
-        "mpTick": 5000
-      },
-      "imbuementslot": 1,
-      "bonuses": {
-        "skillshield": 2,
-        "absorbpercentphysical": 3,
-        "absorbpercentfire": 5,
-        "lifeleechamount": 200,
-        "imbuementslot": 1
-      }
     }
   ],
   "deferred": [
@@ -169,17 +220,6 @@
       "reason": "unsupported native modifiers",
       "details": [
         "duration=36000"
-      ]
-    },
-    {
-      "id": 1781,
-      "name": "small stone",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "shoottype=smallstone",
-        "maxhitchance=76",
-        "breakchance=3",
-        "conflicting_weapontype=missile"
       ]
     },
     {
@@ -245,45 +285,12 @@
       "reason": "special or other slot"
     },
     {
-      "id": 3287,
-      "name": "throwing star",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "shoottype=throwingstar",
-        "maxhitchance=76",
-        "breakchance=10",
-        "conflicting_weapontype=missile"
-      ]
-    },
-    {
-      "id": 3298,
-      "name": "throwing knife",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "shoottype=throwingknife",
-        "maxhitchance=76",
-        "breakchance=7",
-        "conflicting_weapontype=missile"
-      ]
-    },
-    {
       "id": 3321,
       "name": "enchanted staff",
       "reason": "unsupported native modifiers",
       "details": [
         "duration=60",
         "decayto=3289"
-      ]
-    },
-    {
-      "id": 3347,
-      "name": "hunting spear",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "shoottype=huntingspear",
-        "maxhitchance=80",
-        "breakchance=6",
-        "conflicting_weapontype=missile"
       ]
     },
     {
@@ -324,39 +331,6 @@
         "shoottype=greenstar",
         "maxhitchance=76",
         "hitchance=80"
-      ]
-    },
-    {
-      "id": 7367,
-      "name": "enchanted spear",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "shoottype=enchantedspear",
-        "maxhitchance=80",
-        "breakchance=1",
-        "conflicting_weapontype=missile"
-      ]
-    },
-    {
-      "id": 7368,
-      "name": "assassin star",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "shoottype=redstar",
-        "maxhitchance=96",
-        "breakchance=33",
-        "conflicting_weapontype=missile"
-      ]
-    },
-    {
-      "id": 7378,
-      "name": "royal spear",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "shoottype=royalspear",
-        "maxhitchance=80",
-        "breakchance=3",
-        "conflicting_weapontype=missile"
       ]
     },
     {
@@ -653,16 +627,6 @@
       "reason": "no verified passive accessory effect"
     },
     {
-      "id": 21158,
-      "name": "glooth spear",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "shoottype=gloothspear",
-        "breakchance=2",
-        "conflicting_weapontype=missile"
-      ]
-    },
-    {
       "id": 21379,
       "name": "strange amulet",
       "reason": "no verified passive accessory effect"
@@ -738,18 +702,6 @@
       "reason": "special or other slot"
     },
     {
-      "id": 25735,
-      "name": "leaf star",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "shoottype=leafstar",
-        "maxhitchance=86",
-        "hitchance=90",
-        "breakchance=40",
-        "conflicting_weapontype=missile"
-      ]
-    },
-    {
       "id": 25757,
       "name": "diamond arrow",
       "reason": "unsupported native modifiers",
@@ -767,16 +719,6 @@
       "id": 25758,
       "name": "spectral bolt",
       "reason": "special projectile or test variant"
-    },
-    {
-      "id": 25759,
-      "name": "royal star",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "shoottype=royalstar",
-        "maxhitchance=100",
-        "breakchance=30"
-      ]
     },
     {
       "id": 25760,
@@ -2045,32 +1987,6 @@
           "slot": "ring"
         },
         {
-          "id": 1781,
-          "name": "small stone",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "shoottype=smallstone",
-            "maxhitchance=76",
-            "breakchance=3",
-            "conflicting_weapontype=missile"
-          ],
-          "nativeAttributes": {
-            "primarytype": "distance weapons",
-            "weapontype": "distance",
-            "shoottype": "smallstone",
-            "maxhitchance": "76",
-            "range": "4",
-            "attack": "5",
-            "weight": "360",
-            "script": "moveevent;weapon",
-            "breakchance": "3",
-            "conflicting_weapontype": "missile",
-            "slot": "hand"
-          },
-          "category": "distance weapons",
-          "slot": "weapon"
-        },
-        {
           "id": 2992,
           "name": "snowball",
           "reason": "unsupported native modifiers",
@@ -2180,12 +2096,7 @@
           },
           "category": "spellbooks",
           "slot": "shield"
-        }
-      ]
-    },
-    {
-      "batch": 2,
-      "items": [
+        },
         {
           "id": 3230,
           "name": "full helmet of the ancients",
@@ -2202,7 +2113,12 @@
           },
           "category": null,
           "slot": "head"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "items": [
         {
           "id": 3245,
           "name": "ring of wishes",
@@ -2232,58 +2148,6 @@
           "slot": "feet"
         },
         {
-          "id": 3287,
-          "name": "throwing star",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "shoottype=throwingstar",
-            "maxhitchance=76",
-            "breakchance=10",
-            "conflicting_weapontype=missile"
-          ],
-          "nativeAttributes": {
-            "primarytype": "distance weapons",
-            "weapontype": "distance",
-            "shoottype": "throwingstar",
-            "maxhitchance": "76",
-            "range": "4",
-            "attack": "30",
-            "weight": "200",
-            "script": "moveevent;weapon",
-            "breakchance": "10",
-            "conflicting_weapontype": "missile",
-            "slot": "hand"
-          },
-          "category": "distance weapons",
-          "slot": "weapon"
-        },
-        {
-          "id": 3298,
-          "name": "throwing knife",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "shoottype=throwingknife",
-            "maxhitchance=76",
-            "breakchance=7",
-            "conflicting_weapontype=missile"
-          ],
-          "nativeAttributes": {
-            "primarytype": "distance weapons",
-            "weapontype": "distance",
-            "shoottype": "throwingknife",
-            "maxhitchance": "76",
-            "range": "4",
-            "attack": "25",
-            "weight": "500",
-            "script": "moveevent;weapon",
-            "breakchance": "7",
-            "conflicting_weapontype": "missile",
-            "slot": "hand"
-          },
-          "category": "distance weapons",
-          "slot": "weapon"
-        },
-        {
           "id": 3321,
           "name": "enchanted staff",
           "reason": "unsupported native modifiers",
@@ -2305,34 +2169,6 @@
             "slot": "hand"
           },
           "category": "club weapons",
-          "slot": "weapon"
-        },
-        {
-          "id": 3347,
-          "name": "hunting spear",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "shoottype=huntingspear",
-            "maxhitchance=80",
-            "breakchance=6",
-            "conflicting_weapontype=missile"
-          ],
-          "nativeAttributes": {
-            "primarytype": "distance weapons",
-            "weapontype": "distance",
-            "shoottype": "huntingspear",
-            "maxhitchance": "80",
-            "range": "3",
-            "attack": "32",
-            "weight": "2200",
-            "script": "moveevent;weapon",
-            "breakchance": "6",
-            "level": "20",
-            "unproperly": "true",
-            "conflicting_weapontype": "missile",
-            "slot": "hand"
-          },
-          "category": "distance weapons",
           "slot": "weapon"
         },
         {
@@ -2409,12 +2245,7 @@
           },
           "category": "club weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 3,
-      "items": [
+        },
         {
           "id": 6120,
           "name": "Dragha's spellbook",
@@ -2454,90 +2285,6 @@
           "slot": "weapon"
         },
         {
-          "id": 7367,
-          "name": "enchanted spear",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "shoottype=enchantedspear",
-            "maxhitchance=80",
-            "breakchance=1",
-            "conflicting_weapontype=missile"
-          ],
-          "nativeAttributes": {
-            "primarytype": "distance weapons",
-            "weapontype": "distance",
-            "shoottype": "enchantedspear",
-            "maxhitchance": "80",
-            "range": "4",
-            "attack": "38",
-            "weight": "2000",
-            "script": "moveevent;weapon",
-            "breakchance": "1",
-            "level": "42",
-            "unproperly": "true",
-            "conflicting_weapontype": "missile",
-            "slot": "hand"
-          },
-          "category": "distance weapons",
-          "slot": "weapon"
-        },
-        {
-          "id": 7368,
-          "name": "assassin star",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "shoottype=redstar",
-            "maxhitchance=96",
-            "breakchance=33",
-            "conflicting_weapontype=missile"
-          ],
-          "nativeAttributes": {
-            "primarytype": "distance weapons",
-            "weapontype": "distance",
-            "shoottype": "redstar",
-            "maxhitchance": "96",
-            "range": "4",
-            "attack": "65",
-            "weight": "200",
-            "script": "moveevent;weapon",
-            "breakchance": "33",
-            "level": "80",
-            "unproperly": "true",
-            "conflicting_weapontype": "missile",
-            "slot": "hand"
-          },
-          "category": "distance weapons",
-          "slot": "weapon"
-        },
-        {
-          "id": 7378,
-          "name": "royal spear",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "shoottype=royalspear",
-            "maxhitchance=80",
-            "breakchance=3",
-            "conflicting_weapontype=missile"
-          ],
-          "nativeAttributes": {
-            "primarytype": "distance weapons",
-            "weapontype": "distance",
-            "shoottype": "royalspear",
-            "maxhitchance": "80",
-            "range": "3",
-            "attack": "35",
-            "weight": "2500",
-            "script": "moveevent;weapon",
-            "breakchance": "3",
-            "level": "25",
-            "unproperly": "true",
-            "conflicting_weapontype": "missile",
-            "slot": "hand"
-          },
-          "category": "distance weapons",
-          "slot": "weapon"
-        },
-        {
           "id": 7754,
           "name": "Jerom's family necklace",
           "reason": "special or other slot",
@@ -2562,7 +2309,12 @@
           },
           "category": null,
           "slot": "body"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 3,
+      "items": [
         {
           "id": 8078,
           "name": "fiery rainbow shield",
@@ -2688,12 +2440,7 @@
           },
           "category": "axe weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 4,
-      "items": [
+        },
         {
           "id": 9018,
           "name": "firewalker boots",
@@ -2843,7 +2590,12 @@
           },
           "category": "amulets and necklaces",
           "slot": "neck"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "items": [
         {
           "id": 9392,
           "name": "claw of 'The Noxious Spawn'",
@@ -2925,12 +2677,7 @@
           },
           "category": "amulets and necklaces",
           "slot": "neck"
-        }
-      ]
-    },
-    {
-      "batch": 5,
-      "items": [
+        },
         {
           "id": 9803,
           "name": "friendship amulet",
@@ -3049,7 +2796,12 @@
           },
           "category": null,
           "slot": "back"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 5,
+      "items": [
         {
           "id": 12669,
           "name": "star ring",
@@ -3186,12 +2938,7 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 6,
-      "items": [
+        },
         {
           "id": 12737,
           "name": "broken ring of ending",
@@ -3331,7 +3078,12 @@
           },
           "category": null,
           "slot": "ring"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 6,
+      "items": [
         {
           "id": 20209,
           "name": "unstable ring of ending",
@@ -3376,32 +3128,6 @@
           "slot": "neck"
         },
         {
-          "id": 21158,
-          "name": "glooth spear",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "shoottype=gloothspear",
-            "breakchance=2",
-            "conflicting_weapontype=missile"
-          ],
-          "nativeAttributes": {
-            "primarytype": "distance weapons",
-            "weapontype": "distance",
-            "shoottype": "gloothspear",
-            "range": "3",
-            "attack": "55",
-            "weight": "2600",
-            "script": "moveevent;weapon",
-            "breakchance": "2",
-            "level": "60",
-            "unproperly": "true",
-            "conflicting_weapontype": "missile",
-            "slot": "hand"
-          },
-          "category": "distance weapons",
-          "slot": "weapon"
-        },
-        {
           "id": 21379,
           "name": "strange amulet",
           "reason": "no verified passive accessory effect",
@@ -3413,12 +3139,7 @@
           },
           "category": "amulets and necklaces",
           "slot": "neck"
-        }
-      ]
-    },
-    {
-      "batch": 7,
-      "items": [
+        },
         {
           "id": 21439,
           "name": "Lion's Heart",
@@ -3567,7 +3288,12 @@
           },
           "category": null,
           "slot": "head"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 7,
+      "items": [
         {
           "id": 22132,
           "name": "enchanted werewolf helmet",
@@ -3654,12 +3380,7 @@
           },
           "category": null,
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 8,
-      "items": [
+        },
         {
           "id": 22889,
           "name": "shield of destiny",
@@ -3689,37 +3410,6 @@
           },
           "category": null,
           "slot": "shield"
-        },
-        {
-          "id": 25735,
-          "name": "leaf star",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "shoottype=leafstar",
-            "maxhitchance=86",
-            "hitchance=90",
-            "breakchance=40",
-            "conflicting_weapontype=missile"
-          ],
-          "nativeAttributes": {
-            "primarytype": "distance weapons",
-            "weapontype": "distance",
-            "shoottype": "leafstar",
-            "elementearth": "2",
-            "maxhitchance": "86",
-            "hitchance": "90",
-            "range": "5",
-            "attack": "48",
-            "weight": "200",
-            "script": "moveevent;weapon",
-            "breakchance": "40",
-            "level": "60",
-            "unproperly": "true",
-            "conflicting_weapontype": "missile",
-            "slot": "hand"
-          },
-          "category": "distance weapons",
-          "slot": "weapon"
         },
         {
           "id": 25757,
@@ -3774,33 +3464,6 @@
           },
           "category": "ammunition",
           "slot": "ammo"
-        },
-        {
-          "id": 25759,
-          "name": "royal star",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "shoottype=royalstar",
-            "maxhitchance=100",
-            "breakchance=30"
-          ],
-          "nativeAttributes": {
-            "primarytype": "distance weapons",
-            "shoottype": "royalstar",
-            "elementfire": "2",
-            "maxhitchance": "100",
-            "range": "5",
-            "attack": "64",
-            "weight": "220",
-            "script": "moveevent;weapon",
-            "breakchance": "30",
-            "level": "120",
-            "unproperly": "true",
-            "weapontype": "missile",
-            "slot": "hand"
-          },
-          "category": "distance weapons",
-          "slot": "weapon"
         },
         {
           "id": 25760,
@@ -3879,7 +3542,12 @@
           },
           "category": "quest items",
           "slot": "ammo"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 8,
+      "items": [
         {
           "id": 26001,
           "name": "plain mayhem bow",
@@ -3907,12 +3575,7 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 9,
-      "items": [
+        },
         {
           "id": 26003,
           "name": "ornate mayhem bow",
@@ -4052,7 +3715,12 @@
           },
           "category": "rods",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 9,
+      "items": [
         {
           "id": 26032,
           "name": "plain remedy bow",
@@ -4080,12 +3748,7 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 10,
-      "items": [
+        },
         {
           "id": 26034,
           "name": "ornate remedy bow",
@@ -4225,7 +3888,12 @@
           },
           "category": "rods",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 10,
+      "items": [
         {
           "id": 26062,
           "name": "plain carving bow",
@@ -4253,12 +3921,7 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 11,
-      "items": [
+        },
         {
           "id": 26064,
           "name": "ornate carving bow",
@@ -4398,7 +4061,12 @@
           },
           "category": "rods",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 11,
+      "items": [
         {
           "id": 28464,
           "name": "test weapon for knights ",
@@ -4424,12 +4092,7 @@
           },
           "category": null,
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 12,
-      "items": [
+        },
         {
           "id": 28466,
           "name": "sorcerer test weapon TEST",
@@ -4574,7 +4237,12 @@
           },
           "category": "shields",
           "slot": "shield"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 12,
+      "items": [
         {
           "id": 30181,
           "name": "shield of endless search",
@@ -4601,12 +4269,7 @@
           },
           "category": null,
           "slot": "head"
-        }
-      ]
-    },
-    {
-      "batch": 13,
-      "items": [
+        },
         {
           "id": 30276,
           "name": "crown of the percht queen",
@@ -4749,7 +4412,12 @@
           },
           "category": "amulets and necklaces",
           "slot": "head"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 13,
+      "items": [
         {
           "id": 32101,
           "name": "traditional neckerchief",
@@ -4775,12 +4443,7 @@
           },
           "category": "shields",
           "slot": "shield"
-        }
-      ]
-    },
-    {
-      "batch": 14,
-      "items": [
+        },
         {
           "id": 32925,
           "name": "golden crown",
@@ -4964,7 +4627,12 @@
           },
           "category": "amulets and necklaces",
           "slot": "neck"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 14,
+      "items": [
         {
           "id": 37164,
           "name": "golden horned helmet",
@@ -4989,12 +4657,7 @@
           },
           "category": "helmets",
           "slot": "head"
-        }
-      ]
-    },
-    {
-      "batch": 15,
-      "items": [
+        },
         {
           "id": 37604,
           "name": "brass button",
@@ -5193,7 +4856,12 @@
           },
           "category": "helmets",
           "slot": "feet"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 15,
+      "items": [
         {
           "id": 47371,
           "name": "amber bow",
@@ -5250,12 +4918,7 @@
           },
           "category": "legs",
           "slot": "legs"
-        }
-      ]
-    },
-    {
-      "batch": 16,
-      "items": [
+        },
         {
           "id": 50147,
           "name": "charged ethereal ring",
@@ -5528,7 +5191,12 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 16,
+      "items": [
         {
           "id": 50162,
           "name": "lion claws",
@@ -5577,12 +5245,7 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 17,
-      "items": [
+        },
         {
           "id": 50164,
           "name": "umbral katar",
@@ -5832,7 +5495,12 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 17,
+      "items": [
         {
           "id": 50182,
           "name": "nunchaku",
@@ -5878,12 +5546,7 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 18,
-      "items": [
+        },
         {
           "id": 50184,
           "name": "mutant hide trousers",
@@ -6119,7 +5782,12 @@
           },
           "category": "helmet",
           "slot": "head"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 18,
+      "items": [
         {
           "id": 50195,
           "name": "harmony amulet",
@@ -6170,12 +5838,7 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 19,
-      "items": [
+        },
         {
           "id": 50250,
           "name": "inferniarch claws",
@@ -6425,7 +6088,12 @@
           },
           "category": "armors",
           "slot": "body"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 19,
+      "items": [
         {
           "id": 50261,
           "name": "merudri nanbando",
@@ -6480,12 +6148,7 @@
           },
           "category": "armors",
           "slot": "body"
-        }
-      ]
-    },
-    {
-      "batch": 20,
-      "items": [
+        },
         {
           "id": 50263,
           "name": "merudri scale mail",
@@ -6752,7 +6415,12 @@
           },
           "category": "armors",
           "slot": "body"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 20,
+      "items": [
         {
           "id": 50276,
           "name": "gnomish cuirass",
@@ -6802,12 +6470,7 @@
           },
           "category": "armors",
           "slot": "body"
-        }
-      ]
-    },
-    {
-      "batch": 21,
-      "items": [
+        },
         {
           "id": 50278,
           "name": "magma robe",
@@ -7060,7 +6723,12 @@
           },
           "category": "armors",
           "slot": "body"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 21,
+      "items": [
         {
           "id": 51295,
           "name": "genesis serenity armor",
@@ -7114,12 +6782,7 @@
           },
           "category": "legs",
           "slot": "legs"
-        }
-      ]
-    },
-    {
-      "batch": 22,
-      "items": [
+        },
         {
           "id": 51308,
           "name": "transcendent bo",
@@ -7362,7 +7025,12 @@
           },
           "category": "boots",
           "slot": "feet"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 22,
+      "items": [
         {
           "id": 52355,
           "name": "stag spellbook",
@@ -7414,12 +7082,7 @@
           },
           "category": "spellbooks",
           "slot": "shield"
-        }
-      ]
-    },
-    {
-      "batch": 23,
-      "items": [
+        },
         {
           "id": 52357,
           "name": "stag shield",
@@ -7597,7 +7260,12 @@
           },
           "category": "ammunition",
           "slot": "ammo"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 23,
+      "items": [
         {
           "id": 53171,
           "name": "froststorm arrow",
