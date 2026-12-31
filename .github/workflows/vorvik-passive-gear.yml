@@ -64,3 +64,5 @@ jobs:
 # Reconcile timed equipment and current-vocation exclusions in the final audit.
 
 # Verify original ammunition registrations and timed stack persistence.
+
+# Validate final wearable slots and native base weapon attributes.
