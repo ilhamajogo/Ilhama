@@ -1,10 +1,28 @@
 {
+  "nativeContainerCheck": {
+    "warBackpackContainer": false,
+    "nativeDefaultCapacity": 8
+  },
+  "categoryRegistrations": [
+    {
+      "id": 6107,
+      "name": "staff",
+      "weaponType": "club",
+      "source": "VorviK adaptation from native primarytype; native combat registration absent"
+    },
+    {
+      "id": 20341,
+      "name": "light rapier",
+      "weaponType": "sword",
+      "source": "VorviK adaptation from native primarytype; native combat registration absent"
+    }
+  ],
   "uniqueReferences": 1488,
   "references": 1488,
   "existingIntegrated": 1436,
-  "newIntegrated": 0,
-  "integratedAfter": 1434,
-  "remainingReferenceOnly": 55,
+  "newIntegrated": 2,
+  "integratedAfter": 1436,
+  "remainingReferenceOnly": 53,
   "baseOnlyIntegrated": [
     {
       "id": 904,
@@ -1381,18 +1399,7 @@
       "reason": "consumed by data/scripts/actions/items/costume_bags.lua; not a storage container"
     }
   ],
-  "unregisteredCombatReferences": [
-    {
-      "id": 6107,
-      "name": "staff",
-      "reason": "attack and defense metadata present but no native weapon type or registration; do not invent a combat class"
-    },
-    {
-      "id": 20341,
-      "name": "light rapier",
-      "reason": "attack and defense metadata present but no native weapon type or registration; do not invent a combat class"
-    }
-  ],
+  "unregisteredCombatReferences": [],
   "unsupportedVocationMechanics": [
     {
       "id": 51308,
@@ -1400,15 +1407,45 @@
       "reason": "requires unimplemented dual wielding, elemental bond and Monk spell; not asserted to be exclusively vocation-locked"
     }
   ],
-  "gameplayReviewRemaining": 4,
+  "gameplayReviewRemaining": 2,
   "byReason": {
     "special or other slot": 7,
     "unsupported native modifiers": 5,
-    "nonstandard melee item": 40,
+    "nonstandard melee item": 38,
     "special projectile or test variant": 2,
     "unsupported native augment": 1
   },
-  "added": [],
+  "added": [
+    {
+      "id": 6107,
+      "name": "staff",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 3800,
+      "registrationSource": "VorviK adaptation from native primarytype; native combat registration absent",
+      "defense": 25,
+      "attack": 10,
+      "weaponType": "club",
+      "kind": "melee",
+      "range": 1,
+      "bonuses": {}
+    },
+    {
+      "id": 20341,
+      "name": "light rapier",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 1500,
+      "registrationSource": "VorviK adaptation from native primarytype; native combat registration absent",
+      "defense": 8,
+      "attack": 10,
+      "extradef": 1,
+      "weaponType": "sword",
+      "kind": "melee",
+      "range": 1,
+      "bonuses": {}
+    }
+  ],
   "deferred": [
     {
       "id": 653,
@@ -1441,11 +1478,6 @@
         "transformdeequipto=3097",
         "decayto=0"
       ]
-    },
-    {
-      "id": 6107,
-      "name": "staff",
-      "reason": "nonstandard melee item"
     },
     {
       "id": 12669,
@@ -1483,11 +1515,6 @@
       "id": 17111,
       "name": "sorcerer and druid staff",
       "reason": "special or other slot"
-    },
-    {
-      "id": 20341,
-      "name": "light rapier",
-      "reason": "nonstandard melee item"
     },
     {
       "id": 21445,
@@ -1796,21 +1823,6 @@
           "slot": "ring"
         },
         {
-          "id": 6107,
-          "name": "staff",
-          "reason": "nonstandard melee item",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "club weapons",
-            "description": "It must be the one which Simon the Beggar talked about",
-            "attack": "10",
-            "defense": "25",
-            "weight": "3800"
-          },
-          "category": "club weapons",
-          "slot": "weapon"
-        },
-        {
           "id": 12669,
           "name": "star ring",
           "reason": "unsupported native modifiers",
@@ -1912,22 +1924,6 @@
           "slot": "weapon"
         },
         {
-          "id": 20341,
-          "name": "light rapier",
-          "reason": "nonstandard melee item",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "sword weapons",
-            "description": "It has been used a lot, judging by its jagged blade",
-            "attack": "10",
-            "extradef": "1",
-            "defense": "8",
-            "weight": "1500"
-          },
-          "category": "sword weapons",
-          "slot": "weapon"
-        },
-        {
           "id": 21445,
           "name": "war backpack",
           "reason": "special or other slot",
@@ -1957,12 +1953,7 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 2,
-      "items": [
+        },
         {
           "id": 26002,
           "name": "valuable mayhem bow",
@@ -1990,7 +1981,12 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "items": [
         {
           "id": 26004,
           "name": "plain mayhem crossbow",
@@ -2130,12 +2126,7 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 3,
-      "items": [
+        },
         {
           "id": 26033,
           "name": "valuable remedy bow",
@@ -2163,7 +2154,12 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 3,
+      "items": [
         {
           "id": 26035,
           "name": "plain remedy crossbow",
@@ -2303,12 +2299,7 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 4,
-      "items": [
+        },
         {
           "id": 26063,
           "name": "valuable carving bow",
@@ -2336,7 +2327,12 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "items": [
         {
           "id": 26065,
           "name": "plain carving crossbow",
@@ -2475,12 +2471,7 @@
           },
           "category": null,
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 5,
-      "items": [
+        },
         {
           "id": 28465,
           "name": "bow of destruction test",
@@ -2507,7 +2498,12 @@
           },
           "category": "wands",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 5,
+      "items": [
         {
           "id": 28478,
           "name": "umbral master bow TEST",
