@@ -1,88 +1,216 @@
 {
   "uniqueReferences": 1573,
   "references": 1573,
-  "existingIntegrated": 1309,
-  "newIntegrated": 6,
-  "integratedAfter": 1310,
-  "remainingReferenceOnly": 264,
+  "existingIntegrated": 1315,
+  "newIntegrated": 20,
+  "integratedAfter": 1330,
+  "remainingReferenceOnly": 244,
   "byReason": {
     "special or other slot": 85,
     "unsupported native modifiers": 62,
     "unverified imbuement compatibility": 1,
     "special projectile or test variant": 12,
-    "no verified passive accessory effect": 7,
     "nonstandard melee item": 40,
-    "special behavior in description": 2,
-    "no native defensive value": 7,
-    "nonstandard shield": 5,
+    "special behavior in description": 1,
     "unsupported native augment": 39
   },
   "added": [
     {
-      "id": 25975,
-      "name": "moon mirror",
-      "slot": "ammo",
+      "id": 5940,
+      "name": "wolf tooth chain",
+      "slot": "neck",
       "source": "data/items/items.xml",
-      "weight": 200,
-      "passiveAmmo": true,
+      "weight": 330,
+      "ornamental": true,
+      "bonuses": {}
+    },
+    {
+      "id": 6093,
+      "name": "crystal ring",
+      "slot": "ring",
+      "source": "data/items/items.xml",
+      "weight": 90,
+      "ornamental": true,
+      "bonuses": {}
+    },
+    {
+      "id": 9304,
+      "name": "shockwave amulet",
+      "slot": "neck",
+      "source": "data/items/items.xml",
+      "weight": 700,
+      "level": 80,
+      "charges": 5,
+      "chargeResistance": true,
       "bonuses": {
-        "absorbpercentdeath": 5
+        "absorbpercentphysical": 60,
+        "absorbpercentenergy": 40
       }
     },
     {
-      "id": 25976,
-      "name": "starlight vial",
-      "slot": "ammo",
+      "id": 9802,
+      "name": "friendship amulet",
+      "slot": "neck",
       "source": "data/items/items.xml",
-      "weight": 200,
-      "passiveAmmo": true,
-      "bonuses": {
-        "absorbpercentmanadrain": 5
-      }
+      "weight": 520,
+      "ornamental": true,
+      "bonuses": {}
     },
     {
-      "id": 25977,
-      "name": "sun catcher",
-      "slot": "ammo",
+      "id": 20342,
+      "name": "jade amulet",
+      "slot": "neck",
       "source": "data/items/items.xml",
-      "weight": 200,
-      "passiveAmmo": true,
-      "bonuses": {
-        "absorbpercentfire": 5
-      }
+      "weight": 400,
+      "ornamental": true,
+      "bonuses": {}
     },
     {
-      "id": 28493,
-      "name": "bone fiddle",
-      "slot": "ammo",
+      "id": 21379,
+      "name": "strange amulet",
+      "slot": "neck",
       "source": "data/items/items.xml",
-      "weight": 3800,
-      "passiveAmmo": true,
-      "bonuses": {
-        "absorbpercentlifedrain": 5
-      }
+      "weight": 600,
+      "ornamental": true,
+      "bonuses": {}
     },
     {
-      "id": 43740,
-      "name": "scarab ocarina",
-      "slot": "ammo",
+      "id": 28494,
+      "name": "silver chimes",
+      "slot": "shield",
       "source": "data/items/items.xml",
-      "weight": 120,
-      "passiveAmmo": true,
-      "bonuses": {
-        "absorbpercentearth": 2
-      }
+      "weight": 280,
+      "ornamental": true,
+      "defense": 0,
+      "bonuses": {}
     },
     {
-      "id": 43863,
-      "name": "conch shell horn",
-      "slot": "ammo",
+      "id": 28887,
+      "name": "journal shield",
+      "slot": "shield",
+      "source": "data/items/items.xml",
+      "weight": 2700,
+      "ornamental": true,
+      "defense": 0,
+      "bonuses": {}
+    },
+    {
+      "id": 28915,
+      "name": "adamant shield",
+      "slot": "shield",
+      "source": "data/items/items.xml",
+      "weight": 9100,
+      "ornamental": true,
+      "defense": 0,
+      "bonuses": {}
+    },
+    {
+      "id": 28917,
+      "name": "adamant shield",
+      "slot": "shield",
+      "source": "data/items/items.xml",
+      "weight": 9100,
+      "ornamental": true,
+      "defense": 0,
+      "bonuses": {}
+    },
+    {
+      "id": 31369,
+      "name": "gryphon mask",
+      "slot": "head",
+      "source": "data/items/items.xml",
+      "weight": 2000,
+      "ornamental": true,
+      "armor": 0,
+      "bonuses": {}
+    },
+    {
+      "id": 32101,
+      "name": "traditional neckerchief",
+      "slot": "neck",
       "source": "data/items/items.xml",
       "weight": 150,
-      "passiveAmmo": true,
-      "bonuses": {
-        "absorbpercentice": 5
-      }
+      "ornamental": true,
+      "bonuses": {}
+    },
+    {
+      "id": 32102,
+      "name": "traditional stein",
+      "slot": "shield",
+      "source": "data/items/items.xml",
+      "weight": 350,
+      "ornamental": true,
+      "defense": 0,
+      "bonuses": {}
+    },
+    {
+      "id": 32925,
+      "name": "golden crown",
+      "slot": "head",
+      "source": "data/items/items.xml",
+      "weight": 2000,
+      "ornamental": true,
+      "armor": 0,
+      "bonuses": {}
+    },
+    {
+      "id": 33935,
+      "name": "crown",
+      "slot": "head",
+      "source": "data/items/items.xml",
+      "weight": 1900,
+      "ornamental": true,
+      "armor": 0,
+      "bonuses": {}
+    },
+    {
+      "id": 36994,
+      "name": "golden blessed shield",
+      "slot": "shield",
+      "source": "data/items/items.xml",
+      "weight": 6800,
+      "ornamental": true,
+      "defense": 0,
+      "bonuses": {}
+    },
+    {
+      "id": 37059,
+      "name": "lucky clover amulet",
+      "slot": "neck",
+      "source": "data/items/items.xml",
+      "weight": 150,
+      "ornamental": true,
+      "bonuses": {}
+    },
+    {
+      "id": 37164,
+      "name": "golden horned helmet",
+      "slot": "head",
+      "source": "data/items/items.xml",
+      "weight": 5100,
+      "ornamental": true,
+      "armor": 0,
+      "bonuses": {}
+    },
+    {
+      "id": 37336,
+      "name": "bridal wreath",
+      "slot": "head",
+      "source": "data/items/items.xml",
+      "weight": 100,
+      "ornamental": true,
+      "armor": 0,
+      "bonuses": {}
+    },
+    {
+      "id": 37604,
+      "name": "brass button",
+      "slot": "head",
+      "source": "data/items/items.xml",
+      "weight": 1250,
+      "ornamental": true,
+      "armor": 0,
+      "bonuses": {}
     }
   ],
   "deferred": [
@@ -197,16 +325,6 @@
       "id": 3449,
       "name": "burst arrow",
       "reason": "special projectile or test variant"
-    },
-    {
-      "id": 5940,
-      "name": "wolf tooth chain",
-      "reason": "no verified passive accessory effect"
-    },
-    {
-      "id": 6093,
-      "name": "crystal ring",
-      "reason": "no verified passive accessory effect"
     },
     {
       "id": 6107,
@@ -341,11 +459,6 @@
       ]
     },
     {
-      "id": 9304,
-      "name": "shockwave amulet",
-      "reason": "special behavior in description"
-    },
-    {
       "id": 9392,
       "name": "claw of 'The Noxious Spawn'",
       "reason": "special or other slot"
@@ -364,11 +477,6 @@
       "id": 9447,
       "name": "shield Nevermourn",
       "reason": "special or other slot"
-    },
-    {
-      "id": 9802,
-      "name": "friendship amulet",
-      "reason": "no verified passive accessory effect"
     },
     {
       "id": 9803,
@@ -515,16 +623,6 @@
       "id": 20341,
       "name": "light rapier",
       "reason": "nonstandard melee item"
-    },
-    {
-      "id": 20342,
-      "name": "jade amulet",
-      "reason": "no verified passive accessory effect"
-    },
-    {
-      "id": 21379,
-      "name": "strange amulet",
-      "reason": "no verified passive accessory effect"
     },
     {
       "id": 21439,
@@ -826,21 +924,6 @@
       "reason": "special or other slot"
     },
     {
-      "id": 28494,
-      "name": "silver chimes",
-      "reason": "no native defensive value"
-    },
-    {
-      "id": 28887,
-      "name": "journal shield",
-      "reason": "nonstandard shield"
-    },
-    {
-      "id": 28915,
-      "name": "adamant shield",
-      "reason": "nonstandard shield"
-    },
-    {
       "id": 28916,
       "name": "adamant shield",
       "reason": "unsupported native modifiers",
@@ -848,11 +931,6 @@
         "duration=3",
         "decayto=28917"
       ]
-    },
-    {
-      "id": 28917,
-      "name": "adamant shield",
-      "reason": "nonstandard shield"
     },
     {
       "id": 28918,
@@ -903,11 +981,6 @@
       "reason": "special or other slot"
     },
     {
-      "id": 31369,
-      "name": "gryphon mask",
-      "reason": "no native defensive value"
-    },
-    {
       "id": 31431,
       "name": "symbol of sun and sea",
       "reason": "special or other slot"
@@ -926,26 +999,6 @@
       "id": 32100,
       "name": "traditional gamsbart hat",
       "reason": "special or other slot"
-    },
-    {
-      "id": 32101,
-      "name": "traditional neckerchief",
-      "reason": "no verified passive accessory effect"
-    },
-    {
-      "id": 32102,
-      "name": "traditional stein",
-      "reason": "nonstandard shield"
-    },
-    {
-      "id": 32925,
-      "name": "golden crown",
-      "reason": "no native defensive value"
-    },
-    {
-      "id": 33935,
-      "name": "crown",
-      "reason": "no native defensive value"
     },
     {
       "id": 34016,
@@ -984,31 +1037,6 @@
         "perfectshotdamage=65",
         "perfectshotrange=4"
       ]
-    },
-    {
-      "id": 36994,
-      "name": "golden blessed shield",
-      "reason": "nonstandard shield"
-    },
-    {
-      "id": 37059,
-      "name": "lucky clover amulet",
-      "reason": "no verified passive accessory effect"
-    },
-    {
-      "id": 37164,
-      "name": "golden horned helmet",
-      "reason": "no native defensive value"
-    },
-    {
-      "id": 37336,
-      "name": "bridal wreath",
-      "reason": "no native defensive value"
-    },
-    {
-      "id": 37604,
-      "name": "brass button",
-      "reason": "no native defensive value"
     },
     {
       "id": 37611,
@@ -2071,32 +2099,6 @@
           "slot": "ammo"
         },
         {
-          "id": 5940,
-          "name": "wolf tooth chain",
-          "reason": "no verified passive accessory effect",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "amulets and necklaces",
-            "description": "It has the letter 'C' carved into one of the teeth",
-            "weight": "330"
-          },
-          "category": "amulets and necklaces",
-          "slot": "neck"
-        },
-        {
-          "id": 6093,
-          "name": "crystal ring",
-          "reason": "no verified passive accessory effect",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "rings",
-            "description": "The initials E.S. are engraved on it",
-            "weight": "90"
-          },
-          "category": "rings",
-          "slot": "ring"
-        },
-        {
           "id": 6107,
           "name": "staff",
           "reason": "nonstandard melee item",
@@ -2174,12 +2176,7 @@
           },
           "category": null,
           "slot": "body"
-        }
-      ]
-    },
-    {
-      "batch": 3,
-      "items": [
+        },
         {
           "id": 8078,
           "name": "fiery rainbow shield",
@@ -2228,7 +2225,12 @@
           },
           "category": "shields",
           "slot": "shield"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 3,
+      "items": [
         {
           "id": 8080,
           "name": "sparking rainbow shield",
@@ -2436,32 +2438,6 @@
           "slot": "head"
         },
         {
-          "id": 9304,
-          "name": "shockwave amulet",
-          "reason": "special behavior in description",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "amulets and necklaces",
-            "showattributes": "1",
-            "description": "It tickles your neck in a rather pleasant way and absorbs loads of damage",
-            "showcharges": "1",
-            "absorbpercentphysical": "60",
-            "absorbpercentenergy": "40",
-            "charges": "5",
-            "weight": "700",
-            "script": "moveevent",
-            "level": "80",
-            "slot": "necklace"
-          },
-          "category": "amulets and necklaces",
-          "slot": "neck"
-        }
-      ]
-    },
-    {
-      "batch": 4,
-      "items": [
-        {
           "id": 9392,
           "name": "claw of 'The Noxious Spawn'",
           "reason": "special or other slot",
@@ -2511,7 +2487,12 @@
           },
           "category": null,
           "slot": "body"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "items": [
         {
           "id": 9447,
           "name": "shield Nevermourn",
@@ -2529,19 +2510,6 @@
           },
           "category": null,
           "slot": "shield"
-        },
-        {
-          "id": 9802,
-          "name": "friendship amulet",
-          "reason": "no verified passive accessory effect",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "amulets and necklaces",
-            "description": "It shines as beautifully as a good friendship. This amulet was rewarded by Tibiafriends",
-            "weight": "520"
-          },
-          "category": "amulets and necklaces",
-          "slot": "neck"
         },
         {
           "id": 9803,
@@ -2661,12 +2629,7 @@
           },
           "category": null,
           "slot": "back"
-        }
-      ]
-    },
-    {
-      "batch": 5,
-      "items": [
+        },
         {
           "id": 12669,
           "name": "star ring",
@@ -2773,7 +2736,12 @@
           },
           "category": "rods",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 5,
+      "items": [
         {
           "id": 12733,
           "name": "shimmer bow",
@@ -2943,12 +2911,7 @@
           },
           "category": null,
           "slot": "ring"
-        }
-      ]
-    },
-    {
-      "batch": 6,
-      "items": [
+        },
         {
           "id": 20209,
           "name": "unstable ring of ending",
@@ -2980,32 +2943,6 @@
           "slot": "weapon"
         },
         {
-          "id": 20342,
-          "name": "jade amulet",
-          "reason": "no verified passive accessory effect",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "amulets and necklaces",
-            "description": "Golden lines are embedded in the amulet and show mysterious symbols. It was awarded by TibiaHoF",
-            "weight": "400"
-          },
-          "category": "amulets and necklaces",
-          "slot": "neck"
-        },
-        {
-          "id": 21379,
-          "name": "strange amulet",
-          "reason": "no verified passive accessory effect",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "amulets and necklaces",
-            "description": "It shows some half-erased hieroglyphs",
-            "weight": "600"
-          },
-          "category": "amulets and necklaces",
-          "slot": "neck"
-        },
-        {
           "id": 21439,
           "name": "Lion's Heart",
           "reason": "special or other slot",
@@ -3035,7 +2972,12 @@
           },
           "category": "fansite items",
           "slot": "back"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 6,
+      "items": [
         {
           "id": 21745,
           "name": "Brandon's wedding ring",
@@ -3153,12 +3095,7 @@
           },
           "category": null,
           "slot": "head"
-        }
-      ]
-    },
-    {
-      "batch": 7,
-      "items": [
+        },
         {
           "id": 22132,
           "name": "enchanted werewolf helmet",
@@ -3275,7 +3212,12 @@
           },
           "category": null,
           "slot": "shield"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 7,
+      "items": [
         {
           "id": 25757,
           "name": "diamond arrow",
@@ -3401,12 +3343,7 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 8,
-      "items": [
+        },
         {
           "id": 26004,
           "name": "plain mayhem crossbow",
@@ -3490,7 +3427,12 @@
           },
           "category": "wands",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 8,
+      "items": [
         {
           "id": 26010,
           "name": "plain mayhem rod",
@@ -3574,12 +3516,7 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 9,
-      "items": [
+        },
         {
           "id": 26035,
           "name": "plain remedy crossbow",
@@ -3663,7 +3600,12 @@
           },
           "category": "wands",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 9,
+      "items": [
         {
           "id": 26041,
           "name": "plain remedy rod",
@@ -3747,12 +3689,7 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 10,
-      "items": [
+        },
         {
           "id": 26065,
           "name": "plain carving crossbow",
@@ -3836,7 +3773,12 @@
           },
           "category": "wands",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 10,
+      "items": [
         {
           "id": 26071,
           "name": "plain carving rod",
@@ -3918,12 +3860,7 @@
           },
           "category": "wands",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 11,
-      "items": [
+        },
         {
           "id": 28478,
           "name": "umbral master bow TEST",
@@ -3952,45 +3889,6 @@
           "slot": "weapon"
         },
         {
-          "id": 28494,
-          "name": "silver chimes",
-          "reason": "no native defensive value",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "shields",
-            "weapontype": "shield",
-            "weight": "280"
-          },
-          "category": "shields",
-          "slot": "shield"
-        },
-        {
-          "id": 28887,
-          "name": "journal shield",
-          "reason": "nonstandard shield",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "shields",
-            "description": "Tibia's very first headline is written on it. Awarded by BomDiaTibia.com",
-            "weight": "2700"
-          },
-          "category": "shields",
-          "slot": "shield"
-        },
-        {
-          "id": 28915,
-          "name": "adamant shield",
-          "reason": "nonstandard shield",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "shields",
-            "description": "It was forged with magical diamonds collected during the journey of a true tibian. Awarded by TibiaLife.com.br",
-            "weight": "9100"
-          },
-          "category": "shields",
-          "slot": "shield"
-        },
-        {
           "id": 28916,
           "name": "adamant shield",
           "reason": "unsupported native modifiers",
@@ -4004,19 +3902,6 @@
             "weight": "9100",
             "duration": "3",
             "decayto": "28917"
-          },
-          "category": "shields",
-          "slot": "shield"
-        },
-        {
-          "id": 28917,
-          "name": "adamant shield",
-          "reason": "nonstandard shield",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "shields",
-            "description": "It was forged with magical diamonds collected during the journey of a true tibian. Awarded by TibiaLife.com.br",
-            "weight": "9100"
           },
           "category": "shields",
           "slot": "shield"
@@ -4065,7 +3950,12 @@
           },
           "category": null,
           "slot": "head"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 11,
+      "items": [
         {
           "id": 30276,
           "name": "crown of the percht queen",
@@ -4092,12 +3982,7 @@
           },
           "category": "creature products",
           "slot": "ring"
-        }
-      ]
-    },
-    {
-      "batch": 12,
-      "items": [
+        },
         {
           "id": 31263,
           "name": "Ring of Secret Thoughts",
@@ -4144,19 +4029,6 @@
           },
           "category": null,
           "slot": "ring"
-        },
-        {
-          "id": 31369,
-          "name": "gryphon mask",
-          "reason": "no native defensive value",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "helmets",
-            "description": "It is carved from sequoia wood",
-            "weight": "2000"
-          },
-          "category": "helmets",
-          "slot": "head"
         },
         {
           "id": 31431,
@@ -4215,62 +4087,6 @@
           "slot": "head"
         },
         {
-          "id": 32101,
-          "name": "traditional neckerchief",
-          "reason": "no verified passive accessory effect",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "amulets and necklaces",
-            "description": "A traditional neckerchief which complements every traditional Orcsoberfest look",
-            "weight": "150"
-          },
-          "category": "amulets and necklaces",
-          "slot": "neck"
-        },
-        {
-          "id": 32102,
-          "name": "traditional stein",
-          "reason": "nonstandard shield",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "shields",
-            "description": "A practical, classic mug which is typically used to serve beer during the Orcsoberfest",
-            "weight": "350"
-          },
-          "category": "shields",
-          "slot": "shield"
-        },
-        {
-          "id": 32925,
-          "name": "golden crown",
-          "reason": "no native defensive value",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "helmets",
-            "description": "This is a golden replica of the famous crown",
-            "weight": "2000"
-          },
-          "category": "helmets",
-          "slot": "head"
-        },
-        {
-          "id": 33935,
-          "name": "crown",
-          "reason": "no native defensive value",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "helmets",
-            "weight": "1900"
-          },
-          "category": "helmets",
-          "slot": "head"
-        }
-      ]
-    },
-    {
-      "batch": 13,
-      "items": [
-        {
           "id": 34016,
           "name": "lit torch",
           "reason": "special or other slot",
@@ -4320,7 +4136,12 @@
           },
           "category": "sword weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 12,
+      "items": [
         {
           "id": 35901,
           "name": "diamond arrow",
@@ -4404,69 +4225,6 @@
           "slot": "weapon"
         },
         {
-          "id": 36994,
-          "name": "golden blessed shield",
-          "reason": "nonstandard shield",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "shields",
-            "description": "This is a golden replica of the famous blessed shield",
-            "weight": "6800"
-          },
-          "category": "shields",
-          "slot": "shield"
-        },
-        {
-          "id": 37059,
-          "name": "lucky clover amulet",
-          "reason": "no verified passive accessory effect",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "amulets and necklaces",
-            "description": "Souvenir from Thais Museum",
-            "weight": "150"
-          },
-          "category": "amulets and necklaces",
-          "slot": "neck"
-        },
-        {
-          "id": 37164,
-          "name": "golden horned helmet",
-          "reason": "no native defensive value",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "helmets",
-            "description": "This is a golden replica of the famous horned helmet",
-            "weight": "5100"
-          },
-          "category": "helmets",
-          "slot": "head"
-        },
-        {
-          "id": 37336,
-          "name": "bridal wreath",
-          "reason": "no native defensive value",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "helmets",
-            "weight": "100"
-          },
-          "category": "helmets",
-          "slot": "head"
-        },
-        {
-          "id": 37604,
-          "name": "brass button",
-          "reason": "no native defensive value",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "helmets",
-            "weight": "1250"
-          },
-          "category": "helmets",
-          "slot": "head"
-        },
-        {
           "id": 37611,
           "name": "Morshabaal's mask",
           "reason": "special or other slot",
@@ -4479,12 +4237,7 @@
           },
           "category": null,
           "slot": "shield"
-        }
-      ]
-    },
-    {
-      "batch": 14,
-      "items": [
+        },
         {
           "id": 38642,
           "name": "golden warlord sword",
@@ -4681,7 +4434,12 @@
           },
           "category": "legs",
           "slot": "legs"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 13,
+      "items": [
         {
           "id": 50147,
           "name": "charged ethereal ring",
@@ -4795,12 +4553,7 @@
           },
           "category": "amulets and necklaces",
           "slot": "neck"
-        }
-      ]
-    },
-    {
-      "batch": 15,
-      "items": [
+        },
         {
           "id": 50156,
           "name": "merudri brooch",
@@ -5008,7 +4761,12 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 14,
+      "items": [
         {
           "id": 50164,
           "name": "umbral katar",
@@ -5105,12 +4863,7 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 16,
-      "items": [
+        },
         {
           "id": 50168,
           "name": "nunchaku of destruction",
@@ -5309,7 +5062,12 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 15,
+      "items": [
         {
           "id": 50184,
           "name": "mutant hide trousers",
@@ -5405,12 +5163,7 @@
           },
           "category": "legs",
           "slot": "legs"
-        }
-      ]
-    },
-    {
-      "batch": 17,
-      "items": [
+        },
         {
           "id": 50188,
           "name": "ethereal coned hat",
@@ -5601,7 +5354,12 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 16,
+      "items": [
         {
           "id": 50250,
           "name": "inferniarch claws",
@@ -5703,12 +5461,7 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 18,
-      "items": [
+        },
         {
           "id": 50254,
           "name": "soulgarb",
@@ -5911,7 +5664,12 @@
           },
           "category": "armors",
           "slot": "body"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 17,
+      "items": [
         {
           "id": 50263,
           "name": "merudri scale mail",
@@ -6018,12 +5776,7 @@
           },
           "category": "legs",
           "slot": "legs"
-        }
-      ]
-    },
-    {
-      "batch": 19,
-      "items": [
+        },
         {
           "id": 50270,
           "name": "bambus jo",
@@ -6233,7 +5986,12 @@
           },
           "category": "armors",
           "slot": "body"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 18,
+      "items": [
         {
           "id": 50278,
           "name": "magma robe",
@@ -6334,12 +6092,7 @@
           },
           "category": "boots",
           "slot": "feet"
-        }
-      ]
-    },
-    {
-      "batch": 20,
-      "items": [
+        },
         {
           "id": 51260,
           "name": "norcferatu skullguard",
@@ -6545,7 +6298,12 @@
           },
           "category": "legs",
           "slot": "legs"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 19,
+      "items": [
         {
           "id": 51308,
           "name": "transcendent bo",
@@ -6635,12 +6393,7 @@
           },
           "category": "helmets",
           "slot": "head"
-        }
-      ]
-    },
-    {
-      "batch": 21,
-      "items": [
+        },
         {
           "id": 52349,
           "name": "stag robe",
@@ -6845,7 +6598,12 @@
           },
           "category": "spellbooks",
           "slot": "shield"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 20,
+      "items": [
         {
           "id": 52357,
           "name": "stag shield",
@@ -6928,12 +6686,7 @@
           },
           "category": null,
           "slot": "ammo"
-        }
-      ]
-    },
-    {
-      "batch": 22,
-      "items": [
+        },
         {
           "id": 52783,
           "name": "falcon circlet",
