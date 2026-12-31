@@ -1,12 +1,12 @@
 {
   "uniqueReferences": 1573,
   "references": 1573,
-  "existingIntegrated": 1299,
-  "newIntegrated": 10,
-  "integratedAfter": 1304,
-  "remainingReferenceOnly": 270,
+  "existingIntegrated": 1309,
+  "newIntegrated": 6,
+  "integratedAfter": 1310,
+  "remainingReferenceOnly": 264,
   "byReason": {
-    "special or other slot": 91,
+    "special or other slot": 85,
     "unsupported native modifiers": 62,
     "unverified imbuement compatibility": 1,
     "special projectile or test variant": 12,
@@ -19,175 +19,70 @@
   },
   "added": [
     {
-      "id": 1781,
-      "name": "small stone",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 360,
-      "attack": 5,
-      "weaponType": "distance",
-      "kind": "spear",
-      "range": 4,
-      "nativeProjectile": true,
-      "breakChance": 3,
-      "missile": 10,
-      "maxhitchance": 76,
-      "bonuses": {}
-    },
-    {
-      "id": 3287,
-      "name": "throwing star",
-      "slot": "weapon",
+      "id": 25975,
+      "name": "moon mirror",
+      "slot": "ammo",
       "source": "data/items/items.xml",
       "weight": 200,
-      "attack": 30,
-      "weaponType": "distance",
-      "kind": "spear",
-      "range": 4,
-      "nativeProjectile": true,
-      "breakChance": 10,
-      "missile": 8,
-      "maxhitchance": 76,
-      "bonuses": {}
+      "passiveAmmo": true,
+      "bonuses": {
+        "absorbpercentdeath": 5
+      }
     },
     {
-      "id": 3298,
-      "name": "throwing knife",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 500,
-      "attack": 25,
-      "weaponType": "distance",
-      "kind": "spear",
-      "range": 4,
-      "nativeProjectile": true,
-      "breakChance": 7,
-      "missile": 9,
-      "maxhitchance": 76,
-      "bonuses": {}
-    },
-    {
-      "id": 3347,
-      "name": "hunting spear",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 2200,
-      "attack": 32,
-      "level": 20,
-      "weaponType": "distance",
-      "kind": "spear",
-      "range": 3,
-      "nativeProjectile": true,
-      "breakChance": 6,
-      "missile": 17,
-      "maxhitchance": 80,
-      "bonuses": {}
-    },
-    {
-      "id": 7367,
-      "name": "enchanted spear",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 2000,
-      "attack": 38,
-      "level": 42,
-      "weaponType": "distance",
-      "kind": "spear",
-      "range": 4,
-      "nativeProjectile": true,
-      "breakChance": 1,
-      "missile": 18,
-      "maxhitchance": 80,
-      "bonuses": {}
-    },
-    {
-      "id": 7368,
-      "name": "assassin star",
-      "slot": "weapon",
+      "id": 25976,
+      "name": "starlight vial",
+      "slot": "ammo",
       "source": "data/items/items.xml",
       "weight": 200,
-      "attack": 65,
-      "level": 80,
-      "weaponType": "distance",
-      "kind": "spear",
-      "range": 4,
-      "nativeProjectile": true,
-      "breakChance": 33,
-      "missile": 19,
-      "maxhitchance": 96,
-      "bonuses": {}
+      "passiveAmmo": true,
+      "bonuses": {
+        "absorbpercentmanadrain": 5
+      }
     },
     {
-      "id": 7378,
-      "name": "royal spear",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 2500,
-      "attack": 35,
-      "level": 25,
-      "weaponType": "distance",
-      "kind": "spear",
-      "range": 3,
-      "nativeProjectile": true,
-      "breakChance": 3,
-      "missile": 21,
-      "maxhitchance": 80,
-      "bonuses": {}
-    },
-    {
-      "id": 21158,
-      "name": "glooth spear",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 2600,
-      "attack": 55,
-      "level": 60,
-      "weaponType": "distance",
-      "kind": "spear",
-      "range": 3,
-      "nativeProjectile": true,
-      "breakChance": 2,
-      "missile": 53,
-      "bonuses": {}
-    },
-    {
-      "id": 25735,
-      "name": "leaf star",
-      "slot": "weapon",
+      "id": 25977,
+      "name": "sun catcher",
+      "slot": "ammo",
       "source": "data/items/items.xml",
       "weight": 200,
-      "attack": 48,
-      "level": 60,
-      "weaponType": "distance",
-      "kind": "spear",
-      "range": 5,
-      "nativeProjectile": true,
-      "breakChance": 40,
-      "missile": 56,
-      "hitchance": 90,
-      "maxhitchance": 86,
-      "elementAttack": 2,
-      "elementType": "EARTHDAMAGE",
-      "bonuses": {}
+      "passiveAmmo": true,
+      "bonuses": {
+        "absorbpercentfire": 5
+      }
     },
     {
-      "id": 25759,
-      "name": "royal star",
-      "slot": "weapon",
+      "id": 28493,
+      "name": "bone fiddle",
+      "slot": "ammo",
       "source": "data/items/items.xml",
-      "weight": 220,
-      "attack": 64,
-      "level": 120,
-      "weaponType": "distance",
-      "kind": "spear",
-      "range": 5,
-      "nativeProjectile": true,
-      "breakChance": 30,
-      "missile": 59,
-      "maxhitchance": 100,
-      "elementAttack": 2,
-      "elementType": "FIREDAMAGE",
-      "bonuses": {}
+      "weight": 3800,
+      "passiveAmmo": true,
+      "bonuses": {
+        "absorbpercentlifedrain": 5
+      }
+    },
+    {
+      "id": 43740,
+      "name": "scarab ocarina",
+      "slot": "ammo",
+      "source": "data/items/items.xml",
+      "weight": 120,
+      "passiveAmmo": true,
+      "bonuses": {
+        "absorbpercentearth": 2
+      }
+    },
+    {
+      "id": 43863,
+      "name": "conch shell horn",
+      "slot": "ammo",
+      "source": "data/items/items.xml",
+      "weight": 150,
+      "passiveAmmo": true,
+      "bonuses": {
+        "absorbpercentice": 5
+      }
     }
   ],
   "deferred": [
@@ -726,21 +621,6 @@
       "reason": "special or other slot"
     },
     {
-      "id": 25975,
-      "name": "moon mirror",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 25976,
-      "name": "starlight vial",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 25977,
-      "name": "sun catcher",
-      "reason": "special or other slot"
-    },
-    {
       "id": 26001,
       "name": "plain mayhem bow",
       "reason": "nonstandard melee item"
@@ -943,11 +823,6 @@
     {
       "id": 28479,
       "name": "wand of destruction TEST",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 28493,
-      "name": "bone fiddle",
       "reason": "special or other slot"
     },
     {
@@ -1173,16 +1048,6 @@
       "details": [
         "shoottype=spear"
       ]
-    },
-    {
-      "id": 43740,
-      "name": "scarab ocarina",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 43863,
-      "name": "conch shell horn",
-      "reason": "special or other slot"
     },
     {
       "id": 43876,
@@ -3496,59 +3361,6 @@
           "slot": "weapon"
         },
         {
-          "id": 25975,
-          "name": "moon mirror",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "quest items",
-            "showattributes": "1",
-            "absorbpercentdeath": "5",
-            "weight": "200",
-            "script": "moveevent",
-            "slot": "ammo"
-          },
-          "category": "quest items",
-          "slot": "ammo"
-        },
-        {
-          "id": 25976,
-          "name": "starlight vial",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "quest items",
-            "showattributes": "1",
-            "absorbpercentmanadrain": "5",
-            "weight": "200",
-            "script": "moveevent",
-            "slot": "ammo"
-          },
-          "category": "quest items",
-          "slot": "ammo"
-        },
-        {
-          "id": 25977,
-          "name": "sun catcher",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "quest items",
-            "showattributes": "1",
-            "absorbpercentfire": "5",
-            "weight": "200",
-            "script": "moveevent",
-            "slot": "ammo"
-          },
-          "category": "quest items",
-          "slot": "ammo"
-        }
-      ]
-    },
-    {
-      "batch": 8,
-      "items": [
-        {
           "id": 26001,
           "name": "plain mayhem bow",
           "reason": "nonstandard melee item",
@@ -3589,7 +3401,12 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 8,
+      "items": [
         {
           "id": 26004,
           "name": "plain mayhem crossbow",
@@ -3715,12 +3532,7 @@
           },
           "category": "rods",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 9,
-      "items": [
+        },
         {
           "id": 26032,
           "name": "plain remedy bow",
@@ -3762,7 +3574,12 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 9,
+      "items": [
         {
           "id": 26035,
           "name": "plain remedy crossbow",
@@ -3888,12 +3705,7 @@
           },
           "category": "rods",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 10,
-      "items": [
+        },
         {
           "id": 26062,
           "name": "plain carving bow",
@@ -3935,7 +3747,12 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 10,
+      "items": [
         {
           "id": 26065,
           "name": "plain carving crossbow",
@@ -4061,12 +3878,7 @@
           },
           "category": "rods",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 11,
-      "items": [
+        },
         {
           "id": 28464,
           "name": "test weapon for knights ",
@@ -4106,7 +3918,12 @@
           },
           "category": "wands",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 11,
+      "items": [
         {
           "id": 28478,
           "name": "umbral master bow TEST",
@@ -4133,22 +3950,6 @@
           },
           "category": null,
           "slot": "weapon"
-        },
-        {
-          "id": 28493,
-          "name": "bone fiddle",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "quest items",
-            "showattributes": "1",
-            "absorbpercentlifedrain": "5",
-            "weight": "3800",
-            "script": "moveevent",
-            "slot": "ammo"
-          },
-          "category": "quest items",
-          "slot": "ammo"
         },
         {
           "id": 28494,
@@ -4237,12 +4038,7 @@
           },
           "category": "shields",
           "slot": "shield"
-        }
-      ]
-    },
-    {
-      "batch": 12,
-      "items": [
+        },
         {
           "id": 30181,
           "name": "shield of endless search",
@@ -4296,7 +4092,12 @@
           },
           "category": "creature products",
           "slot": "ring"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 12,
+      "items": [
         {
           "id": 31263,
           "name": "Ring of Secret Thoughts",
@@ -4412,12 +4213,7 @@
           },
           "category": "amulets and necklaces",
           "slot": "head"
-        }
-      ]
-    },
-    {
-      "batch": 13,
-      "items": [
+        },
         {
           "id": 32101,
           "name": "traditional neckerchief",
@@ -4468,7 +4264,12 @@
           },
           "category": "helmets",
           "slot": "head"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 13,
+      "items": [
         {
           "id": 34016,
           "name": "lit torch",
@@ -4627,12 +4428,7 @@
           },
           "category": "amulets and necklaces",
           "slot": "neck"
-        }
-      ]
-    },
-    {
-      "batch": 14,
-      "items": [
+        },
         {
           "id": 37164,
           "name": "golden horned helmet",
@@ -4683,7 +4479,12 @@
           },
           "category": null,
           "slot": "shield"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 14,
+      "items": [
         {
           "id": 38642,
           "name": "golden warlord sword",
@@ -4775,39 +4576,6 @@
           "slot": "weapon"
         },
         {
-          "id": 43740,
-          "name": "scarab ocarina",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "quest items",
-            "showattributes": "1",
-            "description": "It has a turquoise shimmer and was made from a real scarab shell.",
-            "absorbpercentearth": "2",
-            "weight": "120",
-            "script": "moveevent",
-            "slot": "ammo"
-          },
-          "category": "quest items",
-          "slot": "ammo"
-        },
-        {
-          "id": 43863,
-          "name": "conch shell horn",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "quest items",
-            "showattributes": "1",
-            "absorbpercentice": "5",
-            "weight": "150",
-            "script": "moveevent",
-            "slot": "ammo"
-          },
-          "category": "quest items",
-          "slot": "ammo"
-        },
-        {
           "id": 43876,
           "name": "sanguine legs",
           "reason": "unsupported native augment",
@@ -4856,12 +4624,7 @@
           },
           "category": "helmets",
           "slot": "feet"
-        }
-      ]
-    },
-    {
-      "batch": 15,
-      "items": [
+        },
         {
           "id": 47371,
           "name": "amber bow",
@@ -5032,7 +4795,12 @@
           },
           "category": "amulets and necklaces",
           "slot": "neck"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 15,
+      "items": [
         {
           "id": 50156,
           "name": "merudri brooch",
@@ -5191,12 +4959,7 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 16,
-      "items": [
+        },
         {
           "id": 50162,
           "name": "lion claws",
@@ -5342,7 +5105,12 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 16,
+      "items": [
         {
           "id": 50168,
           "name": "nunchaku of destruction",
@@ -5495,12 +5263,7 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 17,
-      "items": [
+        },
         {
           "id": 50182,
           "name": "nunchaku",
@@ -5642,7 +5405,12 @@
           },
           "category": "legs",
           "slot": "legs"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 17,
+      "items": [
         {
           "id": 50188,
           "name": "ethereal coned hat",
@@ -5782,12 +5550,7 @@
           },
           "category": "helmet",
           "slot": "head"
-        }
-      ]
-    },
-    {
-      "batch": 18,
-      "items": [
+        },
         {
           "id": 50195,
           "name": "harmony amulet",
@@ -5940,7 +5703,12 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 18,
+      "items": [
         {
           "id": 50254,
           "name": "soulgarb",
@@ -6088,12 +5856,7 @@
           },
           "category": "armors",
           "slot": "body"
-        }
-      ]
-    },
-    {
-      "batch": 19,
-      "items": [
+        },
         {
           "id": 50261,
           "name": "merudri nanbando",
@@ -6255,7 +6018,12 @@
           },
           "category": "legs",
           "slot": "legs"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 19,
+      "items": [
         {
           "id": 50270,
           "name": "bambus jo",
@@ -6415,12 +6183,7 @@
           },
           "category": "armors",
           "slot": "body"
-        }
-      ]
-    },
-    {
-      "batch": 20,
-      "items": [
+        },
         {
           "id": 50276,
           "name": "gnomish cuirass",
@@ -6571,7 +6334,12 @@
           },
           "category": "boots",
           "slot": "feet"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 20,
+      "items": [
         {
           "id": 51260,
           "name": "norcferatu skullguard",
@@ -6723,12 +6491,7 @@
           },
           "category": "armors",
           "slot": "body"
-        }
-      ]
-    },
-    {
-      "batch": 21,
-      "items": [
+        },
         {
           "id": 51295,
           "name": "genesis serenity armor",
@@ -6872,7 +6635,12 @@
           },
           "category": "helmets",
           "slot": "head"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 21,
+      "items": [
         {
           "id": 52349,
           "name": "stag robe",
@@ -7025,12 +6793,7 @@
           },
           "category": "boots",
           "slot": "feet"
-        }
-      ]
-    },
-    {
-      "batch": 22,
-      "items": [
+        },
         {
           "id": 52355,
           "name": "stag spellbook",
@@ -7165,7 +6928,12 @@
           },
           "category": null,
           "slot": "ammo"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 22,
+      "items": [
         {
           "id": 52783,
           "name": "falcon circlet",
@@ -7260,12 +7028,7 @@
           },
           "category": "ammunition",
           "slot": "ammo"
-        }
-      ]
-    },
-    {
-      "batch": 23,
-      "items": [
+        },
         {
           "id": 53171,
           "name": "froststorm arrow",
