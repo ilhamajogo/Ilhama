@@ -68,3 +68,5 @@ jobs:
 # Validate final wearable slots and native base weapon attributes.
 
 # Verify one-way equipment transformations and distinguish native consumable items.
+
+# Validate final native defaults and special accessory metadata.
