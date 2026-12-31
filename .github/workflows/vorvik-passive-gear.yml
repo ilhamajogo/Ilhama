@@ -60,3 +60,5 @@ jobs:
 # Verify remaining native defensive bases and explicitly tracked quest accessories.
 
 # Validate base equipment with explicitly audited unresolved native spell augments.
+
+# Reconcile timed equipment and current-vocation exclusions in the final audit.
