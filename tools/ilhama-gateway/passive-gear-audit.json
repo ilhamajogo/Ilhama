@@ -2,9 +2,9 @@
   "uniqueReferences": 1488,
   "references": 1488,
   "existingIntegrated": 1418,
-  "newIntegrated": 0,
-  "integratedAfter": 1414,
-  "remainingReferenceOnly": 75,
+  "newIntegrated": 4,
+  "integratedAfter": 1418,
+  "remainingReferenceOnly": 71,
   "baseOnlyIntegrated": [
     {
       "id": 3006,
@@ -1021,15 +1021,84 @@
       "reason": "excluded from current ring catalogue by project requirement"
     }
   ],
-  "gameplayReviewRemaining": 26,
+  "gameplayReviewRemaining": 22,
   "byReason": {
-    "special or other slot": 17,
-    "unsupported native modifiers": 11,
+    "special or other slot": 16,
+    "unsupported native modifiers": 10,
     "nonstandard melee item": 40,
-    "special projectile or test variant": 4,
+    "special projectile or test variant": 2,
     "unsupported native augment": 1
   },
-  "added": [],
+  "added": [
+    {
+      "id": 22119,
+      "name": "burst arrow",
+      "slot": "ammo",
+      "source": "data/items/items.xml",
+      "weight": 90,
+      "attack": 27,
+      "ammotype": "arrow",
+      "maxhitchance": 100,
+      "missile": 7,
+      "bonuses": {}
+    },
+    {
+      "id": 22132,
+      "name": "enchanted werewolf helmet",
+      "slot": "neck",
+      "source": "data/items/items.xml",
+      "weight": 2500,
+      "decayMs": 3600000,
+      "decayTo": 22062,
+      "duration": 3600,
+      "armor": 9,
+      "level": 100,
+      "voc": [
+        "Knight",
+        "Elite Knight"
+      ],
+      "bonuses": {
+        "skillsword": 1,
+        "absorbpercentphysical": 4
+      }
+    },
+    {
+      "id": 25757,
+      "name": "diamond arrow",
+      "slot": "ammo",
+      "source": "data/items/items.xml",
+      "weight": 80,
+      "decayMs": 3600000,
+      "decayTo": 0,
+      "duration": 3600,
+      "attack": 37,
+      "ammotype": "arrow",
+      "maxhitchance": 100,
+      "level": 150,
+      "missile": 57,
+      "projectileArea": {
+        "shape": "wide",
+        "element": "PHYSICALDAMAGE",
+        "impact": 12
+      },
+      "nativeScript": "data/scripts/weapons/scripts/diamond_arrow.lua",
+      "bonuses": {}
+    },
+    {
+      "id": 25758,
+      "name": "spectral bolt",
+      "slot": "ammo",
+      "source": "data/items/items.xml",
+      "weight": 90,
+      "attack": 78,
+      "level": 150,
+      "ammotype": "bolt",
+      "maxhitchance": 100,
+      "missile": 58,
+      "nativeDeclaredDuration": 3600,
+      "bonuses": {}
+    }
+  ],
   "deferred": [
     {
       "id": 653,
@@ -1188,35 +1257,6 @@
       "id": 21445,
       "name": "war backpack",
       "reason": "special or other slot"
-    },
-    {
-      "id": 22119,
-      "name": "burst arrow",
-      "reason": "special projectile or test variant"
-    },
-    {
-      "id": 22132,
-      "name": "enchanted werewolf helmet",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 25757,
-      "name": "diamond arrow",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "ammotype=arrow",
-        "decayto=0",
-        "duration=3600",
-        "maxhitchance=100",
-        "shoottype=diamondarrow",
-        "stopduration=0",
-        "showduration=1"
-      ]
-    },
-    {
-      "id": 25758,
-      "name": "spectral bolt",
-      "reason": "special projectile or test variant"
     },
     {
       "id": 26001,
@@ -1891,104 +1931,6 @@
           "slot": "back"
         },
         {
-          "id": 22119,
-          "name": "burst arrow",
-          "reason": "special projectile or test variant",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "ammunition",
-            "weapontype": "ammunition",
-            "ammotype": "arrow",
-            "shoottype": "burstarrow",
-            "maxhitchance": "100",
-            "attack": "27",
-            "weight": "90"
-          },
-          "category": "ammunition",
-          "slot": "ammo"
-        }
-      ]
-    },
-    {
-      "batch": 3,
-      "items": [
-        {
-          "id": 22132,
-          "name": "enchanted werewolf helmet",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "showduration": "1",
-            "showattributes": "1",
-            "absorbpercentphysical": "4",
-            "skillsword": "1",
-            "duration": "3600",
-            "decayto": "22062",
-            "armor": "9",
-            "weight": "2500",
-            "script": "moveevent",
-            "level": "100",
-            "slot": "necklace",
-            "vocation": "Knight;true, Elite Knight"
-          },
-          "category": null,
-          "slot": "neck"
-        },
-        {
-          "id": 25757,
-          "name": "diamond arrow",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "ammotype=arrow",
-            "decayto=0",
-            "duration=3600",
-            "maxhitchance=100",
-            "shoottype=diamondarrow",
-            "stopduration=0",
-            "showduration=1"
-          ],
-          "nativeAttributes": {
-            "primarytype": "ammunition",
-            "ammotype": "arrow",
-            "attack": "37",
-            "decayto": "0",
-            "duration": "3600",
-            "maxhitchance": "100",
-            "shoottype": "diamondarrow",
-            "stopduration": "0",
-            "showduration": "1",
-            "weight": "80"
-          },
-          "category": "ammunition",
-          "slot": "ammo"
-        },
-        {
-          "id": 25758,
-          "name": "spectral bolt",
-          "reason": "special projectile or test variant",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "ammunition",
-            "weapontype": "ammunition",
-            "ammotype": "bolt",
-            "shoottype": "spectralbolt",
-            "stopduration": "0",
-            "showduration": "1",
-            "maxhitchance": "100",
-            "duration": "3600",
-            "attack": "78",
-            "weight": "90",
-            "script": "moveevent;weapon",
-            "action": "removecount",
-            "level": "150",
-            "unproperly": "true",
-            "conflicting_weapontype": "ammo",
-            "slot": "ammo"
-          },
-          "category": "ammunition",
-          "slot": "ammo"
-        },
-        {
           "id": 26001,
           "name": "plain mayhem bow",
           "reason": "nonstandard melee item",
@@ -2001,7 +1943,12 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 3,
+      "items": [
         {
           "id": 26002,
           "name": "valuable mayhem bow",
@@ -2113,12 +2060,7 @@
           },
           "category": "wands",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 4,
-      "items": [
+        },
         {
           "id": 26010,
           "name": "plain mayhem rod",
@@ -2174,7 +2116,12 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "items": [
         {
           "id": 26033,
           "name": "valuable remedy bow",
@@ -2286,12 +2233,7 @@
           },
           "category": "wands",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 5,
-      "items": [
+        },
         {
           "id": 26041,
           "name": "plain remedy rod",
@@ -2347,7 +2289,12 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 5,
+      "items": [
         {
           "id": 26063,
           "name": "valuable carving bow",
@@ -2459,12 +2406,7 @@
           },
           "category": "wands",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 6,
-      "items": [
+        },
         {
           "id": 26071,
           "name": "plain carving rod",
@@ -2519,7 +2461,12 @@
           },
           "category": null,
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 6,
+      "items": [
         {
           "id": 28465,
           "name": "bow of destruction test",
@@ -2643,12 +2590,7 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 7,
-      "items": [
+        },
         {
           "id": 51978,
           "name": "bounty talisman",
