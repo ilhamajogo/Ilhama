@@ -2,36 +2,49 @@
   "newPairs": 1,
   "newIntegrated": 2,
   "expirationTargetsAdded": 0,
-  "integratedAfter": 1171,
-  "remainingReferenceOnly": 403,
+  "integratedAfter": 1289,
+  "remainingReferenceOnly": 285,
   "added": [
     {
-      "inactive": 6299,
-      "active": 6300,
-      "ms": 480000,
-      "hp": 0,
-      "mp": 0,
+      "inactive": 23474,
+      "active": 23475,
+      "ms": 3600000,
+      "hp": 2,
+      "mp": 8,
       "hpTick": 6000,
       "mpTick": 6000,
       "inactiveGear": {
-        "name": "death ring",
-        "slot": "ring",
+        "name": "tiara of power",
+        "slot": "head",
         "source": "data/items/items.xml",
-        "weight": 80,
-        "armor": 1,
-        "duration": 480
+        "weight": 1150,
+        "level": 100,
+        "voc": [
+          "Sorcerer",
+          "Druid",
+          "Master Sorcerer",
+          "Elder Druid"
+        ],
+        "duration": 3600
       },
       "activeGear": {
-        "name": "death ring",
-        "slot": "ring",
+        "name": "tiara of power",
+        "slot": "head",
         "source": "data/items/items.xml",
-        "weight": 80,
-        "armor": 1,
-        "duration": 480
+        "weight": 1150,
+        "level": 100,
+        "armor": 7,
+        "voc": [
+          "Sorcerer",
+          "Druid",
+          "Master Sorcerer",
+          "Elder Druid"
+        ],
+        "duration": 3600
       },
       "bonuses": {
-        "skillshield": -10,
-        "absorbpercentdeath": 5
+        "speed": 20,
+        "absorbpercentenergy": 8
       }
     }
   ],
