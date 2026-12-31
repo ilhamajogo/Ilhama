@@ -1,10 +1,10 @@
 {
   "uniqueReferences": 1488,
   "references": 1488,
-  "existingIntegrated": 1394,
-  "newIntegrated": 8,
-  "integratedAfter": 1397,
-  "remainingReferenceOnly": 92,
+  "existingIntegrated": 1402,
+  "newIntegrated": 13,
+  "integratedAfter": 1410,
+  "remainingReferenceOnly": 79,
   "baseOnlyIntegrated": [
     {
       "id": 3006,
@@ -13,7 +13,8 @@
       "lightVisualPending": false,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 3101,
@@ -22,7 +23,8 @@
       "lightVisualPending": false,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": true
+      "imbuementCompatibilityPending": true,
+      "pendingAugments": []
     },
     {
       "id": 6120,
@@ -31,7 +33,8 @@
       "lightVisualPending": false,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 7754,
@@ -40,7 +43,8 @@
       "lightVisualPending": false,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 8048,
@@ -49,7 +53,8 @@
       "lightVisualPending": false,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 9215,
@@ -58,7 +63,8 @@
       "lightVisualPending": false,
       "textWritePending": true,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 9216,
@@ -67,7 +73,8 @@
       "lightVisualPending": false,
       "textWritePending": true,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 9217,
@@ -76,7 +83,8 @@
       "lightVisualPending": false,
       "textWritePending": true,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 9221,
@@ -85,7 +93,8 @@
       "lightVisualPending": false,
       "textWritePending": true,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 9446,
@@ -94,7 +103,8 @@
       "lightVisualPending": false,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 9447,
@@ -103,7 +113,8 @@
       "lightVisualPending": false,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 10412,
@@ -112,7 +123,8 @@
       "lightVisualPending": false,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 12737,
@@ -121,7 +133,8 @@
       "lightVisualPending": false,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 14258,
@@ -130,7 +143,8 @@
       "lightVisualPending": false,
       "textWritePending": false,
       "underwaterExplorationPending": true,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 18935,
@@ -139,7 +153,8 @@
       "lightVisualPending": false,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 20182,
@@ -148,7 +163,8 @@
       "lightVisualPending": false,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 20209,
@@ -157,7 +173,8 @@
       "lightVisualPending": false,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 21439,
@@ -166,7 +183,8 @@
       "lightVisualPending": false,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 21745,
@@ -175,7 +193,8 @@
       "lightVisualPending": false,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 22170,
@@ -184,7 +203,8 @@
       "lightVisualPending": false,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 22889,
@@ -193,7 +213,8 @@
       "lightVisualPending": false,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 30181,
@@ -202,7 +223,8 @@
       "lightVisualPending": false,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 30275,
@@ -211,7 +233,8 @@
       "lightVisualPending": false,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 30276,
@@ -220,7 +243,8 @@
       "lightVisualPending": false,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 30279,
@@ -229,7 +253,8 @@
       "lightVisualPending": false,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 31263,
@@ -238,7 +263,8 @@
       "lightVisualPending": false,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 31268,
@@ -247,7 +273,8 @@
       "lightVisualPending": false,
       "textWritePending": true,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 31306,
@@ -256,7 +283,8 @@
       "lightVisualPending": false,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 31431,
@@ -265,7 +293,8 @@
       "lightVisualPending": false,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 31433,
@@ -274,7 +303,8 @@
       "lightVisualPending": false,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 31438,
@@ -283,7 +313,8 @@
       "lightVisualPending": false,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 32100,
@@ -292,7 +323,8 @@
       "lightVisualPending": false,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 34016,
@@ -301,7 +333,8 @@
       "lightVisualPending": true,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 37611,
@@ -310,7 +343,229 @@
       "lightVisualPending": false,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
+    },
+    {
+      "id": 47371,
+      "name": "amber bow",
+      "questEffectsPending": false,
+      "lightVisualPending": false,
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": [
+        {
+          "spell": "divine grenade",
+          "type": "criticalextradamage",
+          "value": 8,
+          "reason": "Wheel of Destiny spell unavailable"
+        }
+      ]
+    },
+    {
+      "id": 51260,
+      "name": "norcferatu skullguard",
+      "questEffectsPending": false,
+      "lightVisualPending": false,
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": [
+        {
+          "spell": "ethereal spear",
+          "type": "criticalhitchance",
+          "value": 2,
+          "reason": "native critical chance application not implemented in source"
+        }
+      ]
+    },
+    {
+      "id": 51263,
+      "name": "norcferatu bloodhide",
+      "questEffectsPending": false,
+      "lightVisualPending": false,
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": [
+        {
+          "spell": "ultimate energy strike",
+          "type": "criticalhitchance",
+          "value": 5,
+          "reason": "native critical chance application not implemented in source"
+        }
+      ]
+    },
+    {
+      "id": 51264,
+      "name": "norcferatu bonecloak",
+      "questEffectsPending": false,
+      "lightVisualPending": false,
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": [
+        {
+          "spell": "ultimate terra strike",
+          "type": "criticalhitchance",
+          "value": 5,
+          "reason": "native critical chance application not implemented in source"
+        }
+      ]
+    },
+    {
+      "id": 52348,
+      "name": "stag helmet",
+      "questEffectsPending": false,
+      "lightVisualPending": false,
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": [
+        {
+          "spell": "great fire wave",
+          "type": "criticalhitchance",
+          "value": 650,
+          "reason": "native critical chance application not implemented in source"
+        }
+      ]
+    },
+    {
+      "id": 52350,
+      "name": "stag plate",
+      "questEffectsPending": false,
+      "lightVisualPending": false,
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": [
+        {
+          "spell": "divine grenade",
+          "type": "criticalhitchance",
+          "value": 1000,
+          "reason": "Wheel of Destiny spell unavailable"
+        }
+      ]
+    },
+    {
+      "id": 52351,
+      "name": "stag legs",
+      "questEffectsPending": false,
+      "lightVisualPending": false,
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": [
+        {
+          "spell": "fierce berserk",
+          "type": "criticalextradamage",
+          "value": 1000,
+          "reason": "native value exceeds verified percentage range"
+        }
+      ]
+    },
+    {
+      "id": 52352,
+      "name": "stag shinguards",
+      "questEffectsPending": false,
+      "lightVisualPending": false,
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": [
+        {
+          "spell": "divine grenade",
+          "type": "criticalhitchance",
+          "value": 800,
+          "reason": "Wheel of Destiny spell unavailable"
+        }
+      ]
+    },
+    {
+      "id": 52353,
+      "name": "stag boots",
+      "questEffectsPending": false,
+      "lightVisualPending": false,
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": [
+        {
+          "spell": "terra wave",
+          "type": "criticalhitchance",
+          "value": 650,
+          "reason": "native critical chance application not implemented in source"
+        }
+      ]
+    },
+    {
+      "id": 52355,
+      "name": "stag spellbook",
+      "questEffectsPending": false,
+      "lightVisualPending": false,
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": [
+        {
+          "spell": "great fire wave",
+          "type": "criticalhitchance",
+          "value": 100,
+          "reason": "native critical chance application not implemented in source"
+        }
+      ]
+    },
+    {
+      "id": 52356,
+      "name": "stag scrolls",
+      "questEffectsPending": false,
+      "lightVisualPending": false,
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": [
+        {
+          "spell": "terra wave",
+          "type": "criticalhitchance",
+          "value": 100,
+          "reason": "native critical chance application not implemented in source"
+        }
+      ]
+    },
+    {
+      "id": 52357,
+      "name": "stag shield",
+      "questEffectsPending": false,
+      "lightVisualPending": false,
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": [
+        {
+          "spell": "berserk",
+          "type": "criticalhitchance",
+          "value": 100,
+          "reason": "native critical chance application not implemented in source"
+        }
+      ]
+    },
+    {
+      "id": 52649,
+      "name": "refined stag shield",
+      "questEffectsPending": false,
+      "lightVisualPending": false,
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": [
+        {
+          "spell": "berserk",
+          "type": "criticalhitchance",
+          "value": 100,
+          "reason": "native critical chance application not implemented in source"
+        }
+      ]
     },
     {
       "id": 52759,
@@ -319,7 +574,8 @@
       "lightVisualPending": false,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 52781,
@@ -328,7 +584,8 @@
       "lightVisualPending": false,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 52783,
@@ -337,7 +594,8 @@
       "lightVisualPending": false,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 52824,
@@ -346,7 +604,8 @@
       "lightVisualPending": false,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     },
     {
       "id": 52830,
@@ -355,7 +614,8 @@
       "lightVisualPending": true,
       "textWritePending": false,
       "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": []
     }
   ],
   "referenceOnlyNonPlayable": [
@@ -575,100 +835,408 @@
       "reason": "noncombat replica without native weapon registration attributes"
     }
   ],
-  "gameplayReviewRemaining": 49,
+  "gameplayReviewRemaining": 36,
   "byReason": {
     "special or other slot": 17,
     "unsupported native modifiers": 13,
     "nonstandard melee item": 40,
     "special projectile or test variant": 4,
-    "unsupported native augment": 14
+    "unsupported native augment": 1
   },
   "added": [
     {
-      "id": 3101,
-      "name": "spellbook",
-      "slot": "shield",
+      "id": 47371,
+      "name": "amber bow",
+      "slot": "weapon",
       "source": "data/items/items.xml",
-      "weight": 1800,
-      "imbuementCompatibilityPending": true,
-      "defense": 14,
-      "bonuses": {}
-    },
-    {
-      "id": 14258,
-      "name": "depth galea",
-      "slot": "head",
-      "source": "data/items/items.xml",
-      "weight": 4600,
-      "underwaterExplorationPending": true,
-      "armor": 8,
+      "weight": 3700,
+      "attack": 7,
+      "level": 330,
+      "voc": [
+        "Paladin",
+        "Royal Paladin"
+      ],
+      "pendingAugments": [
+        {
+          "spell": "divine grenade",
+          "type": "criticalextradamage",
+          "value": 8,
+          "reason": "Wheel of Destiny spell unavailable"
+        }
+      ],
+      "ammotype": "arrow",
+      "hitchance": 6,
+      "weaponType": "distance",
+      "kind": "arrow",
+      "range": 6,
+      "twoHanded": true,
+      "imbuementslot": 3,
       "bonuses": {
-        "absorbpercentdrown": 100
+        "skilldist": 3,
+        "absorbpercentenergy": 5,
+        "imbuementslot": 3
       }
     },
     {
-      "id": 31433,
-      "name": "secret instruction",
+      "id": 51260,
+      "name": "norcferatu skullguard",
       "slot": "head",
       "source": "data/items/items.xml",
-      "weight": 20,
-      "ornamental": true,
-      "armor": 0,
-      "questEffectsPending": true,
-      "bonuses": {}
+      "weight": 3200,
+      "armor": 9,
+      "level": 270,
+      "voc": [
+        "Paladin",
+        "Royal Paladin"
+      ],
+      "augments": [
+        {
+          "spell": "ethereal spear",
+          "type": "basedamage",
+          "value": 40
+        }
+      ],
+      "pendingAugments": [
+        {
+          "spell": "ethereal spear",
+          "type": "criticalhitchance",
+          "value": 2,
+          "reason": "native critical chance application not implemented in source"
+        }
+      ],
+      "imbuementslot": 2,
+      "bonuses": {
+        "skilldist": 2,
+        "absorbpercentphysical": 3,
+        "absorbpercentice": 6,
+        "imbuementslot": 2
+      }
     },
     {
-      "id": 52759,
-      "name": "the mariner's compass from the Antoinette",
-      "slot": "ammo",
+      "id": 51263,
+      "name": "norcferatu bloodhide",
+      "slot": "body",
       "source": "data/items/items.xml",
-      "weight": 3000,
-      "questEffectsPending": true,
-      "armor": 0,
-      "passiveAmmo": true,
-      "bonuses": {}
+      "weight": 3900,
+      "armor": 16,
+      "level": 270,
+      "voc": [
+        "Sorcerer",
+        "Master Sorcerer"
+      ],
+      "augments": [
+        {
+          "spell": "ultimate energy strike",
+          "type": "criticalextradamage",
+          "value": 14
+        }
+      ],
+      "pendingAugments": [
+        {
+          "spell": "ultimate energy strike",
+          "type": "criticalhitchance",
+          "value": 5,
+          "reason": "native critical chance application not implemented in source"
+        }
+      ],
+      "imbuementslot": 1,
+      "bonuses": {
+        "absorbpercentearth": 8,
+        "firemagiclevelpoints": 3,
+        "energymagiclevelpoints": 6,
+        "imbuementslot": 1
+      }
     },
     {
-      "id": 52781,
-      "name": "stag shield refinement plans",
-      "slot": "ammo",
+      "id": 51264,
+      "name": "norcferatu bonecloak",
+      "slot": "body",
       "source": "data/items/items.xml",
-      "weight": 3000,
-      "questEffectsPending": true,
-      "passiveAmmo": true,
-      "bonuses": {}
+      "weight": 4200,
+      "armor": 16,
+      "level": 270,
+      "voc": [
+        "Druid",
+        "Elder Druid"
+      ],
+      "augments": [
+        {
+          "spell": "ultimate terra strike",
+          "type": "criticalextradamage",
+          "value": 14
+        }
+      ],
+      "pendingAugments": [
+        {
+          "spell": "ultimate terra strike",
+          "type": "criticalhitchance",
+          "value": 5,
+          "reason": "native critical chance application not implemented in source"
+        }
+      ],
+      "imbuementslot": 1,
+      "bonuses": {
+        "absorbpercentice": 8,
+        "earthmagiclevelpoints": 6,
+        "healingmagiclevelpoints": 3,
+        "imbuementslot": 1
+      }
     },
     {
-      "id": 52783,
-      "name": "falcon circlet",
-      "slot": "ammo",
+      "id": 52348,
+      "name": "stag helmet",
+      "slot": "head",
       "source": "data/items/items.xml",
-      "weight": 3000,
-      "questEffectsPending": true,
-      "armor": 0,
-      "passiveAmmo": true,
-      "bonuses": {}
+      "weight": 1400,
+      "armor": 8,
+      "level": 350,
+      "voc": [
+        "Sorcerer",
+        "Master Sorcerer"
+      ],
+      "pendingAugments": [
+        {
+          "spell": "great fire wave",
+          "type": "criticalhitchance",
+          "value": 650,
+          "reason": "native critical chance application not implemented in source"
+        }
+      ],
+      "imbuementslot": 2,
+      "bonuses": {
+        "magiclevelpoints": 2,
+        "absorbpercentphysical": 2,
+        "absorbpercentenergy": 8,
+        "firemagiclevelpoints": 2,
+        "imbuementslot": 2
+      }
     },
     {
-      "id": 52824,
-      "name": "the broken sword of Eldoran Etzel",
-      "slot": "ammo",
+      "id": 52350,
+      "name": "stag plate",
+      "slot": "body",
       "source": "data/items/items.xml",
-      "weight": 3000,
-      "questEffectsPending": true,
-      "armor": 0,
-      "passiveAmmo": true,
-      "bonuses": {}
+      "weight": 13000,
+      "armor": 17,
+      "level": 350,
+      "voc": [
+        "Paladin",
+        "Royal Paladin"
+      ],
+      "pendingAugments": [
+        {
+          "spell": "divine grenade",
+          "type": "criticalhitchance",
+          "value": 1000,
+          "reason": "Wheel of Destiny spell unavailable"
+        }
+      ],
+      "imbuementslot": 2,
+      "bonuses": {
+        "skilldist": 3,
+        "skillshield": 3,
+        "absorbpercentphysical": 6,
+        "imbuementslot": 2
+      }
     },
     {
-      "id": 52830,
-      "name": "lit candlestick",
-      "slot": "ammo",
+      "id": 52351,
+      "name": "stag legs",
+      "slot": "legs",
       "source": "data/items/items.xml",
-      "weight": 680,
-      "lightVisualPending": true,
-      "passiveAmmo": true,
-      "bonuses": {}
+      "weight": 1150,
+      "armor": 10,
+      "level": 350,
+      "voc": [
+        "Knight",
+        "Elite Knight"
+      ],
+      "pendingAugments": [
+        {
+          "spell": "fierce berserk",
+          "type": "criticalextradamage",
+          "value": 1000,
+          "reason": "native value exceeds verified percentage range"
+        }
+      ],
+      "bonuses": {
+        "skillclub": 3,
+        "skillsword": 3,
+        "skillaxe": 3,
+        "skillshield": 2,
+        "absorbpercentphysical": 7,
+        "absorbpercentfire": 7
+      }
+    },
+    {
+      "id": 52352,
+      "name": "stag shinguards",
+      "slot": "feet",
+      "source": "data/items/items.xml",
+      "weight": 1700,
+      "armor": 2,
+      "level": 350,
+      "voc": [
+        "Paladin",
+        "Royal Paladin"
+      ],
+      "pendingAugments": [
+        {
+          "spell": "divine grenade",
+          "type": "criticalhitchance",
+          "value": 800,
+          "reason": "Wheel of Destiny spell unavailable"
+        }
+      ],
+      "imbuementslot": 1,
+      "bonuses": {
+        "skilldist": 1,
+        "speed": 10,
+        "absorbpercentphysical": 2,
+        "absorbpercentenergy": 5,
+        "imbuementslot": 1
+      }
+    },
+    {
+      "id": 52353,
+      "name": "stag boots",
+      "slot": "feet",
+      "source": "data/items/items.xml",
+      "weight": 1400,
+      "armor": 2,
+      "level": 350,
+      "voc": [
+        "Druid",
+        "Elder Druid"
+      ],
+      "pendingAugments": [
+        {
+          "spell": "terra wave",
+          "type": "criticalhitchance",
+          "value": 650,
+          "reason": "native critical chance application not implemented in source"
+        }
+      ],
+      "imbuementslot": 1,
+      "bonuses": {
+        "magiclevelpoints": 1,
+        "absorbpercentenergy": 8,
+        "earthmagiclevelpoints": 1,
+        "imbuementslot": 1
+      }
+    },
+    {
+      "id": 52355,
+      "name": "stag spellbook",
+      "slot": "shield",
+      "source": "data/items/items.xml",
+      "weight": 2000,
+      "defense": 34,
+      "level": 350,
+      "voc": [
+        "Sorcerer",
+        "Master Sorcerer"
+      ],
+      "pendingAugments": [
+        {
+          "spell": "great fire wave",
+          "type": "criticalhitchance",
+          "value": 100,
+          "reason": "native critical chance application not implemented in source"
+        }
+      ],
+      "imbuementslot": 1,
+      "bonuses": {
+        "magiclevelpoints": 5,
+        "absorbpercentphysical": 2,
+        "absorbpercentenergy": 6,
+        "imbuementslot": 1
+      }
+    },
+    {
+      "id": 52356,
+      "name": "stag scrolls",
+      "slot": "shield",
+      "source": "data/items/items.xml",
+      "weight": 2000,
+      "defense": 34,
+      "level": 350,
+      "voc": [
+        "Druid",
+        "Elder Druid"
+      ],
+      "pendingAugments": [
+        {
+          "spell": "terra wave",
+          "type": "criticalhitchance",
+          "value": 100,
+          "reason": "native critical chance application not implemented in source"
+        }
+      ],
+      "imbuementslot": 1,
+      "bonuses": {
+        "magiclevelpoints": 5,
+        "absorbpercentphysical": 2,
+        "absorbpercentdeath": 5,
+        "imbuementslot": 1
+      }
+    },
+    {
+      "id": 52357,
+      "name": "stag shield",
+      "slot": "shield",
+      "source": "data/items/items.xml",
+      "weight": 6000,
+      "defense": 52,
+      "level": 350,
+      "voc": [
+        "Knight",
+        "Elite Knight"
+      ],
+      "pendingAugments": [
+        {
+          "spell": "berserk",
+          "type": "criticalhitchance",
+          "value": 100,
+          "reason": "native critical chance application not implemented in source"
+        }
+      ],
+      "imbuementslot": 1,
+      "bonuses": {
+        "absorbpercentphysical": 5,
+        "absorbpercentice": 10,
+        "imbuementslot": 1
+      }
+    },
+    {
+      "id": 52649,
+      "name": "refined stag shield",
+      "slot": "shield",
+      "source": "data/items/items.xml",
+      "weight": 6200,
+      "defense": 54,
+      "level": 350,
+      "voc": [
+        "Knight",
+        "Elite Knight"
+      ],
+      "pendingAugments": [
+        {
+          "spell": "berserk",
+          "type": "criticalhitchance",
+          "value": 100,
+          "reason": "native critical chance application not implemented in source"
+        }
+      ],
+      "imbuementslot": 1,
+      "bonuses": {
+        "skillclub": 2,
+        "skillsword": 2,
+        "skillaxe": 2,
+        "absorbpercentphysical": 5,
+        "absorbpercentice": 12,
+        "imbuementslot": 1
+      }
     }
   ],
   "deferred": [
@@ -1105,41 +1673,6 @@
       ]
     },
     {
-      "id": 47371,
-      "name": "amber bow",
-      "reason": "unsupported native augment",
-      "details": [
-        "[\"divine grenade\",\"critical extra damage\",[\"8\"]]"
-      ]
-    },
-    {
-      "id": 51260,
-      "name": "norcferatu skullguard",
-      "reason": "unsupported native augment",
-      "details": [
-        "[\"ethereal spear\",\"base damage\",[\"40\"]]",
-        "[\"ethereal spear\",\"critical hit chance\",[\"2\"]]"
-      ]
-    },
-    {
-      "id": 51263,
-      "name": "norcferatu bloodhide",
-      "reason": "unsupported native augment",
-      "details": [
-        "[\"ultimate energy strike\",\"critical extra damage\",[\"14\"]]",
-        "[\"ultimate energy strike\",\"critical hit chance\",[\"5\"]]"
-      ]
-    },
-    {
-      "id": 51264,
-      "name": "norcferatu bonecloak",
-      "reason": "unsupported native augment",
-      "details": [
-        "[\"ultimate terra strike\",\"critical extra damage\",[\"14\"]]",
-        "[\"ultimate terra strike\",\"critical hit chance\",[\"5\"]]"
-      ]
-    },
-    {
       "id": 51308,
       "name": "transcendent bo",
       "reason": "unsupported native augment",
@@ -1151,78 +1684,6 @@
       "id": 51978,
       "name": "bounty talisman",
       "reason": "special or other slot"
-    },
-    {
-      "id": 52348,
-      "name": "stag helmet",
-      "reason": "unsupported native augment",
-      "details": [
-        "[\"great fire wave\",\"critical hit chance\",[\"650\"]]"
-      ]
-    },
-    {
-      "id": 52350,
-      "name": "stag plate",
-      "reason": "unsupported native augment",
-      "details": [
-        "[\"divine grenade\",\"critical hit chance\",[\"1000\"]]"
-      ]
-    },
-    {
-      "id": 52351,
-      "name": "stag legs",
-      "reason": "unsupported native augment",
-      "details": [
-        "[\"fierce berserk\",\"critical extra damage\",[\"1000\"]]"
-      ]
-    },
-    {
-      "id": 52352,
-      "name": "stag shinguards",
-      "reason": "unsupported native augment",
-      "details": [
-        "[\"divine grenade\",\"critical hit chance\",[\"800\"]]"
-      ]
-    },
-    {
-      "id": 52353,
-      "name": "stag boots",
-      "reason": "unsupported native augment",
-      "details": [
-        "[\"terra wave\",\"critical hit chance\",[\"650\"]]"
-      ]
-    },
-    {
-      "id": 52355,
-      "name": "stag spellbook",
-      "reason": "unsupported native augment",
-      "details": [
-        "[\"great fire wave\",\"critical hit chance\",[\"100\"]]"
-      ]
-    },
-    {
-      "id": 52356,
-      "name": "stag scrolls",
-      "reason": "unsupported native augment",
-      "details": [
-        "[\"terra wave\",\"critical hit chance\",[\"100\"]]"
-      ]
-    },
-    {
-      "id": 52357,
-      "name": "stag shield",
-      "reason": "unsupported native augment",
-      "details": [
-        "[\"berserk\",\"critical hit chance\",[\"100\"]]"
-      ]
-    },
-    {
-      "id": 52649,
-      "name": "refined stag shield",
-      "reason": "unsupported native augment",
-      "details": [
-        "[\"berserk\",\"critical hit chance\",[\"100\"]]"
-      ]
     }
   ],
   "reviewBatches": [
@@ -2449,113 +2910,6 @@
           "slot": "weapon"
         },
         {
-          "id": 47371,
-          "name": "amber bow",
-          "reason": "unsupported native augment",
-          "details": [
-            "[\"divine grenade\",\"critical extra damage\",[\"8\"]]"
-          ],
-          "nativeAttributes": {
-            "primarytype": "distance weapons",
-            "weapontype": "distance",
-            "slottype": "two-handed",
-            "ammotype": "arrow",
-            "absorbpercentenergy": "5",
-            "skilldist": "3",
-            "hitchance": "6",
-            "range": "6",
-            "attack": "7",
-            "weight": "3700",
-            "imbuementslot": "3",
-            "augments": "1",
-            "script": "moveevent;weapon",
-            "level": "330",
-            "unproperly": "true",
-            "vocation": "Paladin;true, Royal Paladin",
-            "augment_details": "[[\"divine grenade\", \"critical extra damage\", [\"8\"]]]"
-          },
-          "category": "distance weapons",
-          "slot": "weapon"
-        },
-        {
-          "id": 51260,
-          "name": "norcferatu skullguard",
-          "reason": "unsupported native augment",
-          "details": [
-            "[\"ethereal spear\",\"base damage\",[\"40\"]]",
-            "[\"ethereal spear\",\"critical hit chance\",[\"2\"]]"
-          ],
-          "nativeAttributes": {
-            "primarytype": "helmets",
-            "armor": "9",
-            "skilldist": "2",
-            "absorbpercentphysical": "3",
-            "absorbpercentice": "6",
-            "weight": "3200",
-            "imbuementslot": "2",
-            "augments": "2",
-            "script": "moveevent",
-            "level": "270",
-            "slot": "head",
-            "vocation": "Paladin;true, Royal Paladin",
-            "augment_details": "[[\"ethereal spear\", \"base damage\", [\"40\"]], [\"ethereal spear\", \"critical hit chance\", [\"2\"]]]"
-          },
-          "category": "helmets",
-          "slot": "head"
-        },
-        {
-          "id": 51263,
-          "name": "norcferatu bloodhide",
-          "reason": "unsupported native augment",
-          "details": [
-            "[\"ultimate energy strike\",\"critical extra damage\",[\"14\"]]",
-            "[\"ultimate energy strike\",\"critical hit chance\",[\"5\"]]"
-          ],
-          "nativeAttributes": {
-            "primarytype": "armors",
-            "armor": "16",
-            "energymagiclevelpoints": "6",
-            "firemagiclevelpoints": "3",
-            "absorbpercentearth": "8",
-            "weight": "3900",
-            "imbuementslot": "1",
-            "augments": "2",
-            "script": "moveevent",
-            "level": "270",
-            "slot": "armor",
-            "vocation": "Sorcerer;true, Master Sorcerer",
-            "augment_details": "[[\"ultimate energy strike\", \"critical extra damage\", [\"14\"]], [\"ultimate energy strike\", \"critical hit chance\", [\"5\"]]]"
-          },
-          "category": "armors",
-          "slot": "body"
-        },
-        {
-          "id": 51264,
-          "name": "norcferatu bonecloak",
-          "reason": "unsupported native augment",
-          "details": [
-            "[\"ultimate terra strike\",\"critical extra damage\",[\"14\"]]",
-            "[\"ultimate terra strike\",\"critical hit chance\",[\"5\"]]"
-          ],
-          "nativeAttributes": {
-            "primarytype": "armors",
-            "armor": "16",
-            "earthmagiclevelpoints": "6",
-            "healingmagiclevelpoints": "3",
-            "absorbpercentice": "8",
-            "weight": "4200",
-            "imbuementslot": "1",
-            "augments": "2",
-            "script": "moveevent",
-            "level": "270",
-            "slot": "armor",
-            "vocation": "Druid;true, Elder Druid",
-            "augment_details": "[[\"ultimate terra strike\", \"critical extra damage\", [\"14\"]], [\"ultimate terra strike\", \"critical hit chance\", [\"5\"]]]"
-          },
-          "category": "armors",
-          "slot": "body"
-        },
-        {
           "id": 51308,
           "name": "transcendent bo",
           "reason": "unsupported native augment",
@@ -2593,246 +2947,6 @@
           },
           "category": "light sources",
           "slot": "ammo"
-        },
-        {
-          "id": 52348,
-          "name": "stag helmet",
-          "reason": "unsupported native augment",
-          "details": [
-            "[\"great fire wave\",\"critical hit chance\",[\"650\"]]"
-          ],
-          "nativeAttributes": {
-            "primarytype": "helmets",
-            "firemagiclevelpoints": "2",
-            "absorbpercentenergy": "8",
-            "magiclevelpoints": "2",
-            "absorbpercentphysical": "2",
-            "armor": "8",
-            "weight": "1400",
-            "imbuementslot": "2",
-            "augments": "1",
-            "script": "moveevent",
-            "level": "350",
-            "slot": "head",
-            "vocation": "Sorcerer;true, Master Sorcerer",
-            "augment_details": "[[\"great fire wave\", \"critical hit chance\", [\"650\"]]]"
-          },
-          "category": "helmets",
-          "slot": "head"
-        },
-        {
-          "id": 52350,
-          "name": "stag plate",
-          "reason": "unsupported native augment",
-          "details": [
-            "[\"divine grenade\",\"critical hit chance\",[\"1000\"]]"
-          ],
-          "nativeAttributes": {
-            "primarytype": "armors",
-            "absorbpercentphysical": "6",
-            "skillshield": "3",
-            "skilldist": "3",
-            "armor": "17",
-            "weight": "13000",
-            "imbuementslot": "2",
-            "augments": "1",
-            "script": "moveevent",
-            "level": "350",
-            "slot": "armor",
-            "vocation": "Paladin;true, Royal Paladin",
-            "augment_details": "[[\"divine grenade\", \"critical hit chance\", [\"1000\"]]]"
-          },
-          "category": "armors",
-          "slot": "body"
-        },
-        {
-          "id": 52351,
-          "name": "stag legs",
-          "reason": "unsupported native augment",
-          "details": [
-            "[\"fierce berserk\",\"critical extra damage\",[\"1000\"]]"
-          ],
-          "nativeAttributes": {
-            "primarytype": "legs",
-            "absorbpercentfire": "7",
-            "absorbpercentphysical": "7",
-            "skillsword": "3",
-            "skillaxe": "3",
-            "skillclub": "3",
-            "skillshield": "2",
-            "armor": "10",
-            "weight": "1150",
-            "augments": "1",
-            "script": "moveevent",
-            "level": "350",
-            "slot": "legs",
-            "vocation": "Knight;true, Elite Knight",
-            "augment_details": "[[\"fierce berserk\", \"critical extra damage\", [\"1000\"]]]"
-          },
-          "category": "legs",
-          "slot": "legs"
-        },
-        {
-          "id": 52352,
-          "name": "stag shinguards",
-          "reason": "unsupported native augment",
-          "details": [
-            "[\"divine grenade\",\"critical hit chance\",[\"800\"]]"
-          ],
-          "nativeAttributes": {
-            "primarytype": "boots",
-            "absorbpercentenergy": "5",
-            "absorbpercentphysical": "2",
-            "speed": "10",
-            "skilldist": "1",
-            "armor": "2",
-            "weight": "1700",
-            "imbuementslot": "1",
-            "augments": "1",
-            "script": "moveevent",
-            "level": "350",
-            "slot": "feet",
-            "vocation": "Paladin;true, Royal Paladin",
-            "augment_details": "[[\"divine grenade\", \"critical hit chance\", [\"800\"]]]"
-          },
-          "category": "boots",
-          "slot": "feet"
-        },
-        {
-          "id": 52353,
-          "name": "stag boots",
-          "reason": "unsupported native augment",
-          "details": [
-            "[\"terra wave\",\"critical hit chance\",[\"650\"]]"
-          ],
-          "nativeAttributes": {
-            "primarytype": "boots",
-            "magiclevelpoints": "1",
-            "earthmagiclevelpoints": "1",
-            "absorbpercentenergy": "8",
-            "armor": "2",
-            "weight": "1400",
-            "imbuementslot": "1",
-            "augments": "1",
-            "script": "moveevent",
-            "level": "350",
-            "slot": "feet",
-            "vocation": "Druid;true, Elder Druid",
-            "augment_details": "[[\"terra wave\", \"critical hit chance\", [\"650\"]]]"
-          },
-          "category": "boots",
-          "slot": "feet"
-        }
-      ]
-    },
-    {
-      "batch": 8,
-      "items": [
-        {
-          "id": 52355,
-          "name": "stag spellbook",
-          "reason": "unsupported native augment",
-          "details": [
-            "[\"great fire wave\",\"critical hit chance\",[\"100\"]]"
-          ],
-          "nativeAttributes": {
-            "primarytype": "spellbooks",
-            "weapontype": "shield",
-            "absorbpercentphysical": "2",
-            "absorbpercentenergy": "6",
-            "magiclevelpoints": "5",
-            "defense": "34",
-            "weight": "2000",
-            "imbuementslot": "1",
-            "augments": "1",
-            "script": "moveevent",
-            "level": "350",
-            "slot": "shield",
-            "vocation": "Sorcerer;true, Master Sorcerer",
-            "augment_details": "[[\"great fire wave\", \"critical hit chance\", [\"100\"]]]"
-          },
-          "category": "spellbooks",
-          "slot": "shield"
-        },
-        {
-          "id": 52356,
-          "name": "stag scrolls",
-          "reason": "unsupported native augment",
-          "details": [
-            "[\"terra wave\",\"critical hit chance\",[\"100\"]]"
-          ],
-          "nativeAttributes": {
-            "primarytype": "spellbooks",
-            "weapontype": "shield",
-            "absorbpercentphysical": "2",
-            "absorbpercentdeath": "5",
-            "magiclevelpoints": "5",
-            "defense": "34",
-            "weight": "2000",
-            "imbuementslot": "1",
-            "augments": "1",
-            "script": "moveevent",
-            "level": "350",
-            "slot": "shield",
-            "vocation": "Druid;true, Elder Druid",
-            "augment_details": "[[\"terra wave\", \"critical hit chance\", [\"100\"]]]"
-          },
-          "category": "spellbooks",
-          "slot": "shield"
-        },
-        {
-          "id": 52357,
-          "name": "stag shield",
-          "reason": "unsupported native augment",
-          "details": [
-            "[\"berserk\",\"critical hit chance\",[\"100\"]]"
-          ],
-          "nativeAttributes": {
-            "primarytype": "shields",
-            "weapontype": "shield",
-            "absorbpercentphysical": "5",
-            "absorbpercentice": "10",
-            "defense": "52",
-            "weight": "6000",
-            "imbuementslot": "1",
-            "augments": "1",
-            "script": "moveevent",
-            "level": "350",
-            "slot": "shield",
-            "vocation": "Knight;true, Elite Knight",
-            "augment_details": "[[\"berserk\", \"critical hit chance\", [\"100\"]]]"
-          },
-          "category": "shields",
-          "slot": "shield"
-        },
-        {
-          "id": 52649,
-          "name": "refined stag shield",
-          "reason": "unsupported native augment",
-          "details": [
-            "[\"berserk\",\"critical hit chance\",[\"100\"]]"
-          ],
-          "nativeAttributes": {
-            "description": "A refined silver stag shield.",
-            "primarytype": "shields",
-            "weapontype": "shield",
-            "absorbpercentphysical": "5",
-            "absorbpercentice": "12",
-            "skillsword": "2",
-            "skillaxe": "2",
-            "skillclub": "2",
-            "defense": "54",
-            "weight": "6200",
-            "imbuementslot": "1",
-            "augments": "1",
-            "script": "moveevent",
-            "level": "350",
-            "slot": "shield",
-            "vocation": "Knight;true, Elite Knight",
-            "augment_details": "[[\"berserk\", \"critical hit chance\", [\"100\"]]]"
-          },
-          "category": "shields",
-          "slot": "shield"
         }
       ]
     }
