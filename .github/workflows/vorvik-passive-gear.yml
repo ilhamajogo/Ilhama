@@ -1,5 +1,5 @@
 name: VorviK equipment integration
-# Integrate native specialized magic, critical and guaranteed leech modifiers.
+# Integrate original extra defense and shielding skill modifiers.
 on:
   push:
     branches: [ilhama-vps-deploy]
