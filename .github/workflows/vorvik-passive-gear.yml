@@ -1,5 +1,5 @@
 name: VorviK equipment integration
-# Integrate native resistance accessories with persistent charges.
+# Integrate native specialized magic, critical and guaranteed leech modifiers.
 on:
   push:
     branches: [ilhama-vps-deploy]
