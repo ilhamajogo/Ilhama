@@ -1,5 +1,5 @@
 name: VorviK equipment integration
-# Integrate native melee cleave effects and validate equipment.
+# Import supported native spell augments and audit every remaining record in batches of twelve.
 on:
   push:
     branches: [ilhama-vps-deploy]
