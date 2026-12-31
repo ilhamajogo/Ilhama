@@ -1,4 +1,5 @@
 name: VorviK timed equipment integration
+# Validate original expiration destinations.
 on:
   push:
     branches: [ilhama-vps-deploy]
