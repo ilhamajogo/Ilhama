@@ -1,387 +1,295 @@
 {
   "uniqueReferences": 1573,
   "references": 1573,
-  "existingIntegrated": 1159,
-  "newIntegrated": 15,
-  "integratedAfter": 1169,
-  "remainingReferenceOnly": 405,
+  "existingIntegrated": 1176,
+  "newIntegrated": 13,
+  "integratedAfter": 1184,
+  "remainingReferenceOnly": 390,
   "byReason": {
     "special or other slot": 109,
     "special projectile or test variant": 17,
-    "unsupported native modifiers": 192,
+    "unsupported native modifiers": 190,
     "nonstandard shield": 7,
     "no verified passive accessory effect": 13,
-    "nonstandard melee item": 39,
+    "nonstandard melee item": 40,
     "special behavior in description": 2,
-    "extra defense not implemented": 14,
     "no native defensive value": 7,
     "unsupported ranged properties": 1
   },
   "added": [
     {
-      "id": 34088,
-      "name": "soulbleeder",
+      "id": 16161,
+      "name": "crystalline axe",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 7600,
+      "defense": 29,
+      "attack": 51,
+      "level": 120,
+      "extradef": 3,
+      "weaponType": "axe",
+      "kind": "melee",
+      "range": 1,
+      "imbuementslot": 1,
+      "bonuses": {
+        "skillaxe": 1,
+        "imbuementslot": 1
+      }
+    },
+    {
+      "id": 16162,
+      "name": "mycological mace",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 5900,
+      "defense": 31,
+      "attack": 50,
+      "level": 120,
+      "extradef": 3,
+      "weaponType": "club",
+      "kind": "melee",
+      "range": 1,
+      "imbuementslot": 1,
+      "bonuses": {
+        "skillclub": 1,
+        "imbuementslot": 1
+      }
+    },
+    {
+      "id": 16175,
+      "name": "shiny blade",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 4500,
+      "defense": 35,
+      "attack": 49,
+      "level": 120,
+      "extradef": 2,
+      "weaponType": "sword",
+      "kind": "melee",
+      "range": 1,
+      "imbuementslot": 1,
+      "bonuses": {
+        "skillsword": 1,
+        "imbuementslot": 1
+      }
+    },
+    {
+      "id": 20066,
+      "name": "umbral masterblade",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 5500,
+      "defense": 31,
+      "attack": 52,
+      "level": 250,
+      "extradef": 3,
+      "voc": [
+        "Knight",
+        "Elite Knight"
+      ],
+      "weaponType": "sword",
+      "kind": "melee",
+      "range": 1,
+      "imbuementslot": 1,
+      "bonuses": {
+        "skillsword": 1,
+        "imbuementslot": 1
+      }
+    },
+    {
+      "id": 20072,
+      "name": "umbral master axe",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 8000,
+      "defense": 30,
+      "attack": 53,
+      "level": 250,
+      "extradef": 3,
+      "voc": [
+        "Knight",
+        "Elite Knight"
+      ],
+      "weaponType": "axe",
+      "kind": "melee",
+      "range": 1,
+      "imbuementslot": 1,
+      "bonuses": {
+        "skillaxe": 1,
+        "imbuementslot": 1
+      }
+    },
+    {
+      "id": 20078,
+      "name": "umbral master mace",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 8000,
+      "defense": 30,
+      "attack": 52,
+      "level": 250,
+      "extradef": 3,
+      "voc": [
+        "Knight",
+        "Elite Knight"
+      ],
+      "weaponType": "club",
+      "kind": "melee",
+      "range": 1,
+      "imbuementslot": 1,
+      "bonuses": {
+        "skillclub": 1,
+        "imbuementslot": 1
+      }
+    },
+    {
+      "id": 28829,
+      "name": "rotten demonbone",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 18000,
+      "armor": 1,
+      "defense": 40,
+      "attack": 46,
+      "level": 80,
+      "extradef": -1,
+      "weaponType": "club",
+      "kind": "melee",
+      "range": 1,
+      "imbuementslot": 2,
+      "bonuses": {
+        "absorbpercentpoison": 3,
+        "imbuementslot": 2
+      }
+    },
+    {
+      "id": 28830,
+      "name": "energized demonbone",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 18000,
+      "armor": 1,
+      "defense": 40,
+      "attack": 46,
+      "level": 80,
+      "extradef": -1,
+      "weaponType": "club",
+      "kind": "melee",
+      "range": 1,
+      "imbuementslot": 2,
+      "bonuses": {
+        "absorbpercentenergy": 3,
+        "imbuementslot": 2
+      }
+    },
+    {
+      "id": 28831,
+      "name": "unliving demonbone",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 18000,
+      "armor": 1,
+      "defense": 40,
+      "attack": 46,
+      "level": 80,
+      "extradef": -1,
+      "weaponType": "club",
+      "kind": "melee",
+      "range": 1,
+      "imbuementslot": 2,
+      "bonuses": {
+        "absorbpercentdeath": 3,
+        "imbuementslot": 2
+      }
+    },
+    {
+      "id": 28832,
+      "name": "sulphurous demonbone",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 18000,
+      "armor": 1,
+      "defense": 40,
+      "attack": 46,
+      "level": 80,
+      "extradef": -1,
+      "weaponType": "club",
+      "kind": "melee",
+      "range": 1,
+      "imbuementslot": 2,
+      "bonuses": {
+        "absorbpercentfire": 3,
+        "imbuementslot": 2
+      }
+    },
+    {
+      "id": 30398,
+      "name": "cobra sword",
+      "slot": "weapon",
+      "source": "data/items/items.xml",
+      "weight": 6300,
+      "defense": 31,
+      "attack": 52,
+      "level": 220,
+      "extradef": 2,
+      "voc": [
+        "Knight",
+        "Elite Knight"
+      ],
+      "weaponType": "sword",
+      "kind": "melee",
+      "range": 1,
+      "imbuementslot": 2,
+      "bonuses": {
+        "skillsword": 3,
+        "imbuementslot": 2
+      }
+    },
+    {
+      "id": 35515,
+      "name": "throwing axe",
       "slot": "weapon",
       "source": "data/items/items.xml",
       "weight": 4700,
-      "attack": 8,
-      "level": 400,
+      "defense": 30,
+      "attack": 51,
+      "level": 150,
+      "extradef": 2,
       "voc": [
-        "Paladin",
-        "Royal Paladin"
+        "Knight",
+        "Elite Knight"
       ],
-      "ammotype": "arrow",
-      "hitchance": 5,
-      "weaponType": "distance",
-      "kind": "arrow",
-      "range": 6,
-      "twoHanded": true,
-      "imbuementslot": 3,
-      "bonuses": {
-        "skilldist": 4,
-        "absorbpercentholy": 7,
-        "criticalhitdamage": 1000,
-        "criticalhitchance": 1000,
-        "imbuementslot": 3
-      }
-    },
-    {
-      "id": 34089,
-      "name": "soulpiercer",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 4000,
-      "attack": 9,
-      "level": 400,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "bolt",
-      "hitchance": 6,
-      "weaponType": "distance",
-      "kind": "bolt",
-      "range": 6,
-      "twoHanded": true,
-      "imbuementslot": 3,
-      "bonuses": {
-        "skilldist": 4,
-        "absorbpercentdeath": 7,
-        "criticalhitdamage": 1000,
-        "imbuementslot": 3
-      }
-    },
-    {
-      "id": 36664,
-      "name": "eldritch bow",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 5800,
-      "attack": 6,
-      "level": 250,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "arrow",
-      "hitchance": 6,
-      "weaponType": "distance",
-      "kind": "arrow",
-      "range": 6,
-      "twoHanded": true,
-      "imbuementslot": 3,
-      "bonuses": {
-        "skilldist": 2,
-        "holymagiclevelpoints": 1,
-        "imbuementslot": 3
-      }
-    },
-    {
-      "id": 36665,
-      "name": "gilded eldritch bow",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 5900,
-      "attack": 6,
-      "level": 250,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "arrow",
-      "hitchance": 6,
-      "weaponType": "distance",
-      "kind": "arrow",
-      "range": 6,
-      "twoHanded": true,
-      "imbuementslot": 3,
-      "bonuses": {
-        "skilldist": 2,
-        "holymagiclevelpoints": 1,
-        "imbuementslot": 3
-      }
-    },
-    {
-      "id": 39151,
-      "name": "arcanomancer regalia",
-      "slot": "head",
-      "source": "data/items/items.xml",
-      "weight": 1500,
-      "armor": 9,
-      "level": 400,
-      "voc": [
-        "Sorcerer",
-        "Master Sorcerer"
-      ],
-      "imbuementslot": 2,
-      "bonuses": {
-        "magiclevelpoints": 3,
-        "absorbpercentphysical": 3,
-        "absorbpercentpoison": 7,
-        "firemagiclevelpoints": 1,
-        "imbuementslot": 2
-      }
-    },
-    {
-      "id": 39152,
-      "name": "arcanomancer folio",
-      "slot": "shield",
-      "source": "data/items/items.xml",
-      "weight": 2600,
-      "defense": 22,
-      "level": 400,
-      "voc": [
-        "Sorcerer",
-        "Master Sorcerer"
-      ],
+      "weaponType": "axe",
+      "kind": "melee",
+      "range": 1,
       "imbuementslot": 1,
       "bonuses": {
-        "magiclevelpoints": 5,
-        "absorbpercentphysical": 3,
-        "absorbpercentfire": 8,
-        "firemagiclevelpoints": 1,
-        "energymagiclevelpoints": 1,
+        "skillaxe": 2,
         "imbuementslot": 1
       }
     },
     {
-      "id": 39153,
-      "name": "arboreal crown",
-      "slot": "head",
+      "id": 39157,
+      "name": "naga club",
+      "slot": "weapon",
       "source": "data/items/items.xml",
-      "weight": 1200,
-      "armor": 9,
-      "level": 400,
+      "weight": 6000,
+      "defense": 31,
+      "attack": 52,
+      "level": 300,
+      "extradef": 3,
       "voc": [
-        "Druid",
-        "Elder Druid"
+        "Knight",
+        "Elite Knight"
       ],
+      "weaponType": "club",
+      "kind": "melee",
+      "range": 1,
       "imbuementslot": 2,
       "bonuses": {
-        "magiclevelpoints": 3,
-        "absorbpercentphysical": 2,
-        "absorbpercentice": 9,
-        "healingmagiclevelpoints": 1,
+        "skillclub": 3,
         "imbuementslot": 2
-      }
-    },
-    {
-      "id": 39154,
-      "name": "arboreal tome",
-      "slot": "shield",
-      "source": "data/items/items.xml",
-      "weight": 2300,
-      "defense": 22,
-      "level": 400,
-      "voc": [
-        "Druid",
-        "Elder Druid"
-      ],
-      "imbuementslot": 1,
-      "bonuses": {
-        "magiclevelpoints": 5,
-        "absorbpercentphysical": 4,
-        "absorbpercentenergy": 6,
-        "icemagiclevelpoints": 1,
-        "healingmagiclevelpoints": 1,
-        "imbuementslot": 1
-      }
-    },
-    {
-      "id": 39188,
-      "name": "arboreal ring",
-      "slot": "ring",
-      "source": "data/items/items.xml",
-      "weight": 70,
-      "level": 400,
-      "voc": [
-        "Druid",
-        "Elder Druid"
-      ],
-      "bonuses": {
-        "absorbpercentearth": 4,
-        "absorbpercentfire": 4,
-        "absorbpercentice": 4,
-        "absorbpercentenergy": 4,
-        "healingmagiclevelpoints": 2
-      }
-    },
-    {
-      "id": 49858,
-      "name": "rending inferniarch bow",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 5600,
-      "attack": 7,
-      "level": 300,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "arrow",
-      "hitchance": 5,
-      "weaponType": "distance",
-      "kind": "arrow",
-      "range": 6,
-      "twoHanded": true,
-      "imbuementslot": 2,
-      "bonuses": {
-        "skilldist": 2,
-        "absorbpercentearth": 5,
-        "criticalhitdamage": 5800,
-        "criticalhitchance": 1000,
-        "imbuementslot": 2
-      }
-    },
-    {
-      "id": 49859,
-      "name": "draining inferniarch bow",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 5600,
-      "attack": 7,
-      "level": 300,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "arrow",
-      "hitchance": 5,
-      "weaponType": "distance",
-      "kind": "arrow",
-      "range": 6,
-      "twoHanded": true,
-      "imbuementslot": 3,
-      "bonuses": {
-        "skilldist": 2,
-        "absorbpercentearth": 5,
-        "lifeleechamount": 2900,
-        "imbuementslot": 3
-      }
-    },
-    {
-      "id": 49860,
-      "name": "siphoning inferniarch bow",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 5600,
-      "attack": 7,
-      "level": 300,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "arrow",
-      "hitchance": 5,
-      "weaponType": "distance",
-      "kind": "arrow",
-      "range": 6,
-      "twoHanded": true,
-      "imbuementslot": 2,
-      "bonuses": {
-        "skilldist": 2,
-        "absorbpercentearth": 5,
-        "manaleechamount": 1000,
-        "imbuementslot": 2
-      }
-    },
-    {
-      "id": 49861,
-      "name": "rending inferniarch arbalest",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 5900,
-      "attack": 8,
-      "level": 300,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "bolt",
-      "hitchance": 6,
-      "weaponType": "distance",
-      "kind": "bolt",
-      "range": 6,
-      "twoHanded": true,
-      "imbuementslot": 3,
-      "bonuses": {
-        "skilldist": 2,
-        "absorbpercentice": 4,
-        "criticalhitdamage": 5800,
-        "criticalhitchance": 1000,
-        "imbuementslot": 3
-      }
-    },
-    {
-      "id": 49862,
-      "name": "draining inferniarch arbalest",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 5900,
-      "attack": 8,
-      "level": 300,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "bolt",
-      "hitchance": 6,
-      "weaponType": "distance",
-      "kind": "bolt",
-      "range": 6,
-      "twoHanded": true,
-      "imbuementslot": 2,
-      "bonuses": {
-        "skilldist": 2,
-        "absorbpercentice": 4,
-        "lifeleechamount": 2900,
-        "imbuementslot": 2
-      }
-    },
-    {
-      "id": 49863,
-      "name": "siphoning inferniarch arbalest",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 5900,
-      "attack": 8,
-      "level": 300,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "ammotype": "bolt",
-      "hitchance": 6,
-      "weaponType": "distance",
-      "kind": "bolt",
-      "range": 6,
-      "twoHanded": true,
-      "imbuementslot": 3,
-      "bonuses": {
-        "skilldist": 2,
-        "absorbpercentice": 4,
-        "manaleechamount": 1000,
-        "imbuementslot": 3
       }
     }
   ],
@@ -602,28 +510,6 @@
       "reason": "special or other slot"
     },
     {
-      "id": 6299,
-      "name": "death ring",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "stopduration=1",
-        "showduration=1",
-        "transformequipto=6300"
-      ]
-    },
-    {
-      "id": 6300,
-      "name": "death ring",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "showduration=1",
-        "skillshield=-10",
-        "duration=480",
-        "transformdeequipto=6299",
-        "decayto=0"
-      ]
-    },
-    {
       "id": 7366,
       "name": "viper star",
       "reason": "unsupported native modifiers",
@@ -681,7 +567,6 @@
       "name": "fiery rainbow shield",
       "reason": "unsupported native modifiers",
       "details": [
-        "skillshield=3",
         "duration=1200",
         "decayto=8077"
       ]
@@ -946,21 +831,6 @@
       "reason": "special projectile or test variant"
     },
     {
-      "id": 16161,
-      "name": "crystalline axe",
-      "reason": "extra defense not implemented"
-    },
-    {
-      "id": 16162,
-      "name": "mycological mace",
-      "reason": "extra defense not implemented"
-    },
-    {
-      "id": 16175,
-      "name": "shiny blade",
-      "reason": "extra defense not implemented"
-    },
-    {
       "id": 17110,
       "name": "mean paladin spear",
       "reason": "unsupported native modifiers",
@@ -982,21 +852,6 @@
       "reason": "special or other slot"
     },
     {
-      "id": 20066,
-      "name": "umbral masterblade",
-      "reason": "extra defense not implemented"
-    },
-    {
-      "id": 20072,
-      "name": "umbral master axe",
-      "reason": "extra defense not implemented"
-    },
-    {
-      "id": 20078,
-      "name": "umbral master mace",
-      "reason": "extra defense not implemented"
-    },
-    {
       "id": 20182,
       "name": "ring of ending",
       "reason": "special or other slot"
@@ -1009,7 +864,7 @@
     {
       "id": 20341,
       "name": "light rapier",
-      "reason": "extra defense not implemented"
+      "reason": "nonstandard melee item"
     },
     {
       "id": 20342,
@@ -1428,26 +1283,6 @@
       ]
     },
     {
-      "id": 28829,
-      "name": "rotten demonbone",
-      "reason": "extra defense not implemented"
-    },
-    {
-      "id": 28830,
-      "name": "energized demonbone",
-      "reason": "extra defense not implemented"
-    },
-    {
-      "id": 28831,
-      "name": "unliving demonbone",
-      "reason": "extra defense not implemented"
-    },
-    {
-      "id": 28832,
-      "name": "sulphurous demonbone",
-      "reason": "extra defense not implemented"
-    },
-    {
       "id": 28887,
       "name": "journal shield",
       "reason": "nonstandard shield"
@@ -1499,11 +1334,6 @@
       "id": 30279,
       "name": "frozen claw",
       "reason": "special or other slot"
-    },
-    {
-      "id": 30398,
-      "name": "cobra sword",
-      "reason": "extra defense not implemented"
     },
     {
       "id": 30399,
@@ -1631,11 +1461,6 @@
       "id": 34331,
       "name": "golden magic longsword",
       "reason": "nonstandard melee item"
-    },
-    {
-      "id": 35515,
-      "name": "throwing axe",
-      "reason": "extra defense not implemented"
     },
     {
       "id": 35604,
@@ -1832,11 +1657,6 @@
       "details": [
         "reflectdamage=13"
       ]
-    },
-    {
-      "id": 39157,
-      "name": "naga club",
-      "reason": "extra defense not implemented"
     },
     {
       "id": 39162,
@@ -2107,7 +1927,6 @@
       "name": "stoic iks chestplate",
       "reason": "unsupported native modifiers",
       "details": [
-        "skillshield=3",
         "augments=1"
       ]
     },
@@ -2208,7 +2027,6 @@
       "name": "biscuit barrier",
       "reason": "unsupported native modifiers",
       "details": [
-        "skillshield=2",
         "manaticks=5000",
         "managain=16",
         "healthticks=5000",
@@ -2998,7 +2816,6 @@
       "name": "stag plate",
       "reason": "unsupported native modifiers",
       "details": [
-        "skillshield=3",
         "augments=1"
       ]
     },
@@ -3007,7 +2824,6 @@
       "name": "stag legs",
       "reason": "unsupported native modifiers",
       "details": [
-        "skillshield=2",
         "augments=1"
       ]
     },
