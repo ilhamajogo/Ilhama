@@ -1,215 +1,116 @@
 {
   "uniqueReferences": 1573,
   "references": 1573,
-  "existingIntegrated": 1315,
-  "newIntegrated": 20,
-  "integratedAfter": 1330,
-  "remainingReferenceOnly": 244,
+  "existingIntegrated": 1337,
+  "newIntegrated": 2,
+  "integratedAfter": 1334,
+  "remainingReferenceOnly": 240,
   "byReason": {
     "special or other slot": 85,
-    "unsupported native modifiers": 62,
+    "unsupported native modifiers": 59,
     "unverified imbuement compatibility": 1,
-    "special projectile or test variant": 12,
+    "special projectile or test variant": 11,
     "nonstandard melee item": 40,
     "special behavior in description": 1,
     "unsupported native augment": 39
   },
   "added": [
     {
-      "id": 5940,
-      "name": "wolf tooth chain",
-      "slot": "neck",
+      "id": 3448,
+      "name": "poison arrow",
+      "slot": "ammo",
       "source": "data/items/items.xml",
-      "weight": 330,
-      "ornamental": true,
+      "weight": 80,
+      "attack": 21,
+      "ammotype": "arrow",
+      "maxhitchance": 91,
+      "missile": 6,
+      "poisonTicks": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "nativeScript": "data/scripts/weapons/scripts/poison_arrow.lua",
       "bonuses": {}
     },
     {
-      "id": 6093,
-      "name": "crystal ring",
-      "slot": "ring",
+      "id": 7366,
+      "name": "viper star",
+      "slot": "weapon",
       "source": "data/items/items.xml",
-      "weight": 90,
-      "ornamental": true,
-      "bonuses": {}
-    },
-    {
-      "id": 9304,
-      "name": "shockwave amulet",
-      "slot": "neck",
-      "source": "data/items/items.xml",
-      "weight": 700,
-      "level": 80,
-      "charges": 5,
-      "chargeResistance": true,
-      "bonuses": {
-        "absorbpercentphysical": 60,
-        "absorbpercentenergy": 40
-      }
-    },
-    {
-      "id": 9802,
-      "name": "friendship amulet",
-      "slot": "neck",
-      "source": "data/items/items.xml",
-      "weight": 520,
-      "ornamental": true,
-      "bonuses": {}
-    },
-    {
-      "id": 20342,
-      "name": "jade amulet",
-      "slot": "neck",
-      "source": "data/items/items.xml",
-      "weight": 400,
-      "ornamental": true,
-      "bonuses": {}
-    },
-    {
-      "id": 21379,
-      "name": "strange amulet",
-      "slot": "neck",
-      "source": "data/items/items.xml",
-      "weight": 600,
-      "ornamental": true,
-      "bonuses": {}
-    },
-    {
-      "id": 28494,
-      "name": "silver chimes",
-      "slot": "shield",
-      "source": "data/items/items.xml",
-      "weight": 280,
-      "ornamental": true,
-      "defense": 0,
-      "bonuses": {}
-    },
-    {
-      "id": 28887,
-      "name": "journal shield",
-      "slot": "shield",
-      "source": "data/items/items.xml",
-      "weight": 2700,
-      "ornamental": true,
-      "defense": 0,
-      "bonuses": {}
-    },
-    {
-      "id": 28915,
-      "name": "adamant shield",
-      "slot": "shield",
-      "source": "data/items/items.xml",
-      "weight": 9100,
-      "ornamental": true,
-      "defense": 0,
-      "bonuses": {}
-    },
-    {
-      "id": 28917,
-      "name": "adamant shield",
-      "slot": "shield",
-      "source": "data/items/items.xml",
-      "weight": 9100,
-      "ornamental": true,
-      "defense": 0,
-      "bonuses": {}
-    },
-    {
-      "id": 31369,
-      "name": "gryphon mask",
-      "slot": "head",
-      "source": "data/items/items.xml",
-      "weight": 2000,
-      "ornamental": true,
-      "armor": 0,
-      "bonuses": {}
-    },
-    {
-      "id": 32101,
-      "name": "traditional neckerchief",
-      "slot": "neck",
-      "source": "data/items/items.xml",
-      "weight": 150,
-      "ornamental": true,
-      "bonuses": {}
-    },
-    {
-      "id": 32102,
-      "name": "traditional stein",
-      "slot": "shield",
-      "source": "data/items/items.xml",
-      "weight": 350,
-      "ornamental": true,
-      "defense": 0,
-      "bonuses": {}
-    },
-    {
-      "id": 32925,
-      "name": "golden crown",
-      "slot": "head",
-      "source": "data/items/items.xml",
-      "weight": 2000,
-      "ornamental": true,
-      "armor": 0,
-      "bonuses": {}
-    },
-    {
-      "id": 33935,
-      "name": "crown",
-      "slot": "head",
-      "source": "data/items/items.xml",
-      "weight": 1900,
-      "ornamental": true,
-      "armor": 0,
-      "bonuses": {}
-    },
-    {
-      "id": 36994,
-      "name": "golden blessed shield",
-      "slot": "shield",
-      "source": "data/items/items.xml",
-      "weight": 6800,
-      "ornamental": true,
-      "defense": 0,
-      "bonuses": {}
-    },
-    {
-      "id": 37059,
-      "name": "lucky clover amulet",
-      "slot": "neck",
-      "source": "data/items/items.xml",
-      "weight": 150,
-      "ornamental": true,
-      "bonuses": {}
-    },
-    {
-      "id": 37164,
-      "name": "golden horned helmet",
-      "slot": "head",
-      "source": "data/items/items.xml",
-      "weight": 5100,
-      "ornamental": true,
-      "armor": 0,
-      "bonuses": {}
-    },
-    {
-      "id": 37336,
-      "name": "bridal wreath",
-      "slot": "head",
-      "source": "data/items/items.xml",
-      "weight": 100,
-      "ornamental": true,
-      "armor": 0,
-      "bonuses": {}
-    },
-    {
-      "id": 37604,
-      "name": "brass button",
-      "slot": "head",
-      "source": "data/items/items.xml",
-      "weight": 1250,
-      "ornamental": true,
-      "armor": 0,
+      "weight": 200,
+      "attack": 28,
+      "weaponType": "distance",
+      "kind": "spear",
+      "range": 4,
+      "nativeProjectile": true,
+      "breakChance": 9,
+      "missile": 20,
+      "hitchance": 80,
+      "maxhitchance": 76,
+      "poisonTicks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "nativeScript": "data/scripts/weapons/scripts/viper_star.lua",
       "bonuses": {}
     }
   ],
@@ -317,11 +218,6 @@
       ]
     },
     {
-      "id": 3448,
-      "name": "poison arrow",
-      "reason": "special projectile or test variant"
-    },
-    {
       "id": 3449,
       "name": "burst arrow",
       "reason": "special projectile or test variant"
@@ -335,16 +231,6 @@
       "id": 6120,
       "name": "Dragha's spellbook",
       "reason": "special or other slot"
-    },
-    {
-      "id": 7366,
-      "name": "viper star",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "shoottype=greenstar",
-        "maxhitchance=76",
-        "hitchance=80"
-      ]
     },
     {
       "id": 7754,
@@ -1047,27 +933,6 @@
       "id": 38642,
       "name": "golden warlord sword",
       "reason": "nonstandard melee item"
-    },
-    {
-      "id": 39186,
-      "name": "charged arboreal ring",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "transformequipto=39187",
-        "stopduration=1",
-        "showduration=1"
-      ]
-    },
-    {
-      "id": 39187,
-      "name": "charged arboreal ring",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "transformdeequipto=39186",
-        "showduration=1",
-        "duration=10800",
-        "decayto=39188"
-      ]
     },
     {
       "id": 40535,
@@ -2065,23 +1930,6 @@
           "slot": "weapon"
         },
         {
-          "id": 3448,
-          "name": "poison arrow",
-          "reason": "special projectile or test variant",
-          "details": [],
-          "nativeAttributes": {
-            "primarytype": "ammunition",
-            "weapontype": "ammunition",
-            "ammotype": "arrow",
-            "shoottype": "poisonarrow",
-            "maxhitchance": "91",
-            "attack": "23",
-            "weight": "80"
-          },
-          "category": "ammunition",
-          "slot": "ammo"
-        },
-        {
           "id": 3449,
           "name": "burst arrow",
           "reason": "special projectile or test variant",
@@ -2126,30 +1974,6 @@
           },
           "category": null,
           "slot": "shield"
-        },
-        {
-          "id": 7366,
-          "name": "viper star",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "shoottype=greenstar",
-            "maxhitchance=76",
-            "hitchance=80"
-          ],
-          "nativeAttributes": {
-            "primarytype": "distance weapons",
-            "weapontype": "distance",
-            "shoottype": "greenstar",
-            "maxhitchance": "76",
-            "hitchance": "80",
-            "range": "4",
-            "attack": "28",
-            "weight": "200",
-            "script": "moveevent",
-            "slot": "hand"
-          },
-          "category": "distance weapons",
-          "slot": "weapon"
         },
         {
           "id": 7754,
@@ -2225,12 +2049,7 @@
           },
           "category": "shields",
           "slot": "shield"
-        }
-      ]
-    },
-    {
-      "batch": 3,
-      "items": [
+        },
         {
           "id": 8080,
           "name": "sparking rainbow shield",
@@ -2283,7 +2102,12 @@
           },
           "category": "shields",
           "slot": "shield"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 3,
+      "items": [
         {
           "id": 8096,
           "name": "hellforged axe",
@@ -2487,12 +2311,7 @@
           },
           "category": null,
           "slot": "body"
-        }
-      ]
-    },
-    {
-      "batch": 4,
-      "items": [
+        },
         {
           "id": 9447,
           "name": "shield Nevermourn",
@@ -2528,7 +2347,12 @@
           },
           "category": "amulets and necklaces",
           "slot": "neck"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "items": [
         {
           "id": 10389,
           "name": "traditional sai",
@@ -2736,12 +2560,7 @@
           },
           "category": "rods",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 5,
-      "items": [
+        },
         {
           "id": 12733,
           "name": "shimmer bow",
@@ -2785,7 +2604,12 @@
           },
           "category": null,
           "slot": "ring"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 5,
+      "items": [
         {
           "id": 12741,
           "name": "shimmer wand",
@@ -2972,12 +2796,7 @@
           },
           "category": "fansite items",
           "slot": "back"
-        }
-      ]
-    },
-    {
-      "batch": 6,
-      "items": [
+        },
         {
           "id": 21745,
           "name": "Brandon's wedding ring",
@@ -3008,7 +2827,12 @@
           },
           "category": "ammunition",
           "slot": "ammo"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 6,
+      "items": [
         {
           "id": 22127,
           "name": "enchanted werewolf helmet",
@@ -3212,12 +3036,7 @@
           },
           "category": null,
           "slot": "shield"
-        }
-      ]
-    },
-    {
-      "batch": 7,
-      "items": [
+        },
         {
           "id": 25757,
           "name": "diamond arrow",
@@ -3271,7 +3090,12 @@
           },
           "category": "ammunition",
           "slot": "ammo"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 7,
+      "items": [
         {
           "id": 25760,
           "name": "wand of darkness",
@@ -3427,12 +3251,7 @@
           },
           "category": "wands",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 8,
-      "items": [
+        },
         {
           "id": 26010,
           "name": "plain mayhem rod",
@@ -3460,7 +3279,12 @@
           },
           "category": "rods",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 8,
+      "items": [
         {
           "id": 26012,
           "name": "ornate mayhem rod",
@@ -3600,12 +3424,7 @@
           },
           "category": "wands",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 9,
-      "items": [
+        },
         {
           "id": 26041,
           "name": "plain remedy rod",
@@ -3633,7 +3452,12 @@
           },
           "category": "rods",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 9,
+      "items": [
         {
           "id": 26043,
           "name": "ornate remedy rod",
@@ -3773,12 +3597,7 @@
           },
           "category": "wands",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 10,
-      "items": [
+        },
         {
           "id": 26071,
           "name": "plain carving rod",
@@ -3806,7 +3625,12 @@
           },
           "category": "rods",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 10,
+      "items": [
         {
           "id": 26073,
           "name": "ornate carving rod",
@@ -3950,12 +3774,7 @@
           },
           "category": null,
           "slot": "head"
-        }
-      ]
-    },
-    {
-      "batch": 11,
-      "items": [
+        },
         {
           "id": 30276,
           "name": "crown of the percht queen",
@@ -3982,7 +3801,12 @@
           },
           "category": "creature products",
           "slot": "ring"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 11,
+      "items": [
         {
           "id": 31263,
           "name": "Ring of Secret Thoughts",
@@ -4136,12 +3960,7 @@
           },
           "category": "sword weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 12,
-      "items": [
+        },
         {
           "id": 35901,
           "name": "diamond arrow",
@@ -4190,7 +4009,12 @@
           },
           "category": "wands",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 12,
+      "items": [
         {
           "id": 36669,
           "name": "gilded eldritch wand",
@@ -4250,63 +4074,6 @@
           },
           "category": "sword weapons",
           "slot": "weapon"
-        },
-        {
-          "id": 39186,
-          "name": "charged arboreal ring",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "transformequipto=39187",
-            "stopduration=1",
-            "showduration=1"
-          ],
-          "nativeAttributes": {
-            "primarytype": "rings",
-            "weight": "70",
-            "transformequipto": "39187",
-            "stopduration": "1",
-            "showduration": "1",
-            "showattributes": "1",
-            "script": "moveevent",
-            "level": "400",
-            "slot": "ring",
-            "vocation": "Druid;true, Elder Druid"
-          },
-          "category": "rings",
-          "slot": "ring"
-        },
-        {
-          "id": 39187,
-          "name": "charged arboreal ring",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "transformdeequipto=39186",
-            "showduration=1",
-            "duration=10800",
-            "decayto=39188"
-          ],
-          "nativeAttributes": {
-            "primarytype": "rings",
-            "absorbpercentfire": "4",
-            "absorbpercentearth": "4",
-            "absorbpercentenergy": "4",
-            "absorbpercentice": "4",
-            "healingmagiclevelpoints": "2",
-            "magiclevelpoints": "2",
-            "manaleechamount": "100",
-            "manaleechchance": "100",
-            "transformdeequipto": "39186",
-            "showattributes": "1",
-            "showduration": "1",
-            "duration": "10800",
-            "decayto": "39188",
-            "script": "moveevent",
-            "level": "400",
-            "slot": "ring",
-            "vocation": "Druid;true, Elder Druid"
-          },
-          "category": "rings",
-          "slot": "ring"
         },
         {
           "id": 40535,
@@ -4434,12 +4201,7 @@
           },
           "category": "legs",
           "slot": "legs"
-        }
-      ]
-    },
-    {
-      "batch": 13,
-      "items": [
+        },
         {
           "id": 50147,
           "name": "charged ethereal ring",
@@ -4553,7 +4315,12 @@
           },
           "category": "amulets and necklaces",
           "slot": "neck"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 13,
+      "items": [
         {
           "id": 50156,
           "name": "merudri brooch",
@@ -4761,12 +4528,7 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 14,
-      "items": [
+        },
         {
           "id": 50164,
           "name": "umbral katar",
@@ -4863,7 +4625,12 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 14,
+      "items": [
         {
           "id": 50168,
           "name": "nunchaku of destruction",
@@ -5062,12 +4829,7 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 15,
-      "items": [
+        },
         {
           "id": 50184,
           "name": "mutant hide trousers",
@@ -5163,7 +4925,12 @@
           },
           "category": "legs",
           "slot": "legs"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 15,
+      "items": [
         {
           "id": 50188,
           "name": "ethereal coned hat",
@@ -5354,12 +5121,7 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 16,
-      "items": [
+        },
         {
           "id": 50250,
           "name": "inferniarch claws",
@@ -5461,7 +5223,12 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 16,
+      "items": [
         {
           "id": 50254,
           "name": "soulgarb",
@@ -5664,12 +5431,7 @@
           },
           "category": "armors",
           "slot": "body"
-        }
-      ]
-    },
-    {
-      "batch": 17,
-      "items": [
+        },
         {
           "id": 50263,
           "name": "merudri scale mail",
@@ -5776,7 +5538,12 @@
           },
           "category": "legs",
           "slot": "legs"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 17,
+      "items": [
         {
           "id": 50270,
           "name": "bambus jo",
@@ -5986,12 +5753,7 @@
           },
           "category": "armors",
           "slot": "body"
-        }
-      ]
-    },
-    {
-      "batch": 18,
-      "items": [
+        },
         {
           "id": 50278,
           "name": "magma robe",
@@ -6092,7 +5854,12 @@
           },
           "category": "boots",
           "slot": "feet"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 18,
+      "items": [
         {
           "id": 51260,
           "name": "norcferatu skullguard",
@@ -6298,12 +6065,7 @@
           },
           "category": "legs",
           "slot": "legs"
-        }
-      ]
-    },
-    {
-      "batch": 19,
-      "items": [
+        },
         {
           "id": 51308,
           "name": "transcendent bo",
@@ -6393,7 +6155,12 @@
           },
           "category": "helmets",
           "slot": "head"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 19,
+      "items": [
         {
           "id": 52349,
           "name": "stag robe",
@@ -6598,12 +6365,7 @@
           },
           "category": "spellbooks",
           "slot": "shield"
-        }
-      ]
-    },
-    {
-      "batch": 20,
-      "items": [
+        },
         {
           "id": 52357,
           "name": "stag shield",
@@ -6686,7 +6448,12 @@
           },
           "category": null,
           "slot": "ammo"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 20,
+      "items": [
         {
           "id": 52783,
           "name": "falcon circlet",
