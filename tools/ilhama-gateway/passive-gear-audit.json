@@ -1,10 +1,10 @@
 {
   "uniqueReferences": 1488,
   "references": 1488,
-  "existingIntegrated": 1432,
+  "existingIntegrated": 1434,
   "newIntegrated": 2,
-  "integratedAfter": 1430,
-  "remainingReferenceOnly": 59,
+  "integratedAfter": 1434,
+  "remainingReferenceOnly": 55,
   "baseOnlyIntegrated": [
     {
       "id": 904,
@@ -277,6 +277,36 @@
       "deathProtectionPending": false
     },
     {
+      "id": 9392,
+      "name": "claw of 'The Noxious Spawn'",
+      "questEffectsPending": true,
+      "lightVisualPending": false,
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false,
+      "chainPending": false,
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
+    },
+    {
+      "id": 9394,
+      "name": "claw of 'The Noxious Spawn'",
+      "questEffectsPending": true,
+      "lightVisualPending": false,
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false,
+      "chainPending": false,
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
+    },
+    {
       "id": 9446,
       "name": "rain coat",
       "questEffectsPending": true,
@@ -517,6 +547,21 @@
       "deathProtectionPending": false
     },
     {
+      "id": 30401,
+      "name": "amulet of theurgy",
+      "questEffectsPending": false,
+      "lightVisualPending": false,
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": true,
+      "chainPending": false,
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
+    },
+    {
       "id": 31263,
       "name": "Ring of Secret Thoughts",
       "questEffectsPending": true,
@@ -617,6 +662,21 @@
       "pendingAugments": [],
       "fieldProtectionPending": false,
       "rechargePending": false,
+      "chainPending": false,
+      "bountyEffectsPending": false,
+      "deathProtectionPending": false
+    },
+    {
+      "id": 32636,
+      "name": "ring of souls",
+      "questEffectsPending": false,
+      "lightVisualPending": false,
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": true,
       "chainPending": false,
       "bountyEffectsPending": false,
       "deathProtectionPending": false
@@ -1321,9 +1381,28 @@
       "reason": "consumed by data/scripts/actions/items/costume_bags.lua; not a storage container"
     }
   ],
-  "gameplayReviewRemaining": 8,
+  "unregisteredCombatReferences": [
+    {
+      "id": 6107,
+      "name": "staff",
+      "reason": "attack and defense metadata present but no native weapon type or registration; do not invent a combat class"
+    },
+    {
+      "id": 20341,
+      "name": "light rapier",
+      "reason": "attack and defense metadata present but no native weapon type or registration; do not invent a combat class"
+    }
+  ],
+  "unsupportedVocationMechanics": [
+    {
+      "id": 51308,
+      "name": "transcendent bo",
+      "reason": "requires unimplemented dual wielding, elemental bond and Monk spell; not asserted to be exclusively vocation-locked"
+    }
+  ],
+  "gameplayReviewRemaining": 4,
   "byReason": {
-    "special or other slot": 9,
+    "special or other slot": 7,
     "unsupported native modifiers": 5,
     "nonstandard melee item": 40,
     "special projectile or test variant": 2,
@@ -1331,31 +1410,30 @@
   },
   "added": [
     {
-      "id": 2992,
-      "name": "snowball",
-      "slot": "weapon",
+      "id": 9392,
+      "name": "claw of 'The Noxious Spawn'",
+      "slot": "ring",
       "source": "data/items/items.xml",
-      "weight": 80,
-      "attack": 0,
-      "weaponType": "distance",
-      "kind": "spear",
-      "range": 6,
-      "nativeProjectile": true,
-      "breakChance": 0,
-      "missile": 13,
-      "consumeOnUse": true,
+      "weight": 500,
+      "ornamental": true,
+      "questEffectsPending": true,
+      "nativeDeequipTransform": 9393,
+      "level": 100,
       "bonuses": {}
     },
     {
-      "id": 3057,
-      "name": "amulet of loss",
-      "slot": "neck",
+      "id": 9394,
+      "name": "claw of 'The Noxious Spawn'",
+      "slot": "ring",
       "source": "data/items/items.xml",
-      "weight": 420,
+      "weight": 500,
+      "decayMs": 10000,
+      "decayTo": 9392,
+      "duration": 10,
       "ornamental": true,
       "questEffectsPending": true,
-      "charges": 1,
-      "deathProtectionPending": true,
+      "nativeDeequipTransform": 9393,
+      "level": 100,
       "bonuses": {}
     }
   ],
@@ -1396,16 +1474,6 @@
       "id": 6107,
       "name": "staff",
       "reason": "nonstandard melee item"
-    },
-    {
-      "id": 9392,
-      "name": "claw of 'The Noxious Spawn'",
-      "reason": "special or other slot"
-    },
-    {
-      "id": 9394,
-      "name": "claw of 'The Noxious Spawn'",
-      "reason": "special or other slot"
     },
     {
       "id": 12669,
@@ -1771,40 +1839,6 @@
           "slot": "weapon"
         },
         {
-          "id": 9392,
-          "name": "claw of 'The Noxious Spawn'",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "description": "It feels tight and uncomfortable on your hand",
-            "transformdeequipto": "9393",
-            "weight": "500",
-            "script": "moveevent",
-            "level": "100",
-            "slot": "ring"
-          },
-          "category": null,
-          "slot": "ring"
-        },
-        {
-          "id": 9394,
-          "name": "claw of 'The Noxious Spawn'",
-          "reason": "special or other slot",
-          "details": [],
-          "nativeAttributes": {
-            "description": "Its power is depleted at the moment",
-            "decayto": "9392",
-            "duration": "10",
-            "transformdeequipto": "9393",
-            "weight": "500",
-            "script": "moveevent",
-            "level": "100",
-            "slot": "ring"
-          },
-          "category": null,
-          "slot": "ring"
-        },
-        {
           "id": 12669,
           "name": "star ring",
           "reason": "unsupported native modifiers",
@@ -1920,12 +1954,7 @@
           },
           "category": "sword weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 2,
-      "items": [
+        },
         {
           "id": 21445,
           "name": "war backpack",
@@ -1956,7 +1985,12 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "items": [
         {
           "id": 26002,
           "name": "valuable mayhem bow",
@@ -2096,12 +2130,7 @@
           },
           "category": "rods",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 3,
-      "items": [
+        },
         {
           "id": 26012,
           "name": "ornate mayhem rod",
@@ -2129,7 +2158,12 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 3,
+      "items": [
         {
           "id": 26033,
           "name": "valuable remedy bow",
@@ -2269,12 +2303,7 @@
           },
           "category": "rods",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 4,
-      "items": [
+        },
         {
           "id": 26043,
           "name": "ornate remedy rod",
@@ -2302,7 +2331,12 @@
           },
           "category": "distance weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "items": [
         {
           "id": 26063,
           "name": "valuable carving bow",
@@ -2442,12 +2476,7 @@
           },
           "category": "rods",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 5,
-      "items": [
+        },
         {
           "id": 26073,
           "name": "ornate carving rod",
@@ -2474,7 +2503,12 @@
           },
           "category": null,
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 5,
+      "items": [
         {
           "id": 28465,
           "name": "bow of destruction test",
