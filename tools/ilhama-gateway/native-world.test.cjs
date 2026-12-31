@@ -200,3 +200,20 @@ test("native gem restoration is atomic, preserves identity and handles timed equ
   p=player();p.loot[9020]=2;for(let i=1;i<=19;i++)p.loot[10000+i]=1;assert.equal(apply(p,9020,"backpack"),false);assert.equal(p.loot[9020],2);assert.equal(p.bag[676],1);
   assert.equal(apply(player(),9019,"backpack"),false);assert.equal(apply(player(),9020,"personal"),false);
 });
+
+
+test("twelve native Basic and Intricate protection imbuements reduce only the matching element",()=>{
+  const fs=require("node:fs"),vm=require("node:vm"),path=require("node:path");
+  const source=fs.readFileSync(path.join(__dirname,"server.cjs"),"utf8"),native=fs.readFileSync(path.join(__dirname,"native-world.js"),"utf8");
+  const imbuementReference=JSON.parse(native.split("/* VORVIK_DATA_IMBUEMENTS_BEGIN\n")[1].split("\nVORVIK_DATA_IMBUEMENTS_END */")[0]);
+  const line=name=>source.split("\n").find(l=>l.trimStart().startsWith("function "+name+"(")).trim();
+  const ctx=vm.createContext({imbuementReference,gear:{},nativeEquipmentBonuses:{},originalAmuletCharges:()=>0});
+  for(const name of ["imbuementSkillKeys","imbuementProtectionTypes"])vm.runInContext(source.split("\n").find(l=>l.trimStart().startsWith("const "+name+"=")).trim(),ctx);
+  for(const name of ["supportedImbuement","activePieceEffects","imbuementProtectionFactor","equipmentResistance"])vm.runInContext(line(name),ctx);
+  const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-10, a+" != "+b);
+  const rows=imbuementReference.recipes.filter(r=>!r.questStorage&&r.effects[0]?.type==="reduction");assert.equal(rows.length,12);
+  for(const r of rows){const id=Number(Object.keys(imbuementReference.compatibility).find(id=>imbuementReference.compatibility[id].types[r.category]>=r.tier));assert.ok(id);ctx.gear[id]={};const effect=r.effects[0],element=effect.combat.toUpperCase()+"DAMAGE",p={equipment:{body:id},itemSerials:{equipped:{body:{id,uid:"piece"}}},itemImbuements:{piece:[{recipeId:r.id,remainingMs:1000}]}};
+    assert.equal(ctx.supportedImbuement(r),true);near(ctx.equipmentResistance(p,element),1-effect.value/100);near(ctx.equipmentResistance(p,"PHYSICALDAMAGE"),1);p.itemImbuements.piece[0].remainingMs=0;near(ctx.equipmentResistance(p,element),1);p.itemImbuements.piece[0].remainingMs=1000;delete p.equipment.body;near(ctx.equipmentResistance(p,element),1);}
+  const r=rows.find(r=>r.id===32),id=Number(Object.keys(imbuementReference.compatibility).find(id=>imbuementReference.compatibility[id].types[r.category]>=r.tier));ctx.gear[id]={};ctx.nativeEquipmentBonuses[id]={absorbpercentfire:10};const p={equipment:{body:id,head:id},itemSerials:{equipped:{body:{id,uid:"one"},head:{id,uid:"two"}}},itemImbuements:{one:[{recipeId:32,remainingMs:1000}],two:[{recipeId:32,remainingMs:1000}]}};near(ctx.equipmentResistance(p,"FIREDAMAGE"),.92*.9*.92*.9);
+  assert.equal(ctx.supportedImbuement(imbuementReference.recipes.find(r=>r.id===33)),false);
+});

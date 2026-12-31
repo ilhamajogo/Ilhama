@@ -2560,5 +2560,112 @@
       "durationBehavior": "30 minutes from restoration",
       "interface": "inventory action"
     }
-  ]
+  ],
+  "imbuementProtectionIntegration": {
+    "recipes": [
+      {
+        "id": 25,
+        "name": "Basic Lich Shroud",
+        "category": 4,
+        "tier": 1,
+        "combat": "death",
+        "percent": 2
+      },
+      {
+        "id": 26,
+        "name": "Intricate Lich Shroud",
+        "category": 4,
+        "tier": 2,
+        "combat": "death",
+        "percent": 5
+      },
+      {
+        "id": 28,
+        "name": "Basic Snake Skin",
+        "category": 5,
+        "tier": 1,
+        "combat": "earth",
+        "percent": 3
+      },
+      {
+        "id": 29,
+        "name": "Intricate Snake Skin",
+        "category": 5,
+        "tier": 2,
+        "combat": "earth",
+        "percent": 8
+      },
+      {
+        "id": 31,
+        "name": "Basic Dragon Hide",
+        "category": 6,
+        "tier": 1,
+        "combat": "fire",
+        "percent": 3
+      },
+      {
+        "id": 32,
+        "name": "Intricate Dragon Hide",
+        "category": 6,
+        "tier": 2,
+        "combat": "fire",
+        "percent": 8
+      },
+      {
+        "id": 34,
+        "name": "Basic Quara Scale",
+        "category": 7,
+        "tier": 1,
+        "combat": "ice",
+        "percent": 3
+      },
+      {
+        "id": 35,
+        "name": "Intricate Quara Scale",
+        "category": 7,
+        "tier": 2,
+        "combat": "ice",
+        "percent": 8
+      },
+      {
+        "id": 37,
+        "name": "Basic Cloud Fabric",
+        "category": 8,
+        "tier": 1,
+        "combat": "energy",
+        "percent": 3
+      },
+      {
+        "id": 38,
+        "name": "Intricate Cloud Fabric",
+        "category": 8,
+        "tier": 2,
+        "combat": "energy",
+        "percent": 8
+      },
+      {
+        "id": 40,
+        "name": "Basic Demon Presence",
+        "category": 9,
+        "tier": 1,
+        "combat": "holy",
+        "percent": 3
+      },
+      {
+        "id": 41,
+        "name": "Intricate Demon Presence",
+        "category": 9,
+        "tier": 2,
+        "combat": "holy",
+        "percent": 8
+      }
+    ],
+    "compatibleSourceItems": 116,
+    "source": "src/creatures/players/player.cpp (Player::blockHit; updateDamageReductionFromItemImbuement)",
+    "limitations": [
+      "Powerful recipes with questStorage remain locked.",
+      "Existing VORVIK_IMBUEMENT_ALPHA feature gate retained.",
+      "Multiplicative reductions use the existing web gateway final damage rounding rather than Canary per-application rounding."
+    ]
+  }
 }
