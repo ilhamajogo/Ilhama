@@ -1,10 +1,10 @@
 {
   "uniqueReferences": 1488,
   "references": 1488,
-  "existingIntegrated": 1402,
-  "newIntegrated": 13,
-  "integratedAfter": 1410,
-  "remainingReferenceOnly": 79,
+  "existingIntegrated": 1418,
+  "newIntegrated": 0,
+  "integratedAfter": 1414,
+  "remainingReferenceOnly": 75,
   "baseOnlyIntegrated": [
     {
       "id": 3006,
@@ -14,7 +14,9 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 3101,
@@ -24,7 +26,9 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": true,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 6120,
@@ -34,7 +38,9 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 7754,
@@ -44,7 +50,9 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 8048,
@@ -54,7 +62,33 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
+    },
+    {
+      "id": 9018,
+      "name": "firewalker boots",
+      "questEffectsPending": false,
+      "lightVisualPending": false,
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": [],
+      "fieldProtectionPending": true,
+      "rechargePending": false
+    },
+    {
+      "id": 9019,
+      "name": "firewalker boots",
+      "questEffectsPending": false,
+      "lightVisualPending": false,
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": [],
+      "fieldProtectionPending": true,
+      "rechargePending": false
     },
     {
       "id": 9215,
@@ -64,7 +98,9 @@
       "textWritePending": true,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 9216,
@@ -74,7 +110,9 @@
       "textWritePending": true,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 9217,
@@ -84,7 +122,9 @@
       "textWritePending": true,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 9221,
@@ -94,7 +134,9 @@
       "textWritePending": true,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 9446,
@@ -104,7 +146,9 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 9447,
@@ -114,7 +158,9 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 10412,
@@ -124,7 +170,9 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 12737,
@@ -134,7 +182,9 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 14258,
@@ -144,7 +194,9 @@
       "textWritePending": false,
       "underwaterExplorationPending": true,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 18935,
@@ -154,7 +206,9 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 20182,
@@ -164,7 +218,9 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 20209,
@@ -174,7 +230,9 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 21439,
@@ -184,7 +242,9 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 21745,
@@ -194,7 +254,9 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 22170,
@@ -204,7 +266,9 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 22889,
@@ -214,7 +278,9 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 30181,
@@ -224,7 +290,9 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 30275,
@@ -234,7 +302,9 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 30276,
@@ -244,7 +314,9 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 30279,
@@ -254,7 +326,9 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 31263,
@@ -264,7 +338,9 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 31268,
@@ -274,7 +350,9 @@
       "textWritePending": true,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 31306,
@@ -284,7 +362,9 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 31431,
@@ -294,7 +374,9 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 31433,
@@ -304,7 +386,9 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 31438,
@@ -314,7 +398,9 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 32100,
@@ -324,7 +410,9 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 34016,
@@ -334,7 +422,9 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 37611,
@@ -344,7 +434,33 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
+    },
+    {
+      "id": 39182,
+      "name": "alicorn ring",
+      "questEffectsPending": false,
+      "lightVisualPending": false,
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": true
+    },
+    {
+      "id": 39185,
+      "name": "arcanomancer sigil",
+      "questEffectsPending": false,
+      "lightVisualPending": false,
+      "textWritePending": false,
+      "underwaterExplorationPending": false,
+      "imbuementCompatibilityPending": false,
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": true
     },
     {
       "id": 47371,
@@ -361,7 +477,9 @@
           "value": 8,
           "reason": "Wheel of Destiny spell unavailable"
         }
-      ]
+      ],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 51260,
@@ -378,7 +496,9 @@
           "value": 2,
           "reason": "native critical chance application not implemented in source"
         }
-      ]
+      ],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 51263,
@@ -395,7 +515,9 @@
           "value": 5,
           "reason": "native critical chance application not implemented in source"
         }
-      ]
+      ],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 51264,
@@ -412,7 +534,9 @@
           "value": 5,
           "reason": "native critical chance application not implemented in source"
         }
-      ]
+      ],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 52348,
@@ -429,7 +553,9 @@
           "value": 650,
           "reason": "native critical chance application not implemented in source"
         }
-      ]
+      ],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 52350,
@@ -446,7 +572,9 @@
           "value": 1000,
           "reason": "Wheel of Destiny spell unavailable"
         }
-      ]
+      ],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 52351,
@@ -463,7 +591,9 @@
           "value": 1000,
           "reason": "native value exceeds verified percentage range"
         }
-      ]
+      ],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 52352,
@@ -480,7 +610,9 @@
           "value": 800,
           "reason": "Wheel of Destiny spell unavailable"
         }
-      ]
+      ],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 52353,
@@ -497,7 +629,9 @@
           "value": 650,
           "reason": "native critical chance application not implemented in source"
         }
-      ]
+      ],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 52355,
@@ -514,7 +648,9 @@
           "value": 100,
           "reason": "native critical chance application not implemented in source"
         }
-      ]
+      ],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 52356,
@@ -531,7 +667,9 @@
           "value": 100,
           "reason": "native critical chance application not implemented in source"
         }
-      ]
+      ],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 52357,
@@ -548,7 +686,9 @@
           "value": 100,
           "reason": "native critical chance application not implemented in source"
         }
-      ]
+      ],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 52649,
@@ -565,7 +705,9 @@
           "value": 100,
           "reason": "native critical chance application not implemented in source"
         }
-      ]
+      ],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 52759,
@@ -575,7 +717,9 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 52781,
@@ -585,7 +729,9 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 52783,
@@ -595,7 +741,9 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 52824,
@@ -605,7 +753,9 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     },
     {
       "id": 52830,
@@ -615,7 +765,9 @@
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
-      "pendingAugments": []
+      "pendingAugments": [],
+      "fieldProtectionPending": false,
+      "rechargePending": false
     }
   ],
   "referenceOnlyNonPlayable": [
@@ -835,410 +987,49 @@
       "reason": "noncombat replica without native weapon registration attributes"
     }
   ],
-  "gameplayReviewRemaining": 36,
+  "outsideCurrentVocations": [
+    {
+      "id": 12669,
+      "name": "star ring",
+      "reason": "requires vocation None, unavailable in current game"
+    },
+    {
+      "id": 12670,
+      "name": "star ring",
+      "reason": "requires vocation None, unavailable in current game"
+    },
+    {
+      "id": 17110,
+      "name": "mean paladin spear",
+      "reason": "requires vocation None, unavailable in current game"
+    },
+    {
+      "id": 17111,
+      "name": "sorcerer and druid staff",
+      "reason": "requires vocation None, unavailable in current game"
+    }
+  ],
+  "userExcluded": [
+    {
+      "id": 3097,
+      "name": "dwarven ring",
+      "reason": "excluded from current ring catalogue by project requirement"
+    },
+    {
+      "id": 3099,
+      "name": "dwarven ring",
+      "reason": "excluded from current ring catalogue by project requirement"
+    }
+  ],
+  "gameplayReviewRemaining": 26,
   "byReason": {
     "special or other slot": 17,
-    "unsupported native modifiers": 13,
+    "unsupported native modifiers": 11,
     "nonstandard melee item": 40,
     "special projectile or test variant": 4,
     "unsupported native augment": 1
   },
-  "added": [
-    {
-      "id": 47371,
-      "name": "amber bow",
-      "slot": "weapon",
-      "source": "data/items/items.xml",
-      "weight": 3700,
-      "attack": 7,
-      "level": 330,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "pendingAugments": [
-        {
-          "spell": "divine grenade",
-          "type": "criticalextradamage",
-          "value": 8,
-          "reason": "Wheel of Destiny spell unavailable"
-        }
-      ],
-      "ammotype": "arrow",
-      "hitchance": 6,
-      "weaponType": "distance",
-      "kind": "arrow",
-      "range": 6,
-      "twoHanded": true,
-      "imbuementslot": 3,
-      "bonuses": {
-        "skilldist": 3,
-        "absorbpercentenergy": 5,
-        "imbuementslot": 3
-      }
-    },
-    {
-      "id": 51260,
-      "name": "norcferatu skullguard",
-      "slot": "head",
-      "source": "data/items/items.xml",
-      "weight": 3200,
-      "armor": 9,
-      "level": 270,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "augments": [
-        {
-          "spell": "ethereal spear",
-          "type": "basedamage",
-          "value": 40
-        }
-      ],
-      "pendingAugments": [
-        {
-          "spell": "ethereal spear",
-          "type": "criticalhitchance",
-          "value": 2,
-          "reason": "native critical chance application not implemented in source"
-        }
-      ],
-      "imbuementslot": 2,
-      "bonuses": {
-        "skilldist": 2,
-        "absorbpercentphysical": 3,
-        "absorbpercentice": 6,
-        "imbuementslot": 2
-      }
-    },
-    {
-      "id": 51263,
-      "name": "norcferatu bloodhide",
-      "slot": "body",
-      "source": "data/items/items.xml",
-      "weight": 3900,
-      "armor": 16,
-      "level": 270,
-      "voc": [
-        "Sorcerer",
-        "Master Sorcerer"
-      ],
-      "augments": [
-        {
-          "spell": "ultimate energy strike",
-          "type": "criticalextradamage",
-          "value": 14
-        }
-      ],
-      "pendingAugments": [
-        {
-          "spell": "ultimate energy strike",
-          "type": "criticalhitchance",
-          "value": 5,
-          "reason": "native critical chance application not implemented in source"
-        }
-      ],
-      "imbuementslot": 1,
-      "bonuses": {
-        "absorbpercentearth": 8,
-        "firemagiclevelpoints": 3,
-        "energymagiclevelpoints": 6,
-        "imbuementslot": 1
-      }
-    },
-    {
-      "id": 51264,
-      "name": "norcferatu bonecloak",
-      "slot": "body",
-      "source": "data/items/items.xml",
-      "weight": 4200,
-      "armor": 16,
-      "level": 270,
-      "voc": [
-        "Druid",
-        "Elder Druid"
-      ],
-      "augments": [
-        {
-          "spell": "ultimate terra strike",
-          "type": "criticalextradamage",
-          "value": 14
-        }
-      ],
-      "pendingAugments": [
-        {
-          "spell": "ultimate terra strike",
-          "type": "criticalhitchance",
-          "value": 5,
-          "reason": "native critical chance application not implemented in source"
-        }
-      ],
-      "imbuementslot": 1,
-      "bonuses": {
-        "absorbpercentice": 8,
-        "earthmagiclevelpoints": 6,
-        "healingmagiclevelpoints": 3,
-        "imbuementslot": 1
-      }
-    },
-    {
-      "id": 52348,
-      "name": "stag helmet",
-      "slot": "head",
-      "source": "data/items/items.xml",
-      "weight": 1400,
-      "armor": 8,
-      "level": 350,
-      "voc": [
-        "Sorcerer",
-        "Master Sorcerer"
-      ],
-      "pendingAugments": [
-        {
-          "spell": "great fire wave",
-          "type": "criticalhitchance",
-          "value": 650,
-          "reason": "native critical chance application not implemented in source"
-        }
-      ],
-      "imbuementslot": 2,
-      "bonuses": {
-        "magiclevelpoints": 2,
-        "absorbpercentphysical": 2,
-        "absorbpercentenergy": 8,
-        "firemagiclevelpoints": 2,
-        "imbuementslot": 2
-      }
-    },
-    {
-      "id": 52350,
-      "name": "stag plate",
-      "slot": "body",
-      "source": "data/items/items.xml",
-      "weight": 13000,
-      "armor": 17,
-      "level": 350,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "pendingAugments": [
-        {
-          "spell": "divine grenade",
-          "type": "criticalhitchance",
-          "value": 1000,
-          "reason": "Wheel of Destiny spell unavailable"
-        }
-      ],
-      "imbuementslot": 2,
-      "bonuses": {
-        "skilldist": 3,
-        "skillshield": 3,
-        "absorbpercentphysical": 6,
-        "imbuementslot": 2
-      }
-    },
-    {
-      "id": 52351,
-      "name": "stag legs",
-      "slot": "legs",
-      "source": "data/items/items.xml",
-      "weight": 1150,
-      "armor": 10,
-      "level": 350,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "pendingAugments": [
-        {
-          "spell": "fierce berserk",
-          "type": "criticalextradamage",
-          "value": 1000,
-          "reason": "native value exceeds verified percentage range"
-        }
-      ],
-      "bonuses": {
-        "skillclub": 3,
-        "skillsword": 3,
-        "skillaxe": 3,
-        "skillshield": 2,
-        "absorbpercentphysical": 7,
-        "absorbpercentfire": 7
-      }
-    },
-    {
-      "id": 52352,
-      "name": "stag shinguards",
-      "slot": "feet",
-      "source": "data/items/items.xml",
-      "weight": 1700,
-      "armor": 2,
-      "level": 350,
-      "voc": [
-        "Paladin",
-        "Royal Paladin"
-      ],
-      "pendingAugments": [
-        {
-          "spell": "divine grenade",
-          "type": "criticalhitchance",
-          "value": 800,
-          "reason": "Wheel of Destiny spell unavailable"
-        }
-      ],
-      "imbuementslot": 1,
-      "bonuses": {
-        "skilldist": 1,
-        "speed": 10,
-        "absorbpercentphysical": 2,
-        "absorbpercentenergy": 5,
-        "imbuementslot": 1
-      }
-    },
-    {
-      "id": 52353,
-      "name": "stag boots",
-      "slot": "feet",
-      "source": "data/items/items.xml",
-      "weight": 1400,
-      "armor": 2,
-      "level": 350,
-      "voc": [
-        "Druid",
-        "Elder Druid"
-      ],
-      "pendingAugments": [
-        {
-          "spell": "terra wave",
-          "type": "criticalhitchance",
-          "value": 650,
-          "reason": "native critical chance application not implemented in source"
-        }
-      ],
-      "imbuementslot": 1,
-      "bonuses": {
-        "magiclevelpoints": 1,
-        "absorbpercentenergy": 8,
-        "earthmagiclevelpoints": 1,
-        "imbuementslot": 1
-      }
-    },
-    {
-      "id": 52355,
-      "name": "stag spellbook",
-      "slot": "shield",
-      "source": "data/items/items.xml",
-      "weight": 2000,
-      "defense": 34,
-      "level": 350,
-      "voc": [
-        "Sorcerer",
-        "Master Sorcerer"
-      ],
-      "pendingAugments": [
-        {
-          "spell": "great fire wave",
-          "type": "criticalhitchance",
-          "value": 100,
-          "reason": "native critical chance application not implemented in source"
-        }
-      ],
-      "imbuementslot": 1,
-      "bonuses": {
-        "magiclevelpoints": 5,
-        "absorbpercentphysical": 2,
-        "absorbpercentenergy": 6,
-        "imbuementslot": 1
-      }
-    },
-    {
-      "id": 52356,
-      "name": "stag scrolls",
-      "slot": "shield",
-      "source": "data/items/items.xml",
-      "weight": 2000,
-      "defense": 34,
-      "level": 350,
-      "voc": [
-        "Druid",
-        "Elder Druid"
-      ],
-      "pendingAugments": [
-        {
-          "spell": "terra wave",
-          "type": "criticalhitchance",
-          "value": 100,
-          "reason": "native critical chance application not implemented in source"
-        }
-      ],
-      "imbuementslot": 1,
-      "bonuses": {
-        "magiclevelpoints": 5,
-        "absorbpercentphysical": 2,
-        "absorbpercentdeath": 5,
-        "imbuementslot": 1
-      }
-    },
-    {
-      "id": 52357,
-      "name": "stag shield",
-      "slot": "shield",
-      "source": "data/items/items.xml",
-      "weight": 6000,
-      "defense": 52,
-      "level": 350,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "pendingAugments": [
-        {
-          "spell": "berserk",
-          "type": "criticalhitchance",
-          "value": 100,
-          "reason": "native critical chance application not implemented in source"
-        }
-      ],
-      "imbuementslot": 1,
-      "bonuses": {
-        "absorbpercentphysical": 5,
-        "absorbpercentice": 10,
-        "imbuementslot": 1
-      }
-    },
-    {
-      "id": 52649,
-      "name": "refined stag shield",
-      "slot": "shield",
-      "source": "data/items/items.xml",
-      "weight": 6200,
-      "defense": 54,
-      "level": 350,
-      "voc": [
-        "Knight",
-        "Elite Knight"
-      ],
-      "pendingAugments": [
-        {
-          "spell": "berserk",
-          "type": "criticalhitchance",
-          "value": 100,
-          "reason": "native critical chance application not implemented in source"
-        }
-      ],
-      "imbuementslot": 1,
-      "bonuses": {
-        "skillclub": 2,
-        "skillsword": 2,
-        "skillaxe": 2,
-        "absorbpercentphysical": 5,
-        "absorbpercentice": 12,
-        "imbuementslot": 1
-      }
-    }
-  ],
+  "added": [],
   "deferred": [
     {
       "id": 653,
@@ -1329,28 +1120,6 @@
       "reason": "unsupported native modifiers",
       "details": [
         "chain=0.9"
-      ]
-    },
-    {
-      "id": 9018,
-      "name": "firewalker boots",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "showduration=1",
-        "fieldabsorbpercentfire=90",
-        "duration=3600",
-        "transformdeequipto=9019",
-        "decayto=9020"
-      ]
-    },
-    {
-      "id": 9019,
-      "name": "firewalker boots",
-      "reason": "unsupported native modifiers",
-      "details": [
-        "stopduration=1",
-        "showduration=1",
-        "transformequipto=9018"
       ]
     },
     {
@@ -1924,59 +1693,6 @@
           "slot": "weapon"
         },
         {
-          "id": 9018,
-          "name": "firewalker boots",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "showduration=1",
-            "fieldabsorbpercentfire=90",
-            "duration=3600",
-            "transformdeequipto=9019",
-            "decayto=9020"
-          ],
-          "nativeAttributes": {
-            "primarytype": "boots",
-            "description": "Wearing these boots reduces the damage gotten from fiery ground",
-            "showduration": "1",
-            "showattributes": "1",
-            "fieldabsorbpercentfire": "90",
-            "duration": "3600",
-            "transformdeequipto": "9019",
-            "decayto": "9020",
-            "armor": "2",
-            "weight": "950",
-            "script": "moveevent",
-            "level": "130",
-            "slot": "feet"
-          },
-          "category": "boots",
-          "slot": "feet"
-        },
-        {
-          "id": 9019,
-          "name": "firewalker boots",
-          "reason": "unsupported native modifiers",
-          "details": [
-            "stopduration=1",
-            "showduration=1",
-            "transformequipto=9018"
-          ],
-          "nativeAttributes": {
-            "primarytype": "boots",
-            "description": "Wearing these boots reduces the damage gotten from fiery ground",
-            "stopduration": "1",
-            "showduration": "1",
-            "transformequipto": "9018",
-            "armor": "2",
-            "weight": "950",
-            "script": "moveevent",
-            "level": "130",
-            "slot": "feet"
-          },
-          "category": "boots",
-          "slot": "feet"
-        },
-        {
           "id": 9392,
           "name": "claw of 'The Noxious Spawn'",
           "reason": "special or other slot",
@@ -2156,12 +1872,7 @@
           },
           "category": "sword weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 3,
-      "items": [
+        },
         {
           "id": 21445,
           "name": "war backpack",
@@ -2195,7 +1906,12 @@
           },
           "category": "ammunition",
           "slot": "ammo"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 3,
+      "items": [
         {
           "id": 22132,
           "name": "enchanted werewolf helmet",
@@ -2369,12 +2085,7 @@
           },
           "category": "wands",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 4,
-      "items": [
+        },
         {
           "id": 26008,
           "name": "valuable mayhem wand",
@@ -2402,7 +2113,12 @@
           },
           "category": "wands",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "items": [
         {
           "id": 26010,
           "name": "plain mayhem rod",
@@ -2542,12 +2258,7 @@
           },
           "category": "wands",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 5,
-      "items": [
+        },
         {
           "id": 26039,
           "name": "valuable remedy wand",
@@ -2575,7 +2286,12 @@
           },
           "category": "wands",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 5,
+      "items": [
         {
           "id": 26041,
           "name": "plain remedy rod",
@@ -2715,12 +2431,7 @@
           },
           "category": "wands",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 6,
-      "items": [
+        },
         {
           "id": 26069,
           "name": "valuable carving wand",
@@ -2748,7 +2459,12 @@
           },
           "category": "wands",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 6,
+      "items": [
         {
           "id": 26071,
           "name": "plain carving rod",
@@ -2883,12 +2599,7 @@
           },
           "category": "sword weapons",
           "slot": "weapon"
-        }
-      ]
-    },
-    {
-      "batch": 7,
-      "items": [
+        },
         {
           "id": 40535,
           "name": "broken Iks spear",
@@ -2932,7 +2643,12 @@
           },
           "category": "fist weapons",
           "slot": "weapon"
-        },
+        }
+      ]
+    },
+    {
+      "batch": 7,
+      "items": [
         {
           "id": 51978,
           "name": "bounty talisman",
