@@ -76,3 +76,5 @@ jobs:
 # Verify remaining quest ring bases and reconcile depleted accessory definitions.
 
 # Validate War Backpack against the native appearance data and default capacity.
+
+# Reconcile explicitly categorized quest weapons and native container evidence.
