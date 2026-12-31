@@ -1,137 +1,37 @@
 {
-  "newPairs": 2,
-  "newIntegrated": 4,
-  "expirationTargetsAdded": 2,
-  "integratedAfter": 1154,
-  "remainingReferenceOnly": 420,
+  "newPairs": 1,
+  "newIntegrated": 2,
+  "expirationTargetsAdded": 0,
+  "integratedAfter": 1171,
+  "remainingReferenceOnly": 403,
   "added": [
     {
-      "inactive": 39180,
-      "active": 39181,
-      "ms": 10800000,
+      "inactive": 6299,
+      "active": 6300,
+      "ms": 480000,
       "hp": 0,
       "mp": 0,
       "hpTick": 6000,
       "mpTick": 6000,
       "inactiveGear": {
-        "name": "charged alicorn ring",
+        "name": "death ring",
         "slot": "ring",
         "source": "data/items/items.xml",
-        "weight": 85,
-        "level": 400,
-        "voc": [
-          "Paladin",
-          "Royal Paladin"
-        ],
-        "duration": 10800
+        "weight": 80,
+        "armor": 1,
+        "duration": 480
       },
       "activeGear": {
-        "name": "charged alicorn ring",
+        "name": "death ring",
         "slot": "ring",
         "source": "data/items/items.xml",
-        "weight": 85,
-        "level": 400,
-        "voc": [
-          "Paladin",
-          "Royal Paladin"
-        ],
-        "duration": 10800
+        "weight": 80,
+        "armor": 1,
+        "duration": 480
       },
       "bonuses": {
-        "skilldist": 3,
-        "magiclevelpoints": 1,
-        "absorbpercentearth": 4,
-        "absorbpercentfire": 4,
-        "absorbpercentice": 4,
-        "absorbpercentenergy": 4,
-        "absorbpercentdeath": 4,
-        "absorbpercentholy": 4,
-        "holymagiclevelpoints": 1
-      },
-      "decayTo": 39182,
-      "decayGear": {
-        "name": "alicorn ring",
-        "slot": "ring",
-        "source": "data/items/items.xml",
-        "weight": 85,
-        "expiredOnly": true,
-        "level": 400,
-        "voc": [
-          "Paladin",
-          "Royal Paladin"
-        ]
-      },
-      "decayBonuses": {
-        "absorbpercentearth": 4,
-        "absorbpercentfire": 4,
-        "absorbpercentice": 4,
-        "absorbpercentenergy": 4,
-        "holymagiclevelpoints": 1
-      }
-    },
-    {
-      "inactive": 39183,
-      "active": 39184,
-      "ms": 10800000,
-      "hp": 0,
-      "mp": 0,
-      "hpTick": 6000,
-      "mpTick": 6000,
-      "inactiveGear": {
-        "name": "charged arcanomancer sigil",
-        "slot": "ring",
-        "source": "data/items/items.xml",
-        "weight": 90,
-        "level": 400,
-        "voc": [
-          "Sorcerer",
-          "Master Sorcerer"
-        ],
-        "duration": 10800
-      },
-      "activeGear": {
-        "name": "charged arcanomancer sigil",
-        "slot": "ring",
-        "source": "data/items/items.xml",
-        "weight": 90,
-        "level": 400,
-        "voc": [
-          "Sorcerer",
-          "Master Sorcerer"
-        ],
-        "duration": 10800
-      },
-      "bonuses": {
-        "magiclevelpoints": 2,
-        "absorbpercentearth": 4,
-        "absorbpercentfire": 4,
-        "absorbpercentice": 4,
-        "absorbpercentenergy": 4,
-        "firemagiclevelpoints": 1,
-        "energymagiclevelpoints": 1,
-        "manaleechamount": 100,
-        "manaleechchance": 100
-      },
-      "decayTo": 39185,
-      "decayGear": {
-        "name": "arcanomancer sigil",
-        "slot": "ring",
-        "source": "data/items/items.xml",
-        "weight": 90,
-        "expiredOnly": true,
-        "level": 400,
-        "voc": [
-          "Sorcerer",
-          "Master Sorcerer"
-        ]
-      },
-      "decayBonuses": {
-        "absorbpercentearth": 4,
-        "absorbpercentfire": 4,
-        "absorbpercentice": 4,
-        "absorbpercentenergy": 4,
-        "firemagiclevelpoints": 1,
-        "energymagiclevelpoints": 1
+        "skillshield": -10,
+        "absorbpercentdeath": 5
       }
     }
   ],
@@ -142,14 +42,6 @@
       "reason": "unsupported effect",
       "details": [
         "suppressdrunk"
-      ]
-    },
-    {
-      "id": 6299,
-      "name": "death ring",
-      "reason": "unsupported effect",
-      "details": [
-        "skillshield"
       ]
     },
     {
