@@ -166,6 +166,25 @@
         "Changing hunts requires return to city; personal hunt records not implemented."
       ],
       "layoutRevision": "Compact two-column cards, full-card entry, small independent favorite, scoped mobile styles, preparation hierarchy, sticky actions. Removed redundant close/automatic-note on hunt menu."
+    },
+    "mapCleanup": {
+      "source": "data/items/items.xml; native dirt floor 355 and solid dirt wall 356 confirmed against data/items/appearances.dat",
+      "status": "implemented",
+      "maps": [
+        {
+          "id": "expanded-2",
+          "cleaned": 0,
+          "walkable": 534,
+          "spawns": 26
+        },
+        {
+          "id": "rat-cellars",
+          "cleaned": 11,
+          "walkable": 560,
+          "spawns": 30
+        }
+      ],
+      "policy": "Runtime only, original imported source maps retained. Removed nonfunctional transitions are replaced with walkable dirt or solid dirt wall according to existing collision. No new walkable tiles. Return portals removed from all hunts; city entry and quest portals unchanged; five-second server-side exit remains."
     }
   },
   "retiredTestHunts": [
