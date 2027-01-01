@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "reference": "User-provided Huntera screenshots, nine distinct hunt entries; ordered as displayed in catalog followed by Dwarf Mines detail",
+  "source": "data-otservbr-global/world/otservbr-monster.xml",
+  "sourceCommit": "533ac06f23f23e2564159b2a34a7f2b52489770f",
+  "hunts": [
+    {
+      "id": "rat-cellars",
+      "name": "Rat Cellars",
+      "monsters": [
+        "Rat"
+      ],
+      "description": "Porões e túneis ocupados por ratos.",
+      "order": 1,
+      "nativeSpawnCounts": {
+        "Rat": 456
+      },
+      "status": "map extraction and runtime integration prepared"
+    },
+    {
+      "id": "spider-nest",
+      "name": "Spider Nest",
+      "monsters": [
+        "Spider"
+      ],
+      "description": "Ninho de aranhas.",
+      "order": 2,
+      "nativeSpawnCounts": {
+        "Spider": 498
+      },
+      "status": "planned; native map and combat validation required"
+    },
+    {
+      "id": "troll-hills",
+      "name": "Troll Hills",
+      "monsters": [
+        "Troll"
+      ],
+      "description": "Colinas habitadas por trolls.",
+      "order": 3,
+      "nativeSpawnCounts": {
+        "Troll": 651
+      },
+      "status": "planned; native map and combat validation required"
+    },
+    {
+      "id": "swamp-troll-cave",
+      "name": "Swamp Troll Cave",
+      "monsters": [
+        "Swamp Troll"
+      ],
+      "description": "Caverna de trolls do pântano.",
+      "order": 4,
+      "nativeSpawnCounts": {
+        "Swamp Troll": 231
+      },
+      "status": "planned; native map and combat validation required"
+    },
+    {
+      "id": "orc-camp",
+      "name": "Orc Camp",
+      "monsters": [
+        "Orc"
+      ],
+      "description": "Acampamento de orcs.",
+      "order": 5,
+      "nativeSpawnCounts": {
+        "Orc": 285
+      },
+      "status": "planned; native map and combat validation required"
+    },
+    {
+      "id": "folda-icefields",
+      "name": "Folda Icefields",
+      "monsters": [
+        "Frost Troll",
+        "Winter Wolf",
+        "Polar Bear"
+      ],
+      "description": "Região gelada.",
+      "order": 6,
+      "nativeSpawnCounts": {
+        "Frost Troll": 289,
+        "Winter Wolf": 237,
+        "Polar Bear": 163
+      },
+      "status": "planned; native map and combat validation required"
+    },
+    {
+      "id": "bone-crypt",
+      "name": "Bone Crypt",
+      "monsters": [
+        "Skeleton"
+      ],
+      "description": "Cripta de esqueletos.",
+      "order": 7,
+      "nativeSpawnCounts": {
+        "Skeleton": 1194
+      },
+      "status": "planned; native map and combat validation required"
+    },
+    {
+      "id": "rotworm-caves",
+      "name": "Rotworm Caves",
+      "monsters": [
+        "Rotworm"
+      ],
+      "description": "Cavernas de rotworms.",
+      "order": 8,
+      "nativeSpawnCounts": {
+        "Rotworm": 1575
+      },
+      "status": "planned; native map and combat validation required"
+    },
+    {
+      "id": "dwarf-mines",
+      "name": "Dwarf Mines",
+      "monsters": [
+        "Dwarf"
+      ],
+      "description": "Minas dos anões.",
+      "order": 9,
+      "nativeSpawnCounts": {
+        "Dwarf": 331
+      },
+      "status": "planned; native map and combat validation required"
+    }
+  ],
+  "preparation": {
+    "pullModes": [
+      "Cauteloso",
+      "Ousado",
+      "Agressivo"
+    ],
+    "pullCounts": null,
+    "notes": "Screenshots show mode names, not numerical pull sizes. Do not invent original values. Favorites, route, loot, records after five minutes, and switch hunt remain planned; existing live hunts unchanged."
+  }
+}
