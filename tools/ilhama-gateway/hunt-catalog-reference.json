@@ -349,15 +349,17 @@
       "hell-gate",
       "yalahar-green-djinn-fortress",
       "yalahar-blue-djinn-fortress",
+      "carlin-corym-cave",
+      "magician-cults",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
     "legacySpawnsRemoved": 19,
     "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
-    "deployment": "43 physical regions; 40 visible catalogue entries; VPS unverified.",
-    "totalHunts": 43,
-    "totalModes": 129
+    "deployment": "45 physical regions and 42 visible entries published; VPS unverified.",
+    "totalHunts": 45,
+    "totalModes": 135
   },
   "nativeMapBatch5": {
     "maps": [
@@ -1550,7 +1552,28 @@
         },
         "minSpawns": 6,
         "curated": true,
-        "status": "registered; extraction pending"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Corym Skirmisher": 5,
+            "Corym Charlatan": 9,
+            "Corym Vanguard": 8
+          },
+          "walkable": 1037,
+          "respawnSeconds": [
+            90
+          ],
+          "origin": [
+            32597,
+            32801,
+            10
+          ],
+          "pullCounts": [
+            3,
+            10,
+            22
+          ]
+        }
       },
       {
         "id": "magician-cults",
@@ -1569,7 +1592,29 @@
           "Enlightened of the Cult": 3
         },
         "curated": true,
-        "status": "registered; extraction pending"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Enlightened of the Cult": 7,
+            "Adept of the Cult": 11,
+            "Novice of the Cult": 5,
+            "Acolyte of the Cult": 3
+          },
+          "walkable": 652,
+          "respawnSeconds": [
+            90
+          ],
+          "origin": [
+            32052,
+            31199,
+            10
+          ],
+          "pullCounts": [
+            2,
+            6,
+            26
+          ]
+        }
       },
       {
         "id": "braindeath-caves",
@@ -1586,6 +1631,76 @@
           "Braindeath": 3
         },
         "curated": true,
+        "status": "not published; connectivity retry batch 18"
+      },
+      {
+        "id": "venore-swamp",
+        "name": "Venore Swamp",
+        "monsters": [
+          "Bug",
+          "Swampling",
+          "Leaf Golem"
+        ],
+        "recommended": 35,
+        "tiers": {
+          "Bug": 1,
+          "Swampling": 1,
+          "Leaf Golem": 2
+        },
+        "curated": true,
+        "minSpawns": 4,
+        "status": "registered; extraction pending"
+      },
+      {
+        "id": "venore-swamp-depths",
+        "name": "Venore Swamp — Profundezas",
+        "monsters": [
+          "Wilting Leaf Golem",
+          "Haunted Treeling"
+        ],
+        "recommended": 45,
+        "tiers": {
+          "Wilting Leaf Golem": 1,
+          "Haunted Treeling": 2
+        },
+        "curated": true,
+        "minSpawns": 4,
+        "status": "registered; extraction pending"
+      },
+      {
+        "id": "pirate-island",
+        "name": "Pirate Island",
+        "monsters": [
+          "Pirate Marauder",
+          "Pirate Cutthroat",
+          "Pirate Buccaneer",
+          "Pirate Corsair"
+        ],
+        "recommended": 50,
+        "tiers": {
+          "Pirate Marauder": 1,
+          "Pirate Cutthroat": 1,
+          "Pirate Buccaneer": 2,
+          "Pirate Corsair": 3
+        },
+        "curated": true,
+        "minSpawns": 4,
+        "status": "registered; extraction pending"
+      },
+      {
+        "id": "pirate-island-crypt",
+        "name": "Pirate Island — Cripta",
+        "monsters": [
+          "Pirate Skeleton",
+          "Pirate Ghost"
+        ],
+        "recommended": 50,
+        "tiers": {
+          "Pirate Skeleton": 1,
+          "Pirate Ghost": 2
+        },
+        "curated": true,
+        "minSpawns": 4,
         "status": "registered; extraction pending"
       }
     ],
@@ -1602,27 +1717,6 @@
       }
     ],
     "pending": [
-      {
-        "name": "Venore Swamp",
-        "monsters": [
-          "Bug",
-          "Swampling",
-          "Leaf Golem",
-          "Wilting Leaf Golem",
-          "Haunted Treeling"
-        ]
-      },
-      {
-        "name": "Pirate Island",
-        "monsters": [
-          "Pirate Marauder",
-          "Pirate Cutthroat",
-          "Pirate Buccaneer",
-          "Pirate Skeleton",
-          "Pirate Ghost",
-          "Pirate Corsair"
-        ]
-      },
       {
         "name": "Elder Forest",
         "monsters": [
@@ -1675,7 +1769,28 @@
         },
         "minSpawns": 6,
         "curated": true,
-        "status": "registered; extraction pending"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Corym Skirmisher": 5,
+            "Corym Charlatan": 9,
+            "Corym Vanguard": 8
+          },
+          "walkable": 1037,
+          "respawnSeconds": [
+            90
+          ],
+          "origin": [
+            32597,
+            32801,
+            10
+          ],
+          "pullCounts": [
+            3,
+            10,
+            22
+          ]
+        }
       },
       {
         "id": "magician-cults",
@@ -1694,6 +1809,122 @@
           "Enlightened of the Cult": 3
         },
         "curated": true,
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Enlightened of the Cult": 7,
+            "Adept of the Cult": 11,
+            "Novice of the Cult": 5,
+            "Acolyte of the Cult": 3
+          },
+          "walkable": 652,
+          "respawnSeconds": [
+            90
+          ],
+          "origin": [
+            32052,
+            31199,
+            10
+          ],
+          "pullCounts": [
+            2,
+            6,
+            26
+          ]
+        }
+      },
+      {
+        "id": "braindeath-caves",
+        "name": "Braindeath Caves",
+        "monsters": [
+          "Bonelord",
+          "Elder Bonelord",
+          "Braindeath"
+        ],
+        "recommended": 70,
+        "tiers": {
+          "Bonelord": 1,
+          "Elder Bonelord": 2,
+          "Braindeath": 3
+        },
+        "curated": true,
+        "status": "not published; connectivity retry batch 18"
+      }
+    ],
+    "combat": "Original Lua values for physical, earth, death, life and mana drain, poison, heals, slow and haste. Corym Vanguard six-tile directional wave reproduces source Lua matrix in cardinal directions; existing web line-of-sight. Death radius uses web range approximation. Enlightened range preference, drunk, invisibility and summons remain imperfect or pending. Existing web projectile visuals and mitigation approximation.",
+    "selection": "Native source positions only. Candidate Carlin region preferred, fallback candidates from other original regions; geographic equivalence not guaranteed. Suggested levels and unshown intermediate difficulty rosters chosen for VorviK.",
+    "deployment": "Two maps published in fd43824c3f4056f73b6539ce7e4a3009ba5b3aeb; 19 tests passed; Braindeath Caves rejected all six connected-region candidates. Corym map selected fallback region, not verified as Carlin."
+  },
+  "nativeMapBatch18": {
+    "maps": [
+      {
+        "id": "venore-swamp",
+        "name": "Venore Swamp",
+        "monsters": [
+          "Bug",
+          "Swampling",
+          "Leaf Golem"
+        ],
+        "recommended": 35,
+        "tiers": {
+          "Bug": 1,
+          "Swampling": 1,
+          "Leaf Golem": 2
+        },
+        "curated": true,
+        "minSpawns": 4,
+        "status": "registered; extraction pending"
+      },
+      {
+        "id": "venore-swamp-depths",
+        "name": "Venore Swamp — Profundezas",
+        "monsters": [
+          "Wilting Leaf Golem",
+          "Haunted Treeling"
+        ],
+        "recommended": 45,
+        "tiers": {
+          "Wilting Leaf Golem": 1,
+          "Haunted Treeling": 2
+        },
+        "curated": true,
+        "minSpawns": 4,
+        "status": "registered; extraction pending"
+      },
+      {
+        "id": "pirate-island",
+        "name": "Pirate Island",
+        "monsters": [
+          "Pirate Marauder",
+          "Pirate Cutthroat",
+          "Pirate Buccaneer",
+          "Pirate Corsair"
+        ],
+        "recommended": 50,
+        "tiers": {
+          "Pirate Marauder": 1,
+          "Pirate Cutthroat": 1,
+          "Pirate Buccaneer": 2,
+          "Pirate Corsair": 3
+        },
+        "curated": true,
+        "minSpawns": 4,
+        "status": "registered; extraction pending"
+      },
+      {
+        "id": "pirate-island-crypt",
+        "name": "Pirate Island — Cripta",
+        "monsters": [
+          "Pirate Skeleton",
+          "Pirate Ghost"
+        ],
+        "recommended": 50,
+        "tiers": {
+          "Pirate Skeleton": 1,
+          "Pirate Ghost": 2
+        },
+        "curated": true,
+        "minSpawns": 4,
         "status": "registered; extraction pending"
       },
       {
@@ -1711,11 +1942,40 @@
           "Braindeath": 3
         },
         "curated": true,
+        "minSpawns": 4,
         "status": "registered; extraction pending"
       }
     ],
-    "combat": "Original Lua values for physical, earth, death, life and mana drain, poison, heals, slow and haste. Corym Vanguard six-tile directional wave reproduces source Lua matrix in cardinal directions; existing web line-of-sight. Death radius uses web range approximation. Enlightened range preference, drunk, invisibility and summons remain imperfect or pending. Existing web projectile visuals and mitigation approximation.",
-    "selection": "Native source positions only. Candidate Carlin region preferred, fallback candidates from other original regions; geographic equivalence not guaranteed. Suggested levels and unshown intermediate difficulty rosters chosen for VorviK.",
-    "deployment": "Pending extraction and automated tests."
+    "groups": [
+      {
+        "id": "venore-swamp",
+        "areas": [
+          {
+            "id": "venore-swamp",
+            "label": "Pântano"
+          },
+          {
+            "id": "venore-swamp-depths",
+            "label": "Profundezas"
+          }
+        ]
+      },
+      {
+        "id": "pirate-island",
+        "areas": [
+          {
+            "id": "pirate-island",
+            "label": "Piratas"
+          },
+          {
+            "id": "pirate-island-crypt",
+            "label": "Cripta"
+          }
+        ]
+      }
+    ],
+    "selection": "Original spawn records; split swamp and pirate rosters across two separately validated areas using existing group navigation. All listed species required per region. Candidate geography may differ from screenshot; no fabricated paths or spawns. Braindeath retry expands candidate list and permits minimum four source spawns.",
+    "combat": "Original attack values, cooldowns, poison, life drain and mana drain. Caster-centered and directional utility area handling in web motor; geometry and visual approximations. Pirate Corsair skill reduction and exact native AI remain pending. No numeric damage invented for Haunted Treeling unspecified earth attack.",
+    "deployment": "Pending extraction and checks."
   }
 }
