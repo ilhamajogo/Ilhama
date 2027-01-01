@@ -164,7 +164,16 @@
         "Loot list only: no automatic dispatch or sell/depot options yet.",
         "Rooms require persistent characters in city not in another party; up to four; host starts with all ready; room chat not implemented; party chat available after party is created. Mode zones remain shared with other players selecting the same mode.",
         "Changing hunts requires return to city; personal hunt records not implemented."
-      ]
+      ],
+      "layoutRevision": "Compact two-column cards, full-card entry, small independent favorite, scoped mobile styles, preparation hierarchy, sticky actions. Removed redundant close/automatic-note on hunt menu."
     }
-  }
+  },
+  "retiredTestHunts": [
+    {
+      "id": "forest",
+      "zone": "hunt",
+      "name": "Bosque",
+      "reason": "User requested removal of test hunt; removed its region and 20 spawn definitions. Existing creature definitions, loot and Bestiary counts are preserved. Other legacy areas including Bosque Selvagem remain until replaced."
+    }
+  ]
 }
