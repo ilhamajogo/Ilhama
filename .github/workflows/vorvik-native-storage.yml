@@ -1,0 +1,35 @@
+name: VorviK native storage compaction
+on:
+  push:
+    branches: [ilhama-vps-deploy]
+    paths:
+      - tools/ilhama-gateway/compact-native-storage.cjs
+      - .github/workflows/vorvik-native-storage.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  compact:
+    if: github.ref == 'refs/heads/ilhama-vps-deploy'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/ilhama-gateway
+      - name: Compact and verify exact data round trip
+        run: node tools/ilhama-gateway/compact-native-storage.cjs
+      - name: Check existing hunt and equipment logic
+        run: |
+          node --check tools/ilhama-gateway/server.cjs
+          node --check tools/ilhama-gateway/central-assets.js
+          node --check tools/ilhama-gateway/import-passive-gear.cjs
+          node --check tools/ilhama-gateway/import-timed-gear.cjs
+          node --test --test-name-pattern='first nine native hunts|native-only hunt catalog|Folda native hunt|curated native hunts|intermediate native hunts|Bestiary permanent EXP|native hunt pull modes|hunt exit|hunt rooms|Transcendent Bo' tools/ilhama-gateway/native-world.test.cjs
+      - name: Publish storage migration
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/ilhama-gateway/server.cjs tools/ilhama-gateway/central-assets.js
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Storage: compact equipment datasets without changing native hunt data"
+          git push origin HEAD:ilhama-vps-deploy

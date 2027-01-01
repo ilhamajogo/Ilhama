@@ -322,15 +322,18 @@
       "nomad-hideout",
       "carrion-worm-caves",
       "dwarf-soldier-mines",
+      "orc-warrior-stronghold",
+      "amazon-camp",
+      "elven-settlement",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
     "legacySpawnsRemoved": 19,
     "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
-    "deployment": "All sixteen original maps present in repository; VPS verification pending",
-    "totalHunts": 16,
-    "totalModes": 48
+    "deployment": "All 19 maps present in repository; VPS verification pending",
+    "totalHunts": 19,
+    "totalModes": 57
   },
   "nativeMapBatch5": {
     "maps": [
@@ -485,7 +488,21 @@
         ],
         "recommended": 20,
         "curated": true,
-        "status": "runtime registered; pending extraction"
+        "status": "published; native extraction validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Orc Warrior": 9,
+            "Orc": 9
+          },
+          "walkable": 689,
+          "respawnSeconds": 90,
+          "omittedOtherSpecies": 2,
+          "pullCounts": [
+            6,
+            12,
+            18
+          ]
+        }
       },
       {
         "id": "amazon-camp",
@@ -495,7 +512,20 @@
         ],
         "recommended": 20,
         "curated": true,
-        "status": "runtime registered; pending extraction"
+        "status": "published; native extraction validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Amazon": 25
+          },
+          "walkable": 1084,
+          "respawnSeconds": 90,
+          "omittedOtherSpecies": 0,
+          "pullCounts": [
+            9,
+            17,
+            25
+          ]
+        }
       },
       {
         "id": "elven-settlement",
@@ -506,11 +536,29 @@
         ],
         "recommended": 20,
         "curated": true,
-        "status": "runtime registered; pending extraction"
+        "status": "published; native extraction validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Elf Scout": 10,
+            "Elf": 14
+          },
+          "walkable": 766,
+          "respawnSeconds": 90,
+          "omittedOtherSpecies": 0,
+          "pullCounts": [
+            9,
+            17,
+            24
+          ]
+        }
       }
     ],
     "selection": "Actual Canary spawn records only; non-target species omitted when required; no fabricated positions; original respawn preserved.",
     "combat": "Existing verified monster attributes and loot retained. Amazon ranged attack uses existing web projectile handling; native throwing knife visual not claimed.",
-    "deployment": "Pending extraction and VPS verification."
+    "deployment": "All three maps published in 263bf411597ed95c4957ff643d7cd52845785600; 5 targeted tests passed; VPS verification pending."
+  },
+  "storageMigration": {
+    "status": "backward-compatible decoder implemented; compaction workflow pending",
+    "scope": "EQUIPMENT, CORE_GEAR and SPECIAL_GEAR only. No map or other static block changes. Existing fixed four-file host deployment unchanged."
   }
 }

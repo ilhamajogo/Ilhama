@@ -110,7 +110,8 @@ refresh();
 setInterval(refresh,30000).unref();
 
 // Full native item registry, generated from data/items/items.xml blob 33e91fa07fee21651c1b9d326940fd682e77c25a. Ranges preserve source IDs; definitions do not grant items or enable unsupported mechanics.
-function readVorvikStaticData(file,key){const fs=require("node:fs"),path=require("node:path"),raw=fs.readFileSync(path.join(process.env.CLIENT_DIR||path.join(__dirname,"client-dist"),file),"utf8"),start="/* VORVIK_DATA_"+key+"_BEGIN\n",end="\nVORVIK_DATA_"+key+"_END */",i=raw.indexOf(start),j=raw.indexOf(end,i+start.length);if(i<0||j<0)throw Error("Missing VorviK data "+key);return JSON.parse(raw.slice(i+start.length,j));}
+function decodeVorvikStaticValue(v){if(v?.encoding!=="gzip-json-v1")return v;if(typeof v.gzip!=="string"||v.gzip.length>1048576)throw Error("Invalid packed VorviK data");return JSON.parse(require("node:zlib").gunzipSync(Buffer.from(v.gzip,"base64"),{maxOutputLength:2097152}).toString("utf8"));}
+function readVorvikStaticData(file,key){const fs=require("node:fs"),path=require("node:path"),raw=fs.readFileSync(path.join(process.env.CLIENT_DIR||path.join(__dirname,"client-dist"),file),"utf8"),start="/* VORVIK_DATA_"+key+"_BEGIN\n",end="\nVORVIK_DATA_"+key+"_END */",i=raw.indexOf(start),j=raw.indexOf(end,i+start.length);if(i<0||j<0)throw Error("Missing VorviK data "+key);return decodeVorvikStaticValue(JSON.parse(raw.slice(i+start.length,j)));}
 const vorvikExcludedEquipment=new Set(readVorvikStaticData("ilhama-central-assets.js","EXCLUDED_EQUIPMENT"));
 const vorvikSourceItemRows=browserFiles.vorvikSourceItemRows.concat(readVorvikStaticData("ilhama-central-assets.js","ITEMS_B"));
 const vorvikBestiaryReference=browserFiles.vorvikBestiaryReference.concat(readVorvikStaticData("ilhama-native-world.js","BESTIARY_B"));

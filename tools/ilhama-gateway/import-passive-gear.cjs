@@ -4,7 +4,8 @@ const dir=__dirname,root=path.resolve(dir,"../.."),source=path.resolve(process.a
 const read=f=>fs.readFileSync(path.join(dir,f),"utf8"),git=(...args)=>cp.execFileSync("git",args,{cwd:root,encoding:"utf8",stdio:["ignore","pipe","pipe"]}).trim();
 let content=read("central-assets.js");const server=read("server.cjs"),browser=read("browser-files.cjs"),native=read("native-world.js");
 const raw=(c,k)=>c.match(new RegExp("/\\* VORVIK_DATA_"+k+"_BEGIN\\n([\\s\\S]*?)\\nVORVIK_DATA_"+k+"_END \\*/"))?.[1];
-const data=(c,k)=>JSON.parse(raw(c,k));const marker=(k,v)=>"/* VORVIK_DATA_"+k+"_BEGIN\n"+JSON.stringify(v)+"\nVORVIK_DATA_"+k+"_END */";
+function decodeVorvikStaticValue(v){if(v?.encoding!=="gzip-json-v1")return v;if(typeof v.gzip!=="string"||v.gzip.length>1048576)throw Error("Invalid packed VorviK data");return JSON.parse(require("node:zlib").gunzipSync(Buffer.from(v.gzip,"base64"),{maxOutputLength:2097152}).toString("utf8"));}
+const data=(c,k)=>decodeVorvikStaticValue(JSON.parse(raw(c,k)));const marker=(k,v)=>"/* VORVIK_DATA_"+k+"_BEGIN\n"+JSON.stringify(v)+"\nVORVIK_DATA_"+k+"_END */";
 const refs=data(content,"EQUIPMENT"),baseItems=JSON.parse(browser.match(/module\.exports\.vorvikSourceItemRows=(\[[^\n]+\]);/)[1]).concat(data(content,"ITEMS_B")),compat=data(native,"IMBUEMENTS").compatibility;
 let extra=data(content,"PASSIVE_GEAR");
 function obj(start){let q=false,e=false,d=0;for(let i=start;i<server.length;i++){const x=server[i];if(q){if(e)e=false;else if(x==="\\")e=true;else if(x==='"')q=false;continue;}if(x==='"')q=true;else if(x==="{")d++;else if(x==="}"&&--d===0)return JSON.parse(server.slice(start,i+1));}throw Error("Unclosed equipment object");}
