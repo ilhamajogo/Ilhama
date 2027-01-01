@@ -28,7 +28,12 @@
       "nativeSpawnCounts": {
         "Spider": 498
       },
-      "status": "runtime registration implemented; native extraction workflow required before availability"
+      "status": "published; native map validated; VPS unverified",
+      "validatedMap": {
+        "spawns": 13,
+        "walkable": 315,
+        "respawnSeconds": 90
+      }
     },
     {
       "id": "troll-hills",
@@ -41,7 +46,12 @@
       "nativeSpawnCounts": {
         "Troll": 651
       },
-      "status": "runtime registration implemented; native extraction workflow required before availability"
+      "status": "published; native map validated; VPS unverified",
+      "validatedMap": {
+        "spawns": 23,
+        "walkable": 680,
+        "respawnSeconds": 90
+      }
     },
     {
       "id": "swamp-troll-cave",
@@ -54,7 +64,7 @@
       "nativeSpawnCounts": {
         "Swamp Troll": 231
       },
-      "status": "planned; native map and combat validation required"
+      "status": "runtime registration implemented; native extraction pending"
     },
     {
       "id": "orc-camp",
@@ -67,7 +77,7 @@
       "nativeSpawnCounts": {
         "Orc": 285
       },
-      "status": "planned; native map and combat validation required"
+      "status": "runtime registration implemented; native extraction pending"
     },
     {
       "id": "folda-icefields",
@@ -203,5 +213,14 @@
     "storage": "compact tile arrays in central-assets.js within fixed VPS limit",
     "source": "Canary v3.6.1 pinned hash",
     "limitations": "Legacy test areas retained until equivalent native hunts are verified. Spider and Troll already in combat engine; Troll global armor and energy resistance corrected on map integration."
+  },
+  "nativeMapBatch2": {
+    "maps": [
+      "swamp-troll-cave",
+      "orc-camp"
+    ],
+    "storage": "gzip-compressed compact tile arrays; decode bounded to 512 KiB; lossless round-trip checked during extraction",
+    "combat": "Canary Lua base stats; Swamp Troll melee poison one damage after 4000ms on successful damage, nonstacking. Current web condition clears on zone transition; does not persist across reconnect/restart. Exact native poison lifecycle not claimed.",
+    "legacy": "Legacy areas retained until replacements validated."
   }
 }
