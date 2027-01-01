@@ -473,5 +473,44 @@
     "combat": "Existing verified web monster stats and loot retained. Nomad melee supported; native death event and additional radius effect not implemented. Elf Scout and Dwarf Soldier existing ranged attacks retained.",
     "borders": "Verified source grass 106 + solid fir 3614 for surface forest; sand 104 + solid sandstone wall 1305 for surface Nomad; other maps retain underground border.",
     "deployment": "Six maps published in 7c42fe4fb9a2d29bdc6de78aafbc21abfc65202a; extraction workflow completed successfully, four targeted tests passed; VPS verification pending."
+  },
+  "nativeMapBatch6": {
+    "maps": [
+      {
+        "id": "orc-warrior-stronghold",
+        "name": "Orc Warrior Stronghold",
+        "monsters": [
+          "Orc Warrior",
+          "Orc"
+        ],
+        "recommended": 20,
+        "curated": true,
+        "status": "runtime registered; pending extraction"
+      },
+      {
+        "id": "amazon-camp",
+        "name": "Amazon Camp",
+        "monsters": [
+          "Amazon"
+        ],
+        "recommended": 20,
+        "curated": true,
+        "status": "runtime registered; pending extraction"
+      },
+      {
+        "id": "elven-settlement",
+        "name": "Elven Settlement",
+        "monsters": [
+          "Elf",
+          "Elf Scout"
+        ],
+        "recommended": 20,
+        "curated": true,
+        "status": "runtime registered; pending extraction"
+      }
+    ],
+    "selection": "Actual Canary spawn records only; non-target species omitted when required; no fabricated positions; original respawn preserved.",
+    "combat": "Existing verified monster attributes and loot retained. Amazon ranged attack uses existing web projectile handling; native throwing knife visual not claimed.",
+    "deployment": "Pending extraction and VPS verification."
   }
 }
