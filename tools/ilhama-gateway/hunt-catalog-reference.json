@@ -28,7 +28,7 @@
       "nativeSpawnCounts": {
         "Spider": 498
       },
-      "status": "planned; native map and combat validation required"
+      "status": "runtime registration implemented; native extraction workflow required before availability"
     },
     {
       "id": "troll-hills",
@@ -41,7 +41,7 @@
       "nativeSpawnCounts": {
         "Troll": 651
       },
-      "status": "planned; native map and combat validation required"
+      "status": "runtime registration implemented; native extraction workflow required before availability"
     },
     {
       "id": "swamp-troll-cave",
@@ -194,5 +194,14 @@
       "name": "Bosque",
       "reason": "User requested removal of test hunt; removed its region and 20 spawn definitions. Existing creature definitions, loot and Bestiary counts are preserved. Other legacy areas including Bosque Selvagem remain until replaced."
     }
-  ]
+  ],
+  "nativeMapBatch1": {
+    "maps": [
+      "spider-nest",
+      "troll-hills"
+    ],
+    "storage": "compact tile arrays in central-assets.js within fixed VPS limit",
+    "source": "Canary v3.6.1 pinned hash",
+    "limitations": "Legacy test areas retained until equivalent native hunts are verified. Spider and Troll already in combat engine; Troll global armor and energy resistance corrected on map integration."
+  }
 }
