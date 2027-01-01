@@ -154,7 +154,7 @@
       "nativeSpawnCounts": {
         "Rotworm": 1575
       },
-      "status": "runtime registration implemented; native extraction pending"
+      "status": "published native map data in e343fed9b9902173c40d7177b7d81f6aa12d80e6; VPS unverified"
     },
     {
       "id": "dwarf-mines",
@@ -167,7 +167,7 @@
       "nativeSpawnCounts": {
         "Dwarf": 331
       },
-      "status": "runtime registration implemented; native extraction pending"
+      "status": "published native map data in e343fed9b9902173c40d7177b7d81f6aa12d80e6; VPS unverified"
     }
   ],
   "preparation": {
@@ -229,6 +229,11 @@
         }
       ],
       "policy": "Runtime only, original imported source maps retained. Removed nonfunctional transitions are replaced with walkable dirt or solid dirt wall according to existing collision. No new walkable tiles. Return portals removed from all hunts; city entry and quest portals unchanged; five-second server-side exit remains."
+    },
+    "mapBorder": {
+      "source": "Canary data/items/items.xml and data/items/appearances.dat; 799 snow ground, 6838 solid snow, 6869 solid ice",
+      "status": "implemented",
+      "policy": "Folda Icefields uses ice for absent/void tiles, snow adjacent to snow terrain, snow for cleaned walkable transitions, and ice for blocked ones. Other underground hunt borders remain dirt. No server collision or spawn changes; synthetic visual boundary only."
     }
   },
   "retiredTestHunts": [
