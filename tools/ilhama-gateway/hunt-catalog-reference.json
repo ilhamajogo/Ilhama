@@ -611,6 +611,38 @@
     ],
     "selection": "Only original Canary spawn records; non-target species omitted when required. No fabricated positions.",
     "combat": "Lion existing verified stats and loot; Minotaur, Guard and Archer activated from reference with source Lua melee and Archer ranged attributes. Projectile appearance uses existing arrow renderer; mitigation and exact bolt visual not implemented. Minotaur Mage excluded until its elemental area and field abilities are integrated.",
-    "deployment": "Pending extraction and VPS verification."
+    "deployment": "Extraction succeeded; publication blocked by stale positional assertion for batch 6. Assertions now identify stable IDs; retry in batch 8."
+  },
+  "nativeMapBatch8": {
+    "maps": [
+      {
+        "id": "ghoul-crypt",
+        "name": "Ghoul Crypt",
+        "monsters": [
+          "Ghoul"
+        ],
+        "recommended": 25,
+        "curated": true,
+        "status": "registered; extraction pending"
+      },
+      {
+        "id": "demon-skeleton-crypt",
+        "name": "Demon Skeleton Crypt",
+        "monsters": [
+          "Demon Skeleton"
+        ],
+        "recommended": 40,
+        "curated": true,
+        "status": "registered; extraction pending"
+      }
+    ],
+    "combat": "Original Lua melee, life drain and death damage ranges/chances; radius-1 square approximation uses existing web line checks and magic visual; Ghoul self-healing uses original chance, interval and min/max. Exact native area shape, animation, mitigation and full Canary AI not claimed.",
+    "recommendedLevels": "VorviK provisional recommendations, not original Canary level restrictions.",
+    "deferred": [
+      "Tarantula poison lifecycle and haste",
+      "Dragon fire area/cone and healing",
+      "Minotaur Mage elemental field logic"
+    ],
+    "deployment": "Pending extraction and automated validation"
   }
 }
