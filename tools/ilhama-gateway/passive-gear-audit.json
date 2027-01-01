@@ -100,21 +100,6 @@
       "deathProtectionPending": true
     },
     {
-      "id": 3101,
-      "name": "spellbook",
-      "questEffectsPending": false,
-      "lightVisualPending": false,
-      "textWritePending": false,
-      "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": true,
-      "pendingAugments": [],
-      "fieldProtectionPending": false,
-      "rechargePending": false,
-      "chainPending": false,
-      "bountyEffectsPending": false,
-      "deathProtectionPending": false
-    },
-    {
       "id": 3245,
       "name": "ring of wishes",
       "questEffectsPending": true,
@@ -186,21 +171,6 @@
       "fieldProtectionPending": false,
       "rechargePending": false,
       "chainPending": false,
-      "bountyEffectsPending": false,
-      "deathProtectionPending": false
-    },
-    {
-      "id": 8096,
-      "name": "hellforged axe",
-      "questEffectsPending": false,
-      "lightVisualPending": false,
-      "textWritePending": false,
-      "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false,
-      "pendingAugments": [],
-      "fieldProtectionPending": false,
-      "rechargePending": false,
-      "chainPending": true,
       "bountyEffectsPending": false,
       "deathProtectionPending": false
     },
@@ -677,72 +647,6 @@
       "deathProtectionPending": false
     },
     {
-      "id": 51260,
-      "name": "norcferatu skullguard",
-      "questEffectsPending": false,
-      "lightVisualPending": false,
-      "textWritePending": false,
-      "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false,
-      "pendingAugments": [
-        {
-          "spell": "ethereal spear",
-          "type": "criticalhitchance",
-          "value": 2,
-          "reason": "native critical chance application not implemented in source"
-        }
-      ],
-      "fieldProtectionPending": false,
-      "rechargePending": false,
-      "chainPending": false,
-      "bountyEffectsPending": false,
-      "deathProtectionPending": false
-    },
-    {
-      "id": 51263,
-      "name": "norcferatu bloodhide",
-      "questEffectsPending": false,
-      "lightVisualPending": false,
-      "textWritePending": false,
-      "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false,
-      "pendingAugments": [
-        {
-          "spell": "ultimate energy strike",
-          "type": "criticalhitchance",
-          "value": 5,
-          "reason": "native critical chance application not implemented in source"
-        }
-      ],
-      "fieldProtectionPending": false,
-      "rechargePending": false,
-      "chainPending": false,
-      "bountyEffectsPending": false,
-      "deathProtectionPending": false
-    },
-    {
-      "id": 51264,
-      "name": "norcferatu bonecloak",
-      "questEffectsPending": false,
-      "lightVisualPending": false,
-      "textWritePending": false,
-      "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false,
-      "pendingAugments": [
-        {
-          "spell": "ultimate terra strike",
-          "type": "criticalhitchance",
-          "value": 5,
-          "reason": "native critical chance application not implemented in source"
-        }
-      ],
-      "fieldProtectionPending": false,
-      "rechargePending": false,
-      "chainPending": false,
-      "bountyEffectsPending": false,
-      "deathProtectionPending": false
-    },
-    {
       "id": 51978,
       "name": "bounty talisman",
       "questEffectsPending": false,
@@ -755,28 +659,6 @@
       "rechargePending": false,
       "chainPending": false,
       "bountyEffectsPending": true,
-      "deathProtectionPending": false
-    },
-    {
-      "id": 52348,
-      "name": "stag helmet",
-      "questEffectsPending": false,
-      "lightVisualPending": false,
-      "textWritePending": false,
-      "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false,
-      "pendingAugments": [
-        {
-          "spell": "great fire wave",
-          "type": "criticalhitchance",
-          "value": 650,
-          "reason": "native critical chance application not implemented in source"
-        }
-      ],
-      "fieldProtectionPending": false,
-      "rechargePending": false,
-      "chainPending": false,
-      "bountyEffectsPending": false,
       "deathProtectionPending": false
     },
     {
@@ -815,116 +697,6 @@
           "type": "criticalhitchance",
           "value": 800,
           "reason": "Wheel of Destiny spell unavailable"
-        }
-      ],
-      "fieldProtectionPending": false,
-      "rechargePending": false,
-      "chainPending": false,
-      "bountyEffectsPending": false,
-      "deathProtectionPending": false
-    },
-    {
-      "id": 52353,
-      "name": "stag boots",
-      "questEffectsPending": false,
-      "lightVisualPending": false,
-      "textWritePending": false,
-      "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false,
-      "pendingAugments": [
-        {
-          "spell": "terra wave",
-          "type": "criticalhitchance",
-          "value": 650,
-          "reason": "native critical chance application not implemented in source"
-        }
-      ],
-      "fieldProtectionPending": false,
-      "rechargePending": false,
-      "chainPending": false,
-      "bountyEffectsPending": false,
-      "deathProtectionPending": false
-    },
-    {
-      "id": 52355,
-      "name": "stag spellbook",
-      "questEffectsPending": false,
-      "lightVisualPending": false,
-      "textWritePending": false,
-      "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false,
-      "pendingAugments": [
-        {
-          "spell": "great fire wave",
-          "type": "criticalhitchance",
-          "value": 100,
-          "reason": "native critical chance application not implemented in source"
-        }
-      ],
-      "fieldProtectionPending": false,
-      "rechargePending": false,
-      "chainPending": false,
-      "bountyEffectsPending": false,
-      "deathProtectionPending": false
-    },
-    {
-      "id": 52356,
-      "name": "stag scrolls",
-      "questEffectsPending": false,
-      "lightVisualPending": false,
-      "textWritePending": false,
-      "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false,
-      "pendingAugments": [
-        {
-          "spell": "terra wave",
-          "type": "criticalhitchance",
-          "value": 100,
-          "reason": "native critical chance application not implemented in source"
-        }
-      ],
-      "fieldProtectionPending": false,
-      "rechargePending": false,
-      "chainPending": false,
-      "bountyEffectsPending": false,
-      "deathProtectionPending": false
-    },
-    {
-      "id": 52357,
-      "name": "stag shield",
-      "questEffectsPending": false,
-      "lightVisualPending": false,
-      "textWritePending": false,
-      "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false,
-      "pendingAugments": [
-        {
-          "spell": "berserk",
-          "type": "criticalhitchance",
-          "value": 100,
-          "reason": "native critical chance application not implemented in source"
-        }
-      ],
-      "fieldProtectionPending": false,
-      "rechargePending": false,
-      "chainPending": false,
-      "bountyEffectsPending": false,
-      "deathProtectionPending": false
-    },
-    {
-      "id": 52649,
-      "name": "refined stag shield",
-      "questEffectsPending": false,
-      "lightVisualPending": false,
-      "textWritePending": false,
-      "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false,
-      "pendingAugments": [
-        {
-          "spell": "berserk",
-          "type": "criticalhitchance",
-          "value": 100,
-          "reason": "native critical chance application not implemented in source"
         }
       ],
       "fieldProtectionPending": false,
@@ -3203,5 +2975,143 @@
     "limitations": [
       "Web inventory groups stacks by item ID; selected quantity capped at 100 as a single native stack. Existing gem acquisition methods remain unchanged."
     ]
+  },
+  "nativeDisabledEquipmentReview": {
+    "source": [
+      "src/creatures/combat/spells.cpp (Spell::getCombatDataAugment)",
+      "src/items/functions/item/item_parse.cpp (ItemParse::parseImbuement)",
+      "src/items/item.hpp (Item::hasImbuementType)",
+      "config.lua.dist (toggleChainSystem = false)"
+    ],
+    "records": [
+      {
+        "id": 51260,
+        "name": "norcferatu skullguard",
+        "attributes": [
+          {
+            "spell": "ethereal spear",
+            "type": "criticalhitchance",
+            "value": 2,
+            "reason": "native critical chance application not implemented in source"
+          }
+        ],
+        "status": "declared but inactive in original combat code"
+      },
+      {
+        "id": 51263,
+        "name": "norcferatu bloodhide",
+        "attributes": [
+          {
+            "spell": "ultimate energy strike",
+            "type": "criticalhitchance",
+            "value": 5,
+            "reason": "native critical chance application not implemented in source"
+          }
+        ],
+        "status": "declared but inactive in original combat code"
+      },
+      {
+        "id": 51264,
+        "name": "norcferatu bonecloak",
+        "attributes": [
+          {
+            "spell": "ultimate terra strike",
+            "type": "criticalhitchance",
+            "value": 5,
+            "reason": "native critical chance application not implemented in source"
+          }
+        ],
+        "status": "declared but inactive in original combat code"
+      },
+      {
+        "id": 52348,
+        "name": "stag helmet",
+        "attributes": [
+          {
+            "spell": "great fire wave",
+            "type": "criticalhitchance",
+            "value": 650,
+            "reason": "native critical chance application not implemented in source"
+          }
+        ],
+        "status": "declared but inactive in original combat code"
+      },
+      {
+        "id": 52353,
+        "name": "stag boots",
+        "attributes": [
+          {
+            "spell": "terra wave",
+            "type": "criticalhitchance",
+            "value": 650,
+            "reason": "native critical chance application not implemented in source"
+          }
+        ],
+        "status": "declared but inactive in original combat code"
+      },
+      {
+        "id": 52355,
+        "name": "stag spellbook",
+        "attributes": [
+          {
+            "spell": "great fire wave",
+            "type": "criticalhitchance",
+            "value": 100,
+            "reason": "native critical chance application not implemented in source"
+          }
+        ],
+        "status": "declared but inactive in original combat code"
+      },
+      {
+        "id": 52356,
+        "name": "stag scrolls",
+        "attributes": [
+          {
+            "spell": "terra wave",
+            "type": "criticalhitchance",
+            "value": 100,
+            "reason": "native critical chance application not implemented in source"
+          }
+        ],
+        "status": "declared but inactive in original combat code"
+      },
+      {
+        "id": 52357,
+        "name": "stag shield",
+        "attributes": [
+          {
+            "spell": "berserk",
+            "type": "criticalhitchance",
+            "value": 100,
+            "reason": "native critical chance application not implemented in source"
+          }
+        ],
+        "status": "declared but inactive in original combat code"
+      },
+      {
+        "id": 52649,
+        "name": "refined stag shield",
+        "attributes": [
+          {
+            "spell": "berserk",
+            "type": "criticalhitchance",
+            "value": 100,
+            "reason": "native critical chance application not implemented in source"
+          }
+        ],
+        "status": "declared but inactive in original combat code"
+      },
+      {
+        "id": 3101,
+        "name": "spellbook",
+        "status": "one declared imbuement slot; zero authorized categories"
+      },
+      {
+        "id": 8096,
+        "name": "hellforged axe",
+        "status": "chain system disabled by native configuration; optional feature not implemented in web gateway"
+      }
+    ],
+    "scope": "Classified source-inactive or default-disabled features separately. No effect was invented or counted as newly functional."
   }
 }
