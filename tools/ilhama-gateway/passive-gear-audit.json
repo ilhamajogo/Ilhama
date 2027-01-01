@@ -2756,5 +2756,92 @@
       "Inscriptions are private per item and retained in bag, backpack and personal depot. Shared account depot requires erasing the inscription first.",
       "Writer/date metadata and native text-edit events are not implemented."
     ]
+  },
+  "sourceInactiveCriticalChanceReview": {
+    "source": "src/creatures/combat/spells.cpp (Spell::getCombatDataAugment)",
+    "status": "reference only; no native runtime application; not counted as implemented",
+    "items": [
+      {
+        "id": 51260,
+        "name": "norcferatu skullguard",
+        "spell": "ethereal spear",
+        "type": "criticalhitchance",
+        "value": 2,
+        "reason": "native critical chance application not implemented in source"
+      },
+      {
+        "id": 51263,
+        "name": "norcferatu bloodhide",
+        "spell": "ultimate energy strike",
+        "type": "criticalhitchance",
+        "value": 5,
+        "reason": "native critical chance application not implemented in source"
+      },
+      {
+        "id": 51264,
+        "name": "norcferatu bonecloak",
+        "spell": "ultimate terra strike",
+        "type": "criticalhitchance",
+        "value": 5,
+        "reason": "native critical chance application not implemented in source"
+      },
+      {
+        "id": 52348,
+        "name": "stag helmet",
+        "spell": "great fire wave",
+        "type": "criticalhitchance",
+        "value": 650,
+        "reason": "native critical chance application not implemented in source"
+      },
+      {
+        "id": 52353,
+        "name": "stag boots",
+        "spell": "terra wave",
+        "type": "criticalhitchance",
+        "value": 650,
+        "reason": "native critical chance application not implemented in source"
+      },
+      {
+        "id": 52355,
+        "name": "stag spellbook",
+        "spell": "great fire wave",
+        "type": "criticalhitchance",
+        "value": 100,
+        "reason": "native critical chance application not implemented in source"
+      },
+      {
+        "id": 52356,
+        "name": "stag scrolls",
+        "spell": "terra wave",
+        "type": "criticalhitchance",
+        "value": 100,
+        "reason": "native critical chance application not implemented in source"
+      },
+      {
+        "id": 52357,
+        "name": "stag shield",
+        "spell": "berserk",
+        "type": "criticalhitchance",
+        "value": 100,
+        "reason": "native critical chance application not implemented in source"
+      },
+      {
+        "id": 52649,
+        "name": "refined stag shield",
+        "spell": "berserk",
+        "type": "criticalhitchance",
+        "value": 100,
+        "reason": "native critical chance application not implemented in source"
+      }
+    ]
+  },
+  "ringEndingRepair": {
+    "source": "data-otservbr-global/scripts/actions/other/string_of_mending.lua",
+    "target": 12737,
+    "material": 20208,
+    "result": 20182,
+    "successPercent": 50,
+    "failure": "Both items consumed; no result",
+    "status": "repair operation implemented; other quest effects remain pending"
   }
 }
