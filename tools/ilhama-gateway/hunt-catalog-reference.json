@@ -342,15 +342,22 @@
       "cyclops-forge",
       "dwarf-guard-mines",
       "orc-fortress",
+      "scarab-tombs",
+      "tortoise-shore",
+      "plagued-quarter",
+      "burial-chambers",
+      "hell-gate",
+      "yalahar-green-djinn-fortress",
+      "yalahar-blue-djinn-fortress",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
     "legacySpawnsRemoved": 19,
     "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
-    "deployment": "36 physical native regions in repository; VPS unverified.",
-    "totalHunts": 36,
-    "totalModes": 108
+    "deployment": "43 physical regions; 40 visible catalogue entries; VPS unverified.",
+    "totalHunts": 43,
+    "totalModes": 129
   },
   "nativeMapBatch5": {
     "maps": [
@@ -1348,7 +1355,23 @@
         ],
         "recommended": 35,
         "curated": true,
-        "status": "registered; extraction pending"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Scarab": 29
+          },
+          "walkable": 1018,
+          "respawnSeconds": [
+            60,
+            90
+          ],
+          "omittedOtherSpecies": 25,
+          "pullCounts": [
+            10,
+            20,
+            29
+          ]
+        }
       },
       {
         "id": "tortoise-shore",
@@ -1365,7 +1388,24 @@
           "Blood Crab": 3
         },
         "curated": true,
-        "status": "registered; extraction pending"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Tortoise": 12,
+            "Blood Crab": 3,
+            "Thornback Tortoise": 8
+          },
+          "walkable": 621,
+          "respawnSeconds": [
+            90
+          ],
+          "omittedOtherSpecies": 0,
+          "pullCounts": [
+            4,
+            14,
+            23
+          ]
+        }
       },
       {
         "id": "plagued-quarter",
@@ -1375,7 +1415,22 @@
         ],
         "recommended": 40,
         "curated": true,
-        "status": "registered; extraction pending"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Mutated Human": 12
+          },
+          "walkable": 370,
+          "respawnSeconds": [
+            90
+          ],
+          "omittedOtherSpecies": 1,
+          "pullCounts": [
+            4,
+            8,
+            12
+          ]
+        }
       },
       {
         "id": "burial-chambers",
@@ -1385,7 +1440,22 @@
         ],
         "recommended": 35,
         "curated": true,
-        "status": "registered; extraction pending"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Mummy": 18
+          },
+          "walkable": 713,
+          "respawnSeconds": [
+            90
+          ],
+          "omittedOtherSpecies": 10,
+          "pullCounts": [
+            6,
+            12,
+            18
+          ]
+        }
       },
       {
         "id": "hell-gate",
@@ -1395,7 +1465,22 @@
         ],
         "recommended": 40,
         "curated": true,
-        "status": "registered; extraction pending"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Bonelord": 13
+          },
+          "walkable": 432,
+          "respawnSeconds": [
+            90
+          ],
+          "omittedOtherSpecies": 11,
+          "pullCounts": [
+            5,
+            9,
+            13
+          ]
+        }
       },
       {
         "id": "yalahar-green-djinn-fortress",
@@ -1406,7 +1491,22 @@
         "recommended": 45,
         "minSpawns": 4,
         "curated": true,
-        "status": "registered; extraction pending"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Green Djinn": 11
+          },
+          "walkable": 1255,
+          "respawnSeconds": [
+            90
+          ],
+          "omittedOtherSpecies": 4,
+          "pullCounts": [
+            4,
+            8,
+            11
+          ]
+        }
       },
       {
         "id": "yalahar-blue-djinn-fortress",
@@ -1416,6 +1516,75 @@
         ],
         "recommended": 45,
         "minSpawns": 4,
+        "curated": true,
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Blue Djinn": 6
+          },
+          "walkable": 160,
+          "respawnSeconds": [
+            90
+          ],
+          "omittedOtherSpecies": 5,
+          "pullCounts": [
+            2,
+            4,
+            6
+          ]
+        }
+      },
+      {
+        "id": "carlin-corym-cave",
+        "name": "Carlin Corym Cave",
+        "monsters": [
+          "Corym Charlatan",
+          "Corym Skirmisher",
+          "Corym Vanguard"
+        ],
+        "recommended": 55,
+        "tiers": {
+          "Corym Charlatan": 1,
+          "Corym Skirmisher": 2,
+          "Corym Vanguard": 3
+        },
+        "minSpawns": 6,
+        "curated": true,
+        "status": "registered; extraction pending"
+      },
+      {
+        "id": "magician-cults",
+        "name": "Magician Cults",
+        "monsters": [
+          "Novice of the Cult",
+          "Acolyte of the Cult",
+          "Adept of the Cult",
+          "Enlightened of the Cult"
+        ],
+        "recommended": 60,
+        "tiers": {
+          "Novice of the Cult": 1,
+          "Acolyte of the Cult": 2,
+          "Adept of the Cult": 3,
+          "Enlightened of the Cult": 3
+        },
+        "curated": true,
+        "status": "registered; extraction pending"
+      },
+      {
+        "id": "braindeath-caves",
+        "name": "Braindeath Caves",
+        "monsters": [
+          "Bonelord",
+          "Elder Bonelord",
+          "Braindeath"
+        ],
+        "recommended": 70,
+        "tiers": {
+          "Bonelord": 1,
+          "Elder Bonelord": 2,
+          "Braindeath": 3
+        },
         "curated": true,
         "status": "registered; extraction pending"
       }
@@ -1455,23 +1624,6 @@
         ]
       },
       {
-        "name": "Carlin Corym Cave",
-        "monsters": [
-          "Corym Charlatan",
-          "Corym Skirmisher",
-          "Corym Vanguard"
-        ]
-      },
-      {
-        "name": "Magician Cults",
-        "monsters": [
-          "Novice of the Cult",
-          "Acolyte of the Cult",
-          "Adept of the Cult",
-          "Enlightened of the Cult"
-        ]
-      },
-      {
         "name": "Elder Forest",
         "monsters": [
           "Leaf Golem",
@@ -1500,17 +1652,70 @@
         "modes": [
           "bold"
         ]
+      }
+    ],
+    "limitations": "Map coordinates are candidates from actual spawn XML; geographical equivalence to screenshot names is not verified. Suggested levels and intermediate tiers chosen for VorviK. Scarab poison field, Bonelord summons, Djinn drunkenness/outfit/invisibility cancellation deferred. Mutated Human poison spell range and cone geometry approximated by web logic. Mana drain, slow, and electrify are player-only adaptations.",
+    "deployment": "Seven maps published in 036f395de8bba93d7ee9fdbd1ea7f461853d8ac2; 17 targeted tests passed; VPS unverified."
+  },
+  "nativeMapBatch17": {
+    "maps": [
+      {
+        "id": "carlin-corym-cave",
+        "name": "Carlin Corym Cave",
+        "monsters": [
+          "Corym Charlatan",
+          "Corym Skirmisher",
+          "Corym Vanguard"
+        ],
+        "recommended": 55,
+        "tiers": {
+          "Corym Charlatan": 1,
+          "Corym Skirmisher": 2,
+          "Corym Vanguard": 3
+        },
+        "minSpawns": 6,
+        "curated": true,
+        "status": "registered; extraction pending"
       },
       {
+        "id": "magician-cults",
+        "name": "Magician Cults",
+        "monsters": [
+          "Novice of the Cult",
+          "Acolyte of the Cult",
+          "Adept of the Cult",
+          "Enlightened of the Cult"
+        ],
+        "recommended": 60,
+        "tiers": {
+          "Novice of the Cult": 1,
+          "Acolyte of the Cult": 2,
+          "Adept of the Cult": 3,
+          "Enlightened of the Cult": 3
+        },
+        "curated": true,
+        "status": "registered; extraction pending"
+      },
+      {
+        "id": "braindeath-caves",
         "name": "Braindeath Caves",
         "monsters": [
           "Bonelord",
           "Elder Bonelord",
           "Braindeath"
-        ]
+        ],
+        "recommended": 70,
+        "tiers": {
+          "Bonelord": 1,
+          "Elder Bonelord": 2,
+          "Braindeath": 3
+        },
+        "curated": true,
+        "status": "registered; extraction pending"
       }
     ],
-    "limitations": "Map coordinates are candidates from actual spawn XML; geographical equivalence to screenshot names is not verified. Suggested levels and intermediate tiers chosen for VorviK. Scarab poison field, Bonelord summons, Djinn drunkenness/outfit/invisibility cancellation deferred. Mutated Human poison spell range and cone geometry approximated by web logic. Mana drain, slow, and electrify are player-only adaptations.",
-    "deployment": "Pending native extraction and automated checks."
+    "combat": "Original Lua values for physical, earth, death, life and mana drain, poison, heals, slow and haste. Corym Vanguard six-tile directional wave reproduces source Lua matrix in cardinal directions; existing web line-of-sight. Death radius uses web range approximation. Enlightened range preference, drunk, invisibility and summons remain imperfect or pending. Existing web projectile visuals and mitigation approximation.",
+    "selection": "Native source positions only. Candidate Carlin region preferred, fallback candidates from other original regions; geographic equivalence not guaranteed. Suggested levels and unshown intermediate difficulty rosters chosen for VorviK.",
+    "deployment": "Pending extraction and automated tests."
   }
 }
