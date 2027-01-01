@@ -1030,6 +1030,11 @@
       "id": 3099,
       "name": "dwarven ring",
       "reason": "excluded from current ring catalogue by project requirement"
+    },
+    {
+      "id": 51308,
+      "name": "transcendent bo",
+      "reason": "excluded by project scope: Monk-dependent Sweeping Takedown, dual wielding and elemental bond"
     }
   ],
   "nonEquipmentConsumables": [
@@ -1045,20 +1050,14 @@
     }
   ],
   "unregisteredCombatReferences": [],
-  "unsupportedVocationMechanics": [
-    {
-      "id": 51308,
-      "name": "transcendent bo",
-      "reason": "requires unimplemented dual wielding, elemental bond and Monk spell; not asserted to be exclusively vocation-locked"
-    }
-  ],
-  "gameplayReviewRemaining": 1,
+  "unsupportedVocationMechanics": [],
+  "gameplayReviewRemaining": 0,
   "byReason": {
     "special or other slot": 6,
     "unsupported native modifiers": 5,
     "nonstandard melee item": 38,
     "special projectile or test variant": 2,
-    "unsupported native augment": 1
+    "excluded by project": 1
   },
   "added": [
     {
@@ -1390,7 +1389,7 @@
     {
       "id": 51308,
       "name": "transcendent bo",
-      "reason": "unsupported native augment",
+      "reason": "excluded by project",
       "details": [
         "[\"sweeping takedown\",\"base damage\",[\"4\"]]"
       ]
@@ -2194,7 +2193,7 @@
         {
           "id": 51308,
           "name": "transcendent bo",
-          "reason": "unsupported native augment",
+          "reason": "excluded by project",
           "details": [
             "[\"sweeping takedown\",\"base damage\",[\"4\"]]"
           ],
@@ -3152,5 +3151,14 @@
       "No fallback invented light values when flags are missing or color is outside the renderer palette.",
       "The actual installed appearance bytes and live rendering could not be inspected from GitHub; both items remain pending until verified."
     ]
+  },
+  "monkDependentEquipmentExclusion": {
+    "id": 51308,
+    "name": "transcendent bo",
+    "source": [
+      "data/items/items.xml (fist weapon, dualwielding, elementalbond, Sweeping Takedown augment)",
+      "data/scripts/spells/attack/sweeping_takedown.lua (Monk and Exalted Monk only)"
+    ],
+    "scope": "Excluded from playable catalogue by VorviK scope; not asserted that the base weapon itself has an explicit Monk-only vocation requirement. Original reference retained for audit."
   }
 }
