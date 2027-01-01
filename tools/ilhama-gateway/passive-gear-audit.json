@@ -3165,6 +3165,10 @@
     {
       "id": 9393,
       "name": "claw of 'The Noxious Spawn'"
+    },
+    {
+      "id": 9395,
+      "name": "claw of 'The Noxious Spawn'"
     }
   ],
   "noxiousClawLifecycle": {
@@ -3182,6 +3186,29 @@
     "limitations": [
       "Auxiliary variant 9393 is excluded from main equipment reference counts.",
       "The native equip damage outside protection zones, poison-removal action, curse and 9395 variant still require condition/protection-zone integration. Both catalogue variants remain in baseOnlyIntegrated."
+    ]
+  },
+  "noxiousClawAction": {
+    "source": [
+      "data/scripts/actions/tools/claw_of_the_noxious_spawn.lua",
+      "data/items/items.xml",
+      "src/creatures/combat/condition.cpp (ConditionDamage::init, generateDamageList)"
+    ],
+    "chancePercent": 5,
+    "normalDecayMs": 10000,
+    "cursedDecayMs": 86400000,
+    "curse": {
+      "totalBaseDamage": [
+        800,
+        1200
+      ],
+      "damagePerTick": 1,
+      "intervalMs": 4000
+    },
+    "limitations": [
+      "Player poison conditions and Cursed! achievement not yet integrated; normal activation currently only transforms the item.",
+      "Curse ticks advance while connected; offline intervals are not replayed. In the current city (no combat) ticks expire without damage; per-tile native PZ rules are not yet available.",
+      "Native equip damage outside protection zones remains pending. Both catalogue records stay in the audit."
     ]
   }
 }
