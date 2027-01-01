@@ -15,7 +15,7 @@
       "nativeSpawnCounts": {
         "Rat": 456
       },
-      "status": "map extraction and runtime integration prepared"
+      "status": "published; three pull modes implemented"
     },
     {
       "id": "spider-nest",
@@ -132,7 +132,20 @@
       "Ousado",
       "Agressivo"
     ],
-    "pullCounts": null,
-    "notes": "Screenshots show mode names, not numerical pull sizes. Do not invent original values. Favorites, route, loot, records after five minutes, and switch hunt remain planned; existing live hunts unchanged."
+    "pullCounts": {
+      "formula": "ceil(speciesCount * tier / 3), tier 1, 2, or 3; VorviK balance choice, not copied from Huntera",
+      "isolation": "Separate shared zones per pull mode, no dynamic changes to other players' hunts",
+      "ratCellars": [
+        10,
+        20,
+        30
+      ],
+      "canaryPilot": [
+        10,
+        18,
+        26
+      ]
+    },
+    "notes": "Pull choices implemented for native-map hunts only. Original HP, EXP, loot and respawn unchanged. Favorites, route, records, and switching directly between hunts remain planned."
   }
 }
