@@ -64,7 +64,15 @@
       "nativeSpawnCounts": {
         "Swamp Troll": 231
       },
-      "status": "runtime registration implemented; native extraction pending"
+      "status": "published; native map validated; VPS unverified",
+      "validatedMap": {
+        "spawns": 24,
+        "counts": {
+          "Swamp Troll": 24
+        },
+        "walkable": 589,
+        "respawnSeconds": 90
+      }
     },
     {
       "id": "orc-camp",
@@ -77,7 +85,15 @@
       "nativeSpawnCounts": {
         "Orc": 285
       },
-      "status": "runtime registration implemented; native extraction pending"
+      "status": "published; native map validated; VPS unverified",
+      "validatedMap": {
+        "spawns": 11,
+        "counts": {
+          "Orc": 11
+        },
+        "walkable": 233,
+        "respawnSeconds": 90
+      }
     },
     {
       "id": "folda-icefields",
@@ -94,7 +110,17 @@
         "Winter Wolf": 237,
         "Polar Bear": 163
       },
-      "status": "runtime registration implemented; native extraction pending"
+      "status": "published; native map validated; VPS unverified",
+      "validatedMap": {
+        "spawns": 14,
+        "counts": {
+          "Frost Troll": 9,
+          "Polar Bear": 3,
+          "Winter Wolf": 2
+        },
+        "walkable": 372,
+        "respawnSeconds": 90
+      }
     },
     {
       "id": "bone-crypt",
@@ -107,7 +133,15 @@
       "nativeSpawnCounts": {
         "Skeleton": 1194
       },
-      "status": "runtime registration implemented; native extraction pending"
+      "status": "published; native map validated; VPS unverified",
+      "validatedMap": {
+        "spawns": 23,
+        "counts": {
+          "Skeleton": 23
+        },
+        "walkable": 693,
+        "respawnSeconds": 90
+      }
     },
     {
       "id": "rotworm-caves",
@@ -120,7 +154,7 @@
       "nativeSpawnCounts": {
         "Rotworm": 1575
       },
-      "status": "planned; native map and combat validation required"
+      "status": "runtime registration implemented; native extraction pending"
     },
     {
       "id": "dwarf-mines",
@@ -133,7 +167,7 @@
       "nativeSpawnCounts": {
         "Dwarf": 331
       },
-      "status": "planned; native map and combat validation required"
+      "status": "runtime registration implemented; native extraction pending"
     }
   ],
   "preparation": {
@@ -233,5 +267,15 @@
     "retryReason": "Batch 2 selected original 14219-second spawn outside gateway limit; reject incompatible regions before extraction, try other validated candidates; no original spawn timer changed",
     "mixedSpecies": "All listed species must be present in connected component",
     "combat": "Original melee stats; Skeleton lifedrain uses 15% chance, 2000 ms interval, range 1 and 7–13 damage through existing equipment/mana protection. Visual approximation uses magic effect. Existing monster AI retained."
+  },
+  "nativeMapBatch4": {
+    "maps": [
+      "rotworm-caves",
+      "dwarf-mines"
+    ],
+    "source": "Pinned Canary map and original monster Lua files",
+    "combat": "Existing Rotworm and Dwarf definitions match original base stats and loot; project equipment exclusions unchanged.",
+    "legacy": "No legacy zones removed in this batch; replacement validation required.",
+    "storage": "Existing validated maps retained, compressed and round-trip checked."
   }
 }
