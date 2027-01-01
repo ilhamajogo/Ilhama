@@ -335,15 +335,17 @@
       "rorc-camp",
       "gloomy-poacher-caves",
       "mammoth-hills",
+      "dark-cathedral",
+      "dark-cathedral-depths",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
     "legacySpawnsRemoved": 19,
     "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
-    "deployment": "All 19 maps present in repository; VPS verification pending",
-    "totalHunts": 29,
-    "totalModes": 87
+    "deployment": "All 31 original maps present in 194c3295583525edba9ad6283791abab1eaa8ec0; VPS unverified.",
+    "totalHunts": 31,
+    "totalModes": 93
   },
   "nativeMapBatch5": {
     "maps": [
@@ -1115,7 +1117,7 @@
         },
         "curated": true,
         "minSpawns": 5,
-        "status": "registered; extraction pending"
+        "status": "published; validated; VPS unverified"
       },
       {
         "id": "dark-cathedral-depths",
@@ -1133,10 +1135,47 @@
         },
         "curated": true,
         "minSpawns": 5,
-        "status": "registered; extraction pending"
+        "status": "published; validated; VPS unverified"
       }
     ],
     "decision": "All 15 five-species single-floor candidates rejected. Preserve authentic geometry by using two separately accessible floor regions. No artificial spawn placements or corridors; five species across both, not in one pull. Candidate floor 8 and floor 9 source coordinates verified in spawn XML, connectivity pending.",
-    "deployment": "Pending extraction and tests."
+    "deployment": "Both native maps present in 194c3295583525edba9ad6283791abab1eaa8ec0; VPS unverified."
+  },
+  "nativeMapBatch14": {
+    "maps": [
+      {
+        "id": "hunter-woods",
+        "name": "Hunter Woods",
+        "monsters": [
+          "Hunter"
+        ],
+        "recommended": 30,
+        "curated": true,
+        "minSpawns": 4,
+        "status": "registered; extraction pending"
+      },
+      {
+        "id": "barbarian-encampment",
+        "name": "Barbarian Encampment",
+        "monsters": [
+          "Barbarian Skullhunter",
+          "Barbarian Headsplitter",
+          "Barbarian Brutetamer",
+          "Barbarian Bloodwalker"
+        ],
+        "recommended": 45,
+        "tiers": {
+          "Barbarian Skullhunter": 1,
+          "Barbarian Headsplitter": 1,
+          "Barbarian Brutetamer": 2,
+          "Barbarian Bloodwalker": 3
+        },
+        "curated": true,
+        "status": "registered; extraction pending"
+      }
+    ],
+    "decision": "Hunter and Barbarian Bloodwalker not verified within the existing wolf/mammoth maps. Preserve those maps and test two separate native regions instead; display names and level recommendations are VorviK choices. Hunter four-spawn minimum due to sparse original population; no generated spawns.",
+    "combat": "Hunter original melee, 50% ranged physical attack and distance preference, using existing web movement and projectile approximation. Bloodwalker and other barbarians use previously registered source combat. Exact Canary AI, summons, skill reduction and Assassin invisibility remain pending.",
+    "deployment": "Pending extraction, connectivity and storage validation."
   }
 }
