@@ -1,4 +1,4 @@
-name: VorviK native hunts batch 9
+name: VorviK native hunts batch 10
 on:
   push:
     branches: [ilhama-vps-deploy]
@@ -22,10 +22,10 @@ jobs:
             data-otservbr-global/world/otservbr-monster.xml
       - name: Download original map
         run: curl --fail --location --retry 2 --output /tmp/otservbr.otbm https://github.com/opentibiabr/canary/releases/download/v3.6.1/otservbr.otbm
-      - name: Extract Tarantula Nest, Dragon Lair and Minotaur Mage Sanctum
+      - name: Extract Amazon Camp, Yalahar Elf Quarter and Rorc Camp
         run: node tools/ilhama-gateway/extract-native-hunts.cjs /tmp/otservbr.otbm data-otservbr-global/world/otservbr-monster.xml data/items/appearances.dat
       - name: Check native catalogue and curated extraction
-        run: node --test --test-name-pattern='first nine native hunts|native-only hunt catalog|Folda native hunt|curated native hunts|intermediate native hunts|lion and minotaur native hunts|undead native hunts|advanced native hunts|Swamp Troll poison' tools/ilhama-gateway/native-world.test.cjs
+        run: node --test --test-name-pattern='first nine native hunts|native-only hunt catalog|Folda native hunt|curated native hunts|intermediate native hunts|lion and minotaur native hunts|undead native hunts|advanced native hunts|Swamp Troll poison|Huntera composition pulls' tools/ilhama-gateway/native-world.test.cjs
       - name: Validate and publish map data
         run: |
           node --check tools/ilhama-gateway/central-assets.js
@@ -34,5 +34,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add tools/ilhama-gateway/central-assets.js
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Hunts: publish validated native hunt batch 9"
+          git commit -m "Hunts: publish validated native hunt batch 10"
           git push origin HEAD:ilhama-vps-deploy

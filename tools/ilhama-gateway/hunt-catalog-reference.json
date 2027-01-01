@@ -329,6 +329,9 @@
       "minotaur-fortress",
       "ghoul-crypt",
       "demon-skeleton-crypt",
+      "tarantula-nest",
+      "dragon-lair",
+      "minotaur-mage-sanctum",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
@@ -336,8 +339,8 @@
     "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
     "deployment": "All 19 maps present in repository; VPS verification pending",
-    "totalHunts": 23,
-    "totalModes": 69
+    "totalHunts": 26,
+    "totalModes": 78
   },
   "nativeMapBatch5": {
     "maps": [
@@ -722,7 +725,21 @@
         ],
         "recommended": 35,
         "curated": true,
-        "status": "registered; native extraction pending"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Tarantula": 23
+          },
+          "walkable": 820,
+          "respawnSeconds": [
+            90
+          ],
+          "pullCounts": [
+            8,
+            16,
+            23
+          ]
+        }
       },
       {
         "id": "dragon-lair",
@@ -732,7 +749,21 @@
         ],
         "recommended": 60,
         "curated": true,
-        "status": "registered; native extraction pending"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Dragon": 15
+          },
+          "walkable": 619,
+          "respawnSeconds": [
+            90
+          ],
+          "pullCounts": [
+            5,
+            10,
+            15
+          ]
+        }
       },
       {
         "id": "minotaur-mage-sanctum",
@@ -745,10 +776,129 @@
         ],
         "recommended": 40,
         "curated": true,
-        "status": "registered; native extraction pending"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Minotaur Mage": 5,
+            "Minotaur": 8,
+            "Minotaur Guard": 6,
+            "Minotaur Archer": 7
+          },
+          "walkable": 745,
+          "respawnSeconds": [
+            90
+          ],
+          "pullCounts": [
+            10,
+            19,
+            26
+          ]
+        }
       }
     ],
     "combat": "Tarantula delayed poison uses Canary generateDamageList algorithm (40 total, 4000 ms interval); haste uses approximate +22% speed for 5s; unspecified earth spell damage remains visual only. Dragon direct/radius/cone fire and self-heal use Lua values; cone and radius geometry approximate. Minotaur Mage energy/fire use Lua values; energy field adaptation uses item 2122 from items.xml (98 s duration, 25 energy damage after 10 s on contact), player-only and not persisted. Exact native PvP field semantics, visual IDs, cure/reapplication behavior, mitigation and full AI remain unverified.",
-    "deployment": "Pending extraction and tests"
+    "deployment": "Published in efd81989f0a5413abf3603fced753ab6e903d7aa; nine automated tests passed."
+  },
+  "hunteraReferenceSection": {
+    "source": "User-provided screenshots; only visible species and pull compositions used as reference.",
+    "reused": [
+      {
+        "id": "tarantula-nest",
+        "name": "Tarantula Burrows"
+      },
+      {
+        "id": "ghoul-crypt",
+        "name": "Ghoul Graveyard"
+      }
+    ],
+    "maps": [
+      {
+        "id": "amazon-camp",
+        "name": "Amazon Camp",
+        "monsters": [
+          "Amazon",
+          "Valkyrie"
+        ],
+        "recommended": 20,
+        "tiers": {
+          "Amazon": 1,
+          "Valkyrie": 2
+        },
+        "curated": true,
+        "status": "registered; pending actual map validation"
+      },
+      {
+        "id": "elven-settlement",
+        "name": "Yalahar Elf Quarter",
+        "monsters": [
+          "Elf",
+          "Elf Scout",
+          "Elf Arcanist"
+        ],
+        "recommended": 25,
+        "tiers": {
+          "Elf": 1,
+          "Elf Scout": 2,
+          "Elf Arcanist": 3
+        },
+        "curated": true,
+        "status": "registered; pending actual map validation"
+      },
+      {
+        "id": "rorc-camp",
+        "name": "Rorc Camp",
+        "monsters": [
+          "Rorc",
+          "Wolf"
+        ],
+        "recommended": 30,
+        "tiers": {
+          "Rorc": 1,
+          "Wolf": 1
+        },
+        "curated": true,
+        "status": "registered; pending actual map validation"
+      }
+    ],
+    "pulls": "Elf-only cautious and all three aggressive match screenshots; bold Elf + Elf Scout inferred. Amazon-only cautious and Valkyrie bold/aggressive chosen by project. Rorc and Wolf all modes, counts vary. Existing map IDs and Bestiary retained.",
+    "deferred": [
+      {
+        "name": "Dark Cathedral",
+        "monsters": [
+          "Smuggler",
+          "Wild Warrior",
+          "Bandit",
+          "Assassin",
+          "Dark Monk"
+        ],
+        "reason": "Original five-species candidate found; combat integration next."
+      },
+      {
+        "name": "Gloomy Poacher Caves",
+        "monsters": [
+          "Gloom Wolf",
+          "Ghost Wolf",
+          "Hunter"
+        ],
+        "reason": "Found wolf-only original area; Hunter not yet verified in same connected region."
+      },
+      {
+        "name": "Mammoth Hills",
+        "monsters": [
+          "Mammoth",
+          "Badger",
+          "Winter Wolf",
+          "Silver Rabbit",
+          "Barbarian Skullhunter",
+          "Polar Bear",
+          "Barbarian Headsplitter",
+          "Deer",
+          "Barbarian Bloodwalker",
+          "Barbarian Brutetamer"
+        ],
+        "reason": "Nine-species candidates found; final two names inferred from partially covered labels and Canary files. Need all ten, passive creature logic and snow borders."
+      }
+    ],
+    "limitations": "Rorc source has melee, heal and haste but no ranged spell, so no fictional shot added. Valkyrie and Elf Arcanist use existing web projectile visuals. Target species selection and exact native positions only; no invented spawns. Candidate locations not verified as geographically Yalahar; catalogue name follows reference."
   }
 }
