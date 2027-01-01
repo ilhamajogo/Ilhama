@@ -47,13 +47,16 @@ jobs:
           const f=new Function(combat+"\n"+validate+"\nreturn validateVorvikHuntPilot;")();
           if(!f(raw))throw Error("Runtime rejected extracted hunt; no publish");
           const source=fs.readFileSync(file,"utf8"),start="/* VORVIK_DATA_HUNT_PILOT_BEGIN\n",end="\nVORVIK_DATA_HUNT_PILOT_END */";
-          if(!source.includes(start+"null"+end))throw Error("Pilot data already exists or marker missing");
-          fs.writeFileSync(file,source.replace(start+"null"+end,start+JSON.stringify(raw)+end));
+          const a=source.indexOf(start)+start.length,b=source.indexOf(end,a),old=JSON.parse(source.slice(a,b));
+          if(!old||old.revision===2||raw.revision!==2)throw Error("Expected expanded pilot only");
+          const updated=source.slice(0,a)+JSON.stringify(raw)+source.slice(b);
+          if(Buffer.byteLength(updated)>1048576)throw Error("VPS file size limit");
+          fs.writeFileSync(file,updated);
           NODE
           node --check tools/ilhama-gateway/server.cjs
           node --check tools/ilhama-gateway/native-world.js
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add tools/ilhama-gateway/native-world.js
-          git commit -m "Hunts: publish validated original Canary pilot map"
+          git commit -m "Hunts: publish expanded cave with 16 Bugs and 10 Bats"
           git push origin HEAD:ilhama-vps-deploy
