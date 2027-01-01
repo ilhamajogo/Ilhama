@@ -3122,5 +3122,22 @@
       "Existing refresh rate and available account depot snapshot determine display freshness.",
       "No new recharge recipes or unsupported mechanics are enabled."
     ]
+  },
+  "nativeLightIntegration": {
+    "items": [
+      34016,
+      52830
+    ],
+    "source": [
+      "src/protobuf/appearances.proto (Appearance.flags, AppearanceFlags.light, AppearanceFlagLight)",
+      "src/items/items.cpp (lightLevel/lightColor)",
+      "authorized 15.25 appearance catalog at runtime"
+    ],
+    "status": "renderer implemented; actual item light flags must be validated with installed asset pack",
+    "limitations": [
+      "Visual-only glow in the web canvas, not exact native ambient-light simulation.",
+      "No fallback invented light values when flags are missing or color is outside the renderer palette.",
+      "The actual installed appearance bytes and live rendering could not be inspected from GitHub; both items remain pending until verified."
+    ]
   }
 }
