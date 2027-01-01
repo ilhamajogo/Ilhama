@@ -587,50 +587,6 @@
       "deathProtectionPending": false
     },
     {
-      "id": 52350,
-      "name": "stag plate",
-      "questEffectsPending": false,
-      "lightVisualPending": false,
-      "textWritePending": false,
-      "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false,
-      "pendingAugments": [
-        {
-          "spell": "divine grenade",
-          "type": "criticalhitchance",
-          "value": 1000,
-          "reason": "Wheel of Destiny spell unavailable"
-        }
-      ],
-      "fieldProtectionPending": false,
-      "rechargePending": false,
-      "chainPending": false,
-      "bountyEffectsPending": false,
-      "deathProtectionPending": false
-    },
-    {
-      "id": 52352,
-      "name": "stag shinguards",
-      "questEffectsPending": false,
-      "lightVisualPending": false,
-      "textWritePending": false,
-      "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false,
-      "pendingAugments": [
-        {
-          "spell": "divine grenade",
-          "type": "criticalhitchance",
-          "value": 800,
-          "reason": "Wheel of Destiny spell unavailable"
-        }
-      ],
-      "fieldProtectionPending": false,
-      "rechargePending": false,
-      "chainPending": false,
-      "bountyEffectsPending": false,
-      "deathProtectionPending": false
-    },
-    {
       "id": 52759,
       "name": "the mariner's compass from the Antoinette",
       "questEffectsPending": true,
@@ -3032,6 +2988,32 @@
         "id": 8096,
         "name": "hellforged axe",
         "status": "chain system disabled by native configuration; optional feature not implemented in web gateway"
+      },
+      {
+        "id": 52350,
+        "name": "stag plate",
+        "attributes": [
+          {
+            "spell": "divine grenade",
+            "type": "criticalhitchance",
+            "value": 1000,
+            "reason": "native critical chance application not implemented in source"
+          }
+        ],
+        "status": "declared but inactive in original combat code, independent of Wheel unlock"
+      },
+      {
+        "id": 52352,
+        "name": "stag shinguards",
+        "attributes": [
+          {
+            "spell": "divine grenade",
+            "type": "criticalhitchance",
+            "value": 800,
+            "reason": "native critical chance application not implemented in source"
+          }
+        ],
+        "status": "declared but inactive in original combat code, independent of Wheel unlock"
       }
     ],
     "scope": "Classified source-inactive or default-disabled features separately. No effect was invented or counted as newly functional."
@@ -3171,5 +3153,19 @@
     ],
     "status": "implemented",
     "adaptation": "Uses existing city Mercador instead of Cledwyn NPC and Adventurers' Guild map, retaining original currency and prices. Tokens may be drawn from both carried containers."
+  },
+  "divineGrenadeEquipmentReview": {
+    "source": [
+      "src/creatures/combat/spells.cpp (Spell::getCombatDataAugment)",
+      "data/scripts/spells/attack/divine_grenade.lua"
+    ],
+    "inactiveCriticalChance": [
+      52350,
+      52352
+    ],
+    "pendingFunctionalAugment": [
+      47371
+    ],
+    "note": "Original combat augment implementation applies CriticalExtraDamage, not CriticalHitChance. Divine Grenade requires Wheel revelation; no spell unlock or gameplay effect added."
   }
 }
