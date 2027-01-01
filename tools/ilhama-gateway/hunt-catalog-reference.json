@@ -1176,6 +1176,37 @@
     ],
     "decision": "Hunter and Barbarian Bloodwalker not verified within the existing wolf/mammoth maps. Preserve those maps and test two separate native regions instead; display names and level recommendations are VorviK choices. Hunter four-spawn minimum due to sparse original population; no generated spawns.",
     "combat": "Hunter original melee, 50% ranged physical attack and distance preference, using existing web movement and projectile approximation. Bloodwalker and other barbarians use previously registered source combat. Exact Canary AI, summons, skill reduction and Assassin invisibility remain pending.",
-    "deployment": "Pending extraction, connectivity and storage validation."
+    "deployment": "First extraction confirmed both maps; final file exceeded 1048576-byte host cap. Retry compacts ITEMS_B losslessly, with runtime decoder already supported and importer updated.",
+    "validatedCandidates": [
+      {
+        "id": "hunter-woods",
+        "counts": {
+          "Hunter": 4
+        },
+        "walkable": 1183,
+        "respawnSeconds": [
+          90
+        ],
+        "omittedOtherSpecies": 26
+      },
+      {
+        "id": "barbarian-encampment",
+        "counts": {
+          "Barbarian Brutetamer": 5,
+          "Barbarian Headsplitter": 12,
+          "Barbarian Skullhunter": 12,
+          "Barbarian Bloodwalker": 1
+        },
+        "walkable": 445,
+        "respawnSeconds": [
+          90
+        ],
+        "omittedOtherSpecies": 7
+      }
+    ]
+  },
+  "storageMigration2": {
+    "status": "retry pending",
+    "scope": "ITEMS_B only; gzip-json-v1 compatible with runtime and passive/timed item importers. Useful item importer supports both formats and retains compression on writes. Row equality verified before map publication; no changes to existing maps or equipment."
   }
 }
