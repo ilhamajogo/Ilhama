@@ -2843,5 +2843,76 @@
     "successPercent": 50,
     "failure": "Both items consumed; no result",
     "status": "repair operation implemented; other quest effects remain pending"
+  },
+  "gemWeaponIntegration": {
+    "source": "data-otservbr-global/scripts/actions/other/enchanting.lua; src/items/weapons/weapons.cpp; src/game/game.cpp",
+    "charges": 1000,
+    "recipes": [
+      {
+        "target": 3271,
+        "material": 676,
+        "result": 660
+      },
+      {
+        "target": 3271,
+        "material": 675,
+        "result": 679
+      },
+      {
+        "target": 3271,
+        "material": 677,
+        "result": 779
+      },
+      {
+        "target": 3271,
+        "material": 678,
+        "result": 794
+      },
+      {
+        "target": 7383,
+        "material": 676,
+        "result": 661
+      },
+      {
+        "target": 7383,
+        "material": 675,
+        "result": 680
+      },
+      {
+        "target": 7383,
+        "material": 677,
+        "result": 780
+      },
+      {
+        "target": 7383,
+        "material": 678,
+        "result": 795
+      },
+      {
+        "target": 7384,
+        "material": 676,
+        "result": 662
+      },
+      {
+        "target": 7384,
+        "material": 675,
+        "result": 681
+      },
+      {
+        "target": 7384,
+        "material": 677,
+        "result": 781
+      },
+      {
+        "target": 7384,
+        "material": 678,
+        "result": 796
+      }
+    ],
+    "limitations": [
+      "Existing chargeless weapons are not retroactively assigned charges, matching native chargeless behavior. At zero charges the native default decayTo is -1, so the item is removed.",
+      "Energy spike sword (794) has physical-only attack in source XML; no invented energy damage.",
+      "Further native gem recipes are not yet integrated."
+    ]
   }
 }
