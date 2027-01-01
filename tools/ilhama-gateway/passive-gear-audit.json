@@ -3151,8 +3151,57 @@
     ],
     "limitations": [
       "Existing chargeless weapons are not retroactively assigned charges, matching native chargeless behavior. At zero charges the native default decayTo is -1, so the item is removed.",
-      "Energy spike sword (794) has physical-only attack in source XML; no invented energy damage.",
-      "All 60 melee weapon gem recipes are integrated. Arrow and Rainbow Shield enchantments require separate stack/decay mechanics."
+      "Energy spike sword (794) has physical-only attack in source XML; no invented energy damage."
+    ]
+  },
+  "gemExtraIntegration": {
+    "source": "data-otservbr-global/scripts/actions/other/enchanting.lua; data/items/items.xml",
+    "recipes": [
+      {
+        "target": 3447,
+        "material": 676,
+        "result": 763
+      },
+      {
+        "target": 3447,
+        "material": 675,
+        "result": 762
+      },
+      {
+        "target": 3447,
+        "material": 677,
+        "result": 774
+      },
+      {
+        "target": 3447,
+        "material": 678,
+        "result": 761
+      },
+      {
+        "target": 8077,
+        "material": 676,
+        "result": 8078
+      },
+      {
+        "target": 8077,
+        "material": 675,
+        "result": 8079
+      },
+      {
+        "target": 8077,
+        "material": 677,
+        "result": 8081
+      },
+      {
+        "target": 8077,
+        "material": 678,
+        "result": 8080
+      }
+    ],
+    "arrowBehavior": "One gem per selected stack of up to 100 arrows; no timed decay.",
+    "shieldBehavior": "20 minutes from enchantment, then returns to 8077.",
+    "limitations": [
+      "Web inventory groups stacks by item ID; selected quantity capped at 100 as a single native stack. Existing gem acquisition methods remain unchanged."
     ]
   }
 }
