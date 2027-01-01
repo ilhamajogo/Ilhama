@@ -445,21 +445,6 @@
       "deathProtectionPending": false
     },
     {
-      "id": 30401,
-      "name": "amulet of theurgy",
-      "questEffectsPending": false,
-      "lightVisualPending": false,
-      "textWritePending": false,
-      "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false,
-      "pendingAugments": [],
-      "fieldProtectionPending": false,
-      "rechargePending": true,
-      "chainPending": false,
-      "bountyEffectsPending": false,
-      "deathProtectionPending": false
-    },
-    {
       "id": 31263,
       "name": "Ring of Secret Thoughts",
       "questEffectsPending": true,
@@ -550,21 +535,6 @@
       "deathProtectionPending": false
     },
     {
-      "id": 32636,
-      "name": "ring of souls",
-      "questEffectsPending": false,
-      "lightVisualPending": false,
-      "textWritePending": false,
-      "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false,
-      "pendingAugments": [],
-      "fieldProtectionPending": false,
-      "rechargePending": true,
-      "chainPending": false,
-      "bountyEffectsPending": false,
-      "deathProtectionPending": false
-    },
-    {
       "id": 37611,
       "name": "Morshabaal's mask",
       "questEffectsPending": true,
@@ -575,36 +545,6 @@
       "pendingAugments": [],
       "fieldProtectionPending": false,
       "rechargePending": false,
-      "chainPending": false,
-      "bountyEffectsPending": false,
-      "deathProtectionPending": false
-    },
-    {
-      "id": 39182,
-      "name": "alicorn ring",
-      "questEffectsPending": false,
-      "lightVisualPending": false,
-      "textWritePending": false,
-      "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false,
-      "pendingAugments": [],
-      "fieldProtectionPending": false,
-      "rechargePending": true,
-      "chainPending": false,
-      "bountyEffectsPending": false,
-      "deathProtectionPending": false
-    },
-    {
-      "id": 39185,
-      "name": "arcanomancer sigil",
-      "questEffectsPending": false,
-      "lightVisualPending": false,
-      "textWritePending": false,
-      "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false,
-      "pendingAugments": [],
-      "fieldProtectionPending": false,
-      "rechargePending": true,
       "chainPending": false,
       "bountyEffectsPending": false,
       "deathProtectionPending": false
@@ -3199,5 +3139,37 @@
     "limitations": [
       "Does not create charges or activate unsupported effects such as Amulet of Loss death protection."
     ]
+  },
+  "silverTokenRecharge": {
+    "source": "data-otservbr-global/npc/cledwyn.lua",
+    "currency": 22516,
+    "recipes": [
+      {
+        "id": 30401,
+        "result": 30403,
+        "cost": 2,
+        "durationMs": 7200000
+      },
+      {
+        "id": 32636,
+        "result": 32621,
+        "cost": 2,
+        "durationMs": 7200000
+      },
+      {
+        "id": 39182,
+        "result": 39180,
+        "cost": 5,
+        "durationMs": 10800000
+      },
+      {
+        "id": 39185,
+        "result": 39183,
+        "cost": 5,
+        "durationMs": 10800000
+      }
+    ],
+    "status": "implemented",
+    "adaptation": "Uses existing city Mercador instead of Cledwyn NPC and Adventurers' Guild map, retaining original currency and prices. Tokens may be drawn from both carried containers."
   }
 }
