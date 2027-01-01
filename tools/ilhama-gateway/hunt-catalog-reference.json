@@ -1777,22 +1777,8 @@
         ],
         "modes": [
           "bold"
-        ]
-      },
-      {
-        "name": "Drefia",
-        "monsters": [
-          "Demon Skeleton",
-          "Ghoul",
-          "Skeleton",
-          "Skeleton Warrior",
-          "Necromancer",
-          "Priestess",
-          "Blood Priest"
         ],
-        "modes": [
-          "bold"
-        ]
+        "reason": "Elder Forest Fury not present in current source monster tree or spawn XML; six other species available; separate native regions under review."
       }
     ],
     "limitations": "Map coordinates are candidates from actual spawn XML; geographical equivalence to screenshot names is not verified. Suggested levels and intermediate tiers chosen for VorviK. Scarab poison field, Bonelord summons, Djinn drunkenness/outfit/invisibility cancellation deferred. Mutated Human poison spell range and cone geometry approximated by web logic. Mana drain, slow, and electrify are player-only adaptations.",
@@ -2105,6 +2091,139 @@
     },
     "selection": "Existing Orc Fortress map retained; second original region for four remaining species. No fabricated positions. Fourth difficulty called Extremo; shown only for Orc Fortress areas. First three modes use fractions of verified source spawns (1/4, 2/4, 3/4); extreme uses all. Warlord exclusive to fourth mode. Intermediate tier decisions are VorviK choices because screenshots only show maximum roster.",
     "combat": "Source attack values, healing, haste, distance preference. Shaman summons and Warlord invisibility pending. Exact native visual and AI fidelity not claimed.",
-    "deployment": "Pending extraction and integration checks."
+    "deployment": "Native map extracted: 17 source spawns, 807 walkable tiles, all four species, 90s respawn; 22/23 tests passed. Room fixture lacked required accountId and characterId; corrected in batch 20. Map publication still pending.",
+    "validatedCandidate": {
+      "origin": [
+        32905,
+        31740,
+        8
+      ],
+      "counts": {
+        "Orc Leader": 5,
+        "Orc Shaman": 7,
+        "Orc Rider": 1,
+        "Orc Warlord": 4
+      },
+      "walkable": 807,
+      "respawnSeconds": [
+        90
+      ]
+    }
+  },
+  "nativeMapBatch20": {
+    "maps": [
+      {
+        "id": "orc-fortress-depths",
+        "name": "Orc Fortress — Profundezas",
+        "monsters": [
+          "Orc Shaman",
+          "Orc Rider",
+          "Orc Leader",
+          "Orc Warlord"
+        ],
+        "recommended": 50,
+        "tiers": {
+          "Orc Shaman": 1,
+          "Orc Rider": 2,
+          "Orc Leader": 3,
+          "Orc Warlord": 4
+        },
+        "fourPulls": true,
+        "curated": true,
+        "minSpawns": 4,
+        "status": "registered; extraction pending"
+      },
+      {
+        "id": "drefia",
+        "name": "Drefia",
+        "monsters": [
+          "Demon Skeleton",
+          "Ghoul",
+          "Skeleton",
+          "Skeleton Warrior"
+        ],
+        "recommended": 60,
+        "fixedPull": "bold",
+        "curated": true,
+        "minSpawns": 4,
+        "status": "registered; extraction pending"
+      },
+      {
+        "id": "drefia-crypt",
+        "name": "Drefia — Cripta",
+        "monsters": [
+          "Necromancer",
+          "Priestess",
+          "Blood Priest"
+        ],
+        "recommended": 70,
+        "fixedPull": "bold",
+        "curated": true,
+        "minSpawns": 4,
+        "status": "registered; extraction pending"
+      },
+      {
+        "id": "braindeath-caves",
+        "name": "Braindeath Caves",
+        "monsters": [
+          "Bonelord",
+          "Elder Bonelord"
+        ],
+        "recommended": 70,
+        "tiers": {
+          "Bonelord": 1,
+          "Elder Bonelord": 2
+        },
+        "curated": true,
+        "minSpawns": 4,
+        "status": "registered; extraction pending"
+      },
+      {
+        "id": "braindeath-depths",
+        "name": "Braindeath Caves — Profundezas",
+        "monsters": [
+          "Braindeath"
+        ],
+        "recommended": 75,
+        "tiers": {
+          "Braindeath": 1
+        },
+        "curated": true,
+        "minSpawns": 4,
+        "status": "registered; extraction pending"
+      }
+    ],
+    "groups": [
+      {
+        "id": "drefia",
+        "fixedPull": "bold",
+        "areas": [
+          {
+            "id": "drefia",
+            "label": "Catacumbas"
+          },
+          {
+            "id": "drefia-crypt",
+            "label": "Cripta"
+          }
+        ]
+      },
+      {
+        "id": "braindeath-caves",
+        "areas": [
+          {
+            "id": "braindeath-caves",
+            "label": "Bonelords"
+          },
+          {
+            "id": "braindeath-depths",
+            "label": "Profundezas"
+          }
+        ]
+      }
+    ],
+    "selection": "Drefia and Braindeath split into two verified-source candidate areas each. Drefia exposes only Ousado, all source spawns in that mode; Braindeath deep area has its own three density levels to avoid empty areas. Original Orc candidate retry; no fabricated spawns. Geographic equivalence and full visual fidelity not verified.",
+    "combat": "Source Lua melee, ranged, mana/life drain, poison and healing. Priestess unspecified poison, Blood Priest bleed and summons not implemented; directional area and distance approximations remain.",
+    "deployment": "Pending extraction and automated checks."
   }
 }
