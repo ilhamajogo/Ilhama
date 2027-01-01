@@ -817,6 +817,7 @@ function vorvikFields(buf){
  return fields;
 }
 function vorvikNativeItemLight(data){if(!data||typeof data==="number")return null;const flags=vorvikFields(data).find(f=>f[0]===3)?.[1];if(!flags||typeof flags==="number")return null;const light=vorvikFields(flags).find(f=>f[0]===23)?.[1];if(!light||typeof light==="number")return null;const fields=vorvikFields(light),brightness=fields.find(f=>f[0]===1)?.[1],color=fields.find(f=>f[0]===2)?.[1];if(!Number.isInteger(brightness)||brightness<=0||brightness>255||!Number.isInteger(color)||color<0||color>255)return null;return {brightness,color};}
+function vorvikReferenceItemLights(){return {"34016":{"brightness":7,"color":206},"52830":{"brightness":4,"color":206}};}
 function vorvikEquipmentLightIds(equipment){return [...new Set(Object.values(equipment||{}).filter(id=>id===34016||id===52830))];}
 function vorvikAppearanceCatalog(bytes,selected,category=2,entries=null){
  const result={},selectedSet=new Set(selected);
@@ -891,7 +892,7 @@ function createVorvikArt(){
    registerSprites(ids,sprites);
    function item(id){const pair=objectIndex.get(id);if(!pair)return null;const groups=terrain[id]||vorvikAppearanceCatalog(null,[id],1,[pair])[id];if(!groups?.length)return null;const itemSprites={};registerSprites(new Set(groups.flatMap(g=>g.variants.flat())),itemSprites);return Object.keys(itemSprites).length?{groups,sprites:itemSprites}:null;}
    if(!looks[19]||!looks[27]||!Object.keys(sprites).length)throw Error("Selected appearances unavailable");
-   const itemLights={};for(const id of [34016,52830]){const light=vorvikNativeItemLight(objectIndex.get(id)?.[1]);if(light)itemLights[id]=light;}meta={read,allowed,item,public:{version:1525,looks,terrain,effects,missiles,sprites,itemLights}};return meta;
+   const itemLights=vorvikReferenceItemLights();for(const id of [34016,52830]){const light=vorvikNativeItemLight(objectIndex.get(id)?.[1]);if(light)itemLights[id]=light;}meta={read,allowed,item,public:{version:1525,looks,terrain,effects,missiles,sprites,itemLights}};return meta;
   }catch(e){failedAt=Date.now();throw e;}
  }
  function sheet(key){

@@ -565,21 +565,6 @@
       "deathProtectionPending": false
     },
     {
-      "id": 34016,
-      "name": "lit torch",
-      "questEffectsPending": false,
-      "lightVisualPending": true,
-      "textWritePending": false,
-      "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false,
-      "pendingAugments": [],
-      "fieldProtectionPending": false,
-      "rechargePending": false,
-      "chainPending": false,
-      "bountyEffectsPending": false,
-      "deathProtectionPending": false
-    },
-    {
       "id": 37611,
       "name": "Morshabaal's mask",
       "questEffectsPending": true,
@@ -755,21 +740,6 @@
       "name": "the broken sword of Eldoran Etzel",
       "questEffectsPending": true,
       "lightVisualPending": false,
-      "textWritePending": false,
-      "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false,
-      "pendingAugments": [],
-      "fieldProtectionPending": false,
-      "rechargePending": false,
-      "chainPending": false,
-      "bountyEffectsPending": false,
-      "deathProtectionPending": false
-    },
-    {
-      "id": 52830,
-      "name": "lit candlestick",
-      "questEffectsPending": false,
-      "lightVisualPending": true,
       "textWritePending": false,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
@@ -3141,15 +3111,26 @@
       52830
     ],
     "source": [
-      "src/protobuf/appearances.proto (Appearance.flags, AppearanceFlags.light, AppearanceFlagLight)",
-      "src/items/items.cpp (lightLevel/lightColor)",
-      "authorized 15.25 appearance catalog at runtime"
+      "data/items/appearances.dat",
+      "src/protobuf/appearances.proto",
+      "src/items/items.cpp"
     ],
-    "status": "renderer implemented; actual item light flags must be validated with installed asset pack",
+    "sourceBlob": "2cc2f4910af4f002f99f39e486d1a91b1b56a728",
+    "verifiedValues": {
+      "34016": {
+        "brightness": 7,
+        "color": 206
+      },
+      "52830": {
+        "brightness": 4,
+        "color": 206
+      }
+    },
+    "status": "source bytes verified; canvas renderer verified in isolated test",
     "limitations": [
-      "Visual-only glow in the web canvas, not exact native ambient-light simulation.",
-      "No fallback invented light values when flags are missing or color is outside the renderer palette.",
-      "The actual installed appearance bytes and live rendering could not be inspected from GitHub; both items remain pending until verified."
+      "Runtime catalog flags take precedence; repository-verified flags serve as fallback when runtime flags are missing.",
+      "Visual-only glow, not an exact native ambient-light simulation.",
+      "Live VPS rendering remains unverified."
     ]
   },
   "monkDependentEquipmentExclusion": {
