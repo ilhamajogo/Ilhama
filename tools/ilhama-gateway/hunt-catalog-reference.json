@@ -558,7 +558,8 @@
     "deployment": "All three maps published in 263bf411597ed95c4957ff643d7cd52845785600; 5 targeted tests passed; VPS verification pending."
   },
   "storageMigration": {
-    "status": "backward-compatible decoder implemented; compaction workflow pending",
-    "scope": "EQUIPMENT, CORE_GEAR and SPECIAL_GEAR only. No map or other static block changes. Existing fixed four-file host deployment unchanged."
+    "status": "retry pending; paired gear and bonus declarations now migrate together",
+    "scope": "EQUIPMENT, CORE_GEAR and SPECIAL_GEAR plus their original bonus tables; all other blocks preserved",
+    "previousFailure": "JSON parser encountered second variable in declaration; original files unchanged"
   }
 }

@@ -12,13 +12,14 @@ function main(){
  const originalEquipment=decode(data(assets,"EQUIPMENT")),maps=data(assets,"HUNT_NATIVE_A"),originalOther={};for(const k of ["ITEMS_B","PASSIVE_GEAR","TIMED_GEAR","EXCLUDED_EQUIPMENT"])originalOther[k]=hash(data(assets,k));
  assets=set(assets,"EQUIPMENT",packed(originalEquipment));
  const migrated={};
- for(const [variable,key] of [["importedCoreGear","CORE_GEAR"],["importedSpecialGear","SPECIAL_GEAR"]]){
+ for(const [variable,bonus,key] of [["importedCoreGear","importedCoreBonuses","CORE_GEAR"],["importedSpecialGear","importedSpecialBonuses","SPECIAL_GEAR"]]){
    const line=server.split("\n").find(l=>l.startsWith(" const "+variable+"="));assert.ok(line,"Missing "+variable);
-   const existing=line===" const "+variable+'=readVorvikStaticData("ilhama-central-assets.js","'+key+'");';
-   if(existing){migrated[key]=decode(data(assets,key));continue;}
-   const value=JSON.parse(line.slice((" const "+variable+"=").length,-1)),[a,b]=marker(key);assert.ok(!assets.includes(a));migrated[key]=value;
+   const loaded=" const "+variable+'=readVorvikStaticData("ilhama-central-assets.js","'+key+'").gear,'+bonus+'=readVorvikStaticData("ilhama-central-assets.js","'+key+'").bonuses;';
+   if(line===loaded){migrated[key]=decode(data(assets,key));continue;}
+   const prefix=" const "+variable+"=",separator=","+bonus+"=",i=line.indexOf(separator);assert.ok(i>prefix.length&&line.endsWith(";"));
+   const value={gear:JSON.parse(line.slice(prefix.length,i)),bonuses:JSON.parse(line.slice(i+separator.length,-1))},[a,b]=marker(key);assert.ok(!assets.includes(a));migrated[key]=value;
    assets+="\n"+a+JSON.stringify(packed(value))+b+"\n";
-   server=server.replace(line," const "+variable+'=readVorvikStaticData("ilhama-central-assets.js","'+key+'");');
+   server=server.replace(line,loaded);
  }
  assert.deepEqual(decode(data(assets,"EQUIPMENT")),originalEquipment);
  for(const [k,v] of Object.entries(migrated))assert.deepEqual(decode(data(assets,k)),v);
@@ -27,6 +28,6 @@ function main(){
  assert.deepEqual(decode([1,2,3]),[1,2,3]);assert.throws(()=>decode({encoding:"gzip-json-v1",gzip:"!"}));
  const after={server:Buffer.byteLength(server),assets:Buffer.byteLength(assets)};assert.ok(after.server<=1048576&&after.assets<=1048576);new Function(server);new Function(assets);
  fs.writeFileSync(file("server.cjs"),server);fs.writeFileSync(file("central-assets.js"),assets);
- console.log(JSON.stringify({before,after,mapCount:Object.keys(maps).length,gear:Object.fromEntries(Object.entries(migrated).map(([k,v])=>[k,Object.keys(v).length])),equipmentHash:hash(originalEquipment),mapsHash:hash(maps),roundTrip:true}));
+ console.log(JSON.stringify({before,after,mapCount:Object.keys(maps).length,gear:Object.fromEntries(Object.entries(migrated).map(([k,v])=>[k,{gear:Object.keys(v.gear).length,bonuses:Object.keys(v.bonuses).length}])),equipmentHash:hash(originalEquipment),mapsHash:hash(maps),roundTrip:true}));
 }
 if(require.main===module)main();
