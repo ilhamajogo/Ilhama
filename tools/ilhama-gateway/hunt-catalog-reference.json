@@ -94,7 +94,7 @@
         "Winter Wolf": 237,
         "Polar Bear": 163
       },
-      "status": "planned; native map and combat validation required"
+      "status": "runtime registration implemented; native extraction pending"
     },
     {
       "id": "bone-crypt",
@@ -107,7 +107,7 @@
       "nativeSpawnCounts": {
         "Skeleton": 1194
       },
-      "status": "planned; native map and combat validation required"
+      "status": "runtime registration implemented; native extraction pending"
     },
     {
       "id": "rotworm-caves",
@@ -222,5 +222,16 @@
     "storage": "gzip-compressed compact tile arrays; decode bounded to 512 KiB; lossless round-trip checked during extraction",
     "combat": "Canary Lua base stats; Swamp Troll melee poison one damage after 4000ms on successful damage, nonstacking. Current web condition clears on zone transition; does not persist across reconnect/restart. Exact native poison lifecycle not claimed.",
     "legacy": "Legacy areas retained until replacements validated."
+  },
+  "nativeMapBatch3": {
+    "maps": [
+      "swamp-troll-cave",
+      "orc-camp",
+      "folda-icefields",
+      "bone-crypt"
+    ],
+    "retryReason": "Batch 2 selected original 14219-second spawn outside gateway limit; reject incompatible regions before extraction, try other validated candidates; no original spawn timer changed",
+    "mixedSpecies": "All listed species must be present in connected component",
+    "combat": "Original melee stats; Skeleton lifedrain uses 15% chance, 2000 ms interval, range 1 and 7–13 damage through existing equipment/mana protection. Visual approximation uses magic effect. Existing monster AI retained."
   }
 }
