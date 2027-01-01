@@ -2907,6 +2907,66 @@
         "target": 7384,
         "material": 678,
         "result": 796
+      },
+      {
+        "target": 3317,
+        "material": 676,
+        "result": 665
+      },
+      {
+        "target": 3317,
+        "material": 675,
+        "result": 684
+      },
+      {
+        "target": 3317,
+        "material": 677,
+        "result": 784
+      },
+      {
+        "target": 3317,
+        "material": 678,
+        "result": 801
+      },
+      {
+        "target": 7402,
+        "material": 676,
+        "result": 664
+      },
+      {
+        "target": 7402,
+        "material": 675,
+        "result": 683
+      },
+      {
+        "target": 7402,
+        "material": 677,
+        "result": 783
+      },
+      {
+        "target": 7402,
+        "material": 678,
+        "result": 798
+      },
+      {
+        "target": 7406,
+        "material": 676,
+        "result": 663
+      },
+      {
+        "target": 7406,
+        "material": 675,
+        "result": 682
+      },
+      {
+        "target": 7406,
+        "material": 677,
+        "result": 782
+      },
+      {
+        "target": 7406,
+        "material": 678,
+        "result": 797
       }
     ],
     "limitations": [
