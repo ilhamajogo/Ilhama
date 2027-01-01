@@ -331,5 +331,68 @@
     ],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
     "deployment": "Repository update; live VPS verification pending"
+  },
+  "nativeMapBatch5": {
+    "maps": [
+      {
+        "id": "bear-boar-woods",
+        "name": "Bear & Boar Woods",
+        "monsters": [
+          "Bear",
+          "Boar"
+        ],
+        "curated": true,
+        "status": "runtime registered; pending native extraction"
+      },
+      {
+        "id": "cyclops-caverns",
+        "name": "Cyclops Caverns",
+        "monsters": [
+          "Cyclops"
+        ],
+        "curated": false,
+        "status": "runtime registered; pending native extraction"
+      },
+      {
+        "id": "elf-scout-camp",
+        "name": "Elf Scout Camp",
+        "monsters": [
+          "Elf Scout"
+        ],
+        "curated": true,
+        "status": "runtime registered; pending native extraction"
+      },
+      {
+        "id": "nomad-hideout",
+        "name": "Nomad Hideout",
+        "monsters": [
+          "Nomad"
+        ],
+        "curated": false,
+        "status": "runtime registered; pending native extraction"
+      },
+      {
+        "id": "carrion-worm-caves",
+        "name": "Carrion Worm Caves",
+        "monsters": [
+          "Carrion Worm"
+        ],
+        "curated": true,
+        "status": "runtime registered; pending native extraction"
+      },
+      {
+        "id": "dwarf-soldier-mines",
+        "name": "Dwarf Soldier Mines",
+        "monsters": [
+          "Dwarf Soldier"
+        ],
+        "curated": false,
+        "status": "runtime registered; pending native extraction"
+      }
+    ],
+    "selection": "Only actual Canary spawn records; curated maps omit non-target species explicitly; minimum four connected spawns on scarce populations; at least 100 connected walkable tiles; all intended species required; original respawn times.",
+    "combat": "Existing verified web monster stats and loot retained. Nomad melee supported; native death event and additional radius effect not implemented. Elf Scout and Dwarf Soldier existing ranged attacks retained.",
+    "borders": "Verified source grass 106 + solid fir 3614 for surface forest; sand 104 + solid sandstone wall 1305 for surface Nomad; other maps retain underground border.",
+    "deployment": "Pending extraction and VPS verification"
   }
 }

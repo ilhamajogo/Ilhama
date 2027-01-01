@@ -10,7 +10,7 @@ function selectConnected(region,source,terrain){
  const seen=new Set(),results=[];
  for(const seed of region.spawns){const start=key(seed.x,seed.y);if(!walkable.has(start)||seen.has(start))continue;const queue=[seed],component=new Set([start]);seen.add(start);for(let i=0;i<queue.length;i++)for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=queue[i].x+dx,y=queue[i].y+dy,k=key(x,y);if(walkable.has(k)&&!component.has(k)){component.add(k);seen.add(k);queue.push({x,y});}}
  const used=new Set(),spawns=region.spawns.filter(m=>{const k=key(m.x,m.y);if(!component.has(k)||used.has(k))return false;used.add(k);return true;});
- if(spawns.length<8||component.size<100)continue;const selected=validateRegion({...region,spawns},source,terrain);if(!selected.valid)continue;
+ if(spawns.length<(region.minSpawns??8)||component.size<100||region.requiredSpecies?.some(name=>!spawns.some(m=>m.name===name)))continue;const selected=validateRegion({...region,spawns},source,terrain);if(!selected.valid)continue;
  const entry=queue.map(p=>({x:p.x-region.minX,y:p.y-region.minY})).filter(p=>p.x>2&&p.x<selected.width-3&&p.y>2&&p.y<selected.height-3&&selected.spawns.every(m=>Math.max(Math.abs(p.x-m.localX),Math.abs(p.y-m.localY))>=3)).sort((a,b)=>Math.abs(a.x-selected.width/2)+Math.abs(a.y-selected.height/2)-Math.abs(b.x-selected.width/2)-Math.abs(b.y-selected.height/2))[0];
  if(entry)results.push({...selected,entry,omittedDisconnectedSpawns:region.spawns.length-spawns.length});
  }
