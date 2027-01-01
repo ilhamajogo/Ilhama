@@ -558,8 +558,59 @@
     "deployment": "All three maps published in 263bf411597ed95c4957ff643d7cd52845785600; 5 targeted tests passed; VPS verification pending."
   },
   "storageMigration": {
-    "status": "retry pending; paired gear and bonus declarations now migrate together",
+    "status": "published and verified",
     "scope": "EQUIPMENT, CORE_GEAR and SPECIAL_GEAR plus their original bonus tables; all other blocks preserved",
-    "previousFailure": "JSON parser encountered second variable in declaration; original files unchanged"
+    "previousFailure": "JSON parser encountered second variable in declaration; original files unchanged",
+    "commit": "a83639ba4af91ea019e3b661ffebd5fd9fa2124c",
+    "before": {
+      "server": 1046368,
+      "assets": 1029157
+    },
+    "after": {
+      "server": 900317,
+      "assets": 895776
+    },
+    "gear": {
+      "CORE_GEAR": {
+        "gear": 584,
+        "bonuses": 191
+      },
+      "SPECIAL_GEAR": {
+        "gear": 253,
+        "bonuses": 259
+      }
+    },
+    "testsPassed": 10,
+    "roundTrip": true
+  },
+  "nativeMapBatch7": {
+    "maps": [
+      {
+        "id": "lion-plains",
+        "name": "Lion Plains",
+        "monsters": [
+          "Lion"
+        ],
+        "recommended": 20,
+        "curated": true,
+        "minSpawns": 4,
+        "status": "runtime registered; pending extraction"
+      },
+      {
+        "id": "minotaur-fortress",
+        "name": "Minotaur Fortress",
+        "monsters": [
+          "Minotaur",
+          "Minotaur Guard",
+          "Minotaur Archer"
+        ],
+        "recommended": 30,
+        "curated": true,
+        "status": "runtime registered; pending extraction"
+      }
+    ],
+    "selection": "Only original Canary spawn records; non-target species omitted when required. No fabricated positions.",
+    "combat": "Lion existing verified stats and loot; Minotaur, Guard and Archer activated from reference with source Lua melee and Archer ranged attributes. Projectile appearance uses existing arrow renderer; mitigation and exact bolt visual not implemented. Minotaur Mage excluded until its elemental area and field abilities are integrated.",
+    "deployment": "Pending extraction and VPS verification."
   }
 }
