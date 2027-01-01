@@ -242,6 +242,27 @@
       "zone": "hunt",
       "name": "Bosque",
       "reason": "User requested removal of test hunt; removed its region and 20 spawn definitions. Existing creature definitions, loot and Bestiary counts are preserved. Other legacy areas including Bosque Selvagem remain until replaced."
+    },
+    {
+      "id": "hills",
+      "zone": "hunt-hills",
+      "name": "Colinas",
+      "recommended": 20,
+      "reason": "Replaced provisional generated map with native-only hunt catalogue; saved characters in retired zones use existing city fallback."
+    },
+    {
+      "id": "mines",
+      "zone": "hunt-mines",
+      "name": "Minas dos Anões",
+      "recommended": 15,
+      "reason": "Replaced provisional generated map with native-only hunt catalogue; saved characters in retired zones use existing city fallback."
+    },
+    {
+      "id": "wilds",
+      "zone": "hunt-wilds",
+      "name": "Bosque Selvagem",
+      "recommended": 12,
+      "reason": "Replaced provisional generated map with native-only hunt catalogue; saved characters in retired zones use existing city fallback."
     }
   ],
   "nativeMapBatch1": {
@@ -282,5 +303,33 @@
     "combat": "Existing Rotworm and Dwarf definitions match original base stats and loot; project equipment exclusions unchanged.",
     "legacy": "No legacy zones removed in this batch; replacement validation required.",
     "storage": "Existing validated maps retained, compressed and round-trip checked."
+  },
+  "nativeCatalogue": {
+    "status": "native-only",
+    "order": [
+      "rat-cellars",
+      "spider-nest",
+      "troll-hills",
+      "swamp-troll-cave",
+      "orc-camp",
+      "folda-icefields",
+      "bone-crypt",
+      "rotworm-caves",
+      "dwarf-mines",
+      "canary-pilot"
+    ],
+    "pilotDisplayName": "Bug & Bat Cave",
+    "legacySpawnsRemoved": 19,
+    "temporarilyUnavailable": [
+      "Cyclops",
+      "Elf Scout",
+      "Nomad",
+      "Carrion Worm",
+      "Dwarf Soldier",
+      "Bear",
+      "Boar"
+    ],
+    "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
+    "deployment": "Repository update; live VPS verification pending"
   }
 }
