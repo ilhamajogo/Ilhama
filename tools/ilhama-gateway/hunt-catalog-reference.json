@@ -933,7 +933,7 @@
           "Barbarian Bloodwalker",
           "Barbarian Brutetamer"
         ],
-        "reason": "Nine-species candidates found; final two names inferred from partially covered labels and Canary files. Need all ten, passive creature logic and snow borders."
+        "reason": "Nine-species candidate registered; Barbarian Bloodwalker missing from same window; native extraction pending. Passive flee, snow boundary and source combat implemented."
       }
     ],
     "limitations": "Rorc source has melee, heal and haste but no ranged spell, so no fictional shot added. Valkyrie and Elf Arcanist use existing web projectile visuals. Target species selection and exact native positions only; no invented spawns. Candidate locations not verified as geographically Yalahar; catalogue name follows reference.",
@@ -980,6 +980,80 @@
     ],
     "combat": "Original melee, projectile, healing and haste attributes. Assassin ranged poison uses original 120–160 total damage and default 2000 ms condition interval in monsters.cpp; existing web delayed poison sequence and non-stacking behavior; no familiar poison. Assassin invisibility not implemented; original default 10 s confirmed. Dark Monk is an NPC monster, not a player vocation. Existing web visual and mitigation approximations remain.",
     "composition": "Dark Cathedral all five species required. Gloomy Poacher Caves intentionally partial: Gloom Wolf and Ghost Wolf original records only, Hunter not found within a matching single-floor candidate. Mammoth Hills deferred pending ten species or explicitly partial area, passive AI and snow boundaries.",
-    "deployment": "Pending extraction and tests."
+    "deployment": "Extraction job failed: Dark Cathedral lacked a connected region containing all five species; Gloomy Poacher Caves passed with 24 wolves, 800 walkable tiles, 60 s respawn, but atomic batch prevented publication. Retry batch 12."
+  },
+  "nativeMapBatch12": {
+    "maps": [
+      {
+        "id": "dark-cathedral",
+        "name": "Dark Cathedral",
+        "monsters": [
+          "Smuggler",
+          "Wild Warrior",
+          "Bandit",
+          "Assassin",
+          "Dark Monk"
+        ],
+        "recommended": 40,
+        "tiers": {
+          "Smuggler": 1,
+          "Wild Warrior": 1,
+          "Bandit": 1,
+          "Assassin": 2,
+          "Dark Monk": 3
+        },
+        "curated": true,
+        "minSpawns": 5,
+        "status": "registered; extraction pending"
+      },
+      {
+        "id": "gloomy-poacher-caves",
+        "name": "Gloomy Poacher Caves",
+        "monsters": [
+          "Gloom Wolf",
+          "Ghost Wolf"
+        ],
+        "recommended": 35,
+        "tiers": {
+          "Gloom Wolf": 1,
+          "Ghost Wolf": 2
+        },
+        "curated": true,
+        "status": "registered; extraction pending"
+      },
+      {
+        "id": "mammoth-hills",
+        "name": "Mammoth Hills",
+        "monsters": [
+          "Mammoth",
+          "Badger",
+          "Winter Wolf",
+          "Silver Rabbit",
+          "Barbarian Skullhunter",
+          "Polar Bear",
+          "Barbarian Headsplitter",
+          "Deer",
+          "Barbarian Brutetamer"
+        ],
+        "recommended": 45,
+        "tiers": {
+          "Mammoth": 1,
+          "Badger": 1,
+          "Winter Wolf": 1,
+          "Silver Rabbit": 1,
+          "Barbarian Skullhunter": 2,
+          "Polar Bear": 2,
+          "Barbarian Headsplitter": 2,
+          "Deer": 1,
+          "Barbarian Brutetamer": 3
+        },
+        "curated": true,
+        "status": "registered; extraction pending"
+      }
+    ],
+    "selection": "Dark Cathedral expanded candidates and min 5 source spawns, all five species still required. Independent new-map publication permitted, incomplete replacements prohibited. Gloomy Poacher Caves two verified wolf species, Hunter pending. Mammoth Hills nine-species candidate; Bloodwalker attributes registered but no verified co-located spawn. No fabricated positions.",
+    "combat": "Mammoth and Badger original melee. Deer and Silver Rabbit flee instead of auto-attacking (Deer nonhostile; Silver Rabbit hostile flag true but no attack entries and runHealth equals full HP). Headsplitter and Brutetamer area projectiles and Brutetamer self-heal use source values; ranged distance maintained for Brutetamer. Brutetamer skill reducer and War Wolf summons, Assassin invisibility and exact native AI remain pending.",
+    "terrain": "Original ice/snow border assets; no geometry changes.",
+    "deployment": "Pending native extraction and automated tests."
   }
 }
