@@ -351,15 +351,19 @@
       "yalahar-blue-djinn-fortress",
       "carlin-corym-cave",
       "magician-cults",
+      "venore-swamp",
+      "venore-swamp-depths",
+      "pirate-island",
+      "pirate-island-crypt",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
     "legacySpawnsRemoved": 19,
     "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
-    "deployment": "45 physical regions and 42 visible entries published; VPS unverified.",
-    "totalHunts": 45,
-    "totalModes": 135
+    "deployment": "49 physical regions and 44 visible catalogue entries before Orc expansion; VPS unverified.",
+    "totalHunts": 49,
+    "totalModes": 147
   },
   "nativeMapBatch5": {
     "maps": [
@@ -1649,7 +1653,18 @@
         },
         "curated": true,
         "minSpawns": 4,
-        "status": "registered; extraction pending"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Leaf Golem": 11,
+            "Bug": 6,
+            "Swampling": 6
+          },
+          "walkable": 898,
+          "respawnSeconds": [
+            60
+          ]
+        }
       },
       {
         "id": "venore-swamp-depths",
@@ -1665,7 +1680,17 @@
         },
         "curated": true,
         "minSpawns": 4,
-        "status": "registered; extraction pending"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Wilting Leaf Golem": 9,
+            "Haunted Treeling": 1
+          },
+          "walkable": 1055,
+          "respawnSeconds": [
+            60
+          ]
+        }
       },
       {
         "id": "pirate-island",
@@ -1685,7 +1710,19 @@
         },
         "curated": true,
         "minSpawns": 4,
-        "status": "registered; extraction pending"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Pirate Buccaneer": 7,
+            "Pirate Marauder": 3,
+            "Pirate Cutthroat": 6,
+            "Pirate Corsair": 3
+          },
+          "walkable": 738,
+          "respawnSeconds": [
+            90
+          ]
+        }
       },
       {
         "id": "pirate-island-crypt",
@@ -1701,7 +1738,17 @@
         },
         "curated": true,
         "minSpawns": 4,
-        "status": "registered; extraction pending"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Pirate Skeleton": 12,
+            "Pirate Ghost": 1
+          },
+          "walkable": 850,
+          "respawnSeconds": [
+            90
+          ]
+        }
       }
     ],
     "reused": [
@@ -1713,7 +1760,7 @@
       {
         "name": "Orc Fortress",
         "id": "orc-fortress",
-        "status": "existing four species; four additional species and fourth mode pending"
+        "status": "all eight species registered in two areas; fourth mode implemented; extraction pending"
       }
     ],
     "pending": [
@@ -1873,7 +1920,18 @@
         },
         "curated": true,
         "minSpawns": 4,
-        "status": "registered; extraction pending"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Leaf Golem": 11,
+            "Bug": 6,
+            "Swampling": 6
+          },
+          "walkable": 898,
+          "respawnSeconds": [
+            60
+          ]
+        }
       },
       {
         "id": "venore-swamp-depths",
@@ -1889,7 +1947,17 @@
         },
         "curated": true,
         "minSpawns": 4,
-        "status": "registered; extraction pending"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Wilting Leaf Golem": 9,
+            "Haunted Treeling": 1
+          },
+          "walkable": 1055,
+          "respawnSeconds": [
+            60
+          ]
+        }
       },
       {
         "id": "pirate-island",
@@ -1909,7 +1977,19 @@
         },
         "curated": true,
         "minSpawns": 4,
-        "status": "registered; extraction pending"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Pirate Buccaneer": 7,
+            "Pirate Marauder": 3,
+            "Pirate Cutthroat": 6,
+            "Pirate Corsair": 3
+          },
+          "walkable": 738,
+          "respawnSeconds": [
+            90
+          ]
+        }
       },
       {
         "id": "pirate-island-crypt",
@@ -1925,7 +2005,17 @@
         },
         "curated": true,
         "minSpawns": 4,
-        "status": "registered; extraction pending"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Pirate Skeleton": 12,
+            "Pirate Ghost": 1
+          },
+          "walkable": 850,
+          "respawnSeconds": [
+            90
+          ]
+        }
       },
       {
         "id": "braindeath-caves",
@@ -1943,7 +2033,7 @@
         },
         "curated": true,
         "minSpawns": 4,
-        "status": "registered; extraction pending"
+        "status": "not published; connectivity failed again"
       }
     ],
     "groups": [
@@ -1976,6 +2066,45 @@
     ],
     "selection": "Original spawn records; split swamp and pirate rosters across two separately validated areas using existing group navigation. All listed species required per region. Candidate geography may differ from screenshot; no fabricated paths or spawns. Braindeath retry expands candidate list and permits minimum four source spawns.",
     "combat": "Original attack values, cooldowns, poison, life drain and mana drain. Caster-centered and directional utility area handling in web motor; geometry and visual approximations. Pirate Corsair skill reduction and exact native AI remain pending. No numeric damage invented for Haunted Treeling unspecified earth attack.",
-    "deployment": "Pending extraction and checks."
+    "deployment": "Four maps published in 8481aee1ff3a193145a078f662ce743522ee62e4; 20 tests passed; Braindeath Caves pending."
+  },
+  "nativeMapBatch19": {
+    "maps": [
+      {
+        "id": "orc-fortress-depths",
+        "name": "Orc Fortress — Profundezas",
+        "monsters": [
+          "Orc Shaman",
+          "Orc Rider",
+          "Orc Leader",
+          "Orc Warlord"
+        ],
+        "recommended": 50,
+        "tiers": {
+          "Orc Shaman": 1,
+          "Orc Rider": 2,
+          "Orc Leader": 3,
+          "Orc Warlord": 4
+        },
+        "fourPulls": true,
+        "status": "registered; extraction pending"
+      }
+    ],
+    "group": {
+      "id": "orc-fortress",
+      "areas": [
+        {
+          "id": "orc-fortress",
+          "label": "Fortaleza exterior"
+        },
+        {
+          "id": "orc-fortress-depths",
+          "label": "Profundezas"
+        }
+      ]
+    },
+    "selection": "Existing Orc Fortress map retained; second original region for four remaining species. No fabricated positions. Fourth difficulty called Extremo; shown only for Orc Fortress areas. First three modes use fractions of verified source spawns (1/4, 2/4, 3/4); extreme uses all. Warlord exclusive to fourth mode. Intermediate tier decisions are VorviK choices because screenshots only show maximum roster.",
+    "combat": "Source attack values, healing, haste, distance preference. Shaman summons and Warlord invisibility pending. Exact native visual and AI fidelity not claimed.",
+    "deployment": "Pending extraction and integration checks."
   }
 }
