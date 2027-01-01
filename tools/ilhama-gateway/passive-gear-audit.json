@@ -3210,5 +3210,13 @@
       "Curse ticks advance while connected; offline intervals are not replayed. In the current city (no combat) ticks expire without damage; per-tile native PZ rules are not yet available.",
       "Native equip damage outside protection zones remains pending. Both catalogue records stay in the audit."
     ]
+  },
+  "equipmentChargePresentation": {
+    "status": "implemented",
+    "scope": "native charge-consuming weapons, resistance accessories and gem-enchanted weapons in equipment, bag, backpack and both depots",
+    "behavior": "individual remaining charges or min/max range for aggregated copies; legacy gem weapons without charge identity explicitly labelled untracked",
+    "limitations": [
+      "Does not create charges or activate unsupported effects such as Amulet of Loss death protection."
+    ]
   }
 }
