@@ -3087,12 +3087,72 @@
         "target": 3342,
         "material": 678,
         "result": 805
+      },
+      {
+        "target": 3279,
+        "material": 676,
+        "result": 674
+      },
+      {
+        "target": 3279,
+        "material": 675,
+        "result": 693
+      },
+      {
+        "target": 3279,
+        "material": 677,
+        "result": 793
+      },
+      {
+        "target": 3279,
+        "material": 678,
+        "result": 810
+      },
+      {
+        "target": 7392,
+        "material": 676,
+        "result": 673
+      },
+      {
+        "target": 7392,
+        "material": 675,
+        "result": 692
+      },
+      {
+        "target": 7392,
+        "material": 677,
+        "result": 792
+      },
+      {
+        "target": 7392,
+        "material": 678,
+        "result": 809
+      },
+      {
+        "target": 7415,
+        "material": 676,
+        "result": 672
+      },
+      {
+        "target": 7415,
+        "material": 675,
+        "result": 691
+      },
+      {
+        "target": 7415,
+        "material": 677,
+        "result": 791
+      },
+      {
+        "target": 7415,
+        "material": 678,
+        "result": 808
       }
     ],
     "limitations": [
       "Existing chargeless weapons are not retroactively assigned charges, matching native chargeless behavior. At zero charges the native default decayTo is -1, so the item is removed.",
       "Energy spike sword (794) has physical-only attack in source XML; no invented energy damage.",
-      "Further native gem recipes are not yet integrated."
+      "All 60 melee weapon gem recipes are integrated. Arrow and Rainbow Shield enchantments require separate stack/decay mechanics."
     ]
   }
 }
