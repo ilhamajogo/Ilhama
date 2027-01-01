@@ -333,6 +333,8 @@
       "dragon-lair",
       "minotaur-mage-sanctum",
       "rorc-camp",
+      "gloomy-poacher-caves",
+      "mammoth-hills",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
@@ -340,8 +342,8 @@
     "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
     "deployment": "All 19 maps present in repository; VPS verification pending",
-    "totalHunts": 27,
-    "totalModes": 81
+    "totalHunts": 29,
+    "totalModes": 87
   },
   "nativeMapBatch5": {
     "maps": [
@@ -1004,7 +1006,7 @@
         },
         "curated": true,
         "minSpawns": 5,
-        "status": "registered; extraction pending"
+        "status": "all 15 five-species candidates rejected; split-floor retry"
       },
       {
         "id": "gloomy-poacher-caves",
@@ -1019,7 +1021,23 @@
           "Ghost Wolf": 2
         },
         "curated": true,
-        "status": "registered; extraction pending"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Gloom Wolf": 13,
+            "Ghost Wolf": 11
+          },
+          "walkable": 800,
+          "respawnSeconds": [
+            60
+          ],
+          "omittedOtherSpecies": 0,
+          "pullCounts": [
+            5,
+            17,
+            24
+          ]
+        }
       },
       {
         "id": "mammoth-hills",
@@ -1048,12 +1066,77 @@
           "Barbarian Brutetamer": 3
         },
         "curated": true,
-        "status": "registered; extraction pending"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Mammoth": 2,
+            "Barbarian Skullhunter": 1,
+            "Polar Bear": 4,
+            "Winter Wolf": 8,
+            "Barbarian Headsplitter": 4,
+            "Badger": 8,
+            "Barbarian Brutetamer": 1,
+            "Silver Rabbit": 1,
+            "Deer": 3
+          },
+          "walkable": 1663,
+          "respawnSeconds": [
+            90
+          ],
+          "omittedOtherSpecies": 1,
+          "pullCounts": [
+            9,
+            24,
+            32
+          ]
+        }
       }
     ],
     "selection": "Dark Cathedral expanded candidates and min 5 source spawns, all five species still required. Independent new-map publication permitted, incomplete replacements prohibited. Gloomy Poacher Caves two verified wolf species, Hunter pending. Mammoth Hills nine-species candidate; Bloodwalker attributes registered but no verified co-located spawn. No fabricated positions.",
     "combat": "Mammoth and Badger original melee. Deer and Silver Rabbit flee instead of auto-attacking (Deer nonhostile; Silver Rabbit hostile flag true but no attack entries and runHealth equals full HP). Headsplitter and Brutetamer area projectiles and Brutetamer self-heal use source values; ranged distance maintained for Brutetamer. Brutetamer skill reducer and War Wolf summons, Assassin invisibility and exact native AI remain pending.",
     "terrain": "Original ice/snow border assets; no geometry changes.",
-    "deployment": "Pending native extraction and automated tests."
+    "deployment": "Two maps published in 4af695b0d4c7e498e577d59ed8a9c9d08e26c1f2; 12 automated tests passed; Dark Cathedral pending."
+  },
+  "nativeMapBatch13": {
+    "maps": [
+      {
+        "id": "dark-cathedral",
+        "name": "Dark Cathedral",
+        "monsters": [
+          "Smuggler",
+          "Wild Warrior",
+          "Bandit"
+        ],
+        "recommended": 30,
+        "tiers": {
+          "Smuggler": 1,
+          "Wild Warrior": 1,
+          "Bandit": 2
+        },
+        "curated": true,
+        "minSpawns": 5,
+        "status": "registered; extraction pending"
+      },
+      {
+        "id": "dark-cathedral-depths",
+        "name": "Dark Cathedral Depths",
+        "monsters": [
+          "Wild Warrior",
+          "Assassin",
+          "Dark Monk"
+        ],
+        "recommended": 45,
+        "tiers": {
+          "Wild Warrior": 1,
+          "Assassin": 2,
+          "Dark Monk": 3
+        },
+        "curated": true,
+        "minSpawns": 5,
+        "status": "registered; extraction pending"
+      }
+    ],
+    "decision": "All 15 five-species single-floor candidates rejected. Preserve authentic geometry by using two separately accessible floor regions. No artificial spawn placements or corridors; five species across both, not in one pull. Candidate floor 8 and floor 9 source coordinates verified in spawn XML, connectivity pending.",
+    "deployment": "Pending extraction and tests."
   }
 }
