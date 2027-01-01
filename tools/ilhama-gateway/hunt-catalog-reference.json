@@ -339,15 +339,18 @@
       "dark-cathedral-depths",
       "hunter-woods",
       "barbarian-encampment",
+      "cyclops-forge",
+      "dwarf-guard-mines",
+      "orc-fortress",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
     "legacySpawnsRemoved": 19,
     "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
-    "deployment": "33 native maps present in 52352ad1448c9c0e3150506d33660391b6521d59; VPS unverified.",
-    "totalHunts": 33,
-    "totalModes": 99
+    "deployment": "36 physical native regions in repository; VPS unverified.",
+    "totalHunts": 36,
+    "totalModes": 108
   },
   "nativeMapBatch5": {
     "maps": [
@@ -915,33 +918,7 @@
       }
     ],
     "pulls": "Elf-only cautious and all three aggressive match screenshots; bold Elf + Elf Scout inferred. Amazon-only cautious and Valkyrie bold/aggressive chosen by project. Rorc and Wolf all modes, counts vary. Existing map IDs and Bestiary retained.",
-    "deferred": [
-      {
-        "name": "Gloomy Poacher Caves",
-        "monsters": [
-          "Gloom Wolf",
-          "Ghost Wolf",
-          "Hunter"
-        ],
-        "reason": "Two wolf species now registered; Hunter still pending original co-located spawn or explicitly approved separate area."
-      },
-      {
-        "name": "Mammoth Hills",
-        "monsters": [
-          "Mammoth",
-          "Badger",
-          "Winter Wolf",
-          "Silver Rabbit",
-          "Barbarian Skullhunter",
-          "Polar Bear",
-          "Barbarian Headsplitter",
-          "Deer",
-          "Barbarian Bloodwalker",
-          "Barbarian Brutetamer"
-        ],
-        "reason": "Nine-species candidate registered; Barbarian Bloodwalker missing from same window; native extraction pending. Passive flee, snow boundary and source combat implemented."
-      }
-    ],
+    "deferred": [],
     "limitations": "Rorc source has melee, heal and haste but no ranged spell, so no fictional shot added. Valkyrie and Elf Arcanist use existing web projectile visuals. Target species selection and exact native positions only; no invented spawns. Candidate locations not verified as geographically Yalahar; catalogue name follows reference.",
     "deployment": "Three maps published in b6554551ef0e88da9e37a41efda2d6e4037467eb; ten automated tests passed."
   },
@@ -1269,7 +1246,7 @@
           "Cyclops Smith": 3
         },
         "curated": true,
-        "status": "registered; extraction pending"
+        "status": "published; validated; VPS unverified"
       },
       {
         "id": "dwarf-guard-mines",
@@ -1284,7 +1261,7 @@
           "Dwarf Guard": 2
         },
         "curated": true,
-        "status": "registered; extraction pending"
+        "status": "published; validated; VPS unverified"
       },
       {
         "id": "orc-fortress",
@@ -1303,11 +1280,61 @@
           "Orc Berserker": 3
         },
         "curated": true,
-        "status": "registered; extraction pending"
+        "status": "published; validated; VPS unverified"
       }
     ],
     "selection": "Original Canary spawn XML candidate records; no fabricated positions. Separate maps preserve prior hunts. Names and suggested levels are VorviK choices.",
     "combat": "Original Lua melee, ranged physical attacks and Orc Berserker haste registered. Orc Spearman maintains preferred distance via existing web approximation. Cyclops Smith drunken condition remains pending; projectile visuals and full native AI are not exact.",
-    "deployment": "Pending extraction and tests."
+    "deployment": "Three maps present in c40cde7c79628e17cb11e9942117cbdad42256d6; VPS unverified."
+  },
+  "groupedReferenceHunts": {
+    "status": "runtime and client implemented; automated workflow pending",
+    "groups": [
+      {
+        "id": "dark-cathedral",
+        "areas": [
+          {
+            "id": "dark-cathedral",
+            "label": "Catedral"
+          },
+          {
+            "id": "dark-cathedral-depths",
+            "label": "Profundezas"
+          }
+        ]
+      },
+      {
+        "id": "gloomy-poacher-caves",
+        "areas": [
+          {
+            "id": "gloomy-poacher-caves",
+            "label": "Cavernas dos lobos"
+          },
+          {
+            "id": "hunter-woods",
+            "label": "Bosque dos caçadores"
+          }
+        ]
+      },
+      {
+        "id": "mammoth-hills",
+        "areas": [
+          {
+            "id": "mammoth-hills",
+            "label": "Colinas nevadas"
+          },
+          {
+            "id": "barbarian-encampment",
+            "label": "Acampamento bárbaro"
+          }
+        ]
+      }
+    ],
+    "physicalRegions": 36,
+    "visibleCatalogueEntries": 33,
+    "physicalModeZones": 108,
+    "visibleCatalogueModes": 99,
+    "decision": "Keep six previously validated regions, IDs and spawn positions unchanged; group each pair under its reference hunt, with explicit area selection and per-area counts. Five-second same-mode transfers preserve hunt report and active poison/energy conditions. Transfers individual; parties remain active, XP share governed by existing same-zone rules. No fabricated map connections or claims of all monsters sharing one floor.",
+    "pending": "Integration and VPS playtest; remaining special abilities not implemented."
   }
 }

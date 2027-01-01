@@ -1,0 +1,24 @@
+name: VorviK grouped native hunts validation
+on:
+  push:
+    branches: [ilhama-vps-deploy]
+    paths:
+      - tools/ilhama-gateway/server.cjs
+      - tools/ilhama-gateway/browser-files.cjs
+      - tools/ilhama-gateway/native-world.test.cjs
+      - .github/workflows/vorvik-hunt-groups.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/ilhama-gateway
+      - name: Validate grouped hunts and previous features
+        run: |
+          node --check tools/ilhama-gateway/server.cjs
+          node --check tools/ilhama-gateway/browser-files.cjs
+          node --test --test-name-pattern='grouped reference hunts|hunt exit waits|hunt rooms enforce|native-only hunt catalog|dark cathedral floor separation|Huntera composition pulls|cyclops dwarf orc native hunts' tools/ilhama-gateway/native-world.test.cjs
