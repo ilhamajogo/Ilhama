@@ -332,6 +332,7 @@
       "tarantula-nest",
       "dragon-lair",
       "minotaur-mage-sanctum",
+      "rorc-camp",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
@@ -339,8 +340,8 @@
     "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
     "deployment": "All 19 maps present in repository; VPS verification pending",
-    "totalHunts": 26,
-    "totalModes": 78
+    "totalHunts": 27,
+    "totalModes": 81
   },
   "nativeMapBatch5": {
     "maps": [
@@ -825,7 +826,22 @@
           "Valkyrie": 2
         },
         "curated": true,
-        "status": "registered; pending actual map validation"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Valkyrie": 10,
+            "Amazon": 4
+          },
+          "walkable": 247,
+          "respawnSeconds": [
+            90
+          ],
+          "pullCounts": [
+            2,
+            10,
+            14
+          ]
+        }
       },
       {
         "id": "elven-settlement",
@@ -842,7 +858,23 @@
           "Elf Arcanist": 3
         },
         "curated": true,
-        "status": "registered; pending actual map validation"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Elf Scout": 9,
+            "Elf": 9,
+            "Elf Arcanist": 1
+          },
+          "walkable": 435,
+          "respawnSeconds": [
+            90
+          ],
+          "pullCounts": [
+            3,
+            12,
+            19
+          ]
+        }
       },
       {
         "id": "rorc-camp",
@@ -857,22 +889,27 @@
           "Wolf": 1
         },
         "curated": true,
-        "status": "registered; pending actual map validation"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Wolf": 4,
+            "Rorc": 22
+          },
+          "walkable": 1951,
+          "respawnSeconds": [
+            90,
+            60
+          ],
+          "pullCounts": [
+            10,
+            18,
+            26
+          ]
+        }
       }
     ],
     "pulls": "Elf-only cautious and all three aggressive match screenshots; bold Elf + Elf Scout inferred. Amazon-only cautious and Valkyrie bold/aggressive chosen by project. Rorc and Wolf all modes, counts vary. Existing map IDs and Bestiary retained.",
     "deferred": [
-      {
-        "name": "Dark Cathedral",
-        "monsters": [
-          "Smuggler",
-          "Wild Warrior",
-          "Bandit",
-          "Assassin",
-          "Dark Monk"
-        ],
-        "reason": "Original five-species candidate found; combat integration next."
-      },
       {
         "name": "Gloomy Poacher Caves",
         "monsters": [
@@ -880,7 +917,7 @@
           "Ghost Wolf",
           "Hunter"
         ],
-        "reason": "Found wolf-only original area; Hunter not yet verified in same connected region."
+        "reason": "Two wolf species now registered; Hunter still pending original co-located spawn or explicitly approved separate area."
       },
       {
         "name": "Mammoth Hills",
@@ -899,6 +936,50 @@
         "reason": "Nine-species candidates found; final two names inferred from partially covered labels and Canary files. Need all ten, passive creature logic and snow borders."
       }
     ],
-    "limitations": "Rorc source has melee, heal and haste but no ranged spell, so no fictional shot added. Valkyrie and Elf Arcanist use existing web projectile visuals. Target species selection and exact native positions only; no invented spawns. Candidate locations not verified as geographically Yalahar; catalogue name follows reference."
+    "limitations": "Rorc source has melee, heal and haste but no ranged spell, so no fictional shot added. Valkyrie and Elf Arcanist use existing web projectile visuals. Target species selection and exact native positions only; no invented spawns. Candidate locations not verified as geographically Yalahar; catalogue name follows reference.",
+    "deployment": "Three maps published in b6554551ef0e88da9e37a41efda2d6e4037467eb; ten automated tests passed."
+  },
+  "nativeMapBatch11": {
+    "maps": [
+      {
+        "id": "dark-cathedral",
+        "name": "Dark Cathedral",
+        "monsters": [
+          "Smuggler",
+          "Wild Warrior",
+          "Bandit",
+          "Assassin",
+          "Dark Monk"
+        ],
+        "recommended": 40,
+        "tiers": {
+          "Smuggler": 1,
+          "Wild Warrior": 1,
+          "Bandit": 1,
+          "Assassin": 2,
+          "Dark Monk": 3
+        },
+        "curated": true,
+        "status": "registered; extraction pending"
+      },
+      {
+        "id": "gloomy-poacher-caves",
+        "name": "Gloomy Poacher Caves",
+        "monsters": [
+          "Gloom Wolf",
+          "Ghost Wolf"
+        ],
+        "recommended": 35,
+        "tiers": {
+          "Gloom Wolf": 1,
+          "Ghost Wolf": 2
+        },
+        "curated": true,
+        "status": "registered; extraction pending"
+      }
+    ],
+    "combat": "Original melee, projectile, healing and haste attributes. Assassin ranged poison uses original 120–160 total damage and default 2000 ms condition interval in monsters.cpp; existing web delayed poison sequence and non-stacking behavior; no familiar poison. Assassin invisibility not implemented; original default 10 s confirmed. Dark Monk is an NPC monster, not a player vocation. Existing web visual and mitigation approximations remain.",
+    "composition": "Dark Cathedral all five species required. Gloomy Poacher Caves intentionally partial: Gloom Wolf and Ghost Wolf original records only, Hunter not found within a matching single-floor candidate. Mammoth Hills deferred pending ten species or explicitly partial area, passive AI and snow boundaries.",
+    "deployment": "Pending extraction and tests."
   }
 }
