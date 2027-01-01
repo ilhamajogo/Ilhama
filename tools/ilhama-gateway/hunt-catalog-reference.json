@@ -325,6 +325,10 @@
       "orc-warrior-stronghold",
       "amazon-camp",
       "elven-settlement",
+      "lion-plains",
+      "minotaur-fortress",
+      "ghoul-crypt",
+      "demon-skeleton-crypt",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
@@ -332,8 +336,8 @@
     "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
     "deployment": "All 19 maps present in repository; VPS verification pending",
-    "totalHunts": 19,
-    "totalModes": 57
+    "totalHunts": 23,
+    "totalModes": 69
   },
   "nativeMapBatch5": {
     "maps": [
@@ -594,7 +598,22 @@
         "recommended": 20,
         "curated": true,
         "minSpawns": 4,
-        "status": "runtime registered; pending extraction"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Lion": 9
+          },
+          "walkable": 2210,
+          "respawnSeconds": [
+            90
+          ],
+          "omittedOtherSpecies": 5,
+          "pullCounts": [
+            3,
+            6,
+            9
+          ]
+        }
       },
       {
         "id": "minotaur-fortress",
@@ -606,12 +625,30 @@
         ],
         "recommended": 30,
         "curated": true,
-        "status": "runtime registered; pending extraction"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Minotaur Archer": 4,
+            "Minotaur Guard": 6,
+            "Minotaur": 16
+          },
+          "walkable": 1395,
+          "respawnSeconds": [
+            60,
+            90
+          ],
+          "omittedOtherSpecies": 2,
+          "pullCounts": [
+            10,
+            18,
+            26
+          ]
+        }
       }
     ],
     "selection": "Only original Canary spawn records; non-target species omitted when required. No fabricated positions.",
     "combat": "Lion existing verified stats and loot; Minotaur, Guard and Archer activated from reference with source Lua melee and Archer ranged attributes. Projectile appearance uses existing arrow renderer; mitigation and exact bolt visual not implemented. Minotaur Mage excluded until its elemental area and field abilities are integrated.",
-    "deployment": "Extraction succeeded; publication blocked by stale positional assertion for batch 6. Assertions now identify stable IDs; retry in batch 8."
+    "deployment": "Validated and published in 4ebb979390f3de230b2677659dd183530ffe8fc4; seven targeted tests passed; VPS unverified."
   },
   "nativeMapBatch8": {
     "maps": [
@@ -623,7 +660,22 @@
         ],
         "recommended": 25,
         "curated": true,
-        "status": "registered; extraction pending"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Ghoul": 11
+          },
+          "walkable": 194,
+          "respawnSeconds": [
+            90
+          ],
+          "omittedOtherSpecies": 1,
+          "pullCounts": [
+            4,
+            8,
+            11
+          ]
+        }
       },
       {
         "id": "demon-skeleton-crypt",
@@ -633,7 +685,22 @@
         ],
         "recommended": 40,
         "curated": true,
-        "status": "registered; extraction pending"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Demon Skeleton": 10
+          },
+          "walkable": 650,
+          "respawnSeconds": [
+            90
+          ],
+          "omittedOtherSpecies": 2,
+          "pullCounts": [
+            4,
+            7,
+            10
+          ]
+        }
       }
     ],
     "combat": "Original Lua melee, life drain and death damage ranges/chances; radius-1 square approximation uses existing web line checks and magic visual; Ghoul self-healing uses original chance, interval and min/max. Exact native area shape, animation, mitigation and full Canary AI not claimed.",
@@ -643,6 +710,45 @@
       "Dragon fire area/cone and healing",
       "Minotaur Mage elemental field logic"
     ],
-    "deployment": "Pending extraction and automated validation"
+    "deployment": "Validated and published in 4ebb979390f3de230b2677659dd183530ffe8fc4; seven targeted tests passed; VPS unverified."
+  },
+  "nativeMapBatch9": {
+    "maps": [
+      {
+        "id": "tarantula-nest",
+        "name": "Tarantula Nest",
+        "monsters": [
+          "Tarantula"
+        ],
+        "recommended": 35,
+        "curated": true,
+        "status": "registered; native extraction pending"
+      },
+      {
+        "id": "dragon-lair",
+        "name": "Dragon Lair",
+        "monsters": [
+          "Dragon"
+        ],
+        "recommended": 60,
+        "curated": true,
+        "status": "registered; native extraction pending"
+      },
+      {
+        "id": "minotaur-mage-sanctum",
+        "name": "Minotaur Mage Sanctum",
+        "monsters": [
+          "Minotaur Mage",
+          "Minotaur",
+          "Minotaur Guard",
+          "Minotaur Archer"
+        ],
+        "recommended": 40,
+        "curated": true,
+        "status": "registered; native extraction pending"
+      }
+    ],
+    "combat": "Tarantula delayed poison uses Canary generateDamageList algorithm (40 total, 4000 ms interval); haste uses approximate +22% speed for 5s; unspecified earth spell damage remains visual only. Dragon direct/radius/cone fire and self-heal use Lua values; cone and radius geometry approximate. Minotaur Mage energy/fire use Lua values; energy field adaptation uses item 2122 from items.xml (98 s duration, 25 energy damage after 10 s on contact), player-only and not persisted. Exact native PvP field semantics, visual IDs, cure/reapplication behavior, mitigation and full AI remain unverified.",
+    "deployment": "Pending extraction and tests"
   }
 }
