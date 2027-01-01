@@ -3113,5 +3113,14 @@
       }
     ],
     "scope": "Classified source-inactive or default-disabled features separately. No effect was invented or counted as newly functional."
+  },
+  "equipmentTimerPresentation": {
+    "status": "implemented",
+    "scope": "all timed-equipment pairs and absolute-decay equipment with authoritative identity timestamps; equipped, bag, backpack, personal depot and account depot",
+    "behavior": "reports min/max remaining seconds for aggregated copies, distinguishes paused equipment, active equipment and continuous decay; never mutates timers",
+    "limitations": [
+      "Existing refresh rate and available account depot snapshot determine display freshness.",
+      "No new recharge recipes or unsupported mechanics are enabled."
+    ]
   }
 }
