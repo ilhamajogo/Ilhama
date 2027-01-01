@@ -337,15 +337,17 @@
       "mammoth-hills",
       "dark-cathedral",
       "dark-cathedral-depths",
+      "hunter-woods",
+      "barbarian-encampment",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
     "legacySpawnsRemoved": 19,
     "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
-    "deployment": "All 31 original maps present in 194c3295583525edba9ad6283791abab1eaa8ec0; VPS unverified.",
-    "totalHunts": 31,
-    "totalModes": 93
+    "deployment": "33 native maps present in 52352ad1448c9c0e3150506d33660391b6521d59; VPS unverified.",
+    "totalHunts": 33,
+    "totalModes": 99
   },
   "nativeMapBatch5": {
     "maps": [
@@ -1152,7 +1154,23 @@
         "recommended": 30,
         "curated": true,
         "minSpawns": 4,
-        "status": "registered; extraction pending"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "id": "hunter-woods",
+          "counts": {
+            "Hunter": 4
+          },
+          "walkable": 1183,
+          "respawnSeconds": [
+            90
+          ],
+          "omittedOtherSpecies": 26,
+          "pullCounts": [
+            2,
+            3,
+            4
+          ]
+        }
       },
       {
         "id": "barbarian-encampment",
@@ -1171,12 +1189,31 @@
           "Barbarian Bloodwalker": 3
         },
         "curated": true,
-        "status": "registered; extraction pending"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "id": "barbarian-encampment",
+          "counts": {
+            "Barbarian Brutetamer": 5,
+            "Barbarian Headsplitter": 12,
+            "Barbarian Skullhunter": 12,
+            "Barbarian Bloodwalker": 1
+          },
+          "walkable": 445,
+          "respawnSeconds": [
+            90
+          ],
+          "omittedOtherSpecies": 7,
+          "pullCounts": [
+            8,
+            20,
+            30
+          ]
+        }
       }
     ],
     "decision": "Hunter and Barbarian Bloodwalker not verified within the existing wolf/mammoth maps. Preserve those maps and test two separate native regions instead; display names and level recommendations are VorviK choices. Hunter four-spawn minimum due to sparse original population; no generated spawns.",
     "combat": "Hunter original melee, 50% ranged physical attack and distance preference, using existing web movement and projectile approximation. Bloodwalker and other barbarians use previously registered source combat. Exact Canary AI, summons, skill reduction and Assassin invisibility remain pending.",
-    "deployment": "First extraction confirmed both maps; final file exceeded 1048576-byte host cap. Retry compacts ITEMS_B losslessly, with runtime decoder already supported and importer updated.",
+    "deployment": "Both maps validated and published in 52352ad1448c9c0e3150506d33660391b6521d59; 15 targeted tests passed; VPS unverified.",
     "validatedCandidates": [
       {
         "id": "hunter-woods",
@@ -1206,7 +1243,71 @@
     ]
   },
   "storageMigration2": {
-    "status": "retry pending",
-    "scope": "ITEMS_B only; gzip-json-v1 compatible with runtime and passive/timed item importers. Useful item importer supports both formats and retains compression on writes. Row equality verified before map publication; no changes to existing maps or equipment."
+    "status": "published; verified",
+    "scope": "ITEMS_B only; gzip-json-v1 compatible with runtime and passive/timed item importers. Useful item importer supports both formats and retains compression on writes. Row equality verified before map publication; no changes to existing maps or equipment.",
+    "itemRows": 8587,
+    "itemHash": "663643ba8b14ed8e70a9edb017725e04a9f645d062b917f32d8510d967e2ab1a",
+    "before": 1054600,
+    "after": 700153,
+    "roundTrip": true,
+    "testsPassed": 15
+  },
+  "nativeMapBatch15": {
+    "maps": [
+      {
+        "id": "cyclops-forge",
+        "name": "Cyclops Forge",
+        "monsters": [
+          "Cyclops",
+          "Cyclops Drone",
+          "Cyclops Smith"
+        ],
+        "recommended": 40,
+        "tiers": {
+          "Cyclops": 1,
+          "Cyclops Drone": 2,
+          "Cyclops Smith": 3
+        },
+        "curated": true,
+        "status": "registered; extraction pending"
+      },
+      {
+        "id": "dwarf-guard-mines",
+        "name": "Dwarf Guard Mines",
+        "monsters": [
+          "Dwarf Soldier",
+          "Dwarf Guard"
+        ],
+        "recommended": 35,
+        "tiers": {
+          "Dwarf Soldier": 1,
+          "Dwarf Guard": 2
+        },
+        "curated": true,
+        "status": "registered; extraction pending"
+      },
+      {
+        "id": "orc-fortress",
+        "name": "Orc Fortress",
+        "monsters": [
+          "Orc",
+          "Orc Warrior",
+          "Orc Spearman",
+          "Orc Berserker"
+        ],
+        "recommended": 40,
+        "tiers": {
+          "Orc": 1,
+          "Orc Warrior": 1,
+          "Orc Spearman": 2,
+          "Orc Berserker": 3
+        },
+        "curated": true,
+        "status": "registered; extraction pending"
+      }
+    ],
+    "selection": "Original Canary spawn XML candidate records; no fabricated positions. Separate maps preserve prior hunts. Names and suggested levels are VorviK choices.",
+    "combat": "Original Lua melee, ranged physical attacks and Orc Berserker haste registered. Orc Spearman maintains preferred distance via existing web approximation. Cyclops Smith drunken condition remains pending; projectile visuals and full native AI are not exact.",
+    "deployment": "Pending extraction and tests."
   }
 }
