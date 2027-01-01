@@ -254,3 +254,12 @@ test("War Backpack is a native ornamental back-slot item without invented contai
   const limit=vm.runInNewContext("("+fn.trim()+")",{gear:{21445:g,2853:{containersize:8}}});
   assert.equal(limit({equipment:{back:21445}},"backpack"),limit({equipment:{}},"backpack"));assert.equal(limit({equipment:{back:2853}},"backpack"),8);assert.equal(limit({equipment:{back:21445}},"bag"),15);
 });
+
+
+test("six original writable wearables preserve per-piece inscriptions and UTF-8 limits",()=>{
+  const fs=require("node:fs"),vm=require("node:vm"),path=require("node:path");
+  const source=fs.readFileSync(path.join(__dirname,"server.cjs"),"utf8"),assets=fs.readFileSync(path.join(__dirname,"central-assets.js"),"utf8");
+  const rows=JSON.parse(assets.split("/* VORVIK_DATA_PASSIVE_GEAR_BEGIN\n")[1].split("\nVORVIK_DATA_PASSIVE_GEAR_END */")[0]),gear=Object.fromEntries(rows.map(([id,g])=>[id,g]));
+  const ctx=vm.createContext({gear,Buffer,slots:["head","neck","back"]});for(const name of ["validPieceUid","validEquipmentText","restoreEquipmentTexts","writeEquipmentText"])vm.runInContext(source.split("\n").find(l=>l.trimStart().startsWith("function "+name+"(")).trim(),ctx);
+  const uid="00000000-0000-0000-0000-000000000001",other="00000000-0000-0000-0000-000000000002";for(const id of [9215,9216,9217,9221,21445,31268]){const slot=gear[id].slot,limit=gear[id].maxtextlen,p={characterId:1,hp:100,equipment:{[slot]:id},itemSerials:{equipped:{[slot]:{id,uid}},bag:{},backpack:{},personal:{}}};assert.equal(ctx.writeEquipmentText(p,{slot,uid,text:"x".repeat(limit)}),true);assert.equal(p.itemTexts[uid].length,limit);assert.equal(ctx.writeEquipmentText(p,{slot,uid,text:"é".repeat(Math.ceil((limit+1)/2))}),false);assert.equal(ctx.writeEquipmentText(p,{slot,uid:other,text:"fake"}),false);assert.equal(ctx.writeEquipmentText(p,{slot,uid,text:"<b>literal</b>"}),true);delete p.itemSerials.equipped[slot];p.itemSerials.personal[id]=[uid];ctx.restoreEquipmentTexts(p,{[uid]:"<b>literal</b>",[other]:"forged"});assert.equal(p.itemTexts[uid],"<b>literal</b>");assert.equal(p.itemTexts[other],undefined);p.itemSerials.equipped[slot]={id,uid};delete p.itemSerials.personal[id];assert.equal(ctx.writeEquipmentText(p,{slot,uid,text:""}),true);assert.equal(p.itemTexts[uid],undefined);}
+});

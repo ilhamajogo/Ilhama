@@ -205,66 +205,6 @@
       "deathProtectionPending": false
     },
     {
-      "id": 9215,
-      "name": "gold medal",
-      "questEffectsPending": false,
-      "lightVisualPending": false,
-      "textWritePending": true,
-      "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false,
-      "pendingAugments": [],
-      "fieldProtectionPending": false,
-      "rechargePending": false,
-      "chainPending": false,
-      "bountyEffectsPending": false,
-      "deathProtectionPending": false
-    },
-    {
-      "id": 9216,
-      "name": "silver medal",
-      "questEffectsPending": false,
-      "lightVisualPending": false,
-      "textWritePending": true,
-      "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false,
-      "pendingAugments": [],
-      "fieldProtectionPending": false,
-      "rechargePending": false,
-      "chainPending": false,
-      "bountyEffectsPending": false,
-      "deathProtectionPending": false
-    },
-    {
-      "id": 9217,
-      "name": "bronze medal",
-      "questEffectsPending": false,
-      "lightVisualPending": false,
-      "textWritePending": true,
-      "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false,
-      "pendingAugments": [],
-      "fieldProtectionPending": false,
-      "rechargePending": false,
-      "chainPending": false,
-      "bountyEffectsPending": false,
-      "deathProtectionPending": false
-    },
-    {
-      "id": 9221,
-      "name": "laurel wreath",
-      "questEffectsPending": false,
-      "lightVisualPending": false,
-      "textWritePending": true,
-      "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false,
-      "pendingAugments": [],
-      "fieldProtectionPending": false,
-      "rechargePending": false,
-      "chainPending": false,
-      "bountyEffectsPending": false,
-      "deathProtectionPending": false
-    },
-    {
       "id": 9392,
       "name": "claw of 'The Noxious Spawn'",
       "questEffectsPending": true,
@@ -430,21 +370,6 @@
       "deathProtectionPending": false
     },
     {
-      "id": 21445,
-      "name": "war backpack",
-      "questEffectsPending": false,
-      "lightVisualPending": false,
-      "textWritePending": true,
-      "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false,
-      "fieldProtectionPending": false,
-      "rechargePending": false,
-      "chainPending": false,
-      "bountyEffectsPending": false,
-      "deathProtectionPending": false,
-      "pendingAugments": []
-    },
-    {
       "id": 21745,
       "name": "Brandon's wedding ring",
       "questEffectsPending": true,
@@ -570,21 +495,6 @@
       "questEffectsPending": true,
       "lightVisualPending": false,
       "textWritePending": false,
-      "underwaterExplorationPending": false,
-      "imbuementCompatibilityPending": false,
-      "pendingAugments": [],
-      "fieldProtectionPending": false,
-      "rechargePending": false,
-      "chainPending": false,
-      "bountyEffectsPending": false,
-      "deathProtectionPending": false
-    },
-    {
-      "id": 31268,
-      "name": "jade amulet",
-      "questEffectsPending": false,
-      "lightVisualPending": false,
-      "textWritePending": true,
       "underwaterExplorationPending": false,
       "imbuementCompatibilityPending": false,
       "pendingAugments": [],
@@ -1415,9 +1325,9 @@
       "source": "data/items/items.xml",
       "weight": 1800,
       "ornamental": true,
-      "textWritePending": true,
       "maxtextlen": 99,
-      "bonuses": {}
+      "bonuses": {},
+      "writable": true
     }
   ],
   "deferred": [
@@ -2787,7 +2697,7 @@
     "source": "data/items/items.xml",
     "nativeContainer": false,
     "behavior": "Equippable ornamental back-slot item; no item-specific storage capacity. Existing default player inventory capacity is preserved.",
-    "textWriting": "pending"
+    "textWriting": "implemented for equipped item"
   },
   "featherweightReview": {
     "recipes": [
@@ -2806,5 +2716,45 @@
     ],
     "source": "src/creatures/players/player.cpp (Player::getFreeCapacity and imbuement bonusCapacity)",
     "reason": "Native effects increase weight capacity, not container slots; weight-based pickup capacity is not implemented in the current web gateway. Do not substitute increased slot count."
+  },
+  "equipmentTextIntegration": {
+    "items": [
+      {
+        "id": 9215,
+        "name": "gold medal",
+        "limitBytes": 149
+      },
+      {
+        "id": 9216,
+        "name": "silver medal",
+        "limitBytes": 149
+      },
+      {
+        "id": 9217,
+        "name": "bronze medal",
+        "limitBytes": 149
+      },
+      {
+        "id": 9221,
+        "name": "laurel wreath",
+        "limitBytes": 149
+      },
+      {
+        "id": 31268,
+        "name": "jade amulet",
+        "limitBytes": 99
+      },
+      {
+        "id": 21445,
+        "name": "war backpack",
+        "limitBytes": 99
+      }
+    ],
+    "source": "data/items/items.xml; src/game/game.cpp (Game::playerWriteItem)",
+    "limitations": [
+      "Editing is available while equipped, not from arbitrary storage slots.",
+      "Inscriptions are private per item and retained in bag, backpack and personal depot. Shared account depot requires erasing the inscription first.",
+      "Writer/date metadata and native text-edit events are not implemented."
+    ]
   }
 }
