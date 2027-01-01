@@ -1288,7 +1288,7 @@
     "deployment": "Three maps present in c40cde7c79628e17cb11e9942117cbdad42256d6; VPS unverified."
   },
   "groupedReferenceHunts": {
-    "status": "runtime and client implemented; automated workflow pending",
+    "status": "Automated grouped hunt validation passed (workflow 53203233664); VPS unverified.",
     "groups": [
       {
         "id": "dark-cathedral",
@@ -1336,5 +1336,181 @@
     "visibleCatalogueModes": 99,
     "decision": "Keep six previously validated regions, IDs and spawn positions unchanged; group each pair under its reference hunt, with explicit area selection and per-area counts. Five-second same-mode transfers preserve hunt report and active poison/energy conditions. Transfers individual; parties remain active, XP share governed by existing same-zone rules. No fabricated map connections or claims of all monsters sharing one floor.",
     "pending": "Integration and VPS playtest; remaining special abilities not implemented."
+  },
+  "hunteraReferenceSection3": {
+    "source": "20 screenshots received in two parts, 16 distinct hunts. Only visible roster and pull settings used.",
+    "maps": [
+      {
+        "id": "scarab-tombs",
+        "name": "Scarab Tombs",
+        "monsters": [
+          "Scarab"
+        ],
+        "recommended": 35,
+        "curated": true,
+        "status": "registered; extraction pending"
+      },
+      {
+        "id": "tortoise-shore",
+        "name": "Tortoise Shore",
+        "monsters": [
+          "Tortoise",
+          "Thornback Tortoise",
+          "Blood Crab"
+        ],
+        "recommended": 35,
+        "tiers": {
+          "Tortoise": 1,
+          "Thornback Tortoise": 2,
+          "Blood Crab": 3
+        },
+        "curated": true,
+        "status": "registered; extraction pending"
+      },
+      {
+        "id": "plagued-quarter",
+        "name": "Plagued Quarter",
+        "monsters": [
+          "Mutated Human"
+        ],
+        "recommended": 40,
+        "curated": true,
+        "status": "registered; extraction pending"
+      },
+      {
+        "id": "burial-chambers",
+        "name": "Burial Chambers",
+        "monsters": [
+          "Mummy"
+        ],
+        "recommended": 35,
+        "curated": true,
+        "status": "registered; extraction pending"
+      },
+      {
+        "id": "hell-gate",
+        "name": "Hell Gate",
+        "monsters": [
+          "Bonelord"
+        ],
+        "recommended": 40,
+        "curated": true,
+        "status": "registered; extraction pending"
+      },
+      {
+        "id": "yalahar-green-djinn-fortress",
+        "name": "Yalahar Green Djinn Fortress",
+        "monsters": [
+          "Green Djinn"
+        ],
+        "recommended": 45,
+        "minSpawns": 4,
+        "curated": true,
+        "status": "registered; extraction pending"
+      },
+      {
+        "id": "yalahar-blue-djinn-fortress",
+        "name": "Yalahar Blue Djinn Fortress",
+        "monsters": [
+          "Blue Djinn"
+        ],
+        "recommended": 45,
+        "minSpawns": 4,
+        "curated": true,
+        "status": "registered; extraction pending"
+      }
+    ],
+    "reused": [
+      {
+        "name": "Cyclop Hills",
+        "id": "cyclops-caverns",
+        "status": "existing native map; display name updated"
+      },
+      {
+        "name": "Orc Fortress",
+        "id": "orc-fortress",
+        "status": "existing four species; four additional species and fourth mode pending"
+      }
+    ],
+    "pending": [
+      {
+        "name": "Venore Swamp",
+        "monsters": [
+          "Bug",
+          "Swampling",
+          "Leaf Golem",
+          "Wilting Leaf Golem",
+          "Haunted Treeling"
+        ]
+      },
+      {
+        "name": "Pirate Island",
+        "monsters": [
+          "Pirate Marauder",
+          "Pirate Cutthroat",
+          "Pirate Buccaneer",
+          "Pirate Skeleton",
+          "Pirate Ghost",
+          "Pirate Corsair"
+        ]
+      },
+      {
+        "name": "Carlin Corym Cave",
+        "monsters": [
+          "Corym Charlatan",
+          "Corym Skirmisher",
+          "Corym Vanguard"
+        ]
+      },
+      {
+        "name": "Magician Cults",
+        "monsters": [
+          "Novice of the Cult",
+          "Acolyte of the Cult",
+          "Adept of the Cult",
+          "Enlightened of the Cult"
+        ]
+      },
+      {
+        "name": "Elder Forest",
+        "monsters": [
+          "Leaf Golem",
+          "Wilting Leaf Golem",
+          "Haunted Treeling",
+          "Forest Fury",
+          "Emerald Damselfly",
+          "Marsh Stalker",
+          "Elder Forest Fury"
+        ],
+        "modes": [
+          "bold"
+        ]
+      },
+      {
+        "name": "Drefia",
+        "monsters": [
+          "Demon Skeleton",
+          "Ghoul",
+          "Skeleton",
+          "Skeleton Warrior",
+          "Necromancer",
+          "Priestess",
+          "Blood Priest"
+        ],
+        "modes": [
+          "bold"
+        ]
+      },
+      {
+        "name": "Braindeath Caves",
+        "monsters": [
+          "Bonelord",
+          "Elder Bonelord",
+          "Braindeath"
+        ]
+      }
+    ],
+    "limitations": "Map coordinates are candidates from actual spawn XML; geographical equivalence to screenshot names is not verified. Suggested levels and intermediate tiers chosen for VorviK. Scarab poison field, Bonelord summons, Djinn drunkenness/outfit/invisibility cancellation deferred. Mutated Human poison spell range and cone geometry approximated by web logic. Mana drain, slow, and electrify are player-only adaptations.",
+    "deployment": "Pending native extraction and automated checks."
   }
 }
