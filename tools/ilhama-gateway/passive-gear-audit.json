@@ -3160,5 +3160,28 @@
       "data/scripts/spells/attack/sweeping_takedown.lua (Monk and Exalted Monk only)"
     ],
     "scope": "Excluded from playable catalogue by VorviK scope; not asserted that the base weapon itself has an explicit Monk-only vocation requirement. Original reference retained for audit."
+  },
+  "auxiliaryVariants": [
+    {
+      "id": 9393,
+      "name": "claw of 'The Noxious Spawn'"
+    }
+  ],
+  "noxiousClawLifecycle": {
+    "source": [
+      "data/items/items.xml (9392,9393,9394)",
+      "data/scripts/movements/claw_of_the_noxious_spawn.lua"
+    ],
+    "status": "native equipped/stored transformation implemented",
+    "variants": {
+      "stored": 9393,
+      "equipped": 9392,
+      "depleted": 9394
+    },
+    "level": 100,
+    "limitations": [
+      "Auxiliary variant 9393 is excluded from main equipment reference counts.",
+      "The native equip damage outside protection zones, poison-removal action, curse and 9395 variant still require condition/protection-zone integration. Both catalogue variants remain in baseOnlyIntegrated."
+    ]
   }
 }
