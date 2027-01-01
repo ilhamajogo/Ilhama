@@ -7,7 +7,7 @@ on:
       - .github/workflows/vorvik-hunt-pilot.yml
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   preflight:
     if: github.ref == 'refs/heads/ilhama-vps-deploy'
@@ -20,7 +20,7 @@ jobs:
             tools/ilhama-gateway
             data/items/appearances.dat
             data-otservbr-global/world/otservbr-monster.xml
-          persist-credentials: false
+          persist-credentials: true
       - name: Test native region extraction
         run: node tools/ilhama-gateway/extract-hunt-pilot.cjs --self-test
       - name: Download pinned official map
@@ -37,3 +37,23 @@ jobs:
           path: /tmp/vorvik-hunt/hunt-pilot.json
           if-no-files-found: error
           retention-days: 14
+      - name: Publish validated pilot data only
+        run: |
+          node - <<'NODE'
+          const fs=require("node:fs");
+          const file="tools/ilhama-gateway/native-world.js",server=fs.readFileSync("tools/ilhama-gateway/server.cjs","utf8");
+          const raw=JSON.parse(fs.readFileSync("/tmp/vorvik-hunt/hunt-pilot.json","utf8"));
+          const lines=server.split("\n"),combat=lines.find(l=>l.startsWith("const vorvikPilotCombat=")),validate=lines.find(l=>l.startsWith("function validateVorvikHuntPilot("));
+          const f=new Function(combat+"\n"+validate+"\nreturn validateVorvikHuntPilot;")();
+          if(!f(raw))throw Error("Runtime rejected extracted hunt; no publish");
+          const source=fs.readFileSync(file,"utf8"),start="/* VORVIK_DATA_HUNT_PILOT_BEGIN\n",end="\nVORVIK_DATA_HUNT_PILOT_END */";
+          if(!source.includes(start+"null"+end))throw Error("Pilot data already exists or marker missing");
+          fs.writeFileSync(file,source.replace(start+"null"+end,start+JSON.stringify(raw)+end));
+          NODE
+          node --check tools/ilhama-gateway/server.cjs
+          node --check tools/ilhama-gateway/native-world.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/ilhama-gateway/native-world.js
+          git commit -m "Hunts: publish validated original Canary pilot map"
+          git push origin HEAD:ilhama-vps-deploy
