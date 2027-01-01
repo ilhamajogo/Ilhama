@@ -2486,8 +2486,21 @@
         "percent": 15
       }
     ],
-    "source": "src/creatures/players/player.cpp (Player::getFreeCapacity and imbuement bonusCapacity)",
-    "reason": "Native effects increase weight capacity, not container slots; weight-based pickup capacity is not implemented in the current web gateway. Do not substitute increased slot count."
+    "source": [
+      "data/XML/vocations.xml (gaincap)",
+      "docker/data/02-test_account_players.sql (level 8 cap 470)",
+      "src/creatures/players/player.cpp (capacity gain, bonusCapacity, inventoryWeight, getFreeCapacity)",
+      "src/items/items.hpp (default item weight)"
+    ],
+    "status": "implemented in optional alpha; not enabled by default",
+    "compatibilityCount": 46,
+    "configuration": "VORVIK_IMBUEMENT_ALPHA=1 and VORVIK_WEIGHT_ALPHA=1 for applying Featherweight; weight checks enabled only by VORVIK_WEIGHT_ALPHA",
+    "limitations": [
+      "Virtual gold is excluded; bag, backpack and equipment are counted once. Personal/account depot contents do not count until withdrawn.",
+      "Weight checks cover ordinary loot, manual purchases, trial reward grant and depot withdrawals. Existing overweight inventory is preserved. Automatic immediately consumed supplies and item transformations retain existing behavior.",
+      "Unknown or invalid item weights leave the cap calculation incomplete and do not block acquisition. No new restriction on default gameplay until alpha validation.",
+      "Full integration tests and live gameplay validation remain outstanding."
+    ]
   },
   "equipmentTextIntegration": {
     "items": [
