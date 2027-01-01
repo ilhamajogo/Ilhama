@@ -146,6 +146,25 @@
         26
       ]
     },
-    "notes": "Pull choices implemented for native-map hunts only. Original HP, EXP, loot and respawn unchanged. Favorites, route, records, and switching directly between hunts remain planned."
+    "notes": "Pull choices implemented for native-map hunts only. Original HP, EXP, loot and respawn unchanged. Favorites, route, records, and switching directly between hunts remain planned.",
+    "ui": {
+      "status": "implemented",
+      "screens": [
+        "catalog",
+        "favorites",
+        "route selection",
+        "preparation",
+        "possible loot",
+        "public rooms",
+        "private room",
+        "individual entry"
+      ],
+      "limitations": [
+        "Favorites and route saved in this browser per character; route does not automatically switch hunts.",
+        "Loot list only: no automatic dispatch or sell/depot options yet.",
+        "Rooms require persistent characters in city not in another party; up to four; host starts with all ready; room chat not implemented; party chat available after party is created. Mode zones remain shared with other players selecting the same mode.",
+        "Changing hunts requires return to city; personal hunt records not implemented."
+      ]
+    }
   }
 }
