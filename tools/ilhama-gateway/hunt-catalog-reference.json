@@ -316,21 +316,21 @@
       "bone-crypt",
       "rotworm-caves",
       "dwarf-mines",
+      "bear-boar-woods",
+      "cyclops-caverns",
+      "elf-scout-camp",
+      "nomad-hideout",
+      "carrion-worm-caves",
+      "dwarf-soldier-mines",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
     "legacySpawnsRemoved": 19,
-    "temporarilyUnavailable": [
-      "Cyclops",
-      "Elf Scout",
-      "Nomad",
-      "Carrion Worm",
-      "Dwarf Soldier",
-      "Bear",
-      "Boar"
-    ],
+    "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
-    "deployment": "Repository update; live VPS verification pending"
+    "deployment": "All sixteen original maps present in repository; VPS verification pending",
+    "totalHunts": 16,
+    "totalModes": 48
   },
   "nativeMapBatch5": {
     "maps": [
@@ -342,7 +342,21 @@
           "Boar"
         ],
         "curated": true,
-        "status": "runtime registered; pending native extraction"
+        "status": "published; native extraction validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Bear": 1,
+            "Boar": 7
+          },
+          "walkable": 1422,
+          "respawnSeconds": 90,
+          "omittedOtherSpecies": 13,
+          "pullCounts": [
+            4,
+            6,
+            8
+          ]
+        }
       },
       {
         "id": "cyclops-caverns",
@@ -351,7 +365,20 @@
           "Cyclops"
         ],
         "curated": false,
-        "status": "runtime registered; pending native extraction"
+        "status": "published; native extraction validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Cyclops": 15
+          },
+          "walkable": 574,
+          "respawnSeconds": 90,
+          "omittedOtherSpecies": 0,
+          "pullCounts": [
+            5,
+            10,
+            15
+          ]
+        }
       },
       {
         "id": "elf-scout-camp",
@@ -360,7 +387,20 @@
           "Elf Scout"
         ],
         "curated": true,
-        "status": "runtime registered; pending native extraction"
+        "status": "published; native extraction validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Elf Scout": 10
+          },
+          "walkable": 767,
+          "respawnSeconds": 90,
+          "omittedOtherSpecies": 21,
+          "pullCounts": [
+            4,
+            7,
+            10
+          ]
+        }
       },
       {
         "id": "nomad-hideout",
@@ -369,7 +409,20 @@
           "Nomad"
         ],
         "curated": false,
-        "status": "runtime registered; pending native extraction"
+        "status": "published; native extraction validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Nomad": 9
+          },
+          "walkable": 1462,
+          "respawnSeconds": 90,
+          "omittedOtherSpecies": 0,
+          "pullCounts": [
+            3,
+            6,
+            9
+          ]
+        }
       },
       {
         "id": "carrion-worm-caves",
@@ -378,7 +431,20 @@
           "Carrion Worm"
         ],
         "curated": true,
-        "status": "runtime registered; pending native extraction"
+        "status": "published; native extraction validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Carrion Worm": 15
+          },
+          "walkable": 1449,
+          "respawnSeconds": 90,
+          "omittedOtherSpecies": 20,
+          "pullCounts": [
+            5,
+            10,
+            15
+          ]
+        }
       },
       {
         "id": "dwarf-soldier-mines",
@@ -387,12 +453,25 @@
           "Dwarf Soldier"
         ],
         "curated": false,
-        "status": "runtime registered; pending native extraction"
+        "status": "published; native extraction validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Dwarf Soldier": 23
+          },
+          "walkable": 403,
+          "respawnSeconds": 90,
+          "omittedOtherSpecies": 0,
+          "pullCounts": [
+            8,
+            16,
+            23
+          ]
+        }
       }
     ],
     "selection": "Only actual Canary spawn records; curated maps omit non-target species explicitly; minimum four connected spawns on scarce populations; at least 100 connected walkable tiles; all intended species required; original respawn times.",
     "combat": "Existing verified web monster stats and loot retained. Nomad melee supported; native death event and additional radius effect not implemented. Elf Scout and Dwarf Soldier existing ranged attacks retained.",
     "borders": "Verified source grass 106 + solid fir 3614 for surface forest; sand 104 + solid sandstone wall 1305 for surface Nomad; other maps retain underground border.",
-    "deployment": "Pending extraction and VPS verification"
+    "deployment": "Six maps published in 7c42fe4fb9a2d29bdc6de78aafbc21abfc65202a; extraction workflow completed successfully, four targeted tests passed; VPS verification pending."
   }
 }
