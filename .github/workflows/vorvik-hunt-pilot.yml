@@ -1,0 +1,39 @@
+name: VorviK native hunt pilot
+on:
+  push:
+    branches: [ilhama-vps-deploy]
+    paths:
+      - tools/ilhama-gateway/extract-hunt-pilot.cjs
+      - .github/workflows/vorvik-hunt-pilot.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    if: github.ref == 'refs/heads/ilhama-vps-deploy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/ilhama-gateway
+            data/items/appearances.dat
+            data-otservbr-global/world/otservbr-monster.xml
+          persist-credentials: false
+      - name: Test native region extraction
+        run: node tools/ilhama-gateway/extract-hunt-pilot.cjs --self-test
+      - name: Download pinned official map
+        run: |
+          curl --fail --location --retry 2 --output /tmp/otservbr.otbm https://github.com/opentibiabr/canary/releases/download/v3.6.1/otservbr.otbm
+          echo 'a80de1dda6a9aca3956a9d5b7fb2e0caebb451570d26853fc21beb40d5f31da2  /tmp/otservbr.otbm' | sha256sum -c -
+      - name: Extract and validate one starter hunt
+        run: |
+          mkdir -p /tmp/vorvik-hunt
+          node tools/ilhama-gateway/extract-hunt-pilot.cjs /tmp/otservbr.otbm data-otservbr-global/world/otservbr-monster.xml data/items/appearances.dat /tmp/vorvik-hunt/hunt-pilot.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vorvik-native-hunt-pilot
+          path: /tmp/vorvik-hunt/hunt-pilot.json
+          if-no-files-found: error
+          retention-days: 14
