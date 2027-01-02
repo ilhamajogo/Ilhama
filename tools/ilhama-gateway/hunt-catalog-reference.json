@@ -432,17 +432,20 @@
       "claustrophobic-inferno",
       "rotten-wasteland",
       "furious-crater",
+      "crystal-enigma",
+      "monster-graveyard",
+      "sparkling-pools",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
     "legacySpawnsRemoved": 19,
     "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
-    "deployment": "126 physical maps registered; 111 visible hunts. VPS unverified.",
-    "totalHunts": 126,
-    "totalModes": 367,
-    "visibleCatalogueEntries": 111,
-    "visibleCatalogueModes": 333
+    "deployment": "129 physical maps registered; 114 visible hunts. VPS unverified.",
+    "totalHunts": 129,
+    "totalModes": 376,
+    "visibleCatalogueEntries": 114,
+    "visibleCatalogueModes": 342
   },
   "nativeMapBatch5": {
     "maps": [
@@ -4988,7 +4991,7 @@
     }
   },
   "nativeMapBatch50": {
-    "status": "four native candidates and lossless HTML compression prepared; validation pending",
+    "status": "validated extraction; 3 of 4 catalogue hunts passed; pending publication checks",
     "maps": [
       {
         "id": "mirrored-nightmare",
@@ -5003,7 +5006,7 @@
         ],
         "topMode": "hardcore",
         "minPull": 3,
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "crystal-enigma",
@@ -5017,7 +5020,7 @@
         ],
         "topMode": "hardcore",
         "minPull": 3,
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "monster-graveyard",
@@ -5031,7 +5034,7 @@
         ],
         "topMode": "hardcore",
         "minPull": 3,
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "sparkling-pools",
@@ -5045,7 +5048,7 @@
         ],
         "topMode": "hardcore",
         "minPull": 3,
-        "status": "pending"
+        "status": "validated native map"
       }
     ],
     "sourceFiles": [
@@ -5072,6 +5075,104 @@
       "data-otservbr-global/monster/quests/soul_war/normal_monsters/many_faces.lua"
     ],
     "limitations": "Mirrored Nightmare vocation transformations are not implemented. Ebb and Flow remains pending: Hazardous Phantom source lacks raceId and CharmsPoints and flood mechanic is not implemented. Remaining source diagnostics do not create or relocate any spawn. Existing HTML preserved byte-for-byte; compression preserves four deployment files and 1 MiB limit. Exact Huntera geometry and counts remain unverified; custom attacks pending. VPS unverified.",
-    "vps": "Unverified"
+    "vps": "Unverified",
+    "htmlCompression": {
+      "before": 1038005,
+      "after": 955837,
+      "htmlBytes": 110509,
+      "sha256": "f54698a6778a44fbb5f3307c2dd5e91200f4f47383bdec387b92cc9e57b954cd",
+      "headroom": 92739,
+      "roundTrip": true
+    },
+    "unsupportedCombat": {
+      "Headpecker": [
+        "headpecker explosion: no supported geometry"
+      ],
+      "Shrieking Cry-Stal": [
+        "energy chain: unsupported spell",
+        "fear: no supported geometry"
+      ],
+      "Sulphur Spouter": [
+        "sulphur spouter wave: no supported geometry"
+      ],
+      "Gore Horn": [
+        "root: no supported geometry"
+      ],
+      "Gorerilla": [
+        "gorerilla large ring: no supported geometry",
+        "gorerilla small ring: no supported geometry"
+      ],
+      "Nighthunter": [
+        "nighthunter wave: no supported geometry"
+      ],
+      "Sabretooth": [
+        "sabretooth wave: no supported geometry"
+      ],
+      "Emerald Tortoise": [
+        "energy chain: unsupported spell",
+        "emerald tortoise large ring: no supported geometry",
+        "emerald tortoise small ring: no supported geometry",
+        "emerald tortoise small explosion: no supported geometry"
+      ],
+      "Mantosaurus": [
+        "mantosaurus ring: unsupported spell"
+      ],
+      "Mercurial Menace": [
+        "mercurial menace ring: no supported geometry"
+      ],
+      "Noxious Ripptor": [
+        "noxious ripptor wave: no supported geometry"
+      ],
+      "Sulphider": [
+        "blast ring: no supported geometry"
+      ],
+      "Undertaker": [
+        "undertaker square explosion: unsupported spell",
+        "root wave: no supported geometry"
+      ],
+      "Knight's Apparition": [
+        "ice chain: unsupported spell"
+      ],
+      "Paladin's Apparition": [
+        "ice chain: unsupported spell"
+      ],
+      "Sorcerer's Apparition": [
+        "ice chain: unsupported spell"
+      ],
+      "Druid's Apparition": [
+        "ice chain: unsupported spell"
+      ],
+      "Distorted Phantom": [
+        "ice chain: unsupported spell",
+        "extended holy chain: unsupported spell"
+      ],
+      "Many Faces": [
+        "extended holy chain: unsupported spell",
+        "destroy magic walls: no supported geometry"
+      ]
+    },
+    "importedCombat": [
+      "Headpecker",
+      "Shrieking Cry-Stal",
+      "Sulphur Spouter",
+      "Hulking Prehemoth",
+      "Gore Horn",
+      "Gorerilla",
+      "Nighthunter",
+      "Sabretooth",
+      "Stalking Stalk",
+      "Emerald Tortoise",
+      "Mantosaurus",
+      "Mercurial Menace",
+      "Noxious Ripptor",
+      "Sulphider",
+      "Undertaker",
+      "Knight's Apparition",
+      "Paladin's Apparition",
+      "Sorcerer's Apparition",
+      "Druid's Apparition",
+      "Distorted Phantom",
+      "Many Faces"
+    ]
   }
 }

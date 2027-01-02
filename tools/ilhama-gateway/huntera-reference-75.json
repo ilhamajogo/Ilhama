@@ -1732,7 +1732,7 @@
           "Many Faces"
         ]
       },
-      "stage": "batch50-native-candidate",
+      "stage": "pending-source-region",
       "referenceMechanic": "Mirror images transform by attacker vocation; implementation pending"
     },
     {
@@ -1760,7 +1760,7 @@
           "Headpecker"
         ]
       },
-      "stage": "batch50-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 74,
@@ -1787,7 +1787,7 @@
           "Nighthunter"
         ]
       },
-      "stage": "batch50-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 75,
@@ -1814,7 +1814,7 @@
           "Sabretooth"
         ]
       },
-      "stage": "batch50-native-candidate"
+      "stage": "validated-native-map"
     }
   ]
 }
