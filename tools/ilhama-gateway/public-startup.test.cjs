@@ -8,7 +8,7 @@ test("Full public gateway starts with durable accounts and latest inventory and 
  let output="";child.stdout.on("data",b=>output+=b);child.stderr.on("data",b=>output+=b);
  t.after(async()=>{if(child.exitCode===null){const ended=once(child,"exit");child.kill();await ended;}fs.rmSync(root,{recursive:true,force:true});});
  const origin="http://127.0.0.1:"+port;let status;for(let i=0;i<120;i++){if(child.exitCode!==null)break;try{const r=await fetch(origin+"/vorvik-world/status",{signal:AbortSignal.timeout(1000)});if(r.ok){status=await r.json();break;}}catch{}await new Promise(r=>setTimeout(r,150));}
- assert.ok(status,"Gateway failed to start: "+output);assert.equal(status.persistentAccounts,true,"Durable accounts unavailable: "+output);assert.equal(status.version,"23-market-inventory-startup-fix");assert.deepEqual(status.features,{inventoryDelete:true,valuables:true,market:true,persistentResources:true});assert.equal(status.valuables.length,3);
+ assert.ok(status,"Gateway failed to start: "+output);assert.equal(status.persistentAccounts,true,"Durable accounts unavailable: "+output);assert.equal(status.version,"24-native-runtime-repair");assert.deepEqual(status.features,{inventoryDelete:true,valuables:true,market:true,persistentResources:true});assert.equal(status.valuables.length,3);
  const res=await fetch(origin+"/vorvik-alpha.js");assert.equal(res.status,200);const script=await res.text();assert.match(script,/storage-delete/);assert.match(script,/renderValuables/);assert.match(script,/renderMarket/);new Function(script);
  assert.ok(fs.existsSync(path.join(data,"vorvik.sqlite")));assert.doesNotMatch(output,/durable storage unavailable/i);
 });

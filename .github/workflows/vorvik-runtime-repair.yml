@@ -1,0 +1,34 @@
+name: VorviK native runtime repair and publication
+on:
+  push:
+    branches: [ilhama-vps-deploy]
+    paths:
+      - tools/ilhama-gateway/repair-native-runtime.cjs
+      - .github/workflows/vorvik-runtime-repair.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/ilhama-gateway
+            data/items/items.xml
+            data-otservbr-global/monster
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --ignore-scripts --no-audit --no-fund
+        working-directory: tools/ilhama-gateway
+      - run: node tools/ilhama-gateway/repair-native-runtime.cjs
+      - run: node --test tools/ilhama-gateway/public-startup.test.cjs tools/ilhama-gateway/inventory-delete.test.cjs tools/ilhama-gateway/market.test.cjs tools/ilhama-gateway/resource-cache.test.cjs tools/ilhama-gateway/published-hunts.test.cjs
+      - name: Publish repaired data only after full startup passes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/ilhama-gateway/native-world.js tools/ilhama-gateway/browser-files.cjs tools/ilhama-gateway/native-runtime-audit.json
+          git diff --cached --quiet || git commit -m "Fix verified native monster references and confirm public startup"
+          git push origin HEAD:ilhama-vps-deploy
