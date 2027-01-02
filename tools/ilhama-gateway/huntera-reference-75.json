@@ -944,7 +944,7 @@
           "Gazer Spectre"
         ]
       },
-      "stage": "batch42-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 42,
@@ -969,7 +969,7 @@
           "Hand of Cursed Fate"
         ]
       },
-      "stage": "batch42-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 43,
@@ -990,7 +990,7 @@
           "Silencer"
         ]
       },
-      "stage": "batch42-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 44,
@@ -1009,7 +1009,7 @@
           "Burster Spectre"
         ]
       },
-      "stage": "batch42-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 45,
