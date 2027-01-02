@@ -13,7 +13,7 @@ const width=bounds.maxX-bounds.minX+1,height=bounds.maxY-bounds.minY+1,origin=[b
 const a=source.indexOf("function vorvikFields(buf)"),b=source.indexOf("function vorvikBitmap(",a);assert.ok(a>=0&&b>a);
 const catalog=new Function("vorvikOutfitByLook",source.slice(a,b)+"\nreturn vorvikAppearanceCatalog;")(new Map());
 const terrain=catalog(fs.readFileSync(appearanceFile),ids,1),key=(x,y)=>x+","+y,unknown=new Set(),tiles=[];
-for(const t of data.tiles){const stack=[...t.inlineItems,...t.items.map(i=>i.id)];let ground=false,solid=!t.attributesFullyDecoded||!!t.houseId;for(const id of stack){const f=terrain[id]?.[0]?.mapFlags;if(!f){unknown.add(id);solid=true;continue;}ground||=f.ground;solid||=f.solid||f.avoid;}tiles.push({x:t.x-origin[0],y:t.y-origin[1],stack,walk:ground&&!solid});}
+for(const t of data.tiles){const stack=[...t.inlineItems,...t.items.map(i=>i.id)];let ground=false,solid=!t.attributesFullyDecoded||!!t.houseId;for(const id of stack){const f=terrain[id]?.[0]?.mapFlags;if(!f){unknown.add(id);solid=true;continue;}ground||=f.ground;solid||=f.solid||f.avoid;}tiles.push({x:t.x-origin[0],y:t.y-origin[1],stack:stack.filter(id=>!!terrain[id]?.[0]?.mapFlags),walk:ground&&!solid});}
 const by=new Map(tiles.map(t=>[key(t.x,t.y),t])),walk=(x,y)=>by.get(key(x,y))?.walk===true;
 function component(start){const q=[start],seen=new Set([key(start.x,start.y)]);for(let i=0;i<q.length;i++)for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=q[i].x+dx,y=q[i].y+dy,k=key(x,y);if(walk(x,y)&&!seen.has(k)){seen.add(k);q.push({x,y});}}return q;}
 const distance=(p,x,y)=>Math.max(Math.abs(p.x+origin[0]-x),Math.abs(p.y+origin[1]-y));
@@ -26,7 +26,7 @@ const markers=[["Templo",entry],["Mercador",nearest(32361,32198)],["Depósito",n
 const portal=nearest(32368,32214);
 const safe=new Set(connected.map(p=>key(p.x,p.y)));for(const t of tiles)t.walk=t.walk&&safe.has(key(t.x,t.y));
 const raw={id:"thais",revision:1,origin,width,height,entry,markers,portal,tiles,unknownIds:[...unknown],mapSha256:mapHash,border:{floor:355,wall:356,color:"#172532"}};
-assert.ok(tiles.length>3000&&markers.every(p=>safe.has(key(p.x,p.y))));
+assert.ok(unknown.size<=100,"Too many unknown city sprites");assert.ok(tiles.length>3000&&markers.every(p=>safe.has(key(p.x,p.y))));
 const pack={encoding:"gzip-json-v1",gzip:zlib.gzipSync(JSON.stringify(raw),{level:9}).toString("base64")};
 let assetFile,asset;
 for(const file of ["native-world.js","central-assets.js"]){const f=path.join(dir,file),old=fs.readFileSync(f,"utf8"),next=old+"\n/* VORVIK_DATA_THAIS_CITY_BEGIN\n"+JSON.stringify(pack)+"\nVORVIK_DATA_THAIS_CITY_END */\n";if(!old.includes("VORVIK_DATA_THAIS_CITY_BEGIN")&&Buffer.byteLength(next)<=1048576){assetFile=f;asset=next;break;}}
