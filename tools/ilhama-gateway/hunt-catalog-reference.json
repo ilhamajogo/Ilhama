@@ -2238,7 +2238,22 @@
         "curated": true,
         "minSpawns": 4,
         "fixedPull": "bold",
-        "status": "registered; extraction pending"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Skeleton": 7,
+            "Ghoul": 10
+          },
+          "walkable": 578,
+          "respawnSeconds": [
+            90
+          ],
+          "origin": [
+            33022,
+            32416,
+            9
+          ]
+        }
       },
       {
         "id": "drefia-warriors",
@@ -2251,7 +2266,22 @@
         "curated": true,
         "minSpawns": 4,
         "fixedPull": "bold",
-        "status": "registered; extraction pending"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Skeleton Warrior": 10,
+            "Demon Skeleton": 6
+          },
+          "walkable": 638,
+          "respawnSeconds": [
+            90
+          ],
+          "origin": [
+            32972,
+            32443,
+            10
+          ]
+        }
       },
       {
         "id": "elder-forest",
@@ -2265,7 +2295,7 @@
         "curated": true,
         "minSpawns": 4,
         "fixedPull": "bold",
-        "status": "registered; extraction pending"
+        "status": "connectivity failed; retry batch 22"
       },
       {
         "id": "elder-forest-roots",
@@ -2277,7 +2307,21 @@
         "curated": true,
         "minSpawns": 4,
         "fixedPull": "bold",
-        "status": "registered; extraction pending"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Leaf Golem": 13
+          },
+          "walkable": 1106,
+          "respawnSeconds": [
+            60
+          ],
+          "origin": [
+            33226,
+            31982,
+            11
+          ]
+        }
       },
       {
         "id": "elder-forest-depths",
@@ -2290,7 +2334,22 @@
         "curated": true,
         "minSpawns": 4,
         "fixedPull": "bold",
-        "status": "registered; extraction pending"
+        "status": "published; validated; VPS unverified",
+        "validatedMap": {
+          "counts": {
+            "Haunted Treeling": 7,
+            "Wilting Leaf Golem": 4
+          },
+          "walkable": 486,
+          "respawnSeconds": [
+            60
+          ],
+          "origin": [
+            33209,
+            31971,
+            10
+          ]
+        }
       }
     ],
     "groups": [
@@ -2334,6 +2393,23 @@
     "selection": "Drefia split into two new candidate regions plus existing crypt. Elder Forest three separate native regions near each other; only Ousado. Elder Forest Fury absent from original monster files and spawn XML; no invented data. Map grouping fallback retains secondary entries if primary missing.",
     "combat": "Forest Fury, Emerald Damselfly, Marsh Stalker source values registered; Forest Fury skill reducer not implemented; existing web visual and AI approximation.",
     "storage": "Repack native maps with gzip level 9 and retain decoded equality verification and 1 MiB deployment cap.",
-    "deployment": "Pending native extraction and automated tests."
+    "deployment": "Four regions published in 0f719ebefa2ce7c8b7a23700854299c9e37ab6c6; 25 tests passed; woodland not validated; VPS unverified."
+  },
+  "nativeMapBatch22": {
+    "maps": [
+      {
+        "id": "elder-forest",
+        "name": "Elder Forest — Bosque",
+        "monsters": [
+          "Forest Fury",
+          "Emerald Damselfly",
+          "Marsh Stalker"
+        ],
+        "fixedPull": "bold",
+        "status": "retry pending"
+      }
+    ],
+    "selection": "Retain original candidate windows; add up to 36 spatially diverse nearby original-source windows anchored on the least frequent required species, including adjacent floors. Preserve all previously published maps. Require every species, original spawn coordinates, connected walkable tiles and runtime validation.",
+    "deployment": "Pending GitHub Actions extraction and validation. VPS unverified."
   }
 }
