@@ -3617,7 +3617,7 @@
     }
   },
   "nativeMapBatch39": {
-    "status": "validated extraction; 1 of 4 maps passed; pending publication checks",
+    "status": "Warzone 3 published; Warzones 4-6 pending",
     "maps": [
       {
         "id": "warzone-3",
@@ -3715,6 +3715,204 @@
       }
     },
     "limitations": "Warzone Ousado/Agressivo/Extremo density proportions are existing VorviK balance, not exact reference counts. Diremaw has no native melee entry and its melee is explicitly disabled. Existing runtime geometry approximations and unsupported custom spells remain. No fabricated spawns. Seacrest source diagnostic included; pending recovery. All four deployment files retain strict size cap.",
+    "vps": "Unverified",
+    "validation": {
+      "run": 53253851218,
+      "publishedCommit": "542929965a1e944c310b61f04faac306ca053db3",
+      "testsPassed": 15,
+      "totalMaps": 94,
+      "visibleHunts": 79,
+      "verifiedNativeSpawns": 1889,
+      "mismatchCount": 0,
+      "assetBytes": [
+        957752,
+        952478
+      ],
+      "headroomBytes": [
+        90824,
+        96098
+      ],
+      "separateRegression": {
+        "run": 53253851209,
+        "result": "failed outdated mode count 265 vs 267; fix prepared"
+      }
+    }
+  },
+  "nativeMapBatch40": {
+    "status": "source recovery prepared; extraction pending",
+    "maps": [
+      {
+        "id": "seacrest-caves",
+        "name": "Seacrest Caves",
+        "monsters": [
+          "Seacrest Serpent"
+        ],
+        "minSpawns": 2,
+        "status": "pending"
+      },
+      {
+        "id": "warzone-4",
+        "name": "Warzone 4",
+        "monsters": [
+          "Chasm Spawn"
+        ],
+        "minSpawns": 2,
+        "group": "warzone-4",
+        "status": "pending"
+      },
+      {
+        "id": "warzone-4-elder-wyrm",
+        "name": "Warzone 4 — Elder Wyrm",
+        "monsters": [
+          "Elder Wyrm"
+        ],
+        "minSpawns": 2,
+        "group": "warzone-4",
+        "status": "pending"
+      },
+      {
+        "id": "warzone-4-mole",
+        "name": "Warzone 4 — Mole",
+        "monsters": [
+          "Mole"
+        ],
+        "minSpawns": 2,
+        "group": "warzone-4",
+        "status": "pending"
+      },
+      {
+        "id": "warzone-4-drillworm",
+        "name": "Warzone 4 — Drillworm",
+        "monsters": [
+          "Drillworm"
+        ],
+        "minSpawns": 2,
+        "group": "warzone-4",
+        "status": "pending"
+      },
+      {
+        "id": "warzone-5",
+        "name": "Warzone 5",
+        "monsters": [
+          "Cave Devourer",
+          "Tunnel Tyrant"
+        ],
+        "minSpawns": 2,
+        "group": "warzone-5",
+        "status": "pending"
+      },
+      {
+        "id": "warzone-5-voltage",
+        "name": "Warzone 5 — High Voltage Elemental",
+        "monsters": [
+          "High Voltage Elemental"
+        ],
+        "minSpawns": 2,
+        "group": "warzone-5",
+        "status": "pending"
+      },
+      {
+        "id": "warzone-6",
+        "name": "Warzone 6",
+        "monsters": [
+          "Diremaw"
+        ],
+        "minSpawns": 2,
+        "group": "warzone-6",
+        "status": "pending"
+      },
+      {
+        "id": "warzone-6-deepworm",
+        "name": "Warzone 6 — Deepworm",
+        "monsters": [
+          "Deepworm"
+        ],
+        "minSpawns": 2,
+        "group": "warzone-6",
+        "status": "pending"
+      }
+    ],
+    "groups": [
+      {
+        "id": "warzone-4",
+        "minPull": 2,
+        "fourPulls": true,
+        "areas": [
+          {
+            "id": "warzone-4",
+            "label": "Chasm Spawn",
+            "monsters": [
+              "Chasm Spawn"
+            ]
+          },
+          {
+            "id": "warzone-4-elder-wyrm",
+            "label": "Elder Wyrm",
+            "monsters": [
+              "Elder Wyrm"
+            ]
+          },
+          {
+            "id": "warzone-4-mole",
+            "label": "Mole",
+            "monsters": [
+              "Mole"
+            ]
+          },
+          {
+            "id": "warzone-4-drillworm",
+            "label": "Drillworm",
+            "monsters": [
+              "Drillworm"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "warzone-5",
+        "minPull": 2,
+        "fourPulls": true,
+        "areas": [
+          {
+            "id": "warzone-5",
+            "label": "Cave Devourer e Tunnel Tyrant",
+            "monsters": [
+              "Cave Devourer",
+              "Tunnel Tyrant"
+            ]
+          },
+          {
+            "id": "warzone-5-voltage",
+            "label": "High Voltage Elemental",
+            "monsters": [
+              "High Voltage Elemental"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "warzone-6",
+        "minPull": 2,
+        "fourPulls": true,
+        "areas": [
+          {
+            "id": "warzone-6",
+            "label": "Diremaw",
+            "monsters": [
+              "Diremaw"
+            ]
+          },
+          {
+            "id": "warzone-6-deepworm",
+            "label": "Deepworm",
+            "monsters": [
+              "Deepworm"
+            ]
+          }
+        ]
+      }
+    ],
+    "limitations": "Seacrest has two original source records, both floor 14, respawn 2578 seconds; strict source coordinates retained, density can coincide at upper modes. Split Warzones require all areas to pass atomically; area names describe species, not exact reference geography. Minimum two original spawns permitted only for listed recovery areas; all geometry, safety, provenance and maximum bounds unchanged. No new spawn invented. Storage cap remains; expansion needed after recovery.",
     "vps": "Unverified"
   }
 }
