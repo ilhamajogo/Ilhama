@@ -6220,7 +6220,7 @@
     }
   },
   "nativeMapBatch54": {
-    "status": "validated extraction; 3 of 3 catalogue hunts passed; pending publication checks",
+    "status": "all three Warzones published; lossless compression validated",
     "maps": [
       {
         "id": "warzone-4",
@@ -6403,6 +6403,47 @@
       }
     ],
     "limitations": "Palette stores repeated original tile stacks and linear tile positions; no terrain or spawn changes. Existing gzip and Brotli encodings remain readable. Every decoded map must round-trip exactly, four-file size caps retained. Pilot workflow now validates and preserves existing packed expanded map. Full no-logout semantics, Ebb and Flow and Mirrored Nightmare remain pending; VPS unverified.",
+    "vps": "Unverified",
+    "validation": {
+      "run": 53321464022,
+      "publishedCommit": "1c5b0500be4afb262d847e1fccb5e6b5c105946f",
+      "testsPassed": 41,
+      "totalMaps": 154,
+      "visibleHunts": 120,
+      "verifiedNativeSpawns": 3284,
+      "mismatchCount": 0,
+      "assetBytes": [
+        911435,
+        907497
+      ],
+      "headroomBytes": [
+        137141,
+        141079
+      ],
+      "pilotWorkflow": {
+        "run": 53321464001,
+        "status": "success"
+      }
+    }
+  },
+  "nativeMapBatch55": {
+    "status": "special hunt source and mechanic preflight prepared; no catalogue publication",
+    "maps": [
+      {
+        "id": "ebb-and-flow",
+        "status": "pending",
+        "source": "data-otservbr-global/world/quest/soul_war/ebb_and_flow",
+        "mechanic": "120-second empty/inundated cycle; safe destination and map differences must be verified",
+        "bestiary": "Hazardous Phantom lacks native raceId and CharmsPoints; must not invent either"
+      },
+      {
+        "id": "mirrored-nightmare",
+        "status": "pending",
+        "source": "data-otservbr-global/monster/quests/soul_war/mirror_image.lua",
+        "mechanic": "Mirror Image attack transform; 70% same vocation, 30% other supported vocation per onPlayerAttack; original onHealthChange callback differs and is audited separately"
+      }
+    ],
+    "limitations": "Offline preflight only. Four supported player vocations, Monk excluded by existing project scope. Both special hunts need runtime wiring, verified source spawns, geometry and complete catalogue checks before publication. Existing 120 hunts and four deployment files unchanged. VPS unverified.",
     "vps": "Unverified"
   }
 }

@@ -1,0 +1,39 @@
+name: VorviK final special hunts preflight
+on:
+  push:
+    branches: [ilhama-vps-deploy]
+    paths:
+      - tools/ilhama-gateway/special-hunt-preflight.cjs
+      - tools/ilhama-gateway/special-hunt-mechanics.cjs
+      - tools/ilhama-gateway/special-hunt-preflight.test.cjs
+      - .github/workflows/vorvik-special-hunts.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    if: github.ref == 'refs/heads/ilhama-vps-deploy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/ilhama-gateway
+            data/items/appearances.dat
+            data-otservbr-global/monster
+            data-otservbr-global/world/otservbr-monster.xml
+            data-otservbr-global/world/quest/soul_war/ebb_and_flow
+            data-otservbr-global/lib/quests/soul_war.lua
+            data-otservbr-global/scripts/creaturescripts/monster/mirror_image_transform.lua
+      - name: Verify special-hunt mechanic fixtures
+        run: node --test tools/ilhama-gateway/special-hunt-preflight.test.cjs
+      - name: Download pinned original map
+        run: curl --fail --location --retry 2 --output /tmp/otservbr.otbm https://github.com/opentibiabr/canary/releases/download/v3.6.1/otservbr.otbm
+      - name: Extract original overlay and spawn candidates without deploying
+        run: node tools/ilhama-gateway/special-hunt-preflight.cjs /tmp/otservbr.otbm /tmp/vorvik-special-hunts/report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vorvik-special-hunts-preflight
+          path: /tmp/vorvik-special-hunts/report.json
+          if-no-files-found: error
