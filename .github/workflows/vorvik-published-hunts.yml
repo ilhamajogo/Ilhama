@@ -4,6 +4,9 @@ on:
     branches: [ilhama-vps-deploy]
     paths:
       - tools/ilhama-gateway/published-hunts.test.cjs
+      - tools/ilhama-gateway/hunt-source-audit.test.cjs
+      - tools/ilhama-gateway/extract-hunt-pilot.cjs
+      - data-otservbr-global/world/otservbr-monster.xml
       - tools/ilhama-gateway/hunt-catalog-reference.json
       - tools/ilhama-gateway/central-assets.js
       - tools/ilhama-gateway/native-world.js
@@ -18,6 +21,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: tools/ilhama-gateway
+          sparse-checkout: |
+            tools/ilhama-gateway
+            data-otservbr-global/world/otservbr-monster.xml
       - name: Validate every published map and catalogue mode
-        run: node --test tools/ilhama-gateway/published-hunts.test.cjs
+        run: node --test tools/ilhama-gateway/published-hunts.test.cjs tools/ilhama-gateway/hunt-source-audit.test.cjs

@@ -2664,5 +2664,11 @@
         "Wilting Leaf Golem": 4
       }
     }
+  },
+  "nativeMapBatch26": {
+    "status": "source provenance check added; execution pending",
+    "scope": "Compare monster name, original position, respawn interval and spawn radius in each published hunt against current repository Canary XML.",
+    "exceptions": "Six Bug & Bat Cave pilot spawn additions explicitly marked vorvik-extra are documented and counted separately; no new spawns or map changes.",
+    "vps": "Public diagnostics URL inaccessible from assistant; deployment and gameplay not confirmed."
   }
 }
