@@ -3740,7 +3740,7 @@
     }
   },
   "nativeMapBatch40": {
-    "status": "validated extraction; 1 of 4 catalogue hunts passed; pending publication checks",
+    "status": "Seacrest Caves published; Warzones 4-6 incomplete and preserved pending",
     "maps": [
       {
         "id": "seacrest-caves",
@@ -3914,6 +3914,100 @@
       }
     ],
     "limitations": "Seacrest has two original source records, both floor 14, respawn 2578 seconds; strict source coordinates retained, density can coincide at upper modes. Split Warzones require all areas to pass atomically; area names describe species, not exact reference geography. Minimum two original spawns permitted only for listed recovery areas; all geometry, safety, provenance and maximum bounds unchanged. No new spawn invented. Storage cap remains; expansion needed after recovery.",
+    "vps": "Unverified",
+    "validation": {
+      "run": 53308917357,
+      "publishedCommit": "aed76334702676a46f3c9a81eb716163289fd34d",
+      "testsPassed": 23,
+      "totalMaps": 95,
+      "visibleHunts": 80,
+      "verifiedNativeSpawns": 1891,
+      "mismatchCount": 0,
+      "assetBytes": [
+        957752,
+        957831
+      ],
+      "headroomBytes": [
+        90824,
+        90745
+      ],
+      "separateRegression": {
+        "run": 53308917373,
+        "result": "7 passed"
+      }
+    }
+  },
+  "nativeMapBatch41": {
+    "status": "four native candidates prepared; extraction pending",
+    "maps": [
+      {
+        "id": "inquisition-battlefield",
+        "name": "Inquisition Battlefield",
+        "monsters": [
+          "Fury",
+          "Hellfire Fighter",
+          "Destroyer",
+          "Nightmare",
+          "Dark Torturer"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "haunted-cellar",
+        "name": "Haunted Cellar",
+        "monsters": [
+          "Ripper Spectre"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "goroma-serpent-caves",
+        "name": "Goroma Serpent Caves",
+        "monsters": [
+          "Serpent Spawn",
+          "Medusa"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "asura-palace",
+        "name": "Asura Palace",
+        "monsters": [
+          "Dawnfire Asura",
+          "Midnight Asura",
+          "Hellspawn",
+          "Frost Flower Asura"
+        ],
+        "status": "pending"
+      }
+    ],
+    "unsupportedCombat": {
+      "Fury": [
+        "fury skill reducer",
+        "speed"
+      ],
+      "Hellfire Fighter": [
+        "firefield",
+        "hellfire fighter soulfire"
+      ],
+      "Dark Torturer": [
+        "dark torturer skill reducer"
+      ],
+      "Ripper Spectre": [
+        "reflects: EARTHDAMAGE 133 percent; native reflection not yet verified"
+      ],
+      "Serpent Spawn": [
+        "outfit",
+        "speed"
+      ],
+      "Dawnfire Asura": [
+        "speed"
+      ],
+      "Midnight Asura": [
+        "speed"
+      ]
+    },
+    "limitations": "Asura Palace bold provisionally retains cautious roster; observed aggressive roster retains all four species. No verified recommended levels or exact reference geometry. Native speed defense supported via existing selfHaste runtime; unsupported custom attacks and Ripper Spectre reflection remain pending. Warzones 4-6 remain pending. Storage caps unchanged.",
     "vps": "Unverified"
   }
 }

@@ -1,89 +1,9 @@
 {
-  "batch": 40,
+  "batch": 41,
   "ids": [
-    "seacrest-caves",
-    "warzone-4",
-    "warzone-5",
-    "warzone-6"
-  ],
-  "groups": [
-    {
-      "id": "warzone-4",
-      "minPull": 2,
-      "fourPulls": true,
-      "areas": [
-        {
-          "id": "warzone-4",
-          "label": "Chasm Spawn",
-          "monsters": [
-            "Chasm Spawn"
-          ]
-        },
-        {
-          "id": "warzone-4-elder-wyrm",
-          "label": "Elder Wyrm",
-          "monsters": [
-            "Elder Wyrm"
-          ]
-        },
-        {
-          "id": "warzone-4-mole",
-          "label": "Mole",
-          "monsters": [
-            "Mole"
-          ]
-        },
-        {
-          "id": "warzone-4-drillworm",
-          "label": "Drillworm",
-          "monsters": [
-            "Drillworm"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "warzone-5",
-      "minPull": 2,
-      "fourPulls": true,
-      "areas": [
-        {
-          "id": "warzone-5",
-          "label": "Cave Devourer e Tunnel Tyrant",
-          "monsters": [
-            "Cave Devourer",
-            "Tunnel Tyrant"
-          ]
-        },
-        {
-          "id": "warzone-5-voltage",
-          "label": "High Voltage Elemental",
-          "monsters": [
-            "High Voltage Elemental"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "warzone-6",
-      "minPull": 2,
-      "fourPulls": true,
-      "areas": [
-        {
-          "id": "warzone-6",
-          "label": "Diremaw",
-          "monsters": [
-            "Diremaw"
-          ]
-        },
-        {
-          "id": "warzone-6-deepworm",
-          "label": "Deepworm",
-          "monsters": [
-            "Deepworm"
-          ]
-        }
-      ]
-    }
+    "inquisition-battlefield",
+    "haunted-cellar",
+    "goroma-serpent-caves",
+    "asura-palace"
   ]
 }
