@@ -400,17 +400,18 @@
       "warzone-1",
       "warzone-2",
       "warzone-3",
+      "seacrest-caves",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
     "legacySpawnsRemoved": 19,
     "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
-    "deployment": "94 physical maps registered; 79 visible hunts. VPS unverified.",
-    "totalHunts": 94,
-    "totalModes": 268,
-    "visibleCatalogueEntries": 79,
-    "visibleCatalogueModes": 234
+    "deployment": "95 physical maps registered; 80 visible hunts. VPS unverified.",
+    "totalHunts": 95,
+    "totalModes": 271,
+    "visibleCatalogueEntries": 80,
+    "visibleCatalogueModes": 237
   },
   "nativeMapBatch5": {
     "maps": [
@@ -3739,7 +3740,7 @@
     }
   },
   "nativeMapBatch40": {
-    "status": "source recovery prepared; extraction pending",
+    "status": "validated extraction; 1 of 4 catalogue hunts passed; pending publication checks",
     "maps": [
       {
         "id": "seacrest-caves",
@@ -3748,7 +3749,7 @@
           "Seacrest Serpent"
         ],
         "minSpawns": 2,
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "warzone-4",
@@ -3758,7 +3759,7 @@
         ],
         "minSpawns": 2,
         "group": "warzone-4",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "warzone-4-elder-wyrm",
@@ -3768,7 +3769,7 @@
         ],
         "minSpawns": 2,
         "group": "warzone-4",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "warzone-4-mole",
@@ -3778,7 +3779,7 @@
         ],
         "minSpawns": 2,
         "group": "warzone-4",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "warzone-4-drillworm",
@@ -3788,7 +3789,7 @@
         ],
         "minSpawns": 2,
         "group": "warzone-4",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "warzone-5",
@@ -3799,7 +3800,7 @@
         ],
         "minSpawns": 2,
         "group": "warzone-5",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "warzone-5-voltage",
@@ -3809,7 +3810,7 @@
         ],
         "minSpawns": 2,
         "group": "warzone-5",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "warzone-6",
@@ -3819,7 +3820,7 @@
         ],
         "minSpawns": 2,
         "group": "warzone-6",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "warzone-6-deepworm",
@@ -3829,7 +3830,7 @@
         ],
         "minSpawns": 2,
         "group": "warzone-6",
-        "status": "pending"
+        "status": "pending source region"
       }
     ],
     "groups": [

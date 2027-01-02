@@ -637,7 +637,7 @@
           "Seacrest Serpent"
         ]
       },
-      "stage": "batch40-source-recovery"
+      "stage": "validated-native-map"
     },
     {
       "order": 29,
@@ -785,7 +785,7 @@
           "Drillworm"
         ]
       },
-      "stage": "batch40-source-recovery"
+      "stage": "pending-source-region"
     },
     {
       "order": 35,
@@ -808,7 +808,7 @@
           "High Voltage Elemental"
         ]
       },
-      "stage": "batch40-source-recovery"
+      "stage": "pending-source-region"
     },
     {
       "order": 36,
@@ -829,7 +829,7 @@
           "Deepworm"
         ]
       },
-      "stage": "batch40-source-recovery"
+      "stage": "pending-source-region"
     },
     {
       "order": 37,
