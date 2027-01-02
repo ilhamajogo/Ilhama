@@ -4166,7 +4166,7 @@
     }
   },
   "nativeMapBatch44": {
-    "status": "validated extraction; 1 of 2 catalogue hunts passed; pending publication checks",
+    "status": "Infernal Gate published; Pits of Inferno remains pending",
     "maps": [
       {
         "id": "pits-of-inferno",
@@ -4330,6 +4330,113 @@
       ]
     },
     "limitations": "Six proposed thematic source-region groups, not verified geographic equivalents. Publish Pits only if all six maps and all 18 species pass original source and connectivity checks. Infernal Gate independent. Native supported haste/slow effects retained; custom conditions remain pending. No invented spawns. Warzones 4-6 still pending. VPS unverified.",
+    "vps": "Unverified",
+    "validation": {
+      "run": 53311308197,
+      "publishedCommit": "e61b3802679c9530a52ddd558e00bbe575db934a",
+      "testsPassed": 27,
+      "totalMaps": 104,
+      "visibleHunts": 89,
+      "verifiedNativeSpawns": 2117,
+      "mismatchCount": 0,
+      "assetBytes": [
+        812238,
+        807457
+      ],
+      "headroomBytes": [
+        236338,
+        241119
+      ],
+      "failedAreas": [
+        "pits-of-inferno",
+        "pits-of-inferno-depths"
+      ]
+    }
+  },
+  "nativeMapBatch45": {
+    "status": "four native candidates prepared; extraction pending",
+    "maps": [
+      {
+        "id": "grounds-of-deceit",
+        "name": "Grounds of Deceit",
+        "monsters": [
+          "Vexclaw",
+          "Grimeleech",
+          "Phantasm",
+          "Nightmare"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "grounds-of-damnation",
+        "name": "Grounds of Damnation",
+        "monsters": [
+          "Vexclaw",
+          "Dark Torturer",
+          "Hellflayer",
+          "Grimeleech"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "halls-of-the-reaper",
+        "name": "Halls of the Reaper",
+        "monsters": [
+          "Grim Reaper"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "grounds-of-fire",
+        "name": "Grounds of Fire",
+        "monsters": [
+          "Hellfire Fighter",
+          "Vexclaw",
+          "Hellhound",
+          "Hellflayer",
+          "Fury",
+          "Grimeleech"
+        ],
+        "status": "pending"
+      }
+    ],
+    "meleeFormula": {
+      "Vexclaw": {
+        "skill": 75,
+        "attack": 150,
+        "damage": 638,
+        "source": "src/items/weapons/weapons.cpp:Weapons::getMaxMeleeDamage"
+      },
+      "Grimeleech": {
+        "skill": 70,
+        "attack": 80,
+        "damage": 320,
+        "source": "src/items/weapons/weapons.cpp:Weapons::getMaxMeleeDamage"
+      }
+    },
+    "unsupportedCombat": {
+      "Vexclaw": [
+        "choking fear drown",
+        "firefield",
+        "energy strike"
+      ],
+      "Grimeleech": [
+        "Additional independent melee attack",
+        "source constant COMBAT_LIFEDRAINDAMAGE; alias validation pending",
+        "source constant COMBAT_LIFEDRAINDAMAGE; alias validation pending",
+        "source constant COMBAT_MANADRAINDAMAGE; alias validation pending",
+        "defense: effect",
+        "defense: effect"
+      ],
+      "Hellflayer": [
+        "mixed-sign melee source minimum 200; damage-only lower bound 0, signed behavior pending",
+        "melee CONDITION_FIRE",
+        "choking fear drown",
+        "warlock skill reducer",
+        "mixed-sign PHYSICALDAMAGE source minimum 300; damage-only lower bound 0"
+      ]
+    },
+    "limitations": "No verified recommended levels or exact Huntera geometry. Runtime density, range and target conventions apply. Mixed-sign source minima use zero lower damage bound until signed behavior is verified; Grimeleech source constants and independent secondary attack pending. Pits of Inferno and Warzones 4-6 remain pending. VPS unverified.",
     "vps": "Unverified"
   }
 }

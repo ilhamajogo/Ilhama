@@ -1,70 +1,9 @@
 {
-  "batch": 44,
+  "batch": 45,
   "ids": [
-    "pits-of-inferno",
-    "infernal-gate"
-  ],
-  "groups": [
-    {
-      "id": "pits-of-inferno",
-      "minPull": 1,
-      "fourPulls": false,
-      "areas": [
-        {
-          "id": "pits-of-inferno",
-          "label": "Salões espectrais",
-          "monsters": [
-            "Phantasm",
-            "Banshee"
-          ]
-        },
-        {
-          "id": "pits-of-inferno-wraiths",
-          "label": "Cripta dos espectros",
-          "monsters": [
-            "Betrayed Wraith",
-            "Hand of Cursed Fate",
-            "Lost Soul"
-          ]
-        },
-        {
-          "id": "pits-of-inferno-plague",
-          "label": "Galerias da praga",
-          "monsters": [
-            "Plaguesmith",
-            "Blightwalker",
-            "Son of Verminor",
-            "Defiler"
-          ]
-        },
-        {
-          "id": "pits-of-inferno-fortress",
-          "label": "Fortaleza infernal",
-          "monsters": [
-            "Dark Torturer",
-            "Destroyer",
-            "Fury"
-          ]
-        },
-        {
-          "id": "pits-of-inferno-fire",
-          "label": "Galerias de fogo",
-          "monsters": [
-            "Hellfire Fighter",
-            "Hellhound",
-            "Demon"
-          ]
-        },
-        {
-          "id": "pits-of-inferno-depths",
-          "label": "Profundezas",
-          "monsters": [
-            "Juggernaut",
-            "Lich",
-            "Undead Dragon"
-          ]
-        }
-      ]
-    }
+    "grounds-of-deceit",
+    "grounds-of-damnation",
+    "halls-of-the-reaper",
+    "grounds-of-fire"
   ]
 }
