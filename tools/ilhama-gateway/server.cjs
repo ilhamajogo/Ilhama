@@ -1383,7 +1383,7 @@ function vorvikRestoreState(p,row){
  p.loot=safeItemMap(p.loot);p.bag=safeItemMap(d.bag);p.depot=safeItemMap(d.depot);vorvik.restorePieceIdentity(p,d.itemSerials,d.ammoCount);vorvik.restoreEquipment(p,d.ammoCount);vorvik.restoreImbuements(p,d.itemImbuements);vorvik.restoreEquipmentTexts(p,d.itemTexts);vorvik.advanceAbsoluteDecay(p,Date.now());p.accountDepot=vorvikStore.accountDepot(row.accountId);p.lookColors=safeLookColors(d.lookColors);p.hp=Math.max(1,Math.min(p.hp,p.maxHp));p.mp=Math.min(p.mp,p.maxMp);p.characterId=row.id;p.accountId=row.accountId;applyVorvikWallet(p,vorvikStore.wallet(row.accountId));const previousLook=p.lookType;p.lookType=effectiveOutfit(p.lookType,p.premiumUntil,Date.now(),p.ownedOffers);p.lookAddons=previousLook===p.lookType&&addonAllowed(d.lookAddons,true,p.lookType,p.ownedOffers)?d.lookAddons:0;p.lookMount=mountAllowed(d.lookMount,p.premiumUntil,true,Date.now(),p.ownedOffers)?d.lookMount:0;if((p.lookAddons||p.lookMount)&&!visualArtAllowed(p.lookType,p.lookAddons,p.lookMount)){p.lookAddons=0;p.lookMount=0;}
 }
 let vorvikStore=null;
-try{vorvikStore=createVorvikStore(process.env.VORVIK_DATA_DIR);}catch(e){console.error("VorviK durable storage unavailable:",e.code||e.name);}
+// The durable store is initialized after the world it uses.
 
 const vorvikArt=createVorvikArt();
 function visualArtAllowed(id,addons,mount){
@@ -1398,6 +1398,7 @@ function visualArtAllowed(id,addons,mount){
  }catch{return false;}
 }
 const vorvik=createVorvikWorld();
+try{vorvikStore=createVorvikStore(process.env.VORVIK_DATA_DIR);}catch(e){console.error("VorviK durable storage unavailable:",e.code||e.name);}
 const vorvikWs=new WebSocketServer({noServer:true,maxPayload:2048,perMessageDeflate:false});
 const vorvikConnections=new Set();
 const vorvikActiveCharacters=new Set(),vorvikDetached=new Map(),VORVIK_RECONNECT_MS=900000,VORVIK_PREMIUM_OFFLINE_MS=43200000;
@@ -1503,7 +1504,7 @@ function vorvikUpgrade(req,socket,head){
 
 const server=http.createServer((req,res)=>{
   const pagePath = req.url.split("?")[0];
-  if(publicMode&&req.method==="GET"&&pagePath==="/vorvik-world/status")return json(res,200,{persistentAccounts:!!vorvikStore,premiumPayments:false,welcomePremiumDays:vorvikStore?VORVIK_WELCOME_PREMIUM_DAYS:0,version:"22-market-valiosos-1",valuables:vorvikValuables,outfits:vorvikStarterOutfits,allOutfits:vorvikAllOutfits,mounts:vorvikMounts,shop:vorvikShopOffers,goldPerVC:VORVIK_GOLD_PER_VC,visualTest:vorvikVisualTest});
+  if(publicMode&&req.method==="GET"&&pagePath==="/vorvik-world/status")return json(res,200,{persistentAccounts:!!vorvikStore,premiumPayments:false,welcomePremiumDays:vorvikStore?VORVIK_WELCOME_PREMIUM_DAYS:0,version:"23-market-inventory-startup-fix",features:{inventoryDelete:true,valuables:true,market:true,persistentResources:true},valuables:vorvikValuables,outfits:vorvikStarterOutfits,allOutfits:vorvikAllOutfits,mounts:vorvikMounts,shop:vorvikShopOffers,goldPerVC:VORVIK_GOLD_PER_VC,visualTest:vorvikVisualTest});
 
 
 
