@@ -1,9 +1,12 @@
 {
-  "batch": 47,
+  "batch": 48,
   "ids": [
-    "lion-bastion",
-    "cobra-bastion",
-    "hell-hub",
-    "grounds-of-undeath"
+    "marapur-naga",
+    "netherworld",
+    "summer-court",
+    "winter-court",
+    "catacombs",
+    "ice-library",
+    "fire-library"
   ]
 }

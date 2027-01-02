@@ -4545,7 +4545,7 @@
     }
   },
   "nativeMapBatch47": {
-    "status": "validated extraction; 3 of 4 catalogue hunts passed; pending publication checks",
+    "status": "three native maps published; Lion Bastion pending",
     "maps": [
       {
         "id": "lion-bastion",
@@ -4612,6 +4612,123 @@
       ]
     },
     "limitations": "Lion Bastion Awesome replaces Extremo at tier 4, retains observed roster; lower tiers use provisional density fractions and same species. Chicken source nonhostile, no melee or ranged attacks. Usurper Archer has no melee entry. Custom chain effects and source attacks without explicit geometry remain pending. Pits of Inferno and Warzones 4-6 pending. VPS unverified.",
+    "vps": "Unverified",
+    "publishedCommit": "073b1aacbc39029a144143639ef8bca7d52d2ec4"
+  },
+  "nativeMapBatch48": {
+    "status": "seven native candidates prepared; source import and extraction pending",
+    "maps": [
+      {
+        "id": "marapur-naga",
+        "name": "Marapur Naga",
+        "monsters": [
+          "Naga Archer",
+          "Naga Warrior",
+          "Makara"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "netherworld",
+        "name": "Netherworld",
+        "monsters": [
+          "Flimsy Lost Soul",
+          "Mean Lost Soul",
+          "Freakish Lost Soul"
+        ],
+        "topMode": "hardcore",
+        "minPull": 3,
+        "status": "pending"
+      },
+      {
+        "id": "summer-court",
+        "name": "Summer Court",
+        "monsters": [
+          "Crazed Summer Rearguard",
+          "Crazed Summer Vanguard",
+          "Arachnophobica",
+          "Insane Siren",
+          "Thanatursus"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "winter-court",
+        "name": "Winter Court",
+        "monsters": [
+          "Crazed Winter Rearguard",
+          "Crazed Winter Vanguard",
+          "Soul-Broken Harbinger",
+          "Arachnophobica",
+          "Thanatursus"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "catacombs",
+        "name": "Catacombs",
+        "monsters": [
+          "Hellspawn",
+          "Grim Reaper",
+          "Demon",
+          "Destroyer",
+          "Dark Torturer",
+          "Juggernaut"
+        ],
+        "topMode": "hardcore",
+        "minPull": 2,
+        "status": "pending"
+      },
+      {
+        "id": "ice-library",
+        "name": "Ice Library",
+        "monsters": [
+          "Animated Feather",
+          "Icecold Book",
+          "Squid Warden"
+        ],
+        "topMode": "hardcore",
+        "minPull": 2,
+        "status": "pending"
+      },
+      {
+        "id": "fire-library",
+        "name": "Fire Library",
+        "monsters": [
+          "Burning Book",
+          "Rage Squid",
+          "Guardian of Tales",
+          "Ink Blob"
+        ],
+        "topMode": "hardcore",
+        "minPull": 2,
+        "status": "pending"
+      }
+    ],
+    "sourceFiles": [
+      "data-otservbr-global/monster/amphibics/makara.lua",
+      "data-otservbr-global/monster/humanoids/crazed_summer_rearguard.lua",
+      "data-otservbr-global/monster/humanoids/crazed_summer_vanguard.lua",
+      "data-otservbr-global/monster/humanoids/crazed_winter_rearguard.lua",
+      "data-otservbr-global/monster/humanoids/crazed_winter_vanguard.lua",
+      "data-otservbr-global/monster/humanoids/insane_siren.lua",
+      "data-otservbr-global/monster/humanoids/soul-broken_harbinger.lua",
+      "data-otservbr-global/monster/magicals/animated_feather.lua",
+      "data-otservbr-global/monster/magicals/arachnophobica.lua",
+      "data-otservbr-global/monster/magicals/burning_book.lua",
+      "data-otservbr-global/monster/magicals/guardian_of_tales.lua",
+      "data-otservbr-global/monster/magicals/icecold_book.lua",
+      "data-otservbr-global/monster/magicals/rage_squid.lua",
+      "data-otservbr-global/monster/magicals/squid_warden.lua",
+      "data-otservbr-global/monster/magicals/thanatursus.lua",
+      "data-otservbr-global/monster/reptiles/naga_archer.lua",
+      "data-otservbr-global/monster/reptiles/naga_warrior.lua",
+      "data-otservbr-global/monster/slimes/ink_blob.lua",
+      "data-otservbr-global/monster/undeads/flimsy_lost_soul.lua",
+      "data-otservbr-global/monster/undeads/freakish_lost_soul.lua",
+      "data-otservbr-global/monster/undeads/mean_lost_soul.lua"
+    ],
+    "limitations": "Hardcore is a fifth density tier only for reference hunts specifying it, with Extremo retained as tier 4; existing hunts retain their modes. Density ratios and intermediate Catacombs rosters are provisional VorviK balancing choices, not verified screenshot counts. Unsupported Lua spells and source reflection are logged rather than invented. Single-floor candidates must pass original source and connectivity audits. Lion Bastion, Pits of Inferno and Warzones 4-6 remain pending. VPS unverified.",
     "vps": "Unverified"
   }
 }
