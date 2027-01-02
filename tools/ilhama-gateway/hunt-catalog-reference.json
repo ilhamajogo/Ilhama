@@ -4824,7 +4824,7 @@
     }
   },
   "nativeMapBatch49": {
-    "status": "validated extraction; 5 of 5 catalogue hunts passed; pending publication checks",
+    "status": "all five native maps published",
     "maps": [
       {
         "id": "nimmersatt-dragons",
@@ -4968,6 +4968,110 @@
       "Cloak of Terror",
       "Courage Leech",
       "Vibrant Phantom"
-    ]
+    ],
+    "validation": {
+      "run": 53316649555,
+      "publishedCommit": "d212a7f55ddb1767e2da26c14bf88eff68f53a4b",
+      "testsPassed": 32,
+      "totalMaps": 126,
+      "visibleHunts": 111,
+      "verifiedNativeSpawns": 2752,
+      "mismatchCount": 0,
+      "assetBytes": [
+        916212,
+        911461
+      ],
+      "headroomBytes": [
+        132364,
+        137115
+      ]
+    }
+  },
+  "nativeMapBatch50": {
+    "status": "four native candidates and lossless HTML compression prepared; validation pending",
+    "maps": [
+      {
+        "id": "mirrored-nightmare",
+        "name": "Mirrored Nightmare",
+        "monsters": [
+          "Knight's Apparition",
+          "Paladin's Apparition",
+          "Sorcerer's Apparition",
+          "Druid's Apparition",
+          "Distorted Phantom",
+          "Many Faces"
+        ],
+        "topMode": "hardcore",
+        "minPull": 3,
+        "status": "pending"
+      },
+      {
+        "id": "crystal-enigma",
+        "name": "Crystal Enigma",
+        "monsters": [
+          "Noxious Ripptor",
+          "Mercurial Menace",
+          "Mantosaurus",
+          "Shrieking Cry-Stal",
+          "Headpecker"
+        ],
+        "topMode": "hardcore",
+        "minPull": 3,
+        "status": "pending"
+      },
+      {
+        "id": "monster-graveyard",
+        "name": "Monster Graveyard",
+        "monsters": [
+          "Sulphur Spouter",
+          "Undertaker",
+          "Sulphider",
+          "Stalking Stalk",
+          "Nighthunter"
+        ],
+        "topMode": "hardcore",
+        "minPull": 3,
+        "status": "pending"
+      },
+      {
+        "id": "sparkling-pools",
+        "name": "Sparkling Pools",
+        "monsters": [
+          "Gore Horn",
+          "Hulking Prehemoth",
+          "Gorerilla",
+          "Emerald Tortoise",
+          "Sabretooth"
+        ],
+        "topMode": "hardcore",
+        "minPull": 3,
+        "status": "pending"
+      }
+    ],
+    "sourceFiles": [
+      "data-otservbr-global/monster/birds/headpecker.lua",
+      "data-otservbr-global/monster/constructs/shrieking_cry-stal.lua",
+      "data-otservbr-global/monster/elementals/sulphur_spouter.lua",
+      "data-otservbr-global/monster/giants/hulking_prehemoth.lua",
+      "data-otservbr-global/monster/mammals/gore_horn.lua",
+      "data-otservbr-global/monster/mammals/gorerilla.lua",
+      "data-otservbr-global/monster/mammals/nighthunter.lua",
+      "data-otservbr-global/monster/mammals/sabretooth.lua",
+      "data-otservbr-global/monster/plants/stalking_stalk.lua",
+      "data-otservbr-global/monster/reptiles/emerald_tortoise.lua",
+      "data-otservbr-global/monster/reptiles/mantosaurus.lua",
+      "data-otservbr-global/monster/reptiles/mercurial_menace.lua",
+      "data-otservbr-global/monster/reptiles/noxious_ripptor.lua",
+      "data-otservbr-global/monster/vermins/sulphider.lua",
+      "data-otservbr-global/monster/vermins/undertaker.lua",
+      "data-otservbr-global/monster/quests/soul_war/normal_monsters/knight's_apparition.lua",
+      "data-otservbr-global/monster/quests/soul_war/normal_monsters/paladin's_apparition.lua",
+      "data-otservbr-global/monster/quests/soul_war/normal_monsters/sorcerer's_apparition.lua",
+      "data-otservbr-global/monster/quests/soul_war/normal_monsters/druid's_apparition.lua",
+      "data-otservbr-global/monster/quests/soul_war/normal_monsters/distorted_phantom.lua",
+      "data-otservbr-global/monster/quests/soul_war/normal_monsters/many_faces.lua"
+    ],
+    "limitations": "Mirrored Nightmare vocation transformations are not implemented. Ebb and Flow remains pending: Hazardous Phantom source lacks raceId and CharmsPoints and flood mechanic is not implemented. Remaining source diagnostics do not create or relocate any spawn. Existing HTML preserved byte-for-byte; compression preserves four deployment files and 1 MiB limit. Exact Huntera geometry and counts remain unverified; custom attacks pending. VPS unverified.",
+    "vps": "Unverified"
   }
 }

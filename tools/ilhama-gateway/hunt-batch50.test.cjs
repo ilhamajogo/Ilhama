@@ -1,0 +1,13 @@
+"use strict";
+const fs=require("node:fs"),path=require("node:path"),test=require("node:test"),assert=require("node:assert/strict"),crypto=require("node:crypto");
+test("Batch 50 preserves all source species and Hardcore mode boundaries",()=>{
+ const read=f=>fs.readFileSync(path.join(__dirname,f),"utf8"),s=read("server.cjs").split("\n"),parse=p=>JSON.parse(s.find(l=>l.startsWith(p)).slice(p.length,-1)),specs=parse("const vorvikExtraHuntSpecs="),combat=parse("const vorvikPilotCombat="),refs=JSON.parse(read("huntera-reference-75.json")).hunts,audit=JSON.parse(read("hunt-catalog-reference.json")).nativeMapBatch50;
+ const f=new Function(s.filter(l=>l.startsWith("const vorvikPullModes=")||l.startsWith("function vorvikPullSpawns(")).join("\n")+"\nreturn {vorvikPullSpawns,vorvikPullModes};")();
+ const sourceNames=new Set(audit.importedCombat);assert.equal(sourceNames.size,21);assert.equal(combat["Hulking Prehemoth"].damage,1250);assert.equal(combat["Noxious Ripptor"].damage,1350);assert.equal(combat["Many Faces"].damage,1300);
+ for(const id of ["mirrored-nightmare","crystal-enigma","monster-graveyard","sparkling-pools"]){const ref=refs.find(x=>x.id===id),spec=specs.find(x=>x.id===id);assert.ok(ref);for(const name of ref.monsters){assert.ok(sourceNames.has(name));assert.ok(combat[name]?.source?.endsWith(".lua"),name);}if(!spec){assert.notEqual(ref.stage,"validated-native-map");continue;}assert.deepEqual(spec.monsters,ref.monsters);const raw=spec.monsters.flatMap(name=>Array.from({length:5},(_,i)=>({name,i}))),pull=m=>f.vorvikPullSpawns(raw,m,spec.tiers,spec.fourPulls,spec.fixedPull,spec.minPull,spec.topMode);assert.deepEqual(f.vorvikPullModes.filter(([m])=>pull(m).length).map(([m])=>m),ref.modes);for(const [mode,names] of Object.entries(ref.observed))assert.deepEqual([...new Set(pull(mode).map(m=>m.name))].sort(),names.slice().sort());assert.equal(pull("hardcore").length,raw.length);}
+ assert.ok(refs.find(x=>x.id==="mirrored-nightmare").referenceMechanic.includes("pending"));assert.notEqual(refs.find(x=>x.id==="ebb-and-flow").stage,"validated-native-map");
+});
+test("Packed HTML is identical to editable source and original digest",()=>{
+ const read=f=>fs.readFileSync(path.join(__dirname,f),"utf8"),server=read("server.cjs"),html=read("vorvik-html-source.html"),line=server.split("\n").find(l=>l.startsWith("const vorvikHtml=")),restored=new Function("require","Buffer",line+"\nreturn vorvikHtml;")(require,Buffer),audit=JSON.parse(read("hunt-catalog-reference.json")).nativeMapBatch50.htmlCompression;
+ assert.equal(restored,html);assert.equal(crypto.createHash("sha256").update(html).digest("hex"),audit.sha256);assert.ok(audit.after<audit.before);assert.ok(Buffer.byteLength(server)<=1048576);
+});
