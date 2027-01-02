@@ -1,0 +1,20 @@
+name: VorviK first-access persistent resource cache
+on:
+  push:
+    branches: [ilhama-vps-deploy]
+    paths:
+      - tools/ilhama-gateway/server.cjs
+      - tools/ilhama-gateway/resource-cache.test.cjs
+      - .github/workflows/vorvik-resource-cache.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cache:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/ilhama-gateway
+      - run: node --check tools/ilhama-gateway/server.cjs
+      - run: node --test tools/ilhama-gateway/resource-cache.test.cjs
