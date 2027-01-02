@@ -658,7 +658,7 @@
           "Draken Spellweaver"
         ]
       },
-      "stage": "batch38-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 30,
@@ -685,7 +685,7 @@
           "Efreet"
         ]
       },
-      "stage": "batch38-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 31,
@@ -710,7 +710,7 @@
           "Stone Devourer"
         ]
       },
-      "stage": "batch38-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 32,
@@ -735,7 +735,7 @@
           "Lava Golem"
         ]
       },
-      "stage": "batch38-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 33,
