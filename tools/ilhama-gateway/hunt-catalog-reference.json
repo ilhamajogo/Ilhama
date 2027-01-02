@@ -2714,7 +2714,7 @@
     }
   },
   "nativeMapBatch29": {
-    "status": "validated extraction; 3 of 4 maps passed; pending publication checks",
+    "status": "published three validated native maps; Lizard Steppe pending",
     "referenceCount": 75,
     "screenCount": 82,
     "maps": [
@@ -2791,6 +2791,52 @@
       ]
     },
     "limitations": "Native base combat only; unsupported custom attacks/utility and defense effects pending. Aggro radius and area targeting use existing runtime conventions. Original coordinates search worldwide by actual XML records; exact Huntera geography not verified. No recommended levels shown; null until validated.",
+    "vps": "Unverified",
+    "validation": {
+      "run": 53239998364,
+      "publishedCommit": "6ee64129c13e7a1e22176069a6f6996987e71544",
+      "testsPassed": 5,
+      "totalMaps": 63,
+      "visibleHunts": 50,
+      "verifiedNativeSpawns": 1158,
+      "mismatchCount": 0,
+      "assetBytes": 1000325,
+      "headroomBytes": 48251
+    }
+  },
+  "nativeMapBatch30": {
+    "status": "split-source group prepared; extraction pending",
+    "reason": "No single candidate contained all five original source species in batch 29.",
+    "scope": "Three original-map regions grouped under one Lizard Steppe catalogue entry. No fabricated spawns; all three areas required for atomic publication. Terrain labels describe proposed areas, not independently verified geography.",
+    "maps": [
+      {
+        "id": "lizard-steppe",
+        "name": "Lizard Steppe",
+        "monsters": [
+          "Lizard Sentinel",
+          "Lizard Templar",
+          "Lizard Snakecharmer"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "lizard-steppe-caimans",
+        "name": "Lizard Steppe — Caimans",
+        "monsters": [
+          "Killer Caiman"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "lizard-steppe-zaoguns",
+        "name": "Lizard Steppe — Zaoguns",
+        "monsters": [
+          "Lizard Zaogun"
+        ],
+        "status": "pending"
+      }
+    ],
+    "limitations": "Mode density uses existing runtime logic. Exact Huntera area geometry and level not visible. Existing 1 MiB per-file deployment limit enforced.",
     "vps": "Unverified"
   }
 }
