@@ -1,9 +1,9 @@
 {
-  "batch": 36,
+  "batch": 37,
   "ids": [
-    "factory-quarter",
-    "corrupted-terraces",
-    "hyaena-lairs",
-    "lion-sanctum"
+    "behemoth-quarry",
+    "magician-quarter",
+    "banuta-ruins",
+    "seacrest-caves"
   ]
 }

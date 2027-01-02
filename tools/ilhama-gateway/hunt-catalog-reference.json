@@ -3296,7 +3296,7 @@
     }
   },
   "nativeMapBatch36": {
-    "status": "validated extraction; 4 of 4 maps passed; pending publication checks",
+    "status": "all four native maps published",
     "maps": [
       {
         "id": "factory-quarter",
@@ -3355,6 +3355,100 @@
       ]
     },
     "limitations": "No verified recommended levels or exact Huntera map geometry. All observed cautious roster species retained across three density modes. Runtime range and targeting conventions apply. White Lion explicit zero-chance melee and holy attacks preserved; other custom effects pending. No fabricated spawns.",
+    "vps": "Unverified",
+    "validation": {
+      "run": 53247723336,
+      "publishedCommit": "92bb375deb2a61e059db773f1335daf780ab03e8",
+      "testsPassed": 12,
+      "totalMaps": 86,
+      "visibleHunts": 71,
+      "verifiedNativeSpawns": 1666,
+      "mismatchCount": 0,
+      "assetBytes": [
+        906994,
+        901695
+      ],
+      "headroomBytes": [
+        141582,
+        146881
+      ]
+    }
+  },
+  "nativeMapBatch37": {
+    "status": "four native candidates prepared; extraction pending",
+    "maps": [
+      {
+        "id": "behemoth-quarry",
+        "name": "Behemoth Quarry",
+        "monsters": [
+          "Behemoth"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "magician-quarter",
+        "name": "Magician Quarter",
+        "monsters": [
+          "Hellspawn",
+          "Plaguesmith"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "banuta-ruins",
+        "name": "Banuta Ruins",
+        "monsters": [
+          "Hydra",
+          "Eternal Guardian",
+          "Medusa"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "seacrest-caves",
+        "name": "Seacrest Caves",
+        "monsters": [
+          "Seacrest Serpent"
+        ],
+        "status": "pending"
+      }
+    ],
+    "meleeFormula": {
+      "Seacrest Serpent": {
+        "skill": 120,
+        "attack": 82,
+        "damage": 533,
+        "source": "src/items/weapons/weapons.cpp:Weapons::getMaxMeleeDamage"
+      }
+    },
+    "unsupportedCombat": {
+      "Behemoth": [
+        "defense: speed"
+      ],
+      "Hellspawn": [
+        "combat COMBAT_FIREDAMAGE",
+        "hellspawn soulfire",
+        "defense: speed"
+      ],
+      "Plaguesmith": [
+        "plaguesmith wave",
+        "speed",
+        "defense: speed"
+      ],
+      "Hydra": [
+        "speed",
+        "combat COMBAT_ICEDAMAGE"
+      ],
+      "Medusa": [
+        "speed",
+        "outfit"
+      ],
+      "Seacrest Serpent": [
+        "seacrest serpent wave",
+        "defense: melee"
+      ]
+    },
+    "limitations": "No verified recommended levels or exact Huntera map geometry. All observed cautious roster species retained across three density modes. Runtime range and targeting conventions apply; source attacks without explicit supported geometry and custom effects pending. No fabricated spawns.",
     "vps": "Unverified"
   }
 }
