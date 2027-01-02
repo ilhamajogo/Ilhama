@@ -3476,7 +3476,7 @@
     }
   },
   "nativeMapBatch38": {
-    "status": "validated extraction; 4 of 4 maps passed; pending publication checks",
+    "status": "all four native maps published",
     "maps": [
       {
         "id": "draken-walls",
@@ -3596,6 +3596,124 @@
       ]
     },
     "limitations": "No verified recommended levels or exact Huntera map geometry. Warzones exclude cautious and use existing density proportions 2/4, 3/4, 4/4; these are VorviK balancing choices, not observed counts. Runtime range/area targeting conventions apply; custom effects pending. Seacrest Caves remains pending source search.",
+    "vps": "Unverified",
+    "validation": {
+      "run": 53253452912,
+      "publishedCommit": "60593464c65ed3cd49ed9f4907b9411e7314a60c",
+      "testsPassed": 14,
+      "totalMaps": 93,
+      "visibleHunts": 78,
+      "verifiedNativeSpawns": 1857,
+      "mismatchCount": 0,
+      "assetBytes": [
+        947113,
+        948137
+      ],
+      "headroomBytes": [
+        101463,
+        100439
+      ]
+    }
+  },
+  "nativeMapBatch39": {
+    "status": "four native candidates prepared; extraction pending",
+    "maps": [
+      {
+        "id": "warzone-3",
+        "name": "Warzone 3",
+        "monsters": [
+          "Ironblight",
+          "Lost Berserker",
+          "Orewalker",
+          "Cliff Strider"
+        ],
+        "minPull": 2,
+        "fourPulls": true,
+        "status": "pending"
+      },
+      {
+        "id": "warzone-4",
+        "name": "Warzone 4",
+        "monsters": [
+          "Chasm Spawn",
+          "Elder Wyrm",
+          "Mole",
+          "Drillworm"
+        ],
+        "minPull": 2,
+        "fourPulls": true,
+        "status": "pending"
+      },
+      {
+        "id": "warzone-5",
+        "name": "Warzone 5",
+        "monsters": [
+          "Cave Devourer",
+          "Tunnel Tyrant",
+          "High Voltage Elemental"
+        ],
+        "minPull": 2,
+        "fourPulls": true,
+        "status": "pending"
+      },
+      {
+        "id": "warzone-6",
+        "name": "Warzone 6",
+        "monsters": [
+          "Diremaw",
+          "Deepworm"
+        ],
+        "minPull": 2,
+        "fourPulls": true,
+        "status": "pending"
+      }
+    ],
+    "unsupportedCombat": {
+      "Ironblight": [
+        "condition CONDITION_POISON",
+        "speed",
+        "defense: invisible"
+      ],
+      "Orewalker": [
+        "orewalker wave",
+        "condition CONDITION_POISON",
+        "speed"
+      ],
+      "Cliff Strider": [
+        "cliff strider skill reducer",
+        "cliff strider electrify"
+      ],
+      "Chasm Spawn": [
+        "explosion rune",
+        "stone shower rune"
+      ],
+      "Elder Wyrm": [
+        "elder wyrm wave"
+      ],
+      "Drillworm": [
+        "speed"
+      ],
+      "Cave Devourer": [
+        "stalagmite rune",
+        "stone shower rune"
+      ],
+      "Tunnel Tyrant": [
+        "stalagmite rune",
+        "stone shower rune"
+      ],
+      "Diremaw": [
+        "condition CONDITION_POISON"
+      ]
+    },
+    "meleeFormula": {
+      "High Voltage Elemental": {
+        "skill": 66,
+        "attack": 70,
+        "damage": 266,
+        "source": "src/items/weapons/weapons.cpp:Weapons::getMaxMeleeDamage"
+      }
+    },
+    "limitations": "Warzone Ousado/Agressivo/Extremo density proportions are existing VorviK balance, not exact reference counts. Diremaw has no native melee entry and its melee is explicitly disabled. Existing runtime geometry approximations and unsupported custom spells remain. No fabricated spawns. Seacrest source diagnostic included; pending recovery. All four deployment files retain strict size cap.",
     "vps": "Unverified"
   }
 }
