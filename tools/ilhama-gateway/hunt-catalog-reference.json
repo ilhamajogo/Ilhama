@@ -4123,12 +4123,38 @@
     }
   },
   "nativeMapBatch43": {
-    "status": "lossless storage migration prepared; validation pending",
+    "status": "lossless migration validated; publication checks pending",
     "limitations": "No new hunt in migration. Original four-file 1 MiB deployment bounds retained. Pilot and Rat Cellars packed with existing gzip-json-v1 static decoder; per-map Brotli chosen only when smaller than gzip, original decoded map exact equality required. No data or provenance removed. VPS verification pending.",
     "beforeBytes": [
       1003338,
       1003150
     ],
-    "vps": "Unverified"
+    "vps": "Unverified",
+    "validation": {
+      "before": [
+        1003338,
+        1003150
+      ],
+      "after": [
+        804446,
+        804503
+      ],
+      "stats": {
+        "HUNT_PILOT": {
+          "before": 116153,
+          "after": 9773
+        },
+        "HUNT_RAT_CELLARS": {
+          "before": 133178,
+          "after": 13317
+        }
+      },
+      "maps": 101,
+      "brotli": 101,
+      "headroom": [
+        244130,
+        244073
+      ]
+    }
   }
 }
