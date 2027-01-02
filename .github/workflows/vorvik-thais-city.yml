@@ -1,0 +1,45 @@
+name: VorviK original Thais city
+on:
+  push:
+    branches: [ilhama-vps-deploy]
+    paths:
+      - tools/ilhama-gateway/import-thais.cjs
+      - .github/workflows/vorvik-thais-city.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.ref == 'refs/heads/ilhama-vps-deploy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/ilhama-gateway
+            data/items/appearances.dat
+            data-otservbr-global/world/otservbr-npc.xml
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Download pinned Canary map
+        run: curl --fail --location --retry 2 --output /tmp/otservbr.otbm https://github.com/opentibiabr/canary/releases/download/v3.6.1/otservbr.otbm
+      - name: Import and validate city terrain and connectivity
+        run: node tools/ilhama-gateway/import-thais.cjs /tmp/otservbr.otbm data/items/appearances.dat data-otservbr-global/world/otservbr-npc.xml
+      - name: Validate gateway and browser code
+        run: |
+          node --check tools/ilhama-gateway/server.cjs
+          node --check tools/ilhama-gateway/native-world.js
+          node --check tools/ilhama-gateway/central-assets.js
+      - run: npm install --ignore-scripts --no-audit --no-fund
+        working-directory: tools/ilhama-gateway
+      - name: Run startup and feature regression tests
+        run: node --test tools/ilhama-gateway/public-startup.test.cjs tools/ilhama-gateway/market.test.cjs tools/ilhama-gateway/inventory-delete.test.cjs tools/ilhama-gateway/scene-loading.test.cjs tools/ilhama-gateway/resource-cache.test.cjs
+      - name: Publish validated city atomically
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/ilhama-gateway/server.cjs tools/ilhama-gateway/native-world.js tools/ilhama-gateway/central-assets.js
+          git commit -m "City: publish validated original Thais surface"
+          git push origin HEAD:ilhama-vps-deploy
