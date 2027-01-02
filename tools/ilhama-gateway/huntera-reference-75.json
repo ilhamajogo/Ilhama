@@ -492,7 +492,7 @@
           "War Golem"
         ]
       },
-      "stage": "batch36-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 22,
@@ -511,7 +511,7 @@
           "Lizard Chosen"
         ]
       },
-      "stage": "batch36-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 23,
@@ -532,7 +532,7 @@
           "Werehyaena Shaman"
         ]
       },
-      "stage": "batch36-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 24,
@@ -555,7 +555,7 @@
           "White Lion"
         ]
       },
-      "stage": "batch36-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 25,
