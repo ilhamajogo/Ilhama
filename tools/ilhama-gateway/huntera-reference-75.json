@@ -574,7 +574,7 @@
           "Behemoth"
         ]
       },
-      "stage": "batch37-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 26,
@@ -595,7 +595,7 @@
           "Plaguesmith"
         ]
       },
-      "stage": "batch37-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 27,
@@ -618,7 +618,7 @@
           "Medusa"
         ]
       },
-      "stage": "batch37-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 28,
@@ -637,7 +637,7 @@
           "Seacrest Serpent"
         ]
       },
-      "stage": "batch37-native-candidate"
+      "stage": "pending-source-region"
     },
     {
       "order": 29,
