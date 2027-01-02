@@ -380,17 +380,21 @@
       "yalahar-bog",
       "giant-spider-cavern",
       "the-deep",
+      "hero-fortress",
+      "lower-spike",
+      "wyrm-caverns",
+      "zao-stronghold",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
     "legacySpawnsRemoved": 19,
     "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
-    "deployment": "74 physical maps registered; 59 visible hunts. VPS unverified.",
-    "totalHunts": 74,
-    "totalModes": 208,
-    "visibleCatalogueEntries": 59,
-    "visibleCatalogueModes": 174
+    "deployment": "78 physical maps registered; 63 visible hunts. VPS unverified.",
+    "totalHunts": 78,
+    "totalModes": 220,
+    "visibleCatalogueEntries": 63,
+    "visibleCatalogueModes": 186
   },
   "nativeMapBatch5": {
     "maps": [
@@ -3061,7 +3065,7 @@
     }
   },
   "nativeMapBatch34": {
-    "status": "four native candidates prepared; extraction pending",
+    "status": "validated extraction; 4 of 4 maps passed; pending publication checks",
     "maps": [
       {
         "id": "hero-fortress",
@@ -3069,7 +3073,7 @@
         "monsters": [
           "Hero"
         ],
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "lower-spike",
@@ -3079,7 +3083,7 @@
           "Massive Fire Elemental",
           "Dragon Lord"
         ],
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "wyrm-caverns",
@@ -3087,7 +3091,7 @@
         "monsters": [
           "Wyrm"
         ],
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "zao-stronghold",
@@ -3097,7 +3101,7 @@
           "Lizard Dragon Priest",
           "Lizard High Guard"
         ],
-        "status": "pending"
+        "status": "validated native map"
       }
     ],
     "unsupportedCombat": {

@@ -320,7 +320,7 @@
           "Hero"
         ]
       },
-      "stage": "batch34-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 14,
@@ -343,7 +343,7 @@
           "Dragon Lord"
         ]
       },
-      "stage": "batch34-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 15,
@@ -362,7 +362,7 @@
           "Wyrm"
         ]
       },
-      "stage": "batch34-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 16,
@@ -385,7 +385,7 @@
           "Lizard High Guard"
         ]
       },
-      "stage": "batch34-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 17,
