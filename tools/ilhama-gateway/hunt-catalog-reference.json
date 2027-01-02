@@ -2406,10 +2406,43 @@
           "Marsh Stalker"
         ],
         "fixedPull": "bold",
-        "status": "retry pending"
+        "status": "not published; 27 candidates rejected"
       }
     ],
     "selection": "Retain original candidate windows; add up to 36 spatially diverse nearby original-source windows anchored on the least frequent required species, including adjacent floors. Preserve all previously published maps. Require every species, original spawn coordinates, connected walkable tiles and runtime validation.",
-    "deployment": "Pending GitHub Actions extraction and validation. VPS unverified."
+    "deployment": "Extraction failed in run 53229273867; existing maps preserved."
+  },
+  "nativeMapBatch23": {
+    "maps": [
+      {
+        "id": "elder-forest",
+        "name": "Elder Forest",
+        "monsters": [
+          "Forest Fury"
+        ],
+        "fixedPull": "bold",
+        "status": "registered; native extraction pending"
+      },
+      {
+        "id": "elder-forest-damselflies",
+        "name": "Elder Forest — Clareira",
+        "monsters": [
+          "Emerald Damselfly"
+        ],
+        "fixedPull": "bold",
+        "status": "registered; native extraction pending"
+      },
+      {
+        "id": "elder-forest-marsh",
+        "name": "Elder Forest — Brejo",
+        "monsters": [
+          "Marsh Stalker"
+        ],
+        "fixedPull": "bold",
+        "status": "registered; native extraction pending"
+      }
+    ],
+    "selection": "Separate woodland species into three source areas under the same Elder Forest group. Prefer nearby original spawn regions; allow geographically distinct source fallback windows (not equivalent to reference screenshot). No artificial spawns. Preserve previously validated roots and depths, enforce native connectivity and runtime checks.",
+    "deployment": "Pending workflow; VPS unverified. Elder Forest Fury absent from current source and remains excluded."
   }
 }

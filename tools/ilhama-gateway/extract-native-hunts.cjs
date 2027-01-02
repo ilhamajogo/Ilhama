@@ -1,6 +1,6 @@
 "use strict";
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto"),{parseSpawns}=require("./extract-hunt-pilot.cjs"),{extract}=require("./extract-quest-map.cjs"),{selectConnected}=require("./extract-rat-cellars.cjs");
-const specs=[{"id":"elder-forest","name":"Elder Forest","monsters":["Forest Fury","Emerald Damselfly","Marsh Stalker"],"recommended":55,"regions":[[33195,32010,10],[33187,32008,10],[33202,32011,10],[33190,31998,10],[33177,32010,10],[33169,32010,10],[33198,31998,10],[33190,31990,10],[33178,31998,10],[33170,31998,10]],"curated":true,"minSpawns":4,"fixedPull":"bold"}];
+const specs=[{"id":"elder-forest","name":"Elder Forest","monsters":["Forest Fury"],"recommended":55,"regions":[[33195,32010,10],[33187,32008,10],[33202,32011,10],[33190,31998,10],[33177,32010,10],[33169,32010,10],[33198,31998,10],[33190,31990,10],[33178,31998,10],[33170,31998,10]],"curated":true,"minSpawns":4,"fixedPull":"bold","sourceFallback":true},{"id":"elder-forest-damselflies","name":"Elder Forest — Clareira","monsters":["Emerald Damselfly"],"recommended":55,"regions":[[33195,32010,10],[33187,32008,10],[33202,32011,10],[33190,31998,10],[33177,32010,10],[33169,32010,10],[33198,31998,10],[33190,31990,10],[33178,31998,10],[33170,31998,10]],"curated":true,"minSpawns":4,"fixedPull":"bold","sourceFallback":true},{"id":"elder-forest-marsh","name":"Elder Forest — Brejo","monsters":["Marsh Stalker"],"recommended":55,"regions":[[33195,32010,10],[33187,32008,10],[33202,32011,10],[33190,31998,10],[33177,32010,10],[33169,32010,10],[33198,31998,10],[33190,31990,10],[33178,31998,10],[33170,31998,10]],"curated":true,"minSpawns":4,"fixedPull":"bold","sourceFallback":true}];
 const hash="a80de1dda6a9aca3956a9d5b7fb2e0caebb451570d26853fc21beb40d5f31da2";
 function pack(raw){return {...raw,tiles:raw.tiles.map(t=>[t.x,t.y,t.walk?1:0,t.flags??null,t.stack])};}
 function compress(packed){return {gzip:require("node:zlib").gzipSync(JSON.stringify(packed),{level:9}).toString("base64")};}
@@ -10,22 +10,24 @@ function selectSourceSpawns(all,region,spec){const original=all.filter(m=>m.z===
 function candidateRegions(all,spec){
  const fixed=spec.regions.map(([minX,minY,z],i)=>({id:spec.id+"-fixed-"+i,minX,maxX:minX+54,minY,maxY:minY+41,z,required:[]}));
  const local=all.filter(m=>spec.monsters.includes(m.name)&&spec.regions.some(([x,y,z])=>Math.abs(m.z-z)<=1&&Math.abs(m.x-(x+27))<=125&&Math.abs(m.y-(y+21))<=125));
+ const source=spec.sourceFallback?all.filter(m=>spec.monsters.includes(m.name)):local;
  const frequencies=Object.fromEntries(spec.monsters.map(name=>[name,local.filter(m=>m.name===name).length]));
  const rare=[...spec.monsters].sort((a,b)=>frequencies[a]-frequencies[b])[0],seen=new Set(fixed.map(r=>[r.minX,r.minY,r.z].join(","))),ranked=[];
- for(const anchor of local.filter(m=>m.name===rare)){
+ for(const anchor of source.filter(m=>m.name===rare)){
   for(const dx of [8,18,27,36,46])for(const dy of [6,14,21,28,35]){
    const minX=anchor.x-dx,minY=anchor.y-dy,z=anchor.z,key=[minX,minY,z].join(",");
    if(seen.has(key))continue;seen.add(key);
    const region={id:spec.id+"-source-"+ranked.length,minX,maxX:minX+54,minY,maxY:minY+41,z,required:[]};
-   const spawns=local.filter(m=>m.z===z&&m.x>=region.minX&&m.x<=region.maxX&&m.y>=region.minY&&m.y<=region.maxY);
+   const spawns=source.filter(m=>m.z===z&&m.x>=region.minX&&m.x<=region.maxX&&m.y>=region.minY&&m.y<=region.maxY);
    if(!eligibleSpawns(spawns,spec))continue;
    const balance=Math.min(...spec.monsters.map(name=>spawns.filter(m=>m.name===name).length));
-   ranked.push({region,balance,count:spawns.length});
+   const distance=Math.min(...spec.regions.map(([x,y,floor])=>Math.abs(minX-x)+Math.abs(minY-y)+60*Math.abs(z-floor)));ranked.push({region,balance,count:spawns.length,distance});
   }
  }
- ranked.sort((a,b)=>b.balance-a.balance||b.count-a.count||a.region.z-b.region.z||a.region.minX-b.region.minX||a.region.minY-b.region.minY);
+ ranked.sort((a,b)=>(a.distance>180)-(b.distance>180)||b.balance-a.balance||b.count-a.count||a.distance-b.distance||a.region.z-b.region.z||a.region.minX-b.region.minX||a.region.minY-b.region.minY);
  const chosen=[];
- for(const {region:r} of ranked){if(chosen.some(p=>p.z===r.z&&Math.abs(p.minX-r.minX)<8&&Math.abs(p.minY-r.minY)<8))continue;chosen.push(r);if(chosen.length===36)break;}
+ const pick=(pool,limit)=>{let count=0;for(const {region:r} of pool){if(chosen.some(p=>p.z===r.z&&Math.abs(p.minX-r.minX)<8&&Math.abs(p.minY-r.minY)<8))continue;chosen.push(r);if(++count===limit)break;}};
+ if(spec.sourceFallback){pick(ranked.filter(v=>v.distance<=180),24);pick(ranked.filter(v=>v.distance>180),12);}else pick(ranked,36);
  return [...fixed,...chosen];
 }
 function compactItemRows(src){const start="/* VORVIK_DATA_ITEMS_B_BEGIN\n",end="\nVORVIK_DATA_ITEMS_B_END */",i=src.indexOf(start),j=src.indexOf(end,i+start.length);if(i<0||j<0||src.indexOf(start,i+1)>=0)throw Error("Missing or duplicate items marker");const original=JSON.parse(src.slice(i+start.length,j)),zlib=require("node:zlib"),decode=v=>v?.encoding==="gzip-json-v1"?JSON.parse(zlib.gunzipSync(Buffer.from(v.gzip,"base64"),{maxOutputLength:2097152}).toString("utf8")):v,rows=decode(original);if(!Array.isArray(rows))throw Error("Invalid item rows");const json=JSON.stringify(rows);if(Buffer.byteLength(json)>2097152)throw Error("Item decoder output limit");const packed={encoding:"gzip-json-v1",gzip:zlib.gzipSync(json,{level:9}).toString("base64")};if(packed.gzip.length>1048576||JSON.stringify(decode(packed))!==json)throw Error("Item compaction failed round trip");const next=src.slice(0,i+start.length)+JSON.stringify(packed)+src.slice(j);console.log(JSON.stringify({itemRows:rows.length,itemHash:require("node:crypto").createHash("sha256").update(json).digest("hex"),before:Buffer.byteLength(src),after:Buffer.byteLength(next),roundTrip:true}));return next;}
