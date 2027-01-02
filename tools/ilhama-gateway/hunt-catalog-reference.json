@@ -401,17 +401,21 @@
       "warzone-2",
       "warzone-3",
       "seacrest-caves",
+      "inquisition-battlefield",
+      "haunted-cellar",
+      "goroma-serpent-caves",
+      "asura-palace",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
     "legacySpawnsRemoved": 19,
     "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
-    "deployment": "95 physical maps registered; 80 visible hunts. VPS unverified.",
-    "totalHunts": 95,
-    "totalModes": 271,
-    "visibleCatalogueEntries": 80,
-    "visibleCatalogueModes": 237
+    "deployment": "99 physical maps registered; 84 visible hunts. VPS unverified.",
+    "totalHunts": 99,
+    "totalModes": 283,
+    "visibleCatalogueEntries": 84,
+    "visibleCatalogueModes": 249
   },
   "nativeMapBatch5": {
     "maps": [
@@ -3938,7 +3942,7 @@
     }
   },
   "nativeMapBatch41": {
-    "status": "four native candidates prepared; extraction pending",
+    "status": "validated extraction; 4 of 4 catalogue hunts passed; pending publication checks",
     "maps": [
       {
         "id": "inquisition-battlefield",
@@ -3950,7 +3954,7 @@
           "Nightmare",
           "Dark Torturer"
         ],
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "haunted-cellar",
@@ -3958,7 +3962,7 @@
         "monsters": [
           "Ripper Spectre"
         ],
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "goroma-serpent-caves",
@@ -3967,7 +3971,7 @@
           "Serpent Spawn",
           "Medusa"
         ],
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "asura-palace",
@@ -3978,7 +3982,7 @@
           "Hellspawn",
           "Frost Flower Asura"
         ],
-        "status": "pending"
+        "status": "validated native map"
       }
     ],
     "unsupportedCombat": {
