@@ -6492,7 +6492,7 @@
     }
   },
   "nativeMapBatch57": {
-    "status": "final two-floor candidate and tide runtime prepared; tests pending",
+    "status": "retry prepared after exact loot XML range import failure",
     "maps": [
       {
         "id": "ebb-and-flow",
@@ -6554,6 +6554,12 @@
       }
     ],
     "limitations": "Original OTBM overlays, source spawn positions, 120-second tide. Grouped-map adaptation: lower closes, players return to upper entry or city if occupied; exact native boat travel and refuge coordinates not reproduced. Hazardous Phantom no synthetic bestiary ID; fear, ice chain and source death event not fully integrated. Publication requires both areas and wet map validation. VPS unverified.",
-    "vps": "Unverified"
+    "vps": "Unverified",
+    "previousRun": {
+      "id": 53325006264,
+      "conclusion": "failure",
+      "reason": "ID 282 defined in inclusive XML range 281-282; original importer accepted only single id attributes; no final maps published"
+    },
+    "lootFix": "Read inclusive fromid/toid ranges with original names and retain exact Lua IDs and chances; reject unresolved or ambiguous names."
   }
 }

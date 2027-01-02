@@ -19,16 +19,26 @@ function parseSource(s,source){
  if(section("reflects").trim())pending.push("reflection not implemented");if(section("summons").trim())pending.push("summons not implemented");if(melee&&/condition\s*=/.test(melee)&&!d.meleePoison)pending.push("melee condition not implemented");
  d.aggroRange=Math.max(7,d.targetDistance,...d.ranged.map(a=>a.range));assert.ok(d.meleeChance!==0||d.ranged.length>0,name+" has no supported attack");return {name,d,pending};
 }
+function indexLootItems(xml){
+ const byName=new Map(),byId=new Map();
+ for(const m of xml.matchAll(/<item\b([^>]*?)(?:\/?>)/g)){
+  const single=m[1].match(/\bid="(\d+)"/),from=m[1].match(/\bfromid="(\d+)"/),to=m[1].match(/\btoid="(\d+)"/),name=m[1].match(/\bname="([^"]+)"/);
+  if(!name||!single&&(!from||!to))continue;
+  const lo=+(single?.[1]||from[1]),hi=+(single?.[1]||to[1]);
+  assert.ok(lo>0&&hi>=lo&&hi-lo<=65535,"Invalid item range");
+  for(let id=lo;id<=hi;id++){const value={id,name:name[1]};byId.set(id,value);const key=value.name.toLowerCase();if(!byName.has(key))byName.set(key,[]);byName.get(key).push(value);}
+ }
+ return {byName,byId};
+}
 function run(){
  const filename=path.join(__dirname,"server.cjs"),s=fs.readFileSync(filename,"utf8"),line=s.split("\n").find(l=>l.startsWith(prefix)),combat=JSON.parse(line.slice(prefix.length,-1)),pending={},imported=[];
  for(const source of files){const {name,d,pending:p}=parseSource(fs.readFileSync(path.join(root,source),"utf8"),source);assert.ok(!Object.hasOwn(combat,name)||combat[name].source===source,name);combat[name]=d;imported.push(name);if(p.length)pending[name]=p;}
  const requested=JSON.parse(fs.readFileSync(path.join(__dirname,"extract-native-hunts.cjs"),"utf8").split("\n").find(l=>l.startsWith("const specs=")).slice(12,-1));for(const spec of requested)for(const name of spec.monsters)assert.ok(combat[name]?.source,name);
  const lua=fs.readFileSync(path.join(root,files.at(-1)),"utf8"),d=combat["Hazardous Phantom"],num=k=>{const m=lua.match(new RegExp("\\b"+k+"\\s*=\\s*(\\d+)"));assert.ok(m,k);return +m[1];};
- const itemXml=fs.readFileSync(path.join(root,"data/items/items.xml"),"utf8"),byName=new Map(),byId=new Map();
- for(const m of itemXml.matchAll(/<item\b([^>]*?)(?:\/?>)/g)){const id=m[1].match(/\bid="(\d+)"/),name=m[1].match(/\bname="([^"]+)"/);if(id&&name){const value={id:+id[1],name:name[1]};byId.set(value.id,value);const key=value.name.toLowerCase();if(!byName.has(key))byName.set(key,[]);byName.get(key).push(value);}}
+ const itemXml=fs.readFileSync(path.join(root,"data/items/items.xml"),"utf8"),{byName,byId}=indexLootItems(itemXml);
  const loot=[];for(const l of lua.match(/monster\.loot\s*=\s*\{([\s\S]*?)\n\}/)[1].split("\n").filter(x=>/\{\s*(name|id)\s*=/.test(x))){const id=l.match(/\bid\s*=\s*(\d+)/),name=l.match(/\bname\s*=\s*"([^"]+)"/),chance=l.match(/\bchance\s*=\s*(\d+)/),max=l.match(/\bmaxCount\s*=\s*(\d+)/),matches=id?[byId.get(+id[1])]:byName.get(name[1].toLowerCase())||[];assert.ok(matches.length===1&&matches[0]&&chance,"Unresolved native loot: "+l);loot.push({...matches[0],chance:+chance[1],max:max?+max[1]:1});}
  Object.assign(d,{lookType:num("lookType"),lookColors:["lookHead","lookBody","lookLegs","lookFeet"].map(num),hp:num("health"),xp:num("experience"),speed:num("speed"),elements:Object.fromEntries([...lua.matchAll(/type\s*=\s*COMBAT_(\w+),\s*percent\s*=\s*(-?\d+)/g)].map(m=>[m[1],+m[2]])),loot});
  const next=s.replace(line,prefix+JSON.stringify(combat)+";");assert.ok(Buffer.byteLength(next)<=1048576,"Server deployment size cap");new Function(next);
  const auditFile=path.join(__dirname,"hunt-catalog-reference.json"),audit=JSON.parse(fs.readFileSync(auditFile,"utf8"));audit.nativeMapBatch57.unsupportedCombat=pending;audit.nativeMapBatch57.importedCombat=imported;fs.writeFileSync(filename,next);fs.writeFileSync(auditFile,JSON.stringify(audit,null,2)+"\n");console.log(JSON.stringify({imported:imported.length,pending,serverBytes:Buffer.byteLength(next)}));
 }
-if(require.main===module)run();module.exports={parseSource};
+if(require.main===module)run();module.exports={parseSource,indexLootItems};
