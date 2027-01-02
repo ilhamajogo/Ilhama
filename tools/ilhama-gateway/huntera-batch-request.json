@@ -1,9 +1,9 @@
 {
-  "batch": 41,
+  "batch": 42,
   "ids": [
-    "inquisition-battlefield",
-    "haunted-cellar",
-    "goroma-serpent-caves",
-    "asura-palace"
+    "haunted-temple",
+    "inquisition-blood-halls",
+    "lower-roshamuul",
+    "haunted-tomb"
   ]
 }

@@ -3942,7 +3942,7 @@
     }
   },
   "nativeMapBatch41": {
-    "status": "validated extraction; 4 of 4 catalogue hunts passed; pending publication checks",
+    "status": "all four native maps published",
     "maps": [
       {
         "id": "inquisition-battlefield",
@@ -4012,6 +4012,93 @@
       ]
     },
     "limitations": "Asura Palace bold provisionally retains cautious roster; observed aggressive roster retains all four species. No verified recommended levels or exact reference geometry. Native speed defense supported via existing selfHaste runtime; unsupported custom attacks and Ripper Spectre reflection remain pending. Warzones 4-6 remain pending. Storage caps unchanged.",
+    "vps": "Unverified",
+    "validation": {
+      "run": 53309639016,
+      "publishedCommit": "bcd95407938096ada7dc2d486b01304bdd58178b",
+      "testsPassed": 24,
+      "totalMaps": 99,
+      "visibleHunts": 84,
+      "verifiedNativeSpawns": 1991,
+      "mismatchCount": 0,
+      "assetBytes": [
+        978328,
+        978524
+      ],
+      "headroomBytes": [
+        70248,
+        70052
+      ]
+    }
+  },
+  "nativeMapBatch42": {
+    "status": "four native candidates prepared; extraction pending",
+    "maps": [
+      {
+        "id": "haunted-temple",
+        "name": "Haunted Temple",
+        "monsters": [
+          "Gazer Spectre"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "inquisition-blood-halls",
+        "name": "Inquisition Blood Halls",
+        "monsters": [
+          "Dark Torturer",
+          "Betrayed Wraith",
+          "Lost Soul",
+          "Hand of Cursed Fate"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "lower-roshamuul",
+        "name": "Lower Roshamuul",
+        "monsters": [
+          "Frazzlemaw",
+          "Silencer"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "haunted-tomb",
+        "name": "Haunted Tomb",
+        "monsters": [
+          "Burster Spectre"
+        ],
+        "status": "pending"
+      }
+    ],
+    "unsupportedCombat": {
+      "Gazer Spectre": [
+        "reflects: FIREDAMAGE 133 percent; native reflection not yet verified"
+      ],
+      "Betrayed Wraith": [
+        "betrayed wraith skill reducer",
+        "speed",
+        "defense: invisible"
+      ],
+      "Lost Soul": [
+        "speed"
+      ],
+      "Hand of Cursed Fate": [
+        "drunk",
+        "defense: invisible"
+      ],
+      "Frazzlemaw": [
+        "condition CONDITION_BLEEDING",
+        "speed"
+      ],
+      "Silencer": [
+        "silencer skill reducer"
+      ],
+      "Burster Spectre": [
+        "reflects: ICEDAMAGE 133 percent; native reflection not yet verified"
+      ]
+    },
+    "limitations": "No verified recommended levels or exact Huntera geometry. Density modes retain observed cautious roster; exact counts not observed. Runtime range and area targeting conventions apply. Spectre reflection, custom effects and some speed debuffs pending. Warzones 4-6 remain pending. Only 140300 bytes available in two map resources before extraction; storage expansion required.",
     "vps": "Unverified"
   }
 }
