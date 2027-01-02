@@ -461,17 +461,19 @@
       "warzone-6",
       "warzone-6-deepworm",
       "mirrored-nightmare",
+      "ebb-and-flow",
+      "ebb-and-flow-lower",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
     "legacySpawnsRemoved": 19,
     "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
-    "deployment": "155 physical maps registered; 121 visible hunts. VPS unverified.",
-    "totalHunts": 155,
-    "totalModes": 461,
-    "visibleCatalogueEntries": 121,
-    "visibleCatalogueModes": 365
+    "deployment": "157 physical maps registered; 122 visible hunts. VPS unverified.",
+    "totalHunts": 157,
+    "totalModes": 467,
+    "visibleCatalogueEntries": 122,
+    "visibleCatalogueModes": 368
   },
   "nativeMapBatch5": {
     "maps": [
@@ -6492,7 +6494,7 @@
     }
   },
   "nativeMapBatch57": {
-    "status": "retry prepared after exact loot XML range import failure",
+    "status": "validated extraction; 1 of 1 catalogue hunts passed; pending publication checks",
     "maps": [
       {
         "id": "ebb-and-flow",
@@ -6504,7 +6506,7 @@
           "Hazardous Phantom"
         ],
         "group": "ebb-and-flow",
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "ebb-and-flow-lower",
@@ -6515,7 +6517,7 @@
           "Capricious Phantom"
         ],
         "group": "ebb-and-flow",
-        "status": "pending"
+        "status": "validated native map"
       }
     ],
     "groups": [
@@ -6560,6 +6562,30 @@
       "conclusion": "failure",
       "reason": "ID 282 defined in inclusive XML range 281-282; original importer accepted only single id attributes; no final maps published"
     },
-    "lootFix": "Read inclusive fromid/toid ranges with original names and retain exact Lua IDs and chances; reject unresolved or ambiguous names."
+    "lootFix": "Read inclusive fromid/toid ranges with original names and retain exact Lua IDs and chances; reject unresolved or ambiguous names.",
+    "unsupportedCombat": {
+      "Turbulent Elemental": [
+        "combat COMBAT_EARTHDAMAGE: Turbulent Elemental invalid numeric field spread",
+        "soulwars fear: no supported geometry"
+      ],
+      "Bony Sea Devil": [
+        "ice chain: unsupported spell",
+        "soulwars fear: no supported geometry",
+        "destroy magic walls: no supported geometry"
+      ],
+      "Capricious Phantom": [
+        "ice chain: unsupported spell"
+      ],
+      "Hazardous Phantom": [
+        "ice chain: unsupported spell",
+        "soulwars fear: no supported geometry"
+      ]
+    },
+    "importedCombat": [
+      "Turbulent Elemental",
+      "Bony Sea Devil",
+      "Capricious Phantom",
+      "Hazardous Phantom"
+    ]
   }
 }

@@ -1896,8 +1896,35 @@
           "Hazardous Phantom"
         ]
       },
-      "stage": "batch57-native-candidate",
-      "referenceMechanic": "120-second dry/flood cycle prepared; original boat travel and live validation pending"
+      "stage": "validated-native-map",
+      "referenceMechanic": "120-second dry/flood cycle prepared; original boat travel and live validation pending",
+      "areas": [
+        {
+          "id": "ebb-and-flow",
+          "label": "Área superior",
+          "monsters": [
+            "Turbulent Elemental",
+            "Bony Sea Devil",
+            "Capricious Phantom",
+            "Hazardous Phantom"
+          ],
+          "sourceFloors": [
+            8
+          ]
+        },
+        {
+          "id": "ebb-and-flow-lower",
+          "label": "Área inferior",
+          "monsters": [
+            "Turbulent Elemental",
+            "Bony Sea Devil",
+            "Capricious Phantom"
+          ],
+          "sourceFloors": [
+            9
+          ]
+        }
+      ]
     },
     {
       "order": 71,
