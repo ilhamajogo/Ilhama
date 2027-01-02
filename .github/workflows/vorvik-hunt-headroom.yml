@@ -5,6 +5,10 @@ on:
     paths:
       - .github/workflows/vorvik-hunt-headroom.yml
       - tools/ilhama-gateway/compact-hunt-headroom.cjs
+      - tools/ilhama-gateway/native-world.test.cjs
+      - tools/ilhama-gateway/hunt-headroom.test.cjs
+      - tools/ilhama-gateway/import-passive-gear.cjs
+      - tools/ilhama-gateway/import-timed-gear.cjs
   workflow_dispatch:
 permissions:
   contents: write

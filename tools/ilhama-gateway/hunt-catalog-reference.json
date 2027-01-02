@@ -2679,9 +2679,28 @@
     }
   },
   "nativeMapBatch27": {
-    "status": "lossless storage migration prepared; execution pending",
+    "status": "lossless compaction and catalogue tests passed; publication blocked by missing dependency in isolated timer test",
     "reason": "Only 9466 bytes free in central-assets.js under current 1 MiB VPS limit.",
     "scope": "Compress passive and timed equipment JSON using existing runtime format. Update importers and tests to support compressed and plain values. Preserve all decoded rows, all other asset blocks, and the existing 60 maps.",
-    "vps": "Public site and diagnostics not accessible from assistant; unverified."
+    "vps": "Public site and diagnostics not accessible from assistant; unverified.",
+    "validation": {
+      "workflowRun": 53236541104,
+      "assetBytesBefore": 1039110,
+      "assetBytesAfter": 947874,
+      "headroomBytes": 100702,
+      "passiveRows": 342,
+      "timedRows": 23,
+      "assetRoundTrip": true,
+      "catalogueAudit": "passed",
+      "sourceAudit": "passed",
+      "equipmentTestsPassed": 7,
+      "equipmentTestsFailed": 1,
+      "blocker": "ReferenceError: storedEquipmentSerials is not defined in isolated timer snapshot fixture"
+    }
+  },
+  "nativeMapBatch28": {
+    "status": "fixture corrected; validation and asset publication pending",
+    "scope": "Load actual existing storedEquipmentSerials implementation into timer snapshot test; keep production code and assertions unchanged; trigger migration workflow on relevant test and importer changes.",
+    "vps": "Unverified"
   }
 }
