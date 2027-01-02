@@ -1299,7 +1299,7 @@
           "Chicken"
         ]
       },
-      "stage": "batch47-native-candidate"
+      "stage": "pending-source-region"
     },
     {
       "order": 56,
@@ -1322,7 +1322,7 @@
           "Cobra Vizier"
         ]
       },
-      "stage": "batch47-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 57,
@@ -1347,7 +1347,7 @@
           "Hellflayer"
         ]
       },
-      "stage": "batch47-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 58,
@@ -1372,7 +1372,7 @@
           "Vexclaw"
         ]
       },
-      "stage": "batch47-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 59,

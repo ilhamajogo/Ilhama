@@ -418,17 +418,20 @@
       "falcons-eye",
       "falcon-bastion",
       "grounds-of-plague",
+      "cobra-bastion",
+      "hell-hub",
+      "grounds-of-undeath",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
     "legacySpawnsRemoved": 19,
     "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
-    "deployment": "112 physical maps registered; 97 visible hunts. VPS unverified.",
-    "totalHunts": 112,
-    "totalModes": 322,
-    "visibleCatalogueEntries": 97,
-    "visibleCatalogueModes": 288
+    "deployment": "115 physical maps registered; 100 visible hunts. VPS unverified.",
+    "totalHunts": 115,
+    "totalModes": 331,
+    "visibleCatalogueEntries": 100,
+    "visibleCatalogueModes": 297
   },
   "nativeMapBatch5": {
     "maps": [
@@ -4542,7 +4545,7 @@
     }
   },
   "nativeMapBatch47": {
-    "status": "four native candidates prepared; extraction pending",
+    "status": "validated extraction; 3 of 4 catalogue hunts passed; pending publication checks",
     "maps": [
       {
         "id": "lion-bastion",
@@ -4554,7 +4557,7 @@
           "Chicken"
         ],
         "topMode": "awesome",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "cobra-bastion",
@@ -4564,7 +4567,7 @@
           "Cobra Scout",
           "Cobra Vizier"
         ],
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "hell-hub",
@@ -4575,7 +4578,7 @@
           "Grimeleech",
           "Hellflayer"
         ],
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "grounds-of-undeath",
@@ -4586,7 +4589,7 @@
           "Blightwalker",
           "Vexclaw"
         ],
-        "status": "pending"
+        "status": "validated native map"
       }
     ],
     "unsupportedCombat": {
