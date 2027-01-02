@@ -4465,7 +4465,7 @@
     }
   },
   "nativeMapBatch46": {
-    "status": "validated extraction; 4 of 4 catalogue hunts passed; pending publication checks",
+    "status": "all four native maps published",
     "maps": [
       {
         "id": "grounds-of-despair",
@@ -4522,6 +4522,93 @@
       ]
     },
     "limitations": "Falcon Bastion must use a distinct, non-overlapping source region from Falcon's Eye, not a duplicate map. Mixed-sign Falcon Paladin bolt source attack omitted until semantics verified. No verified recommended levels or exact reference geometry. Pits of Inferno and Warzones 4-6 remain pending. VPS unverified.",
+    "vps": "Unverified",
+    "validation": {
+      "run": 53312158627,
+      "publishedCommit": "622ec56420cd4ea47d8171be6769f37d417dd3a7",
+      "testsPassed": 29,
+      "totalMaps": 112,
+      "visibleHunts": 97,
+      "verifiedNativeSpawns": 2338,
+      "mismatchCount": 0,
+      "assetBytes": [
+        847882,
+        852660
+      ],
+      "headroomBytes": [
+        200694,
+        195916
+      ]
+    }
+  },
+  "nativeMapBatch47": {
+    "status": "four native candidates prepared; extraction pending",
+    "maps": [
+      {
+        "id": "lion-bastion",
+        "name": "Lion Bastion",
+        "monsters": [
+          "Usurper Archer",
+          "Usurper Knight",
+          "Usurper Warlock",
+          "Chicken"
+        ],
+        "topMode": "awesome",
+        "status": "pending"
+      },
+      {
+        "id": "cobra-bastion",
+        "name": "Cobra Bastion",
+        "monsters": [
+          "Cobra Assassin",
+          "Cobra Scout",
+          "Cobra Vizier"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "hell-hub",
+        "name": "Hell Hub",
+        "monsters": [
+          "Demon",
+          "Vexclaw",
+          "Grimeleech",
+          "Hellflayer"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "grounds-of-undeath",
+        "name": "Grounds of Undeath",
+        "monsters": [
+          "Undead Dragon",
+          "Hellflayer",
+          "Blightwalker",
+          "Vexclaw"
+        ],
+        "status": "pending"
+      }
+    ],
+    "unsupportedCombat": {
+      "Usurper Knight": [
+        "singlecloudchain"
+      ],
+      "Usurper Warlock": [
+        "singledeathchain",
+        "singleicechain"
+      ],
+      "Cobra Assassin": [
+        "wave t"
+      ],
+      "Cobra Scout": [
+        "combat COMBAT_EARTHDAMAGE"
+      ],
+      "Cobra Vizier": [
+        "explosion wave",
+        "death chain"
+      ]
+    },
+    "limitations": "Lion Bastion Awesome replaces Extremo at tier 4, retains observed roster; lower tiers use provisional density fractions and same species. Chicken source nonhostile, no melee or ranged attacks. Usurper Archer has no melee entry. Custom chain effects and source attacks without explicit geometry remain pending. Pits of Inferno and Warzones 4-6 pending. VPS unverified.",
     "vps": "Unverified"
   }
 }
