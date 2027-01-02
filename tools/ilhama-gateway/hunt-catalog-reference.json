@@ -410,17 +410,21 @@
       "lower-roshamuul",
       "haunted-tomb",
       "infernal-gate",
+      "grounds-of-deceit",
+      "grounds-of-damnation",
+      "halls-of-the-reaper",
+      "grounds-of-fire",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
     "legacySpawnsRemoved": 19,
     "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
-    "deployment": "104 physical maps registered; 89 visible hunts. VPS unverified.",
-    "totalHunts": 104,
-    "totalModes": 298,
-    "visibleCatalogueEntries": 89,
-    "visibleCatalogueModes": 264
+    "deployment": "108 physical maps registered; 93 visible hunts. VPS unverified.",
+    "totalHunts": 108,
+    "totalModes": 310,
+    "visibleCatalogueEntries": 93,
+    "visibleCatalogueModes": 276
   },
   "nativeMapBatch5": {
     "maps": [
@@ -4354,7 +4358,7 @@
     }
   },
   "nativeMapBatch45": {
-    "status": "four native candidates prepared; extraction pending",
+    "status": "validated extraction; 4 of 4 catalogue hunts passed; pending publication checks",
     "maps": [
       {
         "id": "grounds-of-deceit",
@@ -4365,7 +4369,7 @@
           "Phantasm",
           "Nightmare"
         ],
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "grounds-of-damnation",
@@ -4376,7 +4380,7 @@
           "Hellflayer",
           "Grimeleech"
         ],
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "halls-of-the-reaper",
@@ -4384,7 +4388,7 @@
         "monsters": [
           "Grim Reaper"
         ],
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "grounds-of-fire",
@@ -4397,7 +4401,7 @@
           "Fury",
           "Grimeleech"
         ],
-        "status": "pending"
+        "status": "validated native map"
       }
     ],
     "meleeFormula": {

@@ -1087,7 +1087,7 @@
           "Nightmare"
         ]
       },
-      "stage": "batch45-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 47,
@@ -1112,7 +1112,7 @@
           "Grimeleech"
         ]
       },
-      "stage": "batch45-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 48,
@@ -1131,7 +1131,7 @@
           "Grim Reaper"
         ]
       },
-      "stage": "batch45-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 49,
@@ -1179,7 +1179,7 @@
           "Grimeleech"
         ]
       },
-      "stage": "batch45-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 51,
