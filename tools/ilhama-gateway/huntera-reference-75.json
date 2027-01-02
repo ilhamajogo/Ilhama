@@ -1949,8 +1949,19 @@
           "Many Faces"
         ]
       },
-      "stage": "pending-source-region",
-      "referenceMechanic": "Mirror images transform by attacker vocation; implementation pending"
+      "stage": "batch56-native-candidate",
+      "referenceMechanic": "Mirror Image runtime transform prepared; publication and gameplay validation pending",
+      "sourceSpawnRoster": [
+        "Mirror Image",
+        "Distorted Phantom",
+        "Many Faces"
+      ],
+      "dynamicForms": [
+        "Knight's Apparition",
+        "Paladin's Apparition",
+        "Sorcerer's Apparition",
+        "Druid's Apparition"
+      ]
     },
     {
       "order": 73,

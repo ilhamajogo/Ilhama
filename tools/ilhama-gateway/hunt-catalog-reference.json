@@ -6427,7 +6427,7 @@
     }
   },
   "nativeMapBatch55": {
-    "status": "special hunt source and mechanic preflight prepared; no catalogue publication",
+    "status": "offline preflight passed",
     "maps": [
       {
         "id": "ebb-and-flow",
@@ -6444,6 +6444,41 @@
       }
     ],
     "limitations": "Offline preflight only. Four supported player vocations, Monk excluded by existing project scope. Both special hunts need runtime wiring, verified source spawns, geometry and complete catalogue checks before publication. Existing 120 hunts and four deployment files unchanged. VPS unverified.",
+    "vps": "Unverified",
+    "validation": {
+      "run": 53323114114,
+      "testsPassed": 2,
+      "changedOverlayTiles": 10090,
+      "candidates": {
+        "ebbUpper": 14,
+        "ebbLower": 31,
+        "mirrorStatic": 27
+      },
+      "artifact": "18475577535"
+    }
+  },
+  "nativeMapBatch56": {
+    "status": "Mirrored Nightmare runtime hooks and source map candidate prepared; publication pending",
+    "maps": [
+      {
+        "id": "mirrored-nightmare",
+        "name": "Mirrored Nightmare",
+        "monsters": [
+          "Mirror Image",
+          "Distorted Phantom",
+          "Many Faces"
+        ],
+        "status": "pending"
+      }
+    ],
+    "dynamicForms": [
+      "Knight's Apparition",
+      "Paladin's Apparition",
+      "Sorcerer's Apparition",
+      "Druid's Apparition"
+    ],
+    "source": "data-otservbr-global/monster/quests/soul_war/mirror_image.lua",
+    "limitations": "Mirror Image transforms on first supported attack, using the 70% same-vocation event, no Monk. Physical catalogue lists Mirror Image spawn counts, possibleForms lists dynamic species; no fabricated independent apparition spawns. Mirror Image has no race ID or charms and grants no bestiary entry. Original respawn restores Mirror Image. Other source attacks (ice chain, special Soul War events) not fully implemented. Ebb and Flow remains pending pending actual overlay integration. VPS unverified.",
     "vps": "Unverified"
   }
 }
