@@ -1,9 +1,9 @@
 {
-  "batch": 32,
+  "batch": 33,
   "ids": [
-    "warzone-earth-plague",
-    "golem-workshop",
-    "crystal-grounds",
-    "vampire-crypt"
+    "mutated-cave",
+    "yalahar-bog",
+    "giant-spider-cavern",
+    "the-deep"
   ]
 }

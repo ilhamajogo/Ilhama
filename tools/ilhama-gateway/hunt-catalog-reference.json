@@ -2880,7 +2880,7 @@
     }
   },
   "nativeMapBatch32": {
-    "status": "validated extraction; 4 of 4 maps passed; pending publication checks",
+    "status": "all four native maps published",
     "maps": [
       {
         "id": "warzone-earth-plague",
@@ -2957,6 +2957,86 @@
       ]
     },
     "limitations": "No verified level or exact geography from screenshots. Vampire Crypt cautious and aggressive species observed; bold uses only Vampire as conservative temporary setting because screenshot absent. Source-specific unsupported effects and extra healing pending. No fabricated spawns.",
+    "vps": "Unverified",
+    "validation": {
+      "run": 53243577492,
+      "publishedCommit": "721bc151215000b3bed4731a40c85e457dde2f99",
+      "testsPassed": 8,
+      "totalMaps": 70,
+      "visibleHunts": 55,
+      "verifiedNativeSpawns": 1326,
+      "mismatchCount": 0,
+      "assetBytes": [
+        795153,
+        800403
+      ],
+      "headroomBytes": [
+        253423,
+        248173
+      ]
+    }
+  },
+  "nativeMapBatch33": {
+    "status": "four native candidates prepared; extraction pending",
+    "maps": [
+      {
+        "id": "mutated-cave",
+        "name": "Mutated Cave",
+        "monsters": [
+          "Mutated Bat",
+          "Mutated Tiger"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "yalahar-bog",
+        "name": "Yalahar Bog",
+        "monsters": [
+          "Bog Raider"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "giant-spider-cavern",
+        "name": "Giant Spider Cavern",
+        "monsters": [
+          "Giant Spider"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "the-deep",
+        "name": "The Deep",
+        "monsters": [
+          "Shark",
+          "Deepling Scout",
+          "Deepling Guard",
+          "Deepling Spellsinger",
+          "Deepling Warrior"
+        ],
+        "status": "pending"
+      }
+    ],
+    "unsupportedCombat": {
+      "Mutated Bat": [
+        "mutated bat curse",
+        "condition CONDITION_POISON"
+      ],
+      "Mutated Tiger": [
+        "defense: invisible"
+      ],
+      "Bog Raider": [
+        "speed"
+      ],
+      "Giant Spider": [
+        "poisonfield",
+        "defense: speed"
+      ],
+      "Deepling Spellsinger": [
+        "deepling spellsinger skill reducer"
+      ]
+    },
+    "limitations": "Map geometry and recommended levels not established by references. The Deep bold mode provisionally retains cautious roster; actual bold roster not observed. Existing runtime range and targeting conventions apply; custom attacks and other unsupported effects pending.",
     "vps": "Unverified"
   }
 }
