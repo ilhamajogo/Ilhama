@@ -1,0 +1,24 @@
+name: VorviK character scene loading
+on:
+  push:
+    branches: [ilhama-vps-deploy]
+    paths:
+      - tools/ilhama-gateway/server.cjs
+      - tools/ilhama-gateway/scene-loading.test.cjs
+      - .github/workflows/vorvik-scene-loading.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/ilhama-gateway
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --ignore-scripts --no-audit --no-fund
+        working-directory: tools/ilhama-gateway
+      - run: node --test tools/ilhama-gateway/scene-loading.test.cjs tools/ilhama-gateway/public-startup.test.cjs tools/ilhama-gateway/resource-cache.test.cjs tools/ilhama-gateway/inventory-delete.test.cjs tools/ilhama-gateway/market.test.cjs
