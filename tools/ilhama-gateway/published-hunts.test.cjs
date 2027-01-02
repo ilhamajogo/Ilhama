@@ -10,7 +10,7 @@ test("published native hunt catalogue validates every actual map and mode",()=>{
  const all=[{id:"rat-cellars",name:"Rat Cellars",monsters:["Rat"],raw:block(native,"HUNT_RAT_CELLARS")},...specs.map(s=>({...s,raw:f.decodeVorvikHunt(packed[s.id])})),{id:"canary-pilot",name:"Bug & Bat Cave",monsters:["Bug","Bat"],raw:block(native,"HUNT_PILOT")}];
  const zones=new Set(),rows=[];
  for(const s of all){const raw=s.raw;assert.ok(raw,s.id);const valid=f.validateVorvikHuntPilot(raw);assert.ok(valid,s.id);const clean=f.cleanVorvikHuntTransitions(valid);assert.ok(f.validateVorvikHuntPilot(clean.map),s.id+" cleaned");assert.deepEqual(clean.map.spawns,raw.spawns);assert.deepEqual(new Set(raw.spawns.map(m=>m.name)),new Set(s.monsters),s.id);
-  const pullModes=[];for(const [id,label] of f.vorvikPullModes){const sp=f.vorvikPullSpawns(raw.spawns,id,s.tiers,!!s.fourPulls,s.fixedPull);const expected=s.fixedPull?id===s.fixedPull:id!=="extreme"||s.fourPulls;
+  const pullModes=[];for(const [id,label,tier] of f.vorvikPullModes){const sp=f.vorvikPullSpawns(raw.spawns,id,s.tiers,!!s.fourPulls,s.fixedPull,s.minPull);const expected=s.fixedPull?id===s.fixedPull:tier>=(s.minPull||1)&&(id!=="extreme"||s.fourPulls);
    if(!expected){assert.equal(sp.length,0,s.id+" "+id);continue;}
    assert.ok(sp.length>0,s.id+" empty "+id);assert.ok(sp.every(m=>raw.spawns.includes(m)));const zone=f.vorvikPullZone("hunt-"+s.id,id);assert.ok(!zones.has(zone),zone);zones.add(zone);const counts={};for(const m of sp)counts[m.name]=(counts[m.name]||0)+1;pullModes.push({id,label,zone,counts,total:sp.length});
   }

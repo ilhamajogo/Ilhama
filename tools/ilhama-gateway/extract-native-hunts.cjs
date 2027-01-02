@@ -1,6 +1,6 @@
 "use strict";
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto"),{parseSpawns}=require("./extract-hunt-pilot.cjs"),{extract}=require("./extract-quest-map.cjs"),{selectConnected}=require("./extract-rat-cellars.cjs");
-const specs=[{"id":"behemoth-quarry","name":"Behemoth Quarry","monsters":["Behemoth"],"recommended":null,"regions":[],"curated":true,"minSpawns":4,"sourceFallback":true},{"id":"magician-quarter","name":"Magician Quarter","monsters":["Hellspawn","Plaguesmith"],"recommended":null,"regions":[],"curated":true,"minSpawns":4,"sourceFallback":true},{"id":"banuta-ruins","name":"Banuta Ruins","monsters":["Hydra","Eternal Guardian","Medusa"],"recommended":null,"regions":[],"curated":true,"minSpawns":4,"sourceFallback":true},{"id":"seacrest-caves","name":"Seacrest Caves","monsters":["Seacrest Serpent"],"recommended":null,"regions":[],"curated":true,"minSpawns":4,"sourceFallback":true}];
+const specs=[{"id":"draken-walls","name":"Draken Walls","monsters":["Draken Warmaster","Draken Spellweaver"],"recommended":null,"regions":[],"curated":true,"minSpawns":4,"sourceFallback":true},{"id":"inquisition-arcanum","name":"Inquisition Arcanum","monsters":["Diabolic Imp","Lich","Warlock","Demon","Efreet"],"recommended":null,"regions":[],"curated":true,"minSpawns":5,"sourceFallback":true},{"id":"warzone-1","name":"Warzone 1","monsters":["Humongous Fungus","Hideous Fungus","Armadile","Stone Devourer"],"recommended":null,"regions":[],"curated":true,"minSpawns":4,"sourceFallback":true,"fourPulls":true,"minPull":2},{"id":"warzone-2","name":"Warzone 2","monsters":["Magma Crawler","Lost Berserker","Weeper","Lava Golem"],"recommended":null,"regions":[],"curated":true,"minSpawns":4,"sourceFallback":true,"fourPulls":true,"minPull":2}];
 const hash="a80de1dda6a9aca3956a9d5b7fb2e0caebb451570d26853fc21beb40d5f31da2";
 function pack(raw){return {...raw,tiles:raw.tiles.map(t=>[t.x,t.y,t.walk?1:0,t.flags??null,t.stack])};}
 // Select the smallest lossless gzip encoding without changing the runtime data format.
@@ -49,7 +49,7 @@ function main(){
  const output={};
  for(const spec of specs){
   const regions=candidateRegions(all,spec).map(r=>selectSourceSpawns(all,r,spec)).filter(r=>eligibleSpawns(r.spawns,spec));
-  if(!regions.length){console.log(spec.id+": no candidate");continue;}
+  if(!regions.length){console.log(spec.id+": no candidate");console.log(JSON.stringify({id:spec.id,sourceSpecies:Object.fromEntries(spec.monsters.map(n=>[n,all.filter(m=>m.name===n).length]))}));continue;}
   const data=extract(bytes,regions),ids=[...new Set([355,356,...data.regions.flatMap(r=>r.tiles.flatMap(t=>[...t.inlineItems,...t.items.map(i=>i.id)]))])],terrain=catalog(appearance,ids,1);
   if(!terrain[356]?.[0]?.mapFlags?.solid)throw Error("Wall sprite unavailable");
   const results=regions.map((r,i)=>{const v=selectConnected(r,data.regions[i],terrain);console.log(r.id+": "+(v?v.spawns.length+" monsters; "+v.connectedWalkableTiles+" walkable":"rejected"));return v?{...v,omittedOtherSpecies:r.omittedOtherSpecies}:null;}).filter(Boolean).sort((a,b)=>b.spawns.length-a.spawns.length||b.connectedWalkableTiles-a.connectedWalkableTiles);

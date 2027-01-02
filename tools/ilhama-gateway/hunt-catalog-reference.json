@@ -3378,7 +3378,7 @@
     }
   },
   "nativeMapBatch37": {
-    "status": "validated extraction; 3 of 4 maps passed; pending publication checks",
+    "status": "three native maps published; Seacrest Caves pending",
     "maps": [
       {
         "id": "behemoth-quarry",
@@ -3452,6 +3452,146 @@
       ]
     },
     "limitations": "No verified recommended levels or exact Huntera map geometry. All observed cautious roster species retained across three density modes. Runtime range and targeting conventions apply; source attacks without explicit supported geometry and custom effects pending. No fabricated spawns.",
+    "vps": "Unverified",
+    "validation": {
+      "run": 53248298459,
+      "publishedCommit": "4202f923a2b18e16f6c208cdcc68e428b7d52cc8",
+      "testsPassed": 13,
+      "totalMaps": 89,
+      "visibleHunts": 74,
+      "verifiedNativeSpawns": 1729,
+      "mismatchCount": 0,
+      "assetBytes": [
+        923644,
+        922553
+      ],
+      "headroomBytes": [
+        124932,
+        126023
+      ]
+    }
+  },
+  "nativeMapBatch38": {
+    "status": "four native candidates prepared; extraction pending",
+    "maps": [
+      {
+        "id": "draken-walls",
+        "name": "Draken Walls",
+        "monsters": [
+          "Draken Warmaster",
+          "Draken Spellweaver"
+        ],
+        "minPull": 1,
+        "fourPulls": false,
+        "status": "pending"
+      },
+      {
+        "id": "inquisition-arcanum",
+        "name": "Inquisition Arcanum",
+        "monsters": [
+          "Diabolic Imp",
+          "Lich",
+          "Warlock",
+          "Demon",
+          "Efreet"
+        ],
+        "minPull": 1,
+        "fourPulls": false,
+        "status": "pending"
+      },
+      {
+        "id": "warzone-1",
+        "name": "Warzone 1",
+        "monsters": [
+          "Humongous Fungus",
+          "Hideous Fungus",
+          "Armadile",
+          "Stone Devourer"
+        ],
+        "minPull": 2,
+        "fourPulls": true,
+        "status": "pending"
+      },
+      {
+        "id": "warzone-2",
+        "name": "Warzone 2",
+        "monsters": [
+          "Magma Crawler",
+          "Lost Berserker",
+          "Weeper",
+          "Lava Golem"
+        ],
+        "minPull": 2,
+        "fourPulls": true,
+        "status": "pending"
+      }
+    ],
+    "unsupportedCombat": {
+      "Draken Spellweaver": [
+        "soulfire rune",
+        "condition CONDITION_POISON",
+        "defense: invisible"
+      ],
+      "Diabolic Imp": [
+        "diabolic imp skill reducer",
+        "defense: speed",
+        "defense: invisible"
+      ],
+      "Lich": [
+        "condition CONDITION_POISON",
+        "speed"
+      ],
+      "Warlock": [
+        "warlock skill reducer",
+        "firefield",
+        "speed",
+        "defense: invisible"
+      ],
+      "Demon": [
+        "firefield",
+        "speed",
+        "defense: speed"
+      ],
+      "Efreet": [
+        "speed",
+        "drunk",
+        "outfit",
+        "djinn electrify"
+      ],
+      "Humongous Fungus": [
+        "poisonfield",
+        "condition CONDITION_POISON",
+        "condition CONDITION_POISON"
+      ],
+      "Hideous Fungus": [
+        "drunk",
+        "condition CONDITION_POISON",
+        "defense: invisible"
+      ],
+      "Armadile": [
+        "drunk",
+        "condition CONDITION_POISON"
+      ],
+      "Magma Crawler": [
+        "magma crawler wave",
+        "magma crawler soulfire",
+        "soulfire rune",
+        "speed",
+        "defense: invisible"
+      ],
+      "Lost Berserker": [
+        "speed"
+      ],
+      "Weeper": [
+        "speed",
+        "defense: invisible"
+      ],
+      "Lava Golem": [
+        "lava golem soulfire",
+        "speed"
+      ]
+    },
+    "limitations": "No verified recommended levels or exact Huntera map geometry. Warzones exclude cautious and use existing density proportions 2/4, 3/4, 4/4; these are VorviK balancing choices, not observed counts. Runtime range/area targeting conventions apply; custom effects pending. Seacrest Caves remains pending source search.",
     "vps": "Unverified"
   }
 }
