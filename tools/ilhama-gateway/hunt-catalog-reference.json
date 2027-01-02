@@ -4991,7 +4991,7 @@
     }
   },
   "nativeMapBatch50": {
-    "status": "validated extraction; 3 of 4 catalogue hunts passed; pending publication checks",
+    "status": "three native maps published; Mirrored Nightmare remains pending",
     "maps": [
       {
         "id": "mirrored-nightmare",
@@ -5173,6 +5173,490 @@
       "Druid's Apparition",
       "Distorted Phantom",
       "Many Faces"
-    ]
+    ],
+    "validation": {
+      "run": 53317310246,
+      "publishedCommit": "ffeda5de7ed88c1a06ed2420d69702f637e4fb92",
+      "testsPassed": 34,
+      "totalMaps": 129,
+      "visibleHunts": 114,
+      "verifiedNativeSpawns": 2823,
+      "mismatchCount": 0,
+      "assetBytes": [
+        933846,
+        933508
+      ],
+      "headroomBytes": [
+        114730,
+        115068
+      ]
+    }
+  },
+  "nativeMapBatch51": {
+    "status": "six complete-roster recovery groups prepared; extraction pending",
+    "maps": [
+      {
+        "id": "warzone-4",
+        "name": "Warzone 4",
+        "monsters": [
+          "Chasm Spawn"
+        ],
+        "group": "warzone-4",
+        "status": "pending"
+      },
+      {
+        "id": "warzone-4-elder-wyrm",
+        "name": "Warzone 4 — Elder Wyrm",
+        "monsters": [
+          "Elder Wyrm"
+        ],
+        "group": "warzone-4",
+        "status": "pending"
+      },
+      {
+        "id": "warzone-4-mole",
+        "name": "Warzone 4 — Mole",
+        "monsters": [
+          "Mole"
+        ],
+        "group": "warzone-4",
+        "status": "pending"
+      },
+      {
+        "id": "warzone-4-drillworm",
+        "name": "Warzone 4 — Drillworm",
+        "monsters": [
+          "Drillworm"
+        ],
+        "group": "warzone-4",
+        "status": "pending"
+      },
+      {
+        "id": "warzone-5",
+        "name": "Warzone 5",
+        "monsters": [
+          "Cave Devourer"
+        ],
+        "group": "warzone-5",
+        "status": "pending"
+      },
+      {
+        "id": "warzone-5-tunnel",
+        "name": "Warzone 5 — Tunnel Tyrant",
+        "monsters": [
+          "Tunnel Tyrant"
+        ],
+        "group": "warzone-5",
+        "status": "pending"
+      },
+      {
+        "id": "warzone-5-voltage",
+        "name": "Warzone 5 — High Voltage Elemental",
+        "monsters": [
+          "High Voltage Elemental"
+        ],
+        "group": "warzone-5",
+        "status": "pending"
+      },
+      {
+        "id": "warzone-6",
+        "name": "Warzone 6",
+        "monsters": [
+          "Diremaw"
+        ],
+        "group": "warzone-6",
+        "status": "pending"
+      },
+      {
+        "id": "warzone-6-deepworm",
+        "name": "Warzone 6 — Deepworm",
+        "monsters": [
+          "Deepworm"
+        ],
+        "group": "warzone-6",
+        "status": "pending"
+      },
+      {
+        "id": "pits-of-inferno",
+        "name": "Pits of Inferno",
+        "monsters": [
+          "Phantasm"
+        ],
+        "group": "pits-of-inferno",
+        "status": "pending"
+      },
+      {
+        "id": "pits-of-inferno-banshees",
+        "name": "Pits of Inferno — Banshees",
+        "monsters": [
+          "Banshee"
+        ],
+        "group": "pits-of-inferno",
+        "status": "pending"
+      },
+      {
+        "id": "pits-of-inferno-wraiths",
+        "name": "Pits of Inferno — Cripta dos espectros",
+        "monsters": [
+          "Betrayed Wraith",
+          "Hand of Cursed Fate",
+          "Lost Soul"
+        ],
+        "group": "pits-of-inferno",
+        "status": "pending"
+      },
+      {
+        "id": "pits-of-inferno-plague",
+        "name": "Pits of Inferno — Galerias da praga",
+        "monsters": [
+          "Plaguesmith",
+          "Blightwalker",
+          "Son of Verminor",
+          "Defiler"
+        ],
+        "group": "pits-of-inferno",
+        "status": "pending"
+      },
+      {
+        "id": "pits-of-inferno-fortress",
+        "name": "Pits of Inferno — Fortaleza infernal",
+        "monsters": [
+          "Dark Torturer",
+          "Destroyer",
+          "Fury"
+        ],
+        "group": "pits-of-inferno",
+        "status": "pending"
+      },
+      {
+        "id": "pits-of-inferno-fire",
+        "name": "Pits of Inferno — Galerias de fogo",
+        "monsters": [
+          "Hellfire Fighter",
+          "Hellhound",
+          "Demon"
+        ],
+        "group": "pits-of-inferno",
+        "status": "pending"
+      },
+      {
+        "id": "pits-of-inferno-depths",
+        "name": "Pits of Inferno — Profundezas",
+        "monsters": [
+          "Juggernaut"
+        ],
+        "group": "pits-of-inferno",
+        "status": "pending"
+      },
+      {
+        "id": "pits-of-inferno-liches",
+        "name": "Pits of Inferno — Cripta dos Liches",
+        "monsters": [
+          "Lich"
+        ],
+        "group": "pits-of-inferno",
+        "status": "pending"
+      },
+      {
+        "id": "pits-of-inferno-dragons",
+        "name": "Pits of Inferno — Dragões mortos-vivos",
+        "monsters": [
+          "Undead Dragon"
+        ],
+        "group": "pits-of-inferno",
+        "status": "pending"
+      },
+      {
+        "id": "lion-bastion",
+        "name": "Lion Bastion",
+        "monsters": [
+          "Usurper Archer",
+          "Usurper Knight",
+          "Usurper Warlock"
+        ],
+        "group": "lion-bastion",
+        "status": "pending"
+      },
+      {
+        "id": "lion-bastion-chickens",
+        "name": "Lion Bastion — Área das galinhas",
+        "monsters": [
+          "Chicken"
+        ],
+        "group": "lion-bastion",
+        "status": "pending"
+      },
+      {
+        "id": "catacombs",
+        "name": "Catacombs",
+        "monsters": [
+          "Hellspawn",
+          "Grim Reaper"
+        ],
+        "group": "catacombs",
+        "status": "pending"
+      },
+      {
+        "id": "catacombs-demons",
+        "name": "Catacombs — Salão infernal",
+        "monsters": [
+          "Demon",
+          "Destroyer"
+        ],
+        "group": "catacombs",
+        "status": "pending"
+      },
+      {
+        "id": "catacombs-depths",
+        "name": "Catacombs — Profundezas",
+        "monsters": [
+          "Dark Torturer",
+          "Juggernaut"
+        ],
+        "group": "catacombs",
+        "status": "pending"
+      }
+    ],
+    "groups": [
+      {
+        "id": "warzone-4",
+        "minPull": 2,
+        "fourPulls": true,
+        "areas": [
+          {
+            "id": "warzone-4",
+            "label": "Chasm Spawn",
+            "monsters": [
+              "Chasm Spawn"
+            ],
+            "sourceFloors": [
+              15
+            ]
+          },
+          {
+            "id": "warzone-4-elder-wyrm",
+            "label": "Elder Wyrm",
+            "monsters": [
+              "Elder Wyrm"
+            ]
+          },
+          {
+            "id": "warzone-4-mole",
+            "label": "Mole",
+            "monsters": [
+              "Mole"
+            ],
+            "sourceFloors": [
+              15
+            ]
+          },
+          {
+            "id": "warzone-4-drillworm",
+            "label": "Drillworm",
+            "monsters": [
+              "Drillworm"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "warzone-5",
+        "minPull": 2,
+        "fourPulls": true,
+        "areas": [
+          {
+            "id": "warzone-5",
+            "label": "Cave Devourer",
+            "monsters": [
+              "Cave Devourer"
+            ],
+            "sourceFloors": [
+              15
+            ]
+          },
+          {
+            "id": "warzone-5-tunnel",
+            "label": "Tunnel Tyrant",
+            "monsters": [
+              "Tunnel Tyrant"
+            ]
+          },
+          {
+            "id": "warzone-5-voltage",
+            "label": "High Voltage Elemental",
+            "monsters": [
+              "High Voltage Elemental"
+            ],
+            "sourceFloors": [
+              13
+            ]
+          }
+        ]
+      },
+      {
+        "id": "warzone-6",
+        "minPull": 2,
+        "fourPulls": true,
+        "areas": [
+          {
+            "id": "warzone-6",
+            "label": "Diremaw",
+            "monsters": [
+              "Diremaw"
+            ]
+          },
+          {
+            "id": "warzone-6-deepworm",
+            "label": "Deepworm",
+            "monsters": [
+              "Deepworm"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pits-of-inferno",
+        "minPull": 1,
+        "fourPulls": false,
+        "areas": [
+          {
+            "id": "pits-of-inferno",
+            "label": "Salões espectrais",
+            "monsters": [
+              "Phantasm"
+            ]
+          },
+          {
+            "id": "pits-of-inferno-banshees",
+            "label": "Banshees",
+            "monsters": [
+              "Banshee"
+            ]
+          },
+          {
+            "id": "pits-of-inferno-wraiths",
+            "label": "Cripta dos espectros",
+            "monsters": [
+              "Betrayed Wraith",
+              "Hand of Cursed Fate",
+              "Lost Soul"
+            ]
+          },
+          {
+            "id": "pits-of-inferno-plague",
+            "label": "Galerias da praga",
+            "monsters": [
+              "Plaguesmith",
+              "Blightwalker",
+              "Son of Verminor",
+              "Defiler"
+            ]
+          },
+          {
+            "id": "pits-of-inferno-fortress",
+            "label": "Fortaleza infernal",
+            "monsters": [
+              "Dark Torturer",
+              "Destroyer",
+              "Fury"
+            ]
+          },
+          {
+            "id": "pits-of-inferno-fire",
+            "label": "Galerias de fogo",
+            "monsters": [
+              "Hellfire Fighter",
+              "Hellhound",
+              "Demon"
+            ]
+          },
+          {
+            "id": "pits-of-inferno-depths",
+            "label": "Profundezas",
+            "monsters": [
+              "Juggernaut"
+            ]
+          },
+          {
+            "id": "pits-of-inferno-liches",
+            "label": "Cripta dos Liches",
+            "monsters": [
+              "Lich"
+            ]
+          },
+          {
+            "id": "pits-of-inferno-dragons",
+            "label": "Dragões mortos-vivos",
+            "monsters": [
+              "Undead Dragon"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lion-bastion",
+        "minPull": 1,
+        "fourPulls": true,
+        "topMode": "awesome",
+        "areas": [
+          {
+            "id": "lion-bastion",
+            "label": "Fortaleza dos Usurpers",
+            "monsters": [
+              "Usurper Archer",
+              "Usurper Knight",
+              "Usurper Warlock"
+            ]
+          },
+          {
+            "id": "lion-bastion-chickens",
+            "label": "Área das galinhas",
+            "monsters": [
+              "Chicken"
+            ],
+            "sourceFloors": [
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catacombs",
+        "minPull": 2,
+        "fourPulls": true,
+        "topMode": "hardcore",
+        "areas": [
+          {
+            "id": "catacombs",
+            "label": "Galerias",
+            "monsters": [
+              "Hellspawn",
+              "Grim Reaper"
+            ]
+          },
+          {
+            "id": "catacombs-demons",
+            "label": "Salão infernal",
+            "monsters": [
+              "Demon",
+              "Destroyer"
+            ]
+          },
+          {
+            "id": "catacombs-depths",
+            "label": "Profundezas",
+            "monsters": [
+              "Dark Torturer",
+              "Juggernaut"
+            ],
+            "tiers": {
+              "Juggernaut": 5
+            }
+          }
+        ]
+      }
+    ],
+    "limitations": "Recovery candidates use original source anchors with denser search and source-only subsets up to 32 spawn records per connected region. Minimum two source records for these recovery areas, at least 40 connected walkable tiles; original collision, coordinates, respawn, and known appearance checks remain required. Area labels/grouping and reduced density are VorviK adaptations, not exact Huntera geography. Atomic publication requires every group area. Ebb and Flow source bestiary metadata and flooding pending. Mirrored Nightmare four Apparition types have no static XML spawn records; transformation runtime pending. VPS unverified.",
+    "vps": "Unverified"
   }
 }

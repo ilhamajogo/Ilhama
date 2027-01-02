@@ -1,9 +1,250 @@
 {
-  "batch": 50,
+  "batch": 51,
   "ids": [
-    "mirrored-nightmare",
-    "crystal-enigma",
-    "monster-graveyard",
-    "sparkling-pools"
+    "warzone-4",
+    "warzone-5",
+    "warzone-6",
+    "pits-of-inferno",
+    "lion-bastion",
+    "catacombs"
+  ],
+  "groups": [
+    {
+      "id": "warzone-4",
+      "minPull": 2,
+      "fourPulls": true,
+      "areas": [
+        {
+          "id": "warzone-4",
+          "label": "Chasm Spawn",
+          "monsters": [
+            "Chasm Spawn"
+          ],
+          "sourceFloors": [
+            15
+          ]
+        },
+        {
+          "id": "warzone-4-elder-wyrm",
+          "label": "Elder Wyrm",
+          "monsters": [
+            "Elder Wyrm"
+          ]
+        },
+        {
+          "id": "warzone-4-mole",
+          "label": "Mole",
+          "monsters": [
+            "Mole"
+          ],
+          "sourceFloors": [
+            15
+          ]
+        },
+        {
+          "id": "warzone-4-drillworm",
+          "label": "Drillworm",
+          "monsters": [
+            "Drillworm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "warzone-5",
+      "minPull": 2,
+      "fourPulls": true,
+      "areas": [
+        {
+          "id": "warzone-5",
+          "label": "Cave Devourer",
+          "monsters": [
+            "Cave Devourer"
+          ],
+          "sourceFloors": [
+            15
+          ]
+        },
+        {
+          "id": "warzone-5-tunnel",
+          "label": "Tunnel Tyrant",
+          "monsters": [
+            "Tunnel Tyrant"
+          ]
+        },
+        {
+          "id": "warzone-5-voltage",
+          "label": "High Voltage Elemental",
+          "monsters": [
+            "High Voltage Elemental"
+          ],
+          "sourceFloors": [
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "id": "warzone-6",
+      "minPull": 2,
+      "fourPulls": true,
+      "areas": [
+        {
+          "id": "warzone-6",
+          "label": "Diremaw",
+          "monsters": [
+            "Diremaw"
+          ]
+        },
+        {
+          "id": "warzone-6-deepworm",
+          "label": "Deepworm",
+          "monsters": [
+            "Deepworm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pits-of-inferno",
+      "minPull": 1,
+      "fourPulls": false,
+      "areas": [
+        {
+          "id": "pits-of-inferno",
+          "label": "Salões espectrais",
+          "monsters": [
+            "Phantasm"
+          ]
+        },
+        {
+          "id": "pits-of-inferno-banshees",
+          "label": "Banshees",
+          "monsters": [
+            "Banshee"
+          ]
+        },
+        {
+          "id": "pits-of-inferno-wraiths",
+          "label": "Cripta dos espectros",
+          "monsters": [
+            "Betrayed Wraith",
+            "Hand of Cursed Fate",
+            "Lost Soul"
+          ]
+        },
+        {
+          "id": "pits-of-inferno-plague",
+          "label": "Galerias da praga",
+          "monsters": [
+            "Plaguesmith",
+            "Blightwalker",
+            "Son of Verminor",
+            "Defiler"
+          ]
+        },
+        {
+          "id": "pits-of-inferno-fortress",
+          "label": "Fortaleza infernal",
+          "monsters": [
+            "Dark Torturer",
+            "Destroyer",
+            "Fury"
+          ]
+        },
+        {
+          "id": "pits-of-inferno-fire",
+          "label": "Galerias de fogo",
+          "monsters": [
+            "Hellfire Fighter",
+            "Hellhound",
+            "Demon"
+          ]
+        },
+        {
+          "id": "pits-of-inferno-depths",
+          "label": "Profundezas",
+          "monsters": [
+            "Juggernaut"
+          ]
+        },
+        {
+          "id": "pits-of-inferno-liches",
+          "label": "Cripta dos Liches",
+          "monsters": [
+            "Lich"
+          ]
+        },
+        {
+          "id": "pits-of-inferno-dragons",
+          "label": "Dragões mortos-vivos",
+          "monsters": [
+            "Undead Dragon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lion-bastion",
+      "minPull": 1,
+      "fourPulls": true,
+      "topMode": "awesome",
+      "areas": [
+        {
+          "id": "lion-bastion",
+          "label": "Fortaleza dos Usurpers",
+          "monsters": [
+            "Usurper Archer",
+            "Usurper Knight",
+            "Usurper Warlock"
+          ]
+        },
+        {
+          "id": "lion-bastion-chickens",
+          "label": "Área das galinhas",
+          "monsters": [
+            "Chicken"
+          ],
+          "sourceFloors": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "catacombs",
+      "minPull": 2,
+      "fourPulls": true,
+      "topMode": "hardcore",
+      "areas": [
+        {
+          "id": "catacombs",
+          "label": "Galerias",
+          "monsters": [
+            "Hellspawn",
+            "Grim Reaper"
+          ]
+        },
+        {
+          "id": "catacombs-demons",
+          "label": "Salão infernal",
+          "monsters": [
+            "Demon",
+            "Destroyer"
+          ]
+        },
+        {
+          "id": "catacombs-depths",
+          "label": "Profundezas",
+          "monsters": [
+            "Dark Torturer",
+            "Juggernaut"
+          ],
+          "tiers": {
+            "Juggernaut": 5
+          }
+        }
+      ]
+    }
   ]
 }

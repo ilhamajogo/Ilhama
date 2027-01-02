@@ -1,0 +1,18 @@
+"use strict";
+const fs=require("node:fs"),path=require("node:path"),test=require("node:test"),assert=require("node:assert/strict"),{recoverySpawns,selectConnected}=require("./extract-rat-cellars.cjs"),{eligibleSpawns,candidateRegions}=require("./extract-native-hunts.cjs"),read=f=>fs.readFileSync(path.join(__dirname,f),"utf8");
+test("Recovery retains source positions and species, permits dense candidates only before selection",()=>{
+ const raw=Array.from({length:40},(_,i)=>({name:i===39?"Rare":"Common",x:100+i%10,y:100+Math.floor(i/10),z:8,respawnSeconds:60,radius:1})),spec={id:"fixture",monsters:["Common","Rare"],regions:[],sourceFallback:true,minSpawns:2,recovery:true};
+ assert.equal(eligibleSpawns(raw,spec),false);assert.equal(eligibleSpawns(raw,spec,true),true);assert.equal(eligibleSpawns(raw,{...spec,recovery:false},true),false);
+ const subset=recoverySpawns(raw,spec.monsters,8);assert.equal(subset.length,8);assert.ok(subset.every(m=>raw.includes(m)));assert.ok(subset.some(m=>m.name==="Rare"));assert.ok(eligibleSpawns(subset,spec));assert.ok(candidateRegions(raw,spec).length>0);
+ const region={minX:96,maxX:110,minY:96,maxY:110,z:8,spawns:raw,minSpawns:2,requiredSpecies:spec.monsters,recovery:true},source={tiles:Array.from({length:225},(_,i)=>({x:96+i%15,y:96+Math.floor(i/15),inlineItems:[1],items:[],flags:null,houseId:null,attributesFullyDecoded:true}))},terrain={1:[{mapFlags:{ground:true,solid:false,sight:false,avoid:false}}]};
+ const selected=selectConnected(region,source,terrain);assert.ok(selected?.valid);assert.ok(selected.spawns.length<=32);assert.ok(selected.spawns.every(m=>raw.some(r=>r.name===m.name&&r.x===m.x&&r.y===m.y&&r.respawnSeconds===m.respawnSeconds)));assert.ok(selected.spawns.some(m=>m.name==="Rare"));
+});
+test("Recovery groups are atomic and preserve each observed catalogue roster and mode",()=>{
+ const s=read("server.cjs").split("\n"),parse=p=>JSON.parse(s.find(l=>l.startsWith(p)).slice(p.length,-1)),specs=parse("const vorvikExtraHuntSpecs="),groups=parse("const vorvikHuntGroups="),refs=JSON.parse(read("huntera-reference-75.json")).hunts,planned=JSON.parse(read("hunt-catalog-reference.json")).nativeMapBatch51.groups;
+ const keys=["const vorvikPullModes=","function vorvikPullSpawns(","function vorvikPullZone(","const vorvikHuntGroups=","function groupVorvikHuntCatalog("],f=new Function(keys.map(k=>s.find(l=>l.startsWith(k))).join("\n")+"\nreturn {vorvikPullModes,vorvikPullSpawns,groupVorvikHuntCatalog,vorvikPullZone};")();
+ for(const g of planned){const ref=refs.find(x=>x.id===g.id),members=g.areas.map(a=>specs.find(x=>x.id===a.id)),registered=groups.find(x=>x.id===g.id);
+ if(!registered){assert.ok(members.every(x=>!x));assert.notEqual(ref.stage,"validated-native-map");continue;}assert.ok(members.every(Boolean));assert.equal(ref.stage,"validated-native-map");
+ const rows=members.map(x=>{const raw=x.monsters.flatMap(name=>Array.from({length:5},(_,i)=>({name,i}))),pullModes=f.vorvikPullModes.map(([id,label])=>{const sp=f.vorvikPullSpawns(raw,id,x.tiers,x.fourPulls,x.fixedPull,x.minPull,x.topMode),counts={};for(const m of sp)counts[m.name]=(counts[m.name]||0)+1;return {id,label,counts,total:sp.length,zone:f.vorvikPullZone("hunt-"+x.id,id)};}).filter(m=>m.total);return {id:x.id,name:x.name,monsters:x.monsters.map(name=>({name,count:5})),pullModes};});
+ const result=f.groupVorvikHuntCatalog(rows);assert.equal(result.length,1);assert.deepEqual(result[0].monsters.map(m=>m.name).sort(),ref.monsters.slice().sort());assert.deepEqual(result[0].pullModes.map(m=>m.id),ref.modes);for(const [mode,names] of Object.entries(ref.observed))assert.deepEqual(Object.keys(result[0].pullModes.find(m=>m.id===mode).counts).sort(),names.slice().sort());
+ }
+});
