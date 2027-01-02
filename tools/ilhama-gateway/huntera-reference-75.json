@@ -1582,7 +1582,7 @@
           "Wardragon"
         ]
       },
-      "stage": "batch49-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 67,
@@ -1608,7 +1608,7 @@
           "Knowledge Elemental"
         ]
       },
-      "stage": "batch49-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 68,
@@ -1631,7 +1631,7 @@
           "Infernal Phantom"
         ]
       },
-      "stage": "batch49-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 69,
@@ -1654,7 +1654,7 @@
           "Mould Phantom"
         ]
       },
-      "stage": "batch49-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 70,
@@ -1703,7 +1703,7 @@
           "Vibrant Phantom"
         ]
       },
-      "stage": "batch49-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 72,

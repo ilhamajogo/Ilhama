@@ -427,17 +427,22 @@
       "winter-court",
       "ice-library",
       "fire-library",
+      "nimmersatt-dragons",
+      "energy-library",
+      "claustrophobic-inferno",
+      "rotten-wasteland",
+      "furious-crater",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
     "legacySpawnsRemoved": 19,
     "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
-    "deployment": "121 physical maps registered; 106 visible hunts. VPS unverified.",
-    "totalHunts": 121,
-    "totalModes": 351,
-    "visibleCatalogueEntries": 106,
-    "visibleCatalogueModes": 317
+    "deployment": "126 physical maps registered; 111 visible hunts. VPS unverified.",
+    "totalHunts": 126,
+    "totalModes": 367,
+    "visibleCatalogueEntries": 111,
+    "visibleCatalogueModes": 333
   },
   "nativeMapBatch5": {
     "maps": [
@@ -4819,7 +4824,7 @@
     }
   },
   "nativeMapBatch49": {
-    "status": "five advanced native candidates prepared; extraction and import pending",
+    "status": "validated extraction; 5 of 5 catalogue hunts passed; pending publication checks",
     "maps": [
       {
         "id": "nimmersatt-dragons",
@@ -4831,7 +4836,7 @@
         ],
         "topMode": "hardcore",
         "minPull": 3,
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "energy-library",
@@ -4844,7 +4849,7 @@
         ],
         "topMode": "hardcore",
         "minPull": 2,
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "claustrophobic-inferno",
@@ -4856,7 +4861,7 @@
         ],
         "topMode": "hardcore",
         "minPull": 3,
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "rotten-wasteland",
@@ -4868,7 +4873,7 @@
         ],
         "topMode": "hardcore",
         "minPull": 3,
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "furious-crater",
@@ -4880,7 +4885,7 @@
         ],
         "topMode": "hardcore",
         "minPull": 3,
-        "status": "pending"
+        "status": "validated native map"
       }
     ],
     "sourceFiles": [
@@ -4902,6 +4907,67 @@
       "data-otservbr-global/monster/quests/soul_war/normal_monsters/furious_crater/vibrant_phantom.lua"
     ],
     "limitations": "Existing Hardcore difficulty retained. Map geometry and exact Huntera density not verified; unsupported special attacks and Soul War mechanics are not claimed implemented. Ebb and Flow deferred because Hazardous Phantom source lacks raceId and CharmsPoints and flooding mechanic remains pending. Six prior recovery hunts remain pending. Server file cap remains 1048576 bytes; next storage expansion may be necessary. VPS unverified.",
-    "vps": "Unverified"
+    "vps": "Unverified",
+    "unsupportedCombat": {
+      "Dragolisk": [
+        "death chain: unsupported spell"
+      ],
+      "Mega Dragon": [
+        "death chain: unsupported spell"
+      ],
+      "Knowledge Elemental": [
+        "defense combat: unsupported defense",
+        "defense combat: unsupported defense"
+      ],
+      "Brachiodemon": [
+        "destroy magic walls: no supported geometry"
+      ],
+      "Infernal Demon": [
+        "combat COMBAT_FIREDAMAGE: Infernal Demon invalid numeric field spread",
+        "death chain: no supported geometry"
+      ],
+      "Infernal Phantom": [
+        "extended fire chain: unsupported spell"
+      ],
+      "Branchy Crawler": [
+        "root: no supported geometry"
+      ],
+      "Rotten Golem": [
+        "poison chain: unsupported spell",
+        "root: no supported geometry"
+      ],
+      "Mould Phantom": [
+        "poison chain: unsupported spell",
+        "extended holy chain: unsupported spell"
+      ],
+      "Cloak of Terror": [
+        "destroy magic walls: no supported geometry"
+      ],
+      "Courage Leech": [
+        "energy chain: unsupported spell"
+      ],
+      "Vibrant Phantom": [
+        "extended energy chain: unsupported spell",
+        "extended holy chain: unsupported spell"
+      ]
+    },
+    "importedCombat": [
+      "Dragolisk",
+      "Mega Dragon",
+      "Wardragon",
+      "Knowledge Elemental",
+      "Brain Squid",
+      "Energetic Book",
+      "Energuardian of Tales",
+      "Brachiodemon",
+      "Infernal Demon",
+      "Infernal Phantom",
+      "Branchy Crawler",
+      "Rotten Golem",
+      "Mould Phantom",
+      "Cloak of Terror",
+      "Courage Leech",
+      "Vibrant Phantom"
+    ]
   }
 }
