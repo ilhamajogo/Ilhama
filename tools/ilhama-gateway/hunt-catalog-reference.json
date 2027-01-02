@@ -355,15 +355,19 @@
       "venore-swamp-depths",
       "pirate-island",
       "pirate-island-crypt",
+      "orc-fortress-depths",
+      "drefia-crypt",
+      "braindeath-caves",
+      "braindeath-depths",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
     "legacySpawnsRemoved": 19,
     "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
-    "deployment": "49 physical regions and 44 visible catalogue entries before Orc expansion; VPS unverified.",
-    "totalHunts": 49,
-    "totalModes": 147
+    "deployment": "53 physical maps, including separately stored Rat Cellars and Bug & Bat Cave; VPS unverified.",
+    "totalHunts": 53,
+    "totalModes": 156
   },
   "nativeMapBatch5": {
     "maps": [
@@ -1767,18 +1771,13 @@
       {
         "name": "Elder Forest",
         "monsters": [
-          "Leaf Golem",
-          "Wilting Leaf Golem",
-          "Haunted Treeling",
-          "Forest Fury",
-          "Emerald Damselfly",
-          "Marsh Stalker",
           "Elder Forest Fury"
         ],
-        "modes": [
-          "bold"
-        ],
-        "reason": "Elder Forest Fury not present in current source monster tree or spawn XML; six other species available; separate native regions under review."
+        "reason": "No matching monster definition or spawn in current Canary source. Six verified species registered in three separate areas; validation pending."
+      },
+      {
+        "name": "Drefia",
+        "reason": "Primary four-species region failed validation; two separate source-region candidates registered. Existing crypt preserved."
       }
     ],
     "limitations": "Map coordinates are candidates from actual spawn XML; geographical equivalence to screenshot names is not verified. Suggested levels and intermediate tiers chosen for VorviK. Scarab poison field, Bonelord summons, Djinn drunkenness/outfit/invisibility cancellation deferred. Mutated Human poison spell range and cone geometry approximated by web logic. Mana drain, slow, and electrify are player-only adaptations.",
@@ -2131,7 +2130,7 @@
         "fourPulls": true,
         "curated": true,
         "minSpawns": 4,
-        "status": "registered; extraction pending"
+        "status": "published in map data; VPS unverified"
       },
       {
         "id": "drefia",
@@ -2146,7 +2145,7 @@
         "fixedPull": "bold",
         "curated": true,
         "minSpawns": 4,
-        "status": "registered; extraction pending"
+        "status": "connectivity retry batch 21"
       },
       {
         "id": "drefia-crypt",
@@ -2160,7 +2159,7 @@
         "fixedPull": "bold",
         "curated": true,
         "minSpawns": 4,
-        "status": "registered; extraction pending"
+        "status": "published in map data; VPS unverified"
       },
       {
         "id": "braindeath-caves",
@@ -2176,7 +2175,7 @@
         },
         "curated": true,
         "minSpawns": 4,
-        "status": "registered; extraction pending"
+        "status": "published in map data; VPS unverified"
       },
       {
         "id": "braindeath-depths",
@@ -2190,7 +2189,7 @@
         },
         "curated": true,
         "minSpawns": 4,
-        "status": "registered; extraction pending"
+        "status": "published in map data; VPS unverified"
       }
     ],
     "groups": [
@@ -2224,6 +2223,117 @@
     ],
     "selection": "Drefia and Braindeath split into two verified-source candidate areas each. Drefia exposes only Ousado, all source spawns in that mode; Braindeath deep area has its own three density levels to avoid empty areas. Original Orc candidate retry; no fabricated spawns. Geographic equivalence and full visual fidelity not verified.",
     "combat": "Source Lua melee, ranged, mana/life drain, poison and healing. Priestess unspecified poison, Blood Priest bleed and summons not implemented; directional area and distance approximations remain.",
-    "deployment": "Pending extraction and automated checks."
+    "deployment": "Four of five regions present in 3bd89ace4792eb46ec9b8935e77fe6f237ac015a; Drefia primary not present. Orc Fortress and Braindeath complete in grouped source regions; VPS unverified."
+  },
+  "nativeMapBatch21": {
+    "maps": [
+      {
+        "id": "drefia",
+        "name": "Drefia",
+        "monsters": [
+          "Ghoul",
+          "Skeleton"
+        ],
+        "recommended": 60,
+        "curated": true,
+        "minSpawns": 4,
+        "fixedPull": "bold",
+        "status": "registered; extraction pending"
+      },
+      {
+        "id": "drefia-warriors",
+        "name": "Drefia — Galerias",
+        "monsters": [
+          "Demon Skeleton",
+          "Skeleton Warrior"
+        ],
+        "recommended": 60,
+        "curated": true,
+        "minSpawns": 4,
+        "fixedPull": "bold",
+        "status": "registered; extraction pending"
+      },
+      {
+        "id": "elder-forest",
+        "name": "Elder Forest",
+        "monsters": [
+          "Forest Fury",
+          "Emerald Damselfly",
+          "Marsh Stalker"
+        ],
+        "recommended": 55,
+        "curated": true,
+        "minSpawns": 4,
+        "fixedPull": "bold",
+        "status": "registered; extraction pending"
+      },
+      {
+        "id": "elder-forest-roots",
+        "name": "Elder Forest — Raízes",
+        "monsters": [
+          "Leaf Golem"
+        ],
+        "recommended": 55,
+        "curated": true,
+        "minSpawns": 4,
+        "fixedPull": "bold",
+        "status": "registered; extraction pending"
+      },
+      {
+        "id": "elder-forest-depths",
+        "name": "Elder Forest — Profundezas",
+        "monsters": [
+          "Wilting Leaf Golem",
+          "Haunted Treeling"
+        ],
+        "recommended": 55,
+        "curated": true,
+        "minSpawns": 4,
+        "fixedPull": "bold",
+        "status": "registered; extraction pending"
+      }
+    ],
+    "groups": [
+      {
+        "id": "drefia",
+        "fixedPull": "bold",
+        "areas": [
+          {
+            "id": "drefia",
+            "label": "Catacumbas"
+          },
+          {
+            "id": "drefia-warriors",
+            "label": "Galerias dos esqueletos"
+          },
+          {
+            "id": "drefia-crypt",
+            "label": "Cripta"
+          }
+        ]
+      },
+      {
+        "id": "elder-forest",
+        "fixedPull": "bold",
+        "areas": [
+          {
+            "id": "elder-forest",
+            "label": "Bosque"
+          },
+          {
+            "id": "elder-forest-roots",
+            "label": "Raízes"
+          },
+          {
+            "id": "elder-forest-depths",
+            "label": "Profundezas"
+          }
+        ]
+      }
+    ],
+    "selection": "Drefia split into two new candidate regions plus existing crypt. Elder Forest three separate native regions near each other; only Ousado. Elder Forest Fury absent from original monster files and spawn XML; no invented data. Map grouping fallback retains secondary entries if primary missing.",
+    "combat": "Forest Fury, Emerald Damselfly, Marsh Stalker source values registered; Forest Fury skill reducer not implemented; existing web visual and AI approximation.",
+    "storage": "Repack native maps with gzip level 9 and retain decoded equality verification and 1 MiB deployment cap.",
+    "deployment": "Pending native extraction and automated tests."
   }
 }
