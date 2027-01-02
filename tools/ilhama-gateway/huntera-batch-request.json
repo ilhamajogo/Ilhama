@@ -1,9 +1,9 @@
 {
-  "batch": 33,
+  "batch": 34,
   "ids": [
-    "mutated-cave",
-    "yalahar-bog",
-    "giant-spider-cavern",
-    "the-deep"
+    "hero-fortress",
+    "lower-spike",
+    "wyrm-caverns",
+    "zao-stronghold"
   ]
 }

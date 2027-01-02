@@ -2981,7 +2981,7 @@
     }
   },
   "nativeMapBatch33": {
-    "status": "validated extraction; 4 of 4 maps passed; pending publication checks",
+    "status": "all four native maps published",
     "maps": [
       {
         "id": "mutated-cave",
@@ -3041,6 +3041,87 @@
       ]
     },
     "limitations": "Map geometry and recommended levels not established by references. The Deep bold mode provisionally retains cautious roster; actual bold roster not observed. Existing runtime range and targeting conventions apply; custom attacks and other unsupported effects pending.",
+    "vps": "Unverified",
+    "validation": {
+      "run": 53243875136,
+      "publishedCommit": "2fdb31ac9685888439f0133e1a459622b398f700",
+      "testsPassed": 9,
+      "totalMaps": 74,
+      "visibleHunts": 59,
+      "verifiedNativeSpawns": 1404,
+      "mismatchCount": 0,
+      "assetBytes": [
+        820713,
+        826205
+      ],
+      "headroomBytes": [
+        227863,
+        222371
+      ]
+    }
+  },
+  "nativeMapBatch34": {
+    "status": "four native candidates prepared; extraction pending",
+    "maps": [
+      {
+        "id": "hero-fortress",
+        "name": "Hero Fortress",
+        "monsters": [
+          "Hero"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "lower-spike",
+        "name": "Lower Spike",
+        "monsters": [
+          "Vulcongra",
+          "Massive Fire Elemental",
+          "Dragon Lord"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "wyrm-caverns",
+        "name": "Wyrm Caverns",
+        "monsters": [
+          "Wyrm"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "zao-stronghold",
+        "name": "Zao Stronghold",
+        "monsters": [
+          "Lizard Legionnaire",
+          "Lizard Dragon Priest",
+          "Lizard High Guard"
+        ],
+        "status": "pending"
+      }
+    ],
+    "unsupportedCombat": {
+      "Vulcongra": [
+        "vulcongra soulfire"
+      ],
+      "Massive Fire Elemental": [
+        "firefield",
+        "firefield",
+        "massive fire elemental soulfire"
+      ],
+      "Dragon Lord": [
+        "firefield"
+      ],
+      "Wyrm": [
+        "wyrm wave",
+        "defense: effect"
+      ],
+      "Lizard Dragon Priest": [
+        "condition CONDITION_POISON",
+        "defense: invisible"
+      ]
+    },
+    "limitations": "No verified recommended levels or exact Huntera map geometry. All observed cautious roster species retained across three density modes; other rosters not observed. Runtime range and targeting conventions apply; custom effects and fields pending. No fabricated spawns.",
     "vps": "Unverified"
   }
 }
