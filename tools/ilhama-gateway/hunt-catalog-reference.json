@@ -3065,7 +3065,7 @@
     }
   },
   "nativeMapBatch34": {
-    "status": "validated extraction; 4 of 4 maps passed; pending publication checks",
+    "status": "all four native maps published",
     "maps": [
       {
         "id": "hero-fortress",
@@ -3126,6 +3126,148 @@
       ]
     },
     "limitations": "No verified recommended levels or exact Huntera map geometry. All observed cautious roster species retained across three density modes; other rosters not observed. Runtime range and targeting conventions apply; custom effects and fields pending. No fabricated spawns.",
+    "vps": "Unverified",
+    "validation": {
+      "run": 53245403680,
+      "publishedCommit": "94e806bea518add31e48dbeb098b00a10fea9325",
+      "testsPassed": 10,
+      "totalMaps": 78,
+      "visibleHunts": 63,
+      "verifiedNativeSpawns": 1498,
+      "mismatchCount": 0,
+      "assetBytes": [
+        848267,
+        853429
+      ],
+      "headroomBytes": [
+        200309,
+        195147
+      ]
+    }
+  },
+  "nativeMapBatch35": {
+    "status": "four native candidates prepared; extraction pending",
+    "maps": [
+      {
+        "id": "grimvale-warrens",
+        "name": "Grimvale Warrens",
+        "monsters": [
+          "Werebadger"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "rathleton-minotaur-camp",
+        "name": "Rathleton Minotaur Camp",
+        "monsters": [
+          "Mooh'Tah Warrior",
+          "Worm Priestess",
+          "Minotaur Hunter",
+          "Minotaur Amazon",
+          "Execowtioner",
+          "Moohtant"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "grimvale-dens",
+        "name": "Grimvale Dens",
+        "monsters": [
+          "Wereboar",
+          "Werebear"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "dragon-lord-peak",
+        "name": "Dragon Lord Peak",
+        "monsters": [
+          "Dragon Lord"
+        ],
+        "status": "pending"
+      }
+    ],
+    "meleeFormula": {
+      "Werebadger": {
+        "skill": 50,
+        "attack": 60,
+        "damage": 180,
+        "source": "src/items/weapons/weapons.cpp:Weapons::getMaxMeleeDamage"
+      },
+      "Mooh'Tah Warrior": {
+        "skill": 45,
+        "attack": 80,
+        "damage": 220,
+        "source": "src/items/weapons/weapons.cpp:Weapons::getMaxMeleeDamage"
+      },
+      "Worm Priestess": {
+        "skill": 50,
+        "attack": 50,
+        "damage": 150,
+        "source": "src/items/weapons/weapons.cpp:Weapons::getMaxMeleeDamage"
+      },
+      "Minotaur Hunter": {
+        "skill": 50,
+        "attack": 50,
+        "damage": 150,
+        "source": "src/items/weapons/weapons.cpp:Weapons::getMaxMeleeDamage"
+      },
+      "Minotaur Amazon": {
+        "skill": 50,
+        "attack": 50,
+        "damage": 150,
+        "source": "src/items/weapons/weapons.cpp:Weapons::getMaxMeleeDamage"
+      },
+      "Execowtioner": {
+        "skill": 90,
+        "attack": 80,
+        "damage": 400,
+        "source": "src/items/weapons/weapons.cpp:Weapons::getMaxMeleeDamage"
+      },
+      "Moohtant": {
+        "skill": 110,
+        "attack": 50,
+        "damage": 300,
+        "source": "src/items/weapons/weapons.cpp:Weapons::getMaxMeleeDamage"
+      },
+      "Wereboar": {
+        "skill": 50,
+        "attack": 60,
+        "damage": 180,
+        "source": "src/items/weapons/weapons.cpp:Weapons::getMaxMeleeDamage"
+      }
+    },
+    "unsupportedCombat": {
+      "Werebadger": [
+        "speed",
+        "defense: invisible"
+      ],
+      "Mooh'Tah Warrior": [
+        "mooh'tah master skill reducer",
+        "defense: haste"
+      ],
+      "Worm Priestess": [
+        "worm priestess paralyze",
+        "defense: haste"
+      ],
+      "Minotaur Hunter": [
+        "condition CONDITION_BLEEDING",
+        "defense: speed"
+      ],
+      "Minotaur Amazon": [
+        "condition CONDITION_BLEEDING",
+        "minotaur amazon paralyze"
+      ],
+      "Wereboar": [
+        "Additional independent melee attack",
+        "speed",
+        "defense: invisible"
+      ],
+      "Werebear": [
+        "speed"
+      ]
+    },
+    "limitations": "No verified recommended levels or exact Huntera map geometry. All observed cautious roster species retained across three density modes; other rosters not observed. Runtime range and targeting conventions apply; custom effects and second independent Wereboar melee attack pending. No fabricated spawns.",
     "vps": "Unverified"
   }
 }

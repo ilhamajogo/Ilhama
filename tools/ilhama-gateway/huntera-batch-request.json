@@ -1,9 +1,9 @@
 {
-  "batch": 34,
+  "batch": 35,
   "ids": [
-    "hero-fortress",
-    "lower-spike",
-    "wyrm-caverns",
-    "zao-stronghold"
+    "grimvale-warrens",
+    "rathleton-minotaur-camp",
+    "grimvale-dens",
+    "dragon-lord-peak"
   ]
 }
