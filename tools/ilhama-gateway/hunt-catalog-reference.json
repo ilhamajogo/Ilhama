@@ -2421,7 +2421,21 @@
           "Forest Fury"
         ],
         "fixedPull": "bold",
-        "status": "registered; native extraction pending"
+        "status": "native region validated; publication blocked by size cap",
+        "validatedMap": {
+          "counts": {
+            "Forest Fury": 4
+          },
+          "walkable": 434,
+          "respawnSeconds": [
+            90
+          ],
+          "origin": [
+            32429,
+            31724,
+            8
+          ]
+        }
       },
       {
         "id": "elder-forest-damselflies",
@@ -2430,7 +2444,21 @@
           "Emerald Damselfly"
         ],
         "fixedPull": "bold",
-        "status": "registered; native extraction pending"
+        "status": "native region validated; publication blocked by size cap",
+        "validatedMap": {
+          "counts": {
+            "Emerald Damselfly": 12
+          },
+          "walkable": 1276,
+          "respawnSeconds": [
+            90
+          ],
+          "origin": [
+            32808,
+            32090,
+            10
+          ]
+        }
       },
       {
         "id": "elder-forest-marsh",
@@ -2439,10 +2467,99 @@
           "Marsh Stalker"
         ],
         "fixedPull": "bold",
-        "status": "registered; native extraction pending"
+        "status": "native region validated; publication blocked by size cap",
+        "validatedMap": {
+          "counts": {
+            "Marsh Stalker": 12
+          },
+          "walkable": 1287,
+          "respawnSeconds": [
+            90
+          ],
+          "origin": [
+            32809,
+            32096,
+            10
+          ]
+        }
       }
     ],
     "selection": "Separate woodland species into three source areas under the same Elder Forest group. Prefer nearby original spawn regions; allow geographically distinct source fallback windows (not equivalent to reference screenshot). No artificial spawns. Preserve previously validated roots and depths, enforce native connectivity and runtime checks.",
-    "deployment": "Pending workflow; VPS unverified. Elder Forest Fury absent from current source and remains excluded."
+    "deployment": "Run 53230885003 selected and validated all three maps, but central-assets.js reached 1048750 bytes (174 over 1 MiB). No map data published. Separate grouped workflow passed."
+  },
+  "nativeMapBatch24": {
+    "maps": [
+      {
+        "id": "elder-forest",
+        "name": "Elder Forest",
+        "monsters": [
+          "Forest Fury"
+        ],
+        "fixedPull": "bold",
+        "status": "re-extraction with lossless compression pending",
+        "validatedMap": {
+          "counts": {
+            "Forest Fury": 4
+          },
+          "walkable": 434,
+          "respawnSeconds": [
+            90
+          ],
+          "origin": [
+            32429,
+            31724,
+            8
+          ]
+        }
+      },
+      {
+        "id": "elder-forest-damselflies",
+        "name": "Elder Forest — Clareira",
+        "monsters": [
+          "Emerald Damselfly"
+        ],
+        "fixedPull": "bold",
+        "status": "re-extraction with lossless compression pending",
+        "validatedMap": {
+          "counts": {
+            "Emerald Damselfly": 12
+          },
+          "walkable": 1276,
+          "respawnSeconds": [
+            90
+          ],
+          "origin": [
+            32808,
+            32090,
+            10
+          ]
+        }
+      },
+      {
+        "id": "elder-forest-marsh",
+        "name": "Elder Forest — Brejo",
+        "monsters": [
+          "Marsh Stalker"
+        ],
+        "fixedPull": "bold",
+        "status": "re-extraction with lossless compression pending",
+        "validatedMap": {
+          "counts": {
+            "Marsh Stalker": 12
+          },
+          "walkable": 1287,
+          "respawnSeconds": [
+            90
+          ],
+          "origin": [
+            32809,
+            32096,
+            10
+          ]
+        }
+      }
+    ],
+    "selection": "Same source region search and validation as batch 23. Choose shortest gzip representation across memory levels 7–9 and default/filtered strategies; verify exact decoded bytes, preserve existing map and item JSON, enforce unchanged 1 MiB cap. Geographic equivalence to screenshot not verified.",
+    "deployment": "Pending workflow and VPS verification."
   }
 }

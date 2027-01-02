@@ -10,3 +10,14 @@ test("woodland retry derives bounded candidate windows from nearby original spaw
  for(const r of extra){assert.equal(r.maxX-r.minX,54);assert.equal(r.maxY-r.minY,41);assert.ok(eligibleSpawns(selectSourceSpawns(all,r,spec).spawns,spec));assert.ok(r.minX<1200);}
  assert.equal(candidateRegions(all.filter(m=>m.name!=="Forest Fury"),spec).length,1);
 });
+
+test("optimized gzip preserves bytes and never expands baseline",()=>{
+ const zlib=require("node:zlib"),{compactGzip}=require("./extract-native-hunts.cjs");
+ const rows=Array.from({length:4000},(_,i)=>({x:i%55,y:Math.floor(i/55),stack:[355,356,i%29+400],name:i%2?"Forest Fury":"Marsh Stalker"}));
+ for(const json of [JSON.stringify(rows),"",JSON.stringify({name:"Raízes — Profundezas",rows})]){
+  const packed=Buffer.from(compactGzip(json),"base64");
+  assert.equal(zlib.gunzipSync(packed).toString("utf8"),json);
+  assert.ok(packed.length<=zlib.gzipSync(json,{level:9}).length);
+  assert.equal(compactGzip(json),packed.toString("base64"));
+ }
+});
