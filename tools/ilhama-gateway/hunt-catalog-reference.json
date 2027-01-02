@@ -451,17 +451,26 @@
       "catacombs-demons",
       "catacombs-destroyers",
       "catacombs-depths",
+      "warzone-4",
+      "warzone-4-elder-wyrm",
+      "warzone-4-mole",
+      "warzone-4-drillworm",
+      "warzone-5",
+      "warzone-5-tunnel",
+      "warzone-5-voltage",
+      "warzone-6",
+      "warzone-6-deepworm",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
     "legacySpawnsRemoved": 19,
     "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
-    "deployment": "145 physical maps registered; 117 visible hunts. VPS unverified.",
-    "totalHunts": 145,
-    "totalModes": 431,
-    "visibleCatalogueEntries": 117,
-    "visibleCatalogueModes": 353
+    "deployment": "154 physical maps registered; 120 visible hunts. VPS unverified.",
+    "totalHunts": 154,
+    "totalModes": 458,
+    "visibleCatalogueEntries": 120,
+    "visibleCatalogueModes": 362
   },
   "nativeMapBatch5": {
     "maps": [
@@ -6211,7 +6220,7 @@
     }
   },
   "nativeMapBatch54": {
-    "status": "lossless palette compression and Warzone publication retry prepared",
+    "status": "validated extraction; 3 of 3 catalogue hunts passed; pending publication checks",
     "maps": [
       {
         "id": "warzone-4",
@@ -6220,7 +6229,7 @@
           "Chasm Spawn"
         ],
         "group": "warzone-4",
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "warzone-4-elder-wyrm",
@@ -6229,7 +6238,7 @@
           "Elder Wyrm"
         ],
         "group": "warzone-4",
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "warzone-4-mole",
@@ -6238,7 +6247,7 @@
           "Mole"
         ],
         "group": "warzone-4",
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "warzone-4-drillworm",
@@ -6247,7 +6256,7 @@
           "Drillworm"
         ],
         "group": "warzone-4",
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "warzone-5",
@@ -6256,7 +6265,7 @@
           "Cave Devourer"
         ],
         "group": "warzone-5",
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "warzone-5-tunnel",
@@ -6265,7 +6274,7 @@
           "Tunnel Tyrant"
         ],
         "group": "warzone-5",
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "warzone-5-voltage",
@@ -6274,7 +6283,7 @@
           "High Voltage Elemental"
         ],
         "group": "warzone-5",
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "warzone-6",
@@ -6283,7 +6292,7 @@
           "Diremaw"
         ],
         "group": "warzone-6",
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "warzone-6-deepworm",
@@ -6292,7 +6301,7 @@
           "Deepworm"
         ],
         "group": "warzone-6",
-        "status": "pending"
+        "status": "validated native map"
       }
     ],
     "groups": [

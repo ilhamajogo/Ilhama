@@ -785,7 +785,43 @@
           "Drillworm"
         ]
       },
-      "stage": "batch54-native-candidate"
+      "stage": "validated-native-map",
+      "areas": [
+        {
+          "id": "warzone-4",
+          "label": "Chasm Spawn",
+          "monsters": [
+            "Chasm Spawn"
+          ],
+          "sourceFloors": [
+            15
+          ]
+        },
+        {
+          "id": "warzone-4-elder-wyrm",
+          "label": "Elder Wyrm",
+          "monsters": [
+            "Elder Wyrm"
+          ]
+        },
+        {
+          "id": "warzone-4-mole",
+          "label": "Mole",
+          "monsters": [
+            "Mole"
+          ],
+          "sourceFloors": [
+            15
+          ]
+        },
+        {
+          "id": "warzone-4-drillworm",
+          "label": "Drillworm",
+          "monsters": [
+            "Drillworm"
+          ]
+        }
+      ]
     },
     {
       "order": 35,
@@ -808,7 +844,36 @@
           "High Voltage Elemental"
         ]
       },
-      "stage": "batch54-native-candidate"
+      "stage": "validated-native-map",
+      "areas": [
+        {
+          "id": "warzone-5",
+          "label": "Cave Devourer",
+          "monsters": [
+            "Cave Devourer"
+          ],
+          "sourceFloors": [
+            15
+          ]
+        },
+        {
+          "id": "warzone-5-tunnel",
+          "label": "Tunnel Tyrant",
+          "monsters": [
+            "Tunnel Tyrant"
+          ]
+        },
+        {
+          "id": "warzone-5-voltage",
+          "label": "High Voltage Elemental",
+          "monsters": [
+            "High Voltage Elemental"
+          ],
+          "sourceFloors": [
+            13
+          ]
+        }
+      ]
     },
     {
       "order": 36,
@@ -829,7 +894,23 @@
           "Deepworm"
         ]
       },
-      "stage": "batch54-native-candidate"
+      "stage": "validated-native-map",
+      "areas": [
+        {
+          "id": "warzone-6",
+          "label": "Diremaw",
+          "monsters": [
+            "Diremaw"
+          ]
+        },
+        {
+          "id": "warzone-6-deepworm",
+          "label": "Deepworm",
+          "monsters": [
+            "Deepworm"
+          ]
+        }
+      ]
     },
     {
       "order": 37,
