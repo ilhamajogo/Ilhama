@@ -1,0 +1,205 @@
+{
+  "roster": 285,
+  "repairs": [
+    {
+      "name": "Orc",
+      "loot": 10,
+      "missing": 0,
+      "guaranteed": 0
+    },
+    {
+      "name": "Rotworm",
+      "loot": 8,
+      "missing": 0,
+      "guaranteed": 0
+    },
+    {
+      "name": "Dwarf",
+      "loot": 11,
+      "missing": 0,
+      "guaranteed": 0
+    },
+    {
+      "name": "Bear",
+      "loot": 4,
+      "missing": 0,
+      "guaranteed": 0
+    },
+    {
+      "name": "Boar",
+      "loot": 2,
+      "missing": 0,
+      "guaranteed": 0
+    },
+    {
+      "name": "Cyclops",
+      "loot": 13,
+      "missing": 0,
+      "guaranteed": 0
+    },
+    {
+      "name": "Elf Scout",
+      "loot": 11,
+      "missing": 0,
+      "guaranteed": 0
+    },
+    {
+      "name": "Nomad",
+      "loot": 10,
+      "missing": 0,
+      "guaranteed": 0
+    },
+    {
+      "name": "Carrion Worm",
+      "loot": 5,
+      "missing": 0,
+      "guaranteed": 0
+    },
+    {
+      "name": "Dwarf Soldier",
+      "loot": 12,
+      "missing": 0,
+      "guaranteed": 0
+    },
+    {
+      "name": "Orc Warrior",
+      "loot": 11,
+      "missing": 0,
+      "guaranteed": 0
+    },
+    {
+      "name": "Amazon",
+      "loot": 10,
+      "missing": 0,
+      "guaranteed": 0
+    },
+    {
+      "name": "Elf",
+      "loot": 10,
+      "missing": 0,
+      "guaranteed": 0
+    },
+    {
+      "name": "Lion",
+      "loot": 3,
+      "missing": 0,
+      "guaranteed": 0
+    },
+    {
+      "name": "Crazed Summer Rearguard",
+      "loot": 17,
+      "missing": 0,
+      "guaranteed": 1
+    },
+    {
+      "name": "Brachiodemon",
+      "loot": 21,
+      "missing": 0,
+      "guaranteed": 0
+    },
+    {
+      "name": "Infernal Demon",
+      "loot": 17,
+      "missing": 0,
+      "guaranteed": 0
+    },
+    {
+      "name": "Infernal Phantom",
+      "loot": 18,
+      "missing": 0,
+      "guaranteed": 0
+    },
+    {
+      "name": "Branchy Crawler",
+      "loot": 16,
+      "missing": 0,
+      "guaranteed": 0
+    },
+    {
+      "name": "Rotten Golem",
+      "loot": 16,
+      "missing": 0,
+      "guaranteed": 0
+    },
+    {
+      "name": "Mould Phantom",
+      "loot": 15,
+      "missing": 0,
+      "guaranteed": 0
+    },
+    {
+      "name": "Courage Leech",
+      "loot": 15,
+      "missing": 0,
+      "guaranteed": 0
+    },
+    {
+      "name": "Cloak of Terror",
+      "loot": 15,
+      "missing": 0,
+      "guaranteed": 0
+    },
+    {
+      "name": "Vibrant Phantom",
+      "loot": 17,
+      "missing": 0,
+      "guaranteed": 0
+    },
+    {
+      "name": "Distorted Phantom",
+      "loot": 14,
+      "missing": 0,
+      "guaranteed": 0
+    },
+    {
+      "name": "Many Faces",
+      "loot": 17,
+      "missing": 0,
+      "guaranteed": 0
+    },
+    {
+      "name": "Turbulent Elemental",
+      "loot": 16,
+      "missing": 0,
+      "guaranteed": 0
+    },
+    {
+      "name": "Bony Sea Devil",
+      "loot": 19,
+      "missing": 0,
+      "guaranteed": 0
+    },
+    {
+      "name": "Capricious Phantom",
+      "loot": 14,
+      "missing": 0,
+      "guaranteed": 0
+    },
+    {
+      "name": "Knight's Apparition",
+      "loot": 11,
+      "missing": 0,
+      "guaranteed": 0
+    },
+    {
+      "name": "Paladin's Apparition",
+      "loot": 14,
+      "missing": 0,
+      "guaranteed": 0
+    },
+    {
+      "name": "Sorcerer's Apparition",
+      "loot": 15,
+      "missing": 0,
+      "guaranteed": 0
+    },
+    {
+      "name": "Druid's Apparition",
+      "loot": 14,
+      "missing": 0,
+      "guaranteed": 0
+    }
+  ],
+  "unresolved": [],
+  "policy": "Preserve source chances, including values above 100000 (runtime treats them as guaranteed); unresolved loot is explicitly recorded rather than invented."
+}
