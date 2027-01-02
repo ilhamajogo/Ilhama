@@ -1,4 +1,4 @@
-name: VorviK native hunts batch 45
+name: VorviK native hunts batch 46
 on:
   push:
     branches: [ilhama-vps-deploy]
@@ -21,7 +21,7 @@ jobs:
             data-otservbr-global/world/otservbr-monster.xml
       - name: Download verified original map
         run: curl --fail --location --retry 2 --output /tmp/otservbr.otbm https://github.com/opentibiabr/canary/releases/download/v3.6.1/otservbr.otbm
-      - name: Extract native hunts batch 45
+      - name: Extract native hunts batch 46
         run: node tools/ilhama-gateway/extract-native-hunts.cjs /tmp/otservbr.otbm data-otservbr-global/world/otservbr-monster.xml data/items/appearances.dat
       - name: Register only validated native maps
         run: node tools/ilhama-gateway/finalize-hunt-batch.cjs
@@ -29,12 +29,12 @@ jobs:
         run: |
           node --check tools/ilhama-gateway/server.cjs
           node --check tools/ilhama-gateway/central-assets.js
-          node --test tools/ilhama-gateway/published-hunts.test.cjs tools/ilhama-gateway/hunt-source-audit.test.cjs tools/ilhama-gateway/hunt-headroom.test.cjs tools/ilhama-gateway/elder-forest-retry.test.cjs tools/ilhama-gateway/lizard-steppe.test.cjs tools/ilhama-gateway/hunt-storage.test.cjs tools/ilhama-gateway/vampire-crypt.test.cjs tools/ilhama-gateway/the-deep.test.cjs tools/ilhama-gateway/hunt-batch34.test.cjs tools/ilhama-gateway/hunt-batch35.test.cjs tools/ilhama-gateway/hunt-batch36.test.cjs tools/ilhama-gateway/hunt-batch37.test.cjs tools/ilhama-gateway/hunt-batch38.test.cjs tools/ilhama-gateway/hunt-batch39.test.cjs tools/ilhama-gateway/hunt-batch40.test.cjs tools/ilhama-gateway/hunt-batch41.test.cjs tools/ilhama-gateway/hunt-batch42.test.cjs tools/ilhama-gateway/compact-hunt-maps.test.cjs tools/ilhama-gateway/hunt-batch44.test.cjs tools/ilhama-gateway/hunt-batch45.test.cjs
+          node --test tools/ilhama-gateway/published-hunts.test.cjs tools/ilhama-gateway/hunt-source-audit.test.cjs tools/ilhama-gateway/hunt-headroom.test.cjs tools/ilhama-gateway/elder-forest-retry.test.cjs tools/ilhama-gateway/lizard-steppe.test.cjs tools/ilhama-gateway/hunt-storage.test.cjs tools/ilhama-gateway/vampire-crypt.test.cjs tools/ilhama-gateway/the-deep.test.cjs tools/ilhama-gateway/hunt-batch34.test.cjs tools/ilhama-gateway/hunt-batch35.test.cjs tools/ilhama-gateway/hunt-batch36.test.cjs tools/ilhama-gateway/hunt-batch37.test.cjs tools/ilhama-gateway/hunt-batch38.test.cjs tools/ilhama-gateway/hunt-batch39.test.cjs tools/ilhama-gateway/hunt-batch40.test.cjs tools/ilhama-gateway/hunt-batch41.test.cjs tools/ilhama-gateway/hunt-batch42.test.cjs tools/ilhama-gateway/compact-hunt-maps.test.cjs tools/ilhama-gateway/hunt-batch44.test.cjs tools/ilhama-gateway/hunt-batch45.test.cjs tools/ilhama-gateway/hunt-batch46.test.cjs
           node --test --test-name-pattern='grouped reference hunts|hunt exit waits|hunt rooms enforce|native-only hunt catalog|dark cathedral floor separation|Huntera composition pulls|cyclops dwarf orc native hunts' tools/ilhama-gateway/native-world.test.cjs
       - name: Publish verified maps and matching catalogue atomically
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add tools/ilhama-gateway/central-assets.js tools/ilhama-gateway/native-world.js tools/ilhama-gateway/server.cjs tools/ilhama-gateway/hunt-catalog-reference.json tools/ilhama-gateway/huntera-reference-75.json
-          git commit -m "Hunts: publish validated native hunt batch 45"
+          git commit -m "Hunts: publish validated native hunt batch 46"
           git push origin HEAD:ilhama-vps-deploy

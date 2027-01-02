@@ -4358,7 +4358,7 @@
     }
   },
   "nativeMapBatch45": {
-    "status": "validated extraction; 4 of 4 catalogue hunts passed; pending publication checks",
+    "status": "all four native maps published",
     "maps": [
       {
         "id": "grounds-of-deceit",
@@ -4441,6 +4441,83 @@
       ]
     },
     "limitations": "No verified recommended levels or exact Huntera geometry. Runtime density, range and target conventions apply. Mixed-sign source minima use zero lower damage bound until signed behavior is verified; Grimeleech source constants and independent secondary attack pending. Pits of Inferno and Warzones 4-6 remain pending. VPS unverified.",
+    "vps": "Unverified",
+    "validation": {
+      "run": 53311634888,
+      "publishedCommit": "7d9c1c2505de6d2da784893e497f42ab92e92eb1",
+      "testsPassed": 28,
+      "totalMaps": 108,
+      "visibleHunts": 93,
+      "verifiedNativeSpawns": 2228,
+      "mismatchCount": 0,
+      "assetBytes": [
+        826938,
+        831720
+      ],
+      "headroomBytes": [
+        221638,
+        216856
+      ]
+    }
+  },
+  "nativeMapBatch46": {
+    "status": "four native candidates prepared; extraction pending",
+    "maps": [
+      {
+        "id": "grounds-of-despair",
+        "name": "Grounds of Despair",
+        "monsters": [
+          "Grimeleech",
+          "Spectre",
+          "Hand of Cursed Fate",
+          "Hellflayer",
+          "Vexclaw"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "falcons-eye",
+        "name": "Falcon's Eye",
+        "monsters": [
+          "Falcon Knight",
+          "Falcon Paladin"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "falcon-bastion",
+        "name": "Falcon Bastion",
+        "monsters": [
+          "Falcon Knight",
+          "Falcon Paladin"
+        ],
+        "distinctFrom": [
+          "falcons-eye"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "grounds-of-plague",
+        "name": "Grounds of Plague",
+        "monsters": [
+          "Grimeleech",
+          "Plaguesmith",
+          "Hellflayer",
+          "Defiler"
+        ],
+        "status": "pending"
+      }
+    ],
+    "unsupportedCombat": {
+      "Spectre": [
+        "drunk",
+        "spectre drown"
+      ],
+      "Falcon Paladin": [
+        "mixed-sign PHYSICALDAMAGE [-200,500]; signed behavior pending"
+      ]
+    },
+    "limitations": "Falcon Bastion must use a distinct, non-overlapping source region from Falcon's Eye, not a duplicate map. Mixed-sign Falcon Paladin bolt source attack omitted until semantics verified. No verified recommended levels or exact reference geometry. Pits of Inferno and Warzones 4-6 remain pending. VPS unverified.",
     "vps": "Unverified"
   }
 }
