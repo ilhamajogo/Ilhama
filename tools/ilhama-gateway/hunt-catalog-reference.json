@@ -4036,7 +4036,7 @@
     }
   },
   "nativeMapBatch42": {
-    "status": "validated extraction; 4 of 4 catalogue hunts passed; pending publication checks",
+    "status": "all four native maps published",
     "maps": [
       {
         "id": "haunted-temple",
@@ -4103,6 +4103,32 @@
       ]
     },
     "limitations": "No verified recommended levels or exact Huntera geometry. Density modes retain observed cautious roster; exact counts not observed. Runtime range and area targeting conventions apply. Spectre reflection, custom effects and some speed debuffs pending. Warzones 4-6 remain pending. Only 140300 bytes available in two map resources before extraction; storage expansion required.",
+    "vps": "Unverified",
+    "validation": {
+      "run": 53309952146,
+      "publishedCommit": "97a7209f9b4db14c607fdc7592def0b0bd0eec98",
+      "testsPassed": 25,
+      "totalMaps": 103,
+      "visibleHunts": 88,
+      "verifiedNativeSpawns": 2104,
+      "mismatchCount": 0,
+      "assetBytes": [
+        1003338,
+        1003150
+      ],
+      "headroomBytes": [
+        45238,
+        45426
+      ]
+    }
+  },
+  "nativeMapBatch43": {
+    "status": "lossless storage migration prepared; validation pending",
+    "limitations": "No new hunt in migration. Original four-file 1 MiB deployment bounds retained. Pilot and Rat Cellars packed with existing gzip-json-v1 static decoder; per-map Brotli chosen only when smaller than gzip, original decoded map exact equality required. No data or provenance removed. VPS verification pending.",
+    "beforeBytes": [
+      1003338,
+      1003150
+    ],
     "vps": "Unverified"
   }
 }

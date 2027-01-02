@@ -12,7 +12,7 @@ test("published hunt spawn provenance matches original Canary XML",()=>{
  assert.ok(line);
  const decode=new Function("require",line+"\nreturn decodeVorvikHunt;")(require);
  const native=read("native-world.js"),packed=require("./hunt-storage.cjs").mergeMaps(read("central-assets.js"),native);
- const all=[["canary-pilot",block(native,"HUNT_PILOT")],["rat-cellars",block(native,"HUNT_RAT_CELLARS")],...Object.entries(packed).map(([id,v])=>[id,decode(v)])];
+ const all=[["canary-pilot",require("./compact-hunt-headroom.cjs").decode(block(native,"HUNT_PILOT"))],["rat-cellars",require("./compact-hunt-headroom.cjs").decode(block(native,"HUNT_RAT_CELLARS"))],...Object.entries(packed).map(([id,v])=>[id,decode(v)])];
  let verified=0,adaptations=0;
  const mismatches=[];
  for(const [id,map] of all){assert.ok(map,id);for(const m of map.spawns){

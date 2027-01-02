@@ -14,7 +14,7 @@ function compactGzip(json){
  if(!zlib.gunzipSync(best).equals(bytes))throw Error("Gzip round trip failed");
  return best.toString("base64");
 }
-function compress(packed){return {gzip:compactGzip(JSON.stringify(packed))};}
+function compress(packed){const z=require("node:zlib"),json=JSON.stringify(packed),bytes=Buffer.from(json,"utf8"),gzip=compactGzip(json),br=z.brotliCompressSync(bytes,{params:{[z.constants.BROTLI_PARAM_QUALITY]:9,[z.constants.BROTLI_PARAM_MODE]:z.constants.BROTLI_MODE_TEXT,[z.constants.BROTLI_PARAM_SIZE_HINT]:bytes.length}}).toString("base64");if(!z.brotliDecompressSync(Buffer.from(br,"base64"),{maxOutputLength:524288}).equals(bytes))throw Error("Brotli round trip failed");return br.length<gzip.length?{br}:{gzip};}
 function eligibleSpawns(spawns,spec){return spawns.length>=(spec.minSpawns??8)&&spawns.length<=32&&spawns.every(m=>spec.monsters.includes(m.name)&&Number.isSafeInteger(m.respawnSeconds)&&m.respawnSeconds>=1&&m.respawnSeconds<=3600)&&spec.monsters.every(name=>spawns.some(m=>m.name===name));}
 function selectSourceSpawns(all,region,spec){const original=all.filter(m=>m.z===region.z&&m.x>=region.minX&&m.x<=region.maxX&&m.y>=region.minY&&m.y<=region.maxY),spawns=spec.curated?original.filter(m=>spec.monsters.includes(m.name)):original;return {...region,spawns,omittedOtherSpecies:original.length-spawns.length,minSpawns:spec.minSpawns??8,requiredSpecies:spec.monsters};}
 // Retry the missing woodland area using actual source-spawn anchors, never invented spawn positions.

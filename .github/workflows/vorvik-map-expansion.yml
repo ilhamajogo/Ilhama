@@ -1,0 +1,42 @@
+name: VorviK lossless hunt map expansion
+on:
+  push:
+    branches: [ilhama-vps-deploy]
+    paths:
+      - tools/ilhama-gateway/compact-hunt-maps.cjs
+      - tools/ilhama-gateway/compact-hunt-maps.test.cjs
+      - .github/workflows/vorvik-map-expansion.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  migrate:
+    if: github.ref == 'refs/heads/ilhama-vps-deploy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/ilhama-gateway
+            data-otservbr-global/world/otservbr-monster.xml
+      - name: Validate lossless map compression
+        run: node --test tools/ilhama-gateway/compact-hunt-maps.test.cjs
+      - name: Compact and rebalance native assets
+        run: node tools/ilhama-gateway/compact-hunt-maps.cjs
+      - name: Validate entire catalogue and deployment bounds
+        run: |
+          for file in server.cjs browser-files.cjs central-assets.js native-world.js; do
+            test "$(wc -c < tools/ilhama-gateway/$file)" -le 1048576
+            node --check tools/ilhama-gateway/$file
+          done
+          node --test tools/ilhama-gateway/published-hunts.test.cjs tools/ilhama-gateway/hunt-source-audit.test.cjs tools/ilhama-gateway/hunt-headroom.test.cjs tools/ilhama-gateway/elder-forest-retry.test.cjs tools/ilhama-gateway/lizard-steppe.test.cjs tools/ilhama-gateway/hunt-storage.test.cjs tools/ilhama-gateway/vampire-crypt.test.cjs tools/ilhama-gateway/the-deep.test.cjs tools/ilhama-gateway/hunt-batch34.test.cjs tools/ilhama-gateway/hunt-batch35.test.cjs tools/ilhama-gateway/hunt-batch36.test.cjs tools/ilhama-gateway/hunt-batch37.test.cjs tools/ilhama-gateway/hunt-batch38.test.cjs tools/ilhama-gateway/hunt-batch39.test.cjs tools/ilhama-gateway/hunt-batch40.test.cjs tools/ilhama-gateway/hunt-batch41.test.cjs tools/ilhama-gateway/hunt-batch42.test.cjs
+          node --test --test-name-pattern='grouped reference hunts|hunt exit waits|hunt rooms enforce|native-only hunt catalog|dark cathedral floor separation|Huntera composition pulls|cyclops dwarf orc native hunts|native hunt cleanup' tools/ilhama-gateway/native-world.test.cjs
+      - name: Publish both verified resources atomically
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/ilhama-gateway/central-assets.js tools/ilhama-gateway/native-world.js tools/ilhama-gateway/hunt-catalog-reference.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Hunts: publish lossless compact native maps batch 43"
+          git push origin HEAD:ilhama-vps-deploy
