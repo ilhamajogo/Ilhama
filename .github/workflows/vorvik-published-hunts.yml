@@ -1,0 +1,23 @@
+name: VorviK published hunt catalogue audit
+on:
+  push:
+    branches: [ilhama-vps-deploy]
+    paths:
+      - tools/ilhama-gateway/published-hunts.test.cjs
+      - tools/ilhama-gateway/hunt-catalog-reference.json
+      - tools/ilhama-gateway/central-assets.js
+      - tools/ilhama-gateway/native-world.js
+      - tools/ilhama-gateway/server.cjs
+      - .github/workflows/vorvik-published-hunts.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/ilhama-gateway
+      - name: Validate every published map and catalogue mode
+        run: node --test tools/ilhama-gateway/published-hunts.test.cjs

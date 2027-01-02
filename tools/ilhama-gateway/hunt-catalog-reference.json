@@ -333,10 +333,10 @@
       "dragon-lair",
       "minotaur-mage-sanctum",
       "rorc-camp",
-      "gloomy-poacher-caves",
-      "mammoth-hills",
       "dark-cathedral",
       "dark-cathedral-depths",
+      "gloomy-poacher-caves",
+      "mammoth-hills",
       "hunter-woods",
       "barbarian-encampment",
       "cyclops-forge",
@@ -356,18 +356,27 @@
       "pirate-island",
       "pirate-island-crypt",
       "orc-fortress-depths",
+      "drefia",
       "drefia-crypt",
       "braindeath-caves",
       "braindeath-depths",
+      "drefia-warriors",
+      "elder-forest",
+      "elder-forest-damselflies",
+      "elder-forest-marsh",
+      "elder-forest-roots",
+      "elder-forest-depths",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
     "legacySpawnsRemoved": 19,
     "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
-    "deployment": "53 physical maps, including separately stored Rat Cellars and Bug & Bat Cave; VPS unverified.",
-    "totalHunts": 53,
-    "totalModes": 156
+    "deployment": "60 physical maps registered in current published GitHub assets, including Rat Cellars and Bug & Bat Cave; 47 grouped catalogue entries. VPS unverified.",
+    "totalHunts": 60,
+    "totalModes": 166,
+    "visibleCatalogueEntries": 47,
+    "visibleCatalogueModes": 138
   },
   "nativeMapBatch5": {
     "maps": [
@@ -2496,7 +2505,7 @@
           "Forest Fury"
         ],
         "fixedPull": "bold",
-        "status": "re-extraction with lossless compression pending",
+        "status": "published; validated; VPS unverified",
         "validatedMap": {
           "counts": {
             "Forest Fury": 4
@@ -2519,7 +2528,7 @@
           "Emerald Damselfly"
         ],
         "fixedPull": "bold",
-        "status": "re-extraction with lossless compression pending",
+        "status": "published; validated; VPS unverified",
         "validatedMap": {
           "counts": {
             "Emerald Damselfly": 12
@@ -2542,7 +2551,7 @@
           "Marsh Stalker"
         ],
         "fixedPull": "bold",
-        "status": "re-extraction with lossless compression pending",
+        "status": "published; validated; VPS unverified",
         "validatedMap": {
           "counts": {
             "Marsh Stalker": 12
@@ -2560,6 +2569,83 @@
       }
     ],
     "selection": "Same source region search and validation as batch 23. Choose shortest gzip representation across memory levels 7–9 and default/filtered strategies; verify exact decoded bytes, preserve existing map and item JSON, enforce unchanged 1 MiB cap. Geographic equivalence to screenshot not verified.",
-    "deployment": "Pending workflow and VPS verification."
+    "deployment": "Published in 7ae46b1adc1718cacf5b554389546f33cbbfcf1e; workflow 53234463226 passed 27 tests. Final assets 1039110 bytes, headroom 9466 bytes; 8587 item rows preserved with identical hash. VPS unverified."
+  },
+  "nativeMapBatch25": {
+    "status": "catalogue inventory reconciled with published asset keys; full actual-map audit pending",
+    "physicalRegions": 60,
+    "visibleCatalogueEntries": 47,
+    "physicalModeZones": 166,
+    "visibleCatalogueModes": 138,
+    "groups": [
+      {
+        "id": "dark-cathedral",
+        "areas": [
+          "dark-cathedral",
+          "dark-cathedral-depths"
+        ]
+      },
+      {
+        "id": "gloomy-poacher-caves",
+        "areas": [
+          "gloomy-poacher-caves",
+          "hunter-woods"
+        ]
+      },
+      {
+        "id": "mammoth-hills",
+        "areas": [
+          "mammoth-hills",
+          "barbarian-encampment"
+        ]
+      },
+      {
+        "id": "venore-swamp",
+        "areas": [
+          "venore-swamp",
+          "venore-swamp-depths"
+        ]
+      },
+      {
+        "id": "pirate-island",
+        "areas": [
+          "pirate-island",
+          "pirate-island-crypt"
+        ]
+      },
+      {
+        "id": "orc-fortress",
+        "areas": [
+          "orc-fortress",
+          "orc-fortress-depths"
+        ]
+      },
+      {
+        "id": "drefia",
+        "areas": [
+          "drefia",
+          "drefia-warriors",
+          "drefia-crypt"
+        ]
+      },
+      {
+        "id": "braindeath-caves",
+        "areas": [
+          "braindeath-caves",
+          "braindeath-depths"
+        ]
+      },
+      {
+        "id": "elder-forest",
+        "areas": [
+          "elder-forest",
+          "elder-forest-damselflies",
+          "elder-forest-marsh",
+          "elder-forest-roots",
+          "elder-forest-depths"
+        ]
+      }
+    ],
+    "limitations": "Elder Forest Fury unavailable in current source; geographic equivalence to screenshot not verified; gameplay/VPS not tested."
   }
 }
