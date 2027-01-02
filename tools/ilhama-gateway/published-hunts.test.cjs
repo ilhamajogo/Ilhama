@@ -5,8 +5,8 @@ function block(src,key){const a="/* VORVIK_DATA_"+key+"_BEGIN\n",b="\nVORVIK_DAT
 test("published native hunt catalogue validates every actual map and mode",()=>{
  const lines=read("server.cjs").split("\n"),keys=["const vorvikPilotCombat=","function validateVorvikHuntPilot(","function decodeVorvikHunt(","function vorvikHuntTerrain(","function cleanVorvikHuntTransitions(","const vorvikPullModes=","function vorvikPullSpawns(","function vorvikPullZone(","const vorvikExtraHuntSpecs=","const vorvikHuntGroups=","function groupVorvikHuntCatalog("];
  const f=new Function("require",keys.map(k=>{const l=lines.find(v=>v.startsWith(k));assert.ok(l,k);return l;}).join("\n")+"\nreturn {validateVorvikHuntPilot,decodeVorvikHunt,cleanVorvikHuntTransitions,vorvikPullModes,vorvikPullSpawns,vorvikPullZone,vorvikExtraHuntSpecs,vorvikHuntGroups,groupVorvikHuntCatalog};")(require);
- const assets=read("central-assets.js"),native=read("native-world.js"),packed=block(assets,"HUNT_NATIVE_A"),specs=f.vorvikExtraHuntSpecs;
- assert.ok(Buffer.byteLength(assets)<=1048576);assert.deepEqual(Object.keys(packed).sort(),specs.map(s=>s.id).sort());
+ const assets=read("central-assets.js"),native=read("native-world.js"),packed=require("./hunt-storage.cjs").mergeMaps(assets,native),specs=f.vorvikExtraHuntSpecs;
+ assert.ok(Buffer.byteLength(assets)<=1048576&&Buffer.byteLength(native)<=1048576);assert.deepEqual(Object.keys(packed).sort(),specs.map(s=>s.id).sort());
  const all=[{id:"rat-cellars",name:"Rat Cellars",monsters:["Rat"],raw:block(native,"HUNT_RAT_CELLARS")},...specs.map(s=>({...s,raw:f.decodeVorvikHunt(packed[s.id])})),{id:"canary-pilot",name:"Bug & Bat Cave",monsters:["Bug","Bat"],raw:block(native,"HUNT_PILOT")}];
  const zones=new Set(),rows=[];
  for(const s of all){const raw=s.raw;assert.ok(raw,s.id);const valid=f.validateVorvikHuntPilot(raw);assert.ok(valid,s.id);const clean=f.cleanVorvikHuntTransitions(valid);assert.ok(f.validateVorvikHuntPilot(clean.map),s.id+" cleaned");assert.deepEqual(clean.map.spawns,raw.spawns);assert.deepEqual(new Set(raw.spawns.map(m=>m.name)),new Set(s.monsters),s.id);

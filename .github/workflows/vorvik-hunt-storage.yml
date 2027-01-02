@@ -1,0 +1,41 @@
+name: VorviK hunt storage migration
+on:
+  push:
+    branches: [ilhama-vps-deploy]
+    paths:
+      - .github/workflows/vorvik-hunt-storage.yml
+      - tools/ilhama-gateway/hunt-storage.cjs
+      - tools/ilhama-gateway/hunt-storage.test.cjs
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  migrate:
+    if: github.ref == 'refs/heads/ilhama-vps-deploy'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/ilhama-gateway
+            data-otservbr-global/world/otservbr-monster.xml
+      - name: Verify lossless migration
+        run: node --test tools/ilhama-gateway/hunt-storage.test.cjs
+      - name: Compact native catalogues and distribute maps
+        run: node tools/ilhama-gateway/hunt-storage.cjs
+      - name: Check all deployed files and native catalogue
+        run: |
+          for file in server.cjs browser-files.cjs central-assets.js native-world.js; do
+            test "$(wc -c < tools/ilhama-gateway/$file)" -le 1048576
+            node --check tools/ilhama-gateway/$file
+          done
+          for file in import-bestiary.cjs import-bosstiary.cjs repair-bestiary.cjs extract-native-hunts.cjs; do node --check tools/ilhama-gateway/$file; done
+          node --test tools/ilhama-gateway/hunt-storage.test.cjs tools/ilhama-gateway/published-hunts.test.cjs tools/ilhama-gateway/hunt-source-audit.test.cjs tools/ilhama-gateway/hunt-headroom.test.cjs tools/ilhama-gateway/lizard-steppe.test.cjs
+      - name: Publish both verified resource files atomically
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/ilhama-gateway/central-assets.js tools/ilhama-gateway/native-world.js
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Hunts: publish balanced native asset storage"
+          git push origin HEAD:ilhama-vps-deploy

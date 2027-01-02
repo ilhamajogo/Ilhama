@@ -7,10 +7,10 @@ const git=(...args)=>cp.execFileSync("git",args,{cwd:root,encoding:"utf8",stdio:
 if(push){assert.equal(git("branch","--show-current"),"ilhama-vps-deploy");assert.equal(git("status","--porcelain","--",rel),"");}
 const browser=read("browser-files.cjs"),central=read("central-assets.js"),server=read("server.cjs");let content=read("native-world.js");
 const staticData=(c,k)=>c.match(new RegExp("/\\* VORVIK_DATA_"+k+"_BEGIN\\n([\\s\\S]*?)\\nVORVIK_DATA_"+k+"_END \\*/"))?.[1];
-const marker=(k,v)=>"/* VORVIK_DATA_"+k+"_BEGIN\n"+JSON.stringify(v)+"\nVORVIK_DATA_"+k+"_END */";
+const marker=(k,v)=>"/* VORVIK_DATA_"+k+"_BEGIN\n"+JSON.stringify(k==="BESTIARY_B"?require("./compact-hunt-headroom.cjs").pack(v):v)+"\nVORVIK_DATA_"+k+"_END */";
 function replace(c,k,v){const old=staticData(c,k);return old===undefined?c+"\n"+marker(k,v)+"\n":c.replace("/* VORVIK_DATA_"+k+"_BEGIN\n"+old+"\nVORVIK_DATA_"+k+"_END */",marker(k,v));}
 const base=JSON.parse(browser.match(/module\.exports\.vorvikBestiaryReference=(\[[^\n]+\]);/)[1]);
-let extra=JSON.parse(staticData(content,"BESTIARY_B")),review=JSON.parse(staticData(content,"BESTIARY_REVIEW")||"[]");
+let extra=require("./compact-hunt-headroom.cjs").decode(JSON.parse(staticData(content,"BESTIARY_B"))),review=JSON.parse(staticData(content,"BESTIARY_REVIEW")||"[]");
 const integrated=Object.keys(JSON.parse(server.match(/const vorvikWikiOutfits=(\{[^\n]+\});/)[1]));
 const names=new Set([...base,...extra].map(x=>x.name.toLowerCase()).concat(integrated.map(x=>x.toLowerCase()))),registered=new Set([...base,...extra].map(x=>x.source));
 const families={amphibics:"Anfíbios",aquatics:"Aquáticos",birds:"Aves",constructs:"Construtos",demons:"Demônios",dragons:"Dragões",elementals:"Elementais",extra_dimensional:"Extradimensionais",fey:"Feéricos",giants:"Gigantes",humanoids:"Humanoides",humans:"Humanos",lycanthropes:"Licantropos",magicals:"Criaturas mágicas",mammals:"Mamíferos",plants:"Plantas",reptiles:"Répteis",slimes:"Slimes",undeads:"Mortos-vivos",vermins:"Vermes e insetos",wild_magics:"Magia selvagem"};

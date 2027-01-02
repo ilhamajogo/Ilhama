@@ -6,9 +6,9 @@ const git=(...args)=>cp.execFileSync("git",args,{cwd:root,encoding:"utf8",stdio:
 if(push){assert.equal(git("branch","--show-current"),"ilhama-vps-deploy");assert.equal(git("status","--porcelain","--",rel),"");}
 const browser=read("browser-files.cjs"),central=read("central-assets.js"),server=read("server.cjs");let content=read("native-world.js");
 const staticData=(c,k)=>c.match(new RegExp("/\\* VORVIK_DATA_"+k+"_BEGIN\\n([\\s\\S]*?)\\nVORVIK_DATA_"+k+"_END \\*/"))?.[1];
-const marker=(k,v)=>"/* VORVIK_DATA_"+k+"_BEGIN\n"+JSON.stringify(v)+"\nVORVIK_DATA_"+k+"_END */";
+const marker=(k,v)=>"/* VORVIK_DATA_"+k+"_BEGIN\n"+JSON.stringify(k==="BOSSTIARY_B"?require("./compact-hunt-headroom.cjs").pack(v):v)+"\nVORVIK_DATA_"+k+"_END */";
 function replace(c,k,v){const old=staticData(c,k);return old===undefined?c+"\n"+marker(k,v)+"\n":c.replace("/* VORVIK_DATA_"+k+"_BEGIN\n"+old+"\nVORVIK_DATA_"+k+"_END */",marker(k,v));}
-const base=JSON.parse(server.match(/const vorvikBossReference=(\[[^\n]+\])\.concat\(/)[1]);let extra=JSON.parse(staticData(content,"BOSSTIARY_B"));
+const base=JSON.parse(server.match(/const vorvikBossReference=(\[[^\n]+\])\.concat\(/)[1]);let extra=require("./compact-hunt-headroom.cjs").decode(JSON.parse(staticData(content,"BOSSTIARY_B")));
 const names=new Set(base.concat(extra).map(x=>x.name.toLowerCase())),raceIds=new Set(extra.map(x=>x.bossRaceId).filter(x=>Number.isInteger(x)));
 const rows=[...JSON.parse(browser.match(/module\.exports\.vorvikSourceItemRows=(\[[^\n]+\]);/)[1]),...JSON.parse(staticData(central,"ITEMS_B"))],ids=new Map(),itemNames=new Map();
 for(const [lo,hi,name] of rows)for(let id=lo;id<=hi;id++){ids.set(id,name);const key=name.toLowerCase();if(!itemNames.has(key))itemNames.set(key,new Set());itemNames.get(key).add(id);}

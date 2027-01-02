@@ -1,6 +1,6 @@
 "use strict";
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict"),dir=__dirname,read=f=>fs.readFileSync(path.join(dir,f),"utf8"),write=(f,v)=>fs.writeFileSync(path.join(dir,f),v);
-const source=read("extract-native-hunts.cjs"),prefix="const specs=",requested=JSON.parse(source.split("\n").find(l=>l.startsWith(prefix)).slice(prefix.length,-1)),assets=read("central-assets.js"),maps=JSON.parse(assets.split("/* VORVIK_DATA_HUNT_NATIVE_A_BEGIN\n")[1].split("\nVORVIK_DATA_HUNT_NATIVE_A_END */")[0]);
+const source=read("extract-native-hunts.cjs"),prefix="const specs=",requested=JSON.parse(source.split("\n").find(l=>l.startsWith(prefix)).slice(prefix.length,-1)),assets=read("central-assets.js"),maps=require("./hunt-storage.cjs").mergeMaps(assets,read("native-world.js"));
 let server=read("server.cjs");const p="const vorvikExtraHuntSpecs=",line=server.split("\n").find(l=>l.startsWith(p)),specs=JSON.parse(line.slice(p.length,-1)),oldIds=new Set(specs.map(s=>s.id));
 const added=requested.filter(s=>Object.hasOwn(maps,s.id)&&!oldIds.has(s.id)).map(({id,name,monsters,recommended})=>({id,name,monsters,recommended}));assert.equal(added.length,requested.length,"All Lizard Steppe areas must pass");
 specs.push(...added);assert.deepEqual(Object.keys(maps).sort(),specs.map(s=>s.id).sort());server=server.replace(line,p+JSON.stringify(specs)+";");

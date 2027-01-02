@@ -2808,7 +2808,7 @@
     }
   },
   "nativeMapBatch30": {
-    "status": "all three areas validated; publication checks pending",
+    "status": "published; all three areas passed",
     "reason": "No single candidate contained all five original source species in batch 29.",
     "scope": "Three original-map regions grouped under one Lizard Steppe catalogue entry. No fabricated spawns; all three areas required for atomic publication. Terrain labels describe proposed areas, not independently verified geography.",
     "maps": [
@@ -2840,6 +2840,22 @@
       }
     ],
     "limitations": "Mode density uses existing runtime logic. Exact Huntera area geometry and level not visible. Existing 1 MiB per-file deployment limit enforced.",
-    "vps": "Unverified"
+    "vps": "Unverified",
+    "validation": {
+      "run": 53240490633,
+      "publishedCommit": "3628d1b1c324ba4da29891dbb89fab947a994d26",
+      "testsPassed": 6,
+      "totalMaps": 66,
+      "visibleHunts": 51,
+      "verifiedNativeSpawns": 1220,
+      "mismatchCount": 0,
+      "assetBytes": 1040777,
+      "headroomBytes": 7799
+    }
+  },
+  "nativeMapBatch31": {
+    "status": "storage migration prepared; checks pending",
+    "scope": "Compress native Bestiary/Bosstiary arrays with existing decoder; distribute native maps across two existing resource files while preserving decoded data and strict 1 MiB limits. Adapt importers and audit readers. Future extraction triggered by explicit batch request file to avoid repeating published batch.",
+    "limitations": "No new map in this migration; current VPS deployment unverified. Total remaining capacity is not established until CI runs."
   }
 }
