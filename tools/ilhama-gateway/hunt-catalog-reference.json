@@ -435,17 +435,28 @@
       "crystal-enigma",
       "monster-graveyard",
       "sparkling-pools",
+      "pits-of-inferno",
+      "pits-of-inferno-banshees",
+      "pits-of-inferno-wraiths",
+      "pits-of-inferno-plague",
+      "pits-of-inferno-fortress",
+      "pits-of-inferno-fire",
+      "pits-of-inferno-depths",
+      "pits-of-inferno-liches",
+      "pits-of-inferno-dragons",
+      "lion-bastion",
+      "lion-bastion-chickens",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
     "legacySpawnsRemoved": 19,
     "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
-    "deployment": "129 physical maps registered; 114 visible hunts. VPS unverified.",
-    "totalHunts": 129,
-    "totalModes": 376,
-    "visibleCatalogueEntries": 114,
-    "visibleCatalogueModes": 342
+    "deployment": "140 physical maps registered; 116 visible hunts. VPS unverified.",
+    "totalHunts": 140,
+    "totalModes": 411,
+    "visibleCatalogueEntries": 116,
+    "visibleCatalogueModes": 349
   },
   "nativeMapBatch5": {
     "maps": [
@@ -5193,7 +5204,7 @@
     }
   },
   "nativeMapBatch51": {
-    "status": "six complete-roster recovery groups prepared; extraction pending",
+    "status": "validated extraction; 2 of 6 catalogue hunts passed; pending publication checks",
     "maps": [
       {
         "id": "warzone-4",
@@ -5202,7 +5213,7 @@
           "Chasm Spawn"
         ],
         "group": "warzone-4",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "warzone-4-elder-wyrm",
@@ -5211,7 +5222,7 @@
           "Elder Wyrm"
         ],
         "group": "warzone-4",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "warzone-4-mole",
@@ -5220,7 +5231,7 @@
           "Mole"
         ],
         "group": "warzone-4",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "warzone-4-drillworm",
@@ -5229,7 +5240,7 @@
           "Drillworm"
         ],
         "group": "warzone-4",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "warzone-5",
@@ -5238,7 +5249,7 @@
           "Cave Devourer"
         ],
         "group": "warzone-5",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "warzone-5-tunnel",
@@ -5247,7 +5258,7 @@
           "Tunnel Tyrant"
         ],
         "group": "warzone-5",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "warzone-5-voltage",
@@ -5256,7 +5267,7 @@
           "High Voltage Elemental"
         ],
         "group": "warzone-5",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "warzone-6",
@@ -5265,7 +5276,7 @@
           "Diremaw"
         ],
         "group": "warzone-6",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "warzone-6-deepworm",
@@ -5274,7 +5285,7 @@
           "Deepworm"
         ],
         "group": "warzone-6",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "pits-of-inferno",
@@ -5283,7 +5294,7 @@
           "Phantasm"
         ],
         "group": "pits-of-inferno",
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "pits-of-inferno-banshees",
@@ -5292,7 +5303,7 @@
           "Banshee"
         ],
         "group": "pits-of-inferno",
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "pits-of-inferno-wraiths",
@@ -5303,7 +5314,7 @@
           "Lost Soul"
         ],
         "group": "pits-of-inferno",
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "pits-of-inferno-plague",
@@ -5315,7 +5326,7 @@
           "Defiler"
         ],
         "group": "pits-of-inferno",
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "pits-of-inferno-fortress",
@@ -5326,7 +5337,7 @@
           "Fury"
         ],
         "group": "pits-of-inferno",
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "pits-of-inferno-fire",
@@ -5337,7 +5348,7 @@
           "Demon"
         ],
         "group": "pits-of-inferno",
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "pits-of-inferno-depths",
@@ -5346,7 +5357,7 @@
           "Juggernaut"
         ],
         "group": "pits-of-inferno",
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "pits-of-inferno-liches",
@@ -5355,7 +5366,7 @@
           "Lich"
         ],
         "group": "pits-of-inferno",
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "pits-of-inferno-dragons",
@@ -5364,7 +5375,7 @@
           "Undead Dragon"
         ],
         "group": "pits-of-inferno",
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "lion-bastion",
@@ -5375,7 +5386,7 @@
           "Usurper Warlock"
         ],
         "group": "lion-bastion",
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "lion-bastion-chickens",
@@ -5384,7 +5395,7 @@
           "Chicken"
         ],
         "group": "lion-bastion",
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "catacombs",
@@ -5394,7 +5405,7 @@
           "Grim Reaper"
         ],
         "group": "catacombs",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "catacombs-demons",
@@ -5404,7 +5415,7 @@
           "Destroyer"
         ],
         "group": "catacombs",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "catacombs-depths",
@@ -5414,7 +5425,7 @@
           "Juggernaut"
         ],
         "group": "catacombs",
-        "status": "pending"
+        "status": "pending source region"
       }
     ],
     "groups": [
