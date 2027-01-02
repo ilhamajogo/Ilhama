@@ -2854,8 +2854,105 @@
     }
   },
   "nativeMapBatch31": {
-    "status": "storage migration prepared; checks pending",
+    "status": "passed and published",
     "scope": "Compress native Bestiary/Bosstiary arrays with existing decoder; distribute native maps across two existing resource files while preserving decoded data and strict 1 MiB limits. Adapt importers and audit readers. Future extraction triggered by explicit batch request file to avoid repeating published batch.",
-    "limitations": "No new map in this migration; current VPS deployment unverified. Total remaining capacity is not established until CI runs."
+    "limitations": "No new map in this migration; current VPS deployment unverified. Total remaining capacity is not established until CI runs.",
+    "validation": {
+      "run": 53241635701,
+      "publishedCommit": "85d95be3ddb008aab233abddad7eb8e6a0b7b76d",
+      "testsPassed": 6,
+      "totalMaps": 66,
+      "visibleHunts": 51,
+      "verifiedNativeSpawns": 1220,
+      "mismatchCount": 0,
+      "assetBytes": [
+        772832,
+        767350
+      ],
+      "headroomBytes": [
+        275744,
+        281226
+      ]
+    }
+  },
+  "nativeMapBatch32": {
+    "status": "four native candidates prepared; extraction pending",
+    "maps": [
+      {
+        "id": "warzone-earth-plague",
+        "name": "Warzone Earth Plague",
+        "monsters": [
+          "Wyvern",
+          "Massive Earth Elemental",
+          "Wiggler"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "golem-workshop",
+        "name": "Golem Workshop",
+        "monsters": [
+          "Enraged Crystal Golem"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "crystal-grounds",
+        "name": "Crystal Grounds",
+        "monsters": [
+          "Crystalcrusher",
+          "Earth Elemental",
+          "Wyvern"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "vampire-crypt",
+        "name": "Vampire Crypt",
+        "monsters": [
+          "Vampire",
+          "Vampire Viscount",
+          "Vampire Bride"
+        ],
+        "status": "pending"
+      }
+    ],
+    "unsupportedCombat": {
+      "Wyvern": [
+        "condition CONDITION_POISON",
+        "drunk",
+        "defense: speed"
+      ],
+      "Massive Earth Elemental": [
+        "condition CONDITION_POISON",
+        "condition CONDITION_POISON",
+        "speed"
+      ],
+      "Wiggler": [
+        "condition CONDITION_POISON",
+        "speed",
+        "defense: speed"
+      ],
+      "Crystalcrusher": [
+        "Additional 1 independent healing spell(s)"
+      ],
+      "Earth Elemental": [
+        "condition CONDITION_POISON",
+        "condition CONDITION_POISON",
+        "speed"
+      ],
+      "Vampire": [
+        "speed",
+        "defense: outfit",
+        "defense: speed"
+      ],
+      "Vampire Viscount": [
+        "condition CONDITION_BLEEDING",
+        "defense: outfit",
+        "defense: speed"
+      ]
+    },
+    "limitations": "No verified level or exact geography from screenshots. Vampire Crypt cautious and aggressive species observed; bold uses only Vampire as conservative temporary setting because screenshot absent. Source-specific unsupported effects and extra healing pending. No fabricated spawns.",
+    "vps": "Unverified"
   }
 }

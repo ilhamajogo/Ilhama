@@ -1,0 +1,9 @@
+{
+  "batch": 32,
+  "ids": [
+    "warzone-earth-plague",
+    "golem-workshop",
+    "crystal-grounds",
+    "vampire-crypt"
+  ]
+}
