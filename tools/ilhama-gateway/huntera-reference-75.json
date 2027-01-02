@@ -1,0 +1,1795 @@
+{
+  "schema": 1,
+  "source": "82 user-supplied Huntera screenshots, nine batches; 75 distinct hunt titles",
+  "notes": "Observed species by selected mode only; unspecified mode rosters, exact monster counts and recommended levels not visible. Special difficulty IDs are normalized for VorviK; future mode implementation pending. Source map geography not established by screenshots.",
+  "hunts": [
+    {
+      "order": 1,
+      "id": "frost-mines",
+      "name": "Frost Mines",
+      "monsters": [
+        "Ice Golem"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "aggressive": [
+          "Ice Golem"
+        ]
+      },
+      "stage": "batch29-candidate"
+    },
+    {
+      "order": 2,
+      "id": "lizard-steppe",
+      "name": "Lizard Steppe",
+      "monsters": [
+        "Lizard Sentinel",
+        "Lizard Templar",
+        "Lizard Snakecharmer",
+        "Killer Caiman",
+        "Lizard Zaogun"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Lizard Sentinel",
+          "Lizard Templar",
+          "Lizard Snakecharmer",
+          "Killer Caiman",
+          "Lizard Zaogun"
+        ]
+      },
+      "stage": "batch29-candidate"
+    },
+    {
+      "order": 3,
+      "id": "brimstone-cave",
+      "name": "Brimstone Cave",
+      "monsters": [
+        "Brimstone Bug",
+        "Lancer Beetle",
+        "Wailing Widow"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Brimstone Bug",
+          "Lancer Beetle",
+          "Wailing Widow"
+        ]
+      },
+      "stage": "batch29-candidate"
+    },
+    {
+      "order": 4,
+      "id": "quirefang-surface",
+      "name": "Quirefang Surface",
+      "monsters": [
+        "Waspoid",
+        "Crawler",
+        "Ladybug",
+        "Insectoid Worker"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Waspoid",
+          "Crawler",
+          "Ladybug",
+          "Insectoid Worker"
+        ]
+      },
+      "stage": "batch29-candidate"
+    },
+    {
+      "order": 5,
+      "id": "warzone-earth-plague",
+      "name": "Warzone Earth Plague",
+      "monsters": [
+        "Wyvern",
+        "Massive Earth Elemental",
+        "Wiggler"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Wyvern",
+          "Massive Earth Elemental",
+          "Wiggler"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 6,
+      "id": "golem-workshop",
+      "name": "Golem Workshop",
+      "monsters": [
+        "Enraged Crystal Golem"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Enraged Crystal Golem"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 7,
+      "id": "crystal-grounds",
+      "name": "Crystal Grounds",
+      "monsters": [
+        "Crystalcrusher",
+        "Earth Elemental",
+        "Wyvern"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Crystalcrusher",
+          "Earth Elemental",
+          "Wyvern"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 8,
+      "id": "vampire-crypt",
+      "name": "Vampire Crypt",
+      "monsters": [
+        "Vampire",
+        "Vampire Viscount",
+        "Vampire Bride"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Vampire"
+        ],
+        "aggressive": [
+          "Vampire",
+          "Vampire Viscount",
+          "Vampire Bride"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 9,
+      "id": "mutated-cave",
+      "name": "Mutated Cave",
+      "monsters": [
+        "Mutated Bat",
+        "Mutated Tiger"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "aggressive": [
+          "Mutated Bat",
+          "Mutated Tiger"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 10,
+      "id": "yalahar-bog",
+      "name": "Yalahar Bog",
+      "monsters": [
+        "Bog Raider"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Bog Raider"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 11,
+      "id": "giant-spider-cavern",
+      "name": "Giant Spider Cavern",
+      "monsters": [
+        "Giant Spider"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Giant Spider"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 12,
+      "id": "the-deep",
+      "name": "The Deep",
+      "monsters": [
+        "Shark",
+        "Deepling Scout",
+        "Deepling Guard",
+        "Deepling Spellsinger",
+        "Deepling Warrior"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Shark",
+          "Deepling Scout"
+        ],
+        "aggressive": [
+          "Shark",
+          "Deepling Scout",
+          "Deepling Guard",
+          "Deepling Spellsinger",
+          "Deepling Warrior"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 13,
+      "id": "hero-fortress",
+      "name": "Hero Fortress",
+      "monsters": [
+        "Hero"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Hero"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 14,
+      "id": "lower-spike",
+      "name": "Lower Spike",
+      "monsters": [
+        "Vulcongra",
+        "Massive Fire Elemental",
+        "Dragon Lord"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Vulcongra",
+          "Massive Fire Elemental",
+          "Dragon Lord"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 15,
+      "id": "wyrm-caverns",
+      "name": "Wyrm Caverns",
+      "monsters": [
+        "Wyrm"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Wyrm"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 16,
+      "id": "zao-stronghold",
+      "name": "Zao Stronghold",
+      "monsters": [
+        "Lizard Legionnaire",
+        "Lizard Dragon Priest",
+        "Lizard High Guard"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Lizard Legionnaire",
+          "Lizard Dragon Priest",
+          "Lizard High Guard"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 17,
+      "id": "grimvale-warrens",
+      "name": "Grimvale Warrens",
+      "monsters": [
+        "Werebadger"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Werebadger"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 18,
+      "id": "rathleton-minotaur-camp",
+      "name": "Rathleton Minotaur Camp",
+      "monsters": [
+        "Mooh'Tah Warrior",
+        "Worm Priestess",
+        "Minotaur Hunter",
+        "Minotaur Amazon",
+        "Execowtioner",
+        "Moohtant"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Mooh'Tah Warrior",
+          "Worm Priestess",
+          "Minotaur Hunter",
+          "Minotaur Amazon",
+          "Execowtioner",
+          "Moohtant"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 19,
+      "id": "grimvale-dens",
+      "name": "Grimvale Dens",
+      "monsters": [
+        "Wereboar",
+        "Werebear"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Wereboar",
+          "Werebear"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 20,
+      "id": "dragon-lord-peak",
+      "name": "Dragon Lord Peak",
+      "monsters": [
+        "Dragon Lord"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Dragon Lord"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 21,
+      "id": "factory-quarter",
+      "name": "Factory Quarter",
+      "monsters": [
+        "War Golem"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "War Golem"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 22,
+      "id": "corrupted-terraces",
+      "name": "Corrupted Terraces",
+      "monsters": [
+        "Lizard Chosen"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Lizard Chosen"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 23,
+      "id": "hyaena-lairs",
+      "name": "Hyaena Lairs",
+      "monsters": [
+        "Werehyaena",
+        "Werehyaena Shaman"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Werehyaena",
+          "Werehyaena Shaman"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 24,
+      "id": "lion-sanctum",
+      "name": "Lion Sanctum",
+      "monsters": [
+        "Werelion",
+        "Werelioness",
+        "White Lion"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Werelion",
+          "Werelioness",
+          "White Lion"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 25,
+      "id": "behemoth-quarry",
+      "name": "Behemoth Quarry",
+      "monsters": [
+        "Behemoth"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Behemoth"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 26,
+      "id": "magician-quarter",
+      "name": "Magician Quarter",
+      "monsters": [
+        "Hellspawn",
+        "Plaguesmith"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Hellspawn",
+          "Plaguesmith"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 27,
+      "id": "banuta-ruins",
+      "name": "Banuta Ruins",
+      "monsters": [
+        "Hydra",
+        "Eternal Guardian",
+        "Medusa"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Hydra",
+          "Eternal Guardian",
+          "Medusa"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 28,
+      "id": "seacrest-caves",
+      "name": "Seacrest Caves",
+      "monsters": [
+        "Seacrest Serpent"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Seacrest Serpent"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 29,
+      "id": "draken-walls",
+      "name": "Draken Walls",
+      "monsters": [
+        "Draken Warmaster",
+        "Draken Spellweaver"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Draken Warmaster",
+          "Draken Spellweaver"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 30,
+      "id": "inquisition-arcanum",
+      "name": "Inquisition Arcanum",
+      "monsters": [
+        "Diabolic Imp",
+        "Lich",
+        "Warlock",
+        "Demon",
+        "Efreet"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Diabolic Imp",
+          "Lich",
+          "Warlock",
+          "Demon",
+          "Efreet"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 31,
+      "id": "warzone-1",
+      "name": "Warzone 1",
+      "monsters": [
+        "Humongous Fungus",
+        "Hideous Fungus",
+        "Armadile",
+        "Stone Devourer"
+      ],
+      "modes": [
+        "bold",
+        "aggressive",
+        "extreme"
+      ],
+      "observed": {
+        "bold": [
+          "Humongous Fungus",
+          "Hideous Fungus",
+          "Armadile",
+          "Stone Devourer"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 32,
+      "id": "warzone-2",
+      "name": "Warzone 2",
+      "monsters": [
+        "Magma Crawler",
+        "Lost Berserker",
+        "Weeper",
+        "Lava Golem"
+      ],
+      "modes": [
+        "bold",
+        "aggressive",
+        "extreme"
+      ],
+      "observed": {
+        "bold": [
+          "Magma Crawler",
+          "Lost Berserker",
+          "Weeper",
+          "Lava Golem"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 33,
+      "id": "warzone-3",
+      "name": "Warzone 3",
+      "monsters": [
+        "Ironblight",
+        "Lost Berserker",
+        "Orewalker",
+        "Cliff Strider"
+      ],
+      "modes": [
+        "bold",
+        "aggressive",
+        "extreme"
+      ],
+      "observed": {
+        "bold": [
+          "Ironblight",
+          "Lost Berserker",
+          "Orewalker",
+          "Cliff Strider"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 34,
+      "id": "warzone-4",
+      "name": "Warzone 4",
+      "monsters": [
+        "Chasm Spawn",
+        "Elder Wyrm",
+        "Mole",
+        "Drillworm"
+      ],
+      "modes": [
+        "bold",
+        "aggressive",
+        "extreme"
+      ],
+      "observed": {
+        "bold": [
+          "Chasm Spawn",
+          "Elder Wyrm",
+          "Mole",
+          "Drillworm"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 35,
+      "id": "warzone-5",
+      "name": "Warzone 5",
+      "monsters": [
+        "Cave Devourer",
+        "Tunnel Tyrant",
+        "High Voltage Elemental"
+      ],
+      "modes": [
+        "bold",
+        "aggressive",
+        "extreme"
+      ],
+      "observed": {
+        "bold": [
+          "Cave Devourer",
+          "Tunnel Tyrant",
+          "High Voltage Elemental"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 36,
+      "id": "warzone-6",
+      "name": "Warzone 6",
+      "monsters": [
+        "Diremaw",
+        "Deepworm"
+      ],
+      "modes": [
+        "bold",
+        "aggressive",
+        "extreme"
+      ],
+      "observed": {
+        "bold": [
+          "Diremaw",
+          "Deepworm"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 37,
+      "id": "inquisition-battlefield",
+      "name": "Inquisition Battlefield",
+      "monsters": [
+        "Fury",
+        "Hellfire Fighter",
+        "Destroyer",
+        "Nightmare",
+        "Dark Torturer"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Fury",
+          "Hellfire Fighter",
+          "Destroyer",
+          "Nightmare",
+          "Dark Torturer"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 38,
+      "id": "haunted-cellar",
+      "name": "Haunted Cellar",
+      "monsters": [
+        "Ripper Spectre"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Ripper Spectre"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 39,
+      "id": "goroma-serpent-caves",
+      "name": "Goroma Serpent Caves",
+      "monsters": [
+        "Serpent Spawn",
+        "Medusa"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Serpent Spawn",
+          "Medusa"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 40,
+      "id": "asura-palace",
+      "name": "Asura Palace",
+      "monsters": [
+        "Dawnfire Asura",
+        "Midnight Asura",
+        "Hellspawn",
+        "Frost Flower Asura"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Dawnfire Asura",
+          "Midnight Asura"
+        ],
+        "aggressive": [
+          "Dawnfire Asura",
+          "Midnight Asura",
+          "Hellspawn",
+          "Frost Flower Asura"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 41,
+      "id": "haunted-temple",
+      "name": "Haunted Temple",
+      "monsters": [
+        "Gazer Spectre"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Gazer Spectre"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 42,
+      "id": "inquisition-blood-halls",
+      "name": "Inquisition Blood Halls",
+      "monsters": [
+        "Dark Torturer",
+        "Betrayed Wraith",
+        "Lost Soul",
+        "Hand of Cursed Fate"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Dark Torturer",
+          "Betrayed Wraith",
+          "Lost Soul",
+          "Hand of Cursed Fate"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 43,
+      "id": "lower-roshamuul",
+      "name": "Lower Roshamuul",
+      "monsters": [
+        "Frazzlemaw",
+        "Silencer"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Frazzlemaw",
+          "Silencer"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 44,
+      "id": "haunted-tomb",
+      "name": "Haunted Tomb",
+      "monsters": [
+        "Burster Spectre"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Burster Spectre"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 45,
+      "id": "pits-of-inferno",
+      "name": "Pits of Inferno",
+      "monsters": [
+        "Phantasm",
+        "Betrayed Wraith",
+        "Hand of Cursed Fate",
+        "Plaguesmith",
+        "Blightwalker",
+        "Dark Torturer",
+        "Hellfire Fighter",
+        "Son of Verminor",
+        "Defiler",
+        "Lost Soul",
+        "Banshee",
+        "Hellhound",
+        "Demon",
+        "Destroyer",
+        "Fury",
+        "Juggernaut",
+        "Lich",
+        "Undead Dragon"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Phantasm",
+          "Betrayed Wraith",
+          "Hand of Cursed Fate",
+          "Plaguesmith",
+          "Blightwalker",
+          "Dark Torturer",
+          "Hellfire Fighter",
+          "Son of Verminor",
+          "Defiler",
+          "Lost Soul",
+          "Banshee",
+          "Hellhound",
+          "Demon",
+          "Destroyer",
+          "Fury",
+          "Juggernaut",
+          "Lich",
+          "Undead Dragon"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 46,
+      "id": "grounds-of-deceit",
+      "name": "Grounds of Deceit",
+      "monsters": [
+        "Vexclaw",
+        "Grimeleech",
+        "Phantasm",
+        "Nightmare"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Vexclaw",
+          "Grimeleech",
+          "Phantasm",
+          "Nightmare"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 47,
+      "id": "grounds-of-damnation",
+      "name": "Grounds of Damnation",
+      "monsters": [
+        "Vexclaw",
+        "Dark Torturer",
+        "Hellflayer",
+        "Grimeleech"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Vexclaw",
+          "Dark Torturer",
+          "Hellflayer",
+          "Grimeleech"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 48,
+      "id": "halls-of-the-reaper",
+      "name": "Halls of the Reaper",
+      "monsters": [
+        "Grim Reaper"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Grim Reaper"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 49,
+      "id": "infernal-gate",
+      "name": "Infernal Gate",
+      "monsters": [
+        "Demon"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Demon"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 50,
+      "id": "grounds-of-fire",
+      "name": "Grounds of Fire",
+      "monsters": [
+        "Hellfire Fighter",
+        "Vexclaw",
+        "Hellhound",
+        "Hellflayer",
+        "Fury",
+        "Grimeleech"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Hellfire Fighter",
+          "Vexclaw",
+          "Hellhound",
+          "Hellflayer",
+          "Fury",
+          "Grimeleech"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 51,
+      "id": "grounds-of-despair",
+      "name": "Grounds of Despair",
+      "monsters": [
+        "Grimeleech",
+        "Spectre",
+        "Hand of Cursed Fate",
+        "Hellflayer",
+        "Vexclaw"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Grimeleech",
+          "Spectre",
+          "Hand of Cursed Fate",
+          "Hellflayer",
+          "Vexclaw"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 52,
+      "id": "falcons-eye",
+      "name": "Falcon's Eye",
+      "monsters": [
+        "Falcon Knight",
+        "Falcon Paladin"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Falcon Knight",
+          "Falcon Paladin"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 53,
+      "id": "falcon-bastion",
+      "name": "Falcon Bastion",
+      "monsters": [
+        "Falcon Knight",
+        "Falcon Paladin"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Falcon Knight",
+          "Falcon Paladin"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 54,
+      "id": "grounds-of-plague",
+      "name": "Grounds of Plague",
+      "monsters": [
+        "Grimeleech",
+        "Plaguesmith",
+        "Hellflayer",
+        "Defiler"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Grimeleech",
+          "Plaguesmith",
+          "Hellflayer",
+          "Defiler"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 55,
+      "id": "lion-bastion",
+      "name": "Lion Bastion",
+      "monsters": [
+        "Usurper Archer",
+        "Usurper Knight",
+        "Usurper Warlock",
+        "Chicken"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive",
+        "awesome"
+      ],
+      "observed": {
+        "awesome": [
+          "Usurper Archer",
+          "Usurper Knight",
+          "Usurper Warlock",
+          "Chicken"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 56,
+      "id": "cobra-bastion",
+      "name": "Cobra Bastion",
+      "monsters": [
+        "Cobra Assassin",
+        "Cobra Scout",
+        "Cobra Vizier"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Cobra Assassin",
+          "Cobra Scout",
+          "Cobra Vizier"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 57,
+      "id": "hell-hub",
+      "name": "Hell Hub",
+      "monsters": [
+        "Demon",
+        "Vexclaw",
+        "Grimeleech",
+        "Hellflayer"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Demon",
+          "Vexclaw",
+          "Grimeleech",
+          "Hellflayer"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 58,
+      "id": "grounds-of-undeath",
+      "name": "Grounds of Undeath",
+      "monsters": [
+        "Undead Dragon",
+        "Hellflayer",
+        "Blightwalker",
+        "Vexclaw"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Undead Dragon",
+          "Hellflayer",
+          "Blightwalker",
+          "Vexclaw"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 59,
+      "id": "marapur-naga",
+      "name": "Marapur Naga",
+      "monsters": [
+        "Naga Archer",
+        "Naga Warrior",
+        "Makara"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Naga Archer",
+          "Naga Warrior",
+          "Makara"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 60,
+      "id": "netherworld",
+      "name": "Netherworld",
+      "monsters": [
+        "Flimsy Lost Soul",
+        "Mean Lost Soul",
+        "Freakish Lost Soul"
+      ],
+      "modes": [
+        "aggressive",
+        "extreme",
+        "hardcore"
+      ],
+      "observed": {
+        "aggressive": [
+          "Flimsy Lost Soul",
+          "Mean Lost Soul",
+          "Freakish Lost Soul"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 61,
+      "id": "summer-court",
+      "name": "Summer Court",
+      "monsters": [
+        "Crazed Summer Rearguard",
+        "Crazed Summer Vanguard",
+        "Arachnophobica",
+        "Insane Siren",
+        "Thanatursus"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Crazed Summer Rearguard",
+          "Crazed Summer Vanguard",
+          "Arachnophobica",
+          "Insane Siren",
+          "Thanatursus"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 62,
+      "id": "winter-court",
+      "name": "Winter Court",
+      "monsters": [
+        "Crazed Winter Rearguard",
+        "Crazed Winter Vanguard",
+        "Soul-Broken Harbinger",
+        "Arachnophobica",
+        "Thanatursus"
+      ],
+      "modes": [
+        "cautious",
+        "bold",
+        "aggressive"
+      ],
+      "observed": {
+        "cautious": [
+          "Crazed Winter Rearguard",
+          "Crazed Winter Vanguard",
+          "Soul-Broken Harbinger",
+          "Arachnophobica",
+          "Thanatursus"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 63,
+      "id": "catacombs",
+      "name": "Catacombs",
+      "monsters": [
+        "Hellspawn",
+        "Grim Reaper",
+        "Demon",
+        "Destroyer",
+        "Dark Torturer",
+        "Juggernaut"
+      ],
+      "modes": [
+        "bold",
+        "aggressive",
+        "extreme",
+        "hardcore"
+      ],
+      "observed": {
+        "bold": [
+          "Hellspawn",
+          "Grim Reaper",
+          "Demon",
+          "Destroyer",
+          "Dark Torturer"
+        ],
+        "hardcore": [
+          "Hellspawn",
+          "Grim Reaper",
+          "Demon",
+          "Destroyer",
+          "Dark Torturer",
+          "Juggernaut"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 64,
+      "id": "ice-library",
+      "name": "Ice Library",
+      "monsters": [
+        "Animated Feather",
+        "Icecold Book",
+        "Squid Warden"
+      ],
+      "modes": [
+        "bold",
+        "aggressive",
+        "extreme",
+        "hardcore"
+      ],
+      "observed": {
+        "bold": [
+          "Animated Feather",
+          "Icecold Book",
+          "Squid Warden"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 65,
+      "id": "fire-library",
+      "name": "Fire Library",
+      "monsters": [
+        "Burning Book",
+        "Rage Squid",
+        "Guardian of Tales",
+        "Ink Blob"
+      ],
+      "modes": [
+        "bold",
+        "aggressive",
+        "extreme",
+        "hardcore"
+      ],
+      "observed": {
+        "bold": [
+          "Burning Book",
+          "Rage Squid",
+          "Guardian of Tales",
+          "Ink Blob"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 66,
+      "id": "nimmersatt-dragons",
+      "name": "Nimmersatt Dragons",
+      "monsters": [
+        "Dragolisk",
+        "Mega Dragon",
+        "Wardragon"
+      ],
+      "modes": [
+        "aggressive",
+        "extreme",
+        "hardcore"
+      ],
+      "observed": {
+        "aggressive": [
+          "Dragolisk",
+          "Mega Dragon",
+          "Wardragon"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 67,
+      "id": "energy-library",
+      "name": "Energy Library",
+      "monsters": [
+        "Energetic Book",
+        "Brain Squid",
+        "Energuardian of Tales",
+        "Knowledge Elemental"
+      ],
+      "modes": [
+        "bold",
+        "aggressive",
+        "extreme",
+        "hardcore"
+      ],
+      "observed": {
+        "bold": [
+          "Energetic Book",
+          "Brain Squid",
+          "Energuardian of Tales",
+          "Knowledge Elemental"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 68,
+      "id": "claustrophobic-inferno",
+      "name": "Claustrophobic Inferno",
+      "monsters": [
+        "Brachiodemon",
+        "Infernal Demon",
+        "Infernal Phantom"
+      ],
+      "modes": [
+        "aggressive",
+        "extreme",
+        "hardcore"
+      ],
+      "observed": {
+        "aggressive": [
+          "Brachiodemon",
+          "Infernal Demon",
+          "Infernal Phantom"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 69,
+      "id": "rotten-wasteland",
+      "name": "Rotten Wasteland",
+      "monsters": [
+        "Branchy Crawler",
+        "Rotten Golem",
+        "Mould Phantom"
+      ],
+      "modes": [
+        "aggressive",
+        "extreme",
+        "hardcore"
+      ],
+      "observed": {
+        "aggressive": [
+          "Branchy Crawler",
+          "Rotten Golem",
+          "Mould Phantom"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 70,
+      "id": "ebb-and-flow",
+      "name": "Ebb and Flow",
+      "monsters": [
+        "Turbulent Elemental",
+        "Bony Sea Devil",
+        "Capricious Phantom",
+        "Hazardous Phantom"
+      ],
+      "modes": [
+        "aggressive",
+        "extreme",
+        "hardcore"
+      ],
+      "observed": {
+        "aggressive": [
+          "Turbulent Elemental",
+          "Bony Sea Devil",
+          "Capricious Phantom",
+          "Hazardous Phantom"
+        ]
+      },
+      "stage": "pending",
+      "referenceMechanic": "Lower floor floods every two minutes; implementation pending"
+    },
+    {
+      "order": 71,
+      "id": "furious-crater",
+      "name": "Furious Crater",
+      "monsters": [
+        "Courage Leech",
+        "Cloak of Terror",
+        "Vibrant Phantom"
+      ],
+      "modes": [
+        "aggressive",
+        "extreme",
+        "hardcore"
+      ],
+      "observed": {
+        "aggressive": [
+          "Courage Leech",
+          "Cloak of Terror",
+          "Vibrant Phantom"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 72,
+      "id": "mirrored-nightmare",
+      "name": "Mirrored Nightmare",
+      "monsters": [
+        "Knight's Apparition",
+        "Paladin's Apparition",
+        "Sorcerer's Apparition",
+        "Druid's Apparition",
+        "Distorted Phantom",
+        "Many Faces"
+      ],
+      "modes": [
+        "aggressive",
+        "extreme",
+        "hardcore"
+      ],
+      "observed": {
+        "aggressive": [
+          "Knight's Apparition",
+          "Paladin's Apparition",
+          "Sorcerer's Apparition",
+          "Druid's Apparition",
+          "Distorted Phantom",
+          "Many Faces"
+        ]
+      },
+      "stage": "pending",
+      "referenceMechanic": "Mirror images transform by attacker vocation; implementation pending"
+    },
+    {
+      "order": 73,
+      "id": "crystal-enigma",
+      "name": "Crystal Enigma",
+      "monsters": [
+        "Noxious Ripptor",
+        "Mercurial Menace",
+        "Mantosaurus",
+        "Shrieking Cry-Stal",
+        "Headpecker"
+      ],
+      "modes": [
+        "aggressive",
+        "extreme",
+        "hardcore"
+      ],
+      "observed": {
+        "aggressive": [
+          "Noxious Ripptor",
+          "Mercurial Menace",
+          "Mantosaurus",
+          "Shrieking Cry-Stal",
+          "Headpecker"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 74,
+      "id": "monster-graveyard",
+      "name": "Monster Graveyard",
+      "monsters": [
+        "Sulphur Spouter",
+        "Undertaker",
+        "Sulphider",
+        "Stalking Stalk",
+        "Nighthunter"
+      ],
+      "modes": [
+        "aggressive",
+        "extreme",
+        "hardcore"
+      ],
+      "observed": {
+        "aggressive": [
+          "Sulphur Spouter",
+          "Undertaker",
+          "Sulphider",
+          "Stalking Stalk",
+          "Nighthunter"
+        ]
+      },
+      "stage": "pending"
+    },
+    {
+      "order": 75,
+      "id": "sparkling-pools",
+      "name": "Sparkling Pools",
+      "monsters": [
+        "Gore Horn",
+        "Hulking Prehemoth",
+        "Gorerilla",
+        "Emerald Tortoise",
+        "Sabretooth"
+      ],
+      "modes": [
+        "aggressive",
+        "extreme",
+        "hardcore"
+      ],
+      "observed": {
+        "aggressive": [
+          "Gore Horn",
+          "Hulking Prehemoth",
+          "Gorerilla",
+          "Emerald Tortoise",
+          "Sabretooth"
+        ]
+      },
+      "stage": "pending"
+    }
+  ]
+}

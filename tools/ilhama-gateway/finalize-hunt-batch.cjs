@@ -1,0 +1,11 @@
+"use strict";
+const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict"),dir=__dirname,read=f=>fs.readFileSync(path.join(dir,f),"utf8"),write=(f,v)=>fs.writeFileSync(path.join(dir,f),v);
+const source=read("extract-native-hunts.cjs"),prefix="const specs=",requested=JSON.parse(source.split("\n").find(l=>l.startsWith(prefix)).slice(prefix.length,-1)),assets=read("central-assets.js"),maps=JSON.parse(assets.split("/* VORVIK_DATA_HUNT_NATIVE_A_BEGIN\n")[1].split("\nVORVIK_DATA_HUNT_NATIVE_A_END */")[0]);
+let server=read("server.cjs");const p="const vorvikExtraHuntSpecs=",line=server.split("\n").find(l=>l.startsWith(p)),specs=JSON.parse(line.slice(p.length,-1)),oldIds=new Set(specs.map(s=>s.id));
+const added=requested.filter(s=>Object.hasOwn(maps,s.id)&&!oldIds.has(s.id)).map(({id,name,monsters,recommended})=>({id,name,monsters,recommended}));assert.ok(added.length,"No newly validated maps");
+specs.push(...added);assert.deepEqual(Object.keys(maps).sort(),specs.map(s=>s.id).sort());server=server.replace(line,p+JSON.stringify(specs)+";");assert.ok(Buffer.byteLength(server)<=1048576);new Function(server);
+const audit=JSON.parse(read("hunt-catalog-reference.json")),n=audit.nativeCatalogue,ref=JSON.parse(read("huntera-reference-75.json"));n.order.splice(n.order.indexOf("canary-pilot"),0,...added.map(s=>s.id));n.totalHunts+=added.length;n.totalModes+=3*added.length;n.visibleCatalogueEntries+=added.length;n.visibleCatalogueModes+=3*added.length;n.deployment=n.totalHunts+" physical maps registered; "+n.visibleCatalogueEntries+" visible hunts. VPS unverified.";
+for(const s of audit.nativeMapBatch29.maps)s.status=added.some(a=>a.id===s.id)?"validated native map, published by workflow":"pending source region";
+for(const r of ref.hunts)if(added.some(a=>a.id===r.id))r.stage="validated-native-map";
+audit.nativeMapBatch29.status="validated extraction; "+added.length+" of "+requested.length+" maps passed; pending publication checks";
+write("server.cjs",server);write("hunt-catalog-reference.json",JSON.stringify(audit,null,2)+"\n");write("huntera-reference-75.json",JSON.stringify(ref,null,2)+"\n");console.log(JSON.stringify({added:added.map(s=>s.id),pending:requested.filter(s=>!added.some(a=>a.id===s.id)).map(s=>s.id),totalMaps:n.totalHunts,visibleHunts:n.visibleCatalogueEntries}));

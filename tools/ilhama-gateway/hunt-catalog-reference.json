@@ -2699,8 +2699,95 @@
     }
   },
   "nativeMapBatch28": {
-    "status": "fixture corrected; validation and asset publication pending",
+    "status": "passed and published",
     "scope": "Load actual existing storedEquipmentSerials implementation into timer snapshot test; keep production code and assertions unchanged; trigger migration workflow on relevant test and importer changes.",
+    "vps": "Unverified",
+    "validation": {
+      "workflowRun": 53237054481,
+      "publishedCommit": "b4d77829789ca1312a4dbfe3aa2869997dd6cb2c",
+      "assetBytes": 947874,
+      "headroomBytes": 100702,
+      "testsPassed": 12
+    }
+  },
+  "nativeMapBatch29": {
+    "status": "four candidates prepared; extraction pending",
+    "referenceCount": 75,
+    "screenCount": 82,
+    "maps": [
+      {
+        "id": "frost-mines",
+        "name": "Frost Mines",
+        "monsters": [
+          "Ice Golem"
+        ],
+        "status": "pending native extraction"
+      },
+      {
+        "id": "lizard-steppe",
+        "name": "Lizard Steppe",
+        "monsters": [
+          "Lizard Sentinel",
+          "Lizard Templar",
+          "Lizard Snakecharmer",
+          "Killer Caiman",
+          "Lizard Zaogun"
+        ],
+        "status": "pending native extraction"
+      },
+      {
+        "id": "brimstone-cave",
+        "name": "Brimstone Cave",
+        "monsters": [
+          "Brimstone Bug",
+          "Lancer Beetle",
+          "Wailing Widow"
+        ],
+        "status": "pending native extraction"
+      },
+      {
+        "id": "quirefang-surface",
+        "name": "Quirefang Surface",
+        "monsters": [
+          "Waspoid",
+          "Crawler",
+          "Ladybug",
+          "Insectoid Worker"
+        ],
+        "status": "pending native extraction"
+      }
+    ],
+    "unsupportedCombat": {
+      "Ice Golem": [
+        "speed",
+        "ice golem skill reducer"
+      ],
+      "Lizard Snakecharmer": [
+        "condition",
+        "defense: invisible"
+      ],
+      "Killer Caiman": [
+        "defense: speed"
+      ],
+      "Brimstone Bug": [
+        "speed",
+        "brimstone bug wave"
+      ],
+      "Lancer Beetle": [
+        "poisonfield",
+        "condition",
+        "lancer beetle curse",
+        "defense: invisible"
+      ],
+      "Wailing Widow": [
+        "drunk",
+        "defense: speed"
+      ],
+      "Crawler": [
+        "defense: speed"
+      ]
+    },
+    "limitations": "Native base combat only; unsupported custom attacks/utility and defense effects pending. Aggro radius and area targeting use existing runtime conventions. Original coordinates search worldwide by actual XML records; exact Huntera geography not verified. No recommended levels shown; null until validated.",
     "vps": "Unverified"
   }
 }

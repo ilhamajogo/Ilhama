@@ -1,6 +1,6 @@
 "use strict";
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto"),{parseSpawns}=require("./extract-hunt-pilot.cjs"),{extract}=require("./extract-quest-map.cjs"),{selectConnected}=require("./extract-rat-cellars.cjs");
-const specs=[{"id":"elder-forest","name":"Elder Forest","monsters":["Forest Fury"],"recommended":55,"regions":[[33195,32010,10],[33187,32008,10],[33202,32011,10],[33190,31998,10],[33177,32010,10],[33169,32010,10],[33198,31998,10],[33190,31990,10],[33178,31998,10],[33170,31998,10]],"curated":true,"minSpawns":4,"fixedPull":"bold","sourceFallback":true},{"id":"elder-forest-damselflies","name":"Elder Forest — Clareira","monsters":["Emerald Damselfly"],"recommended":55,"regions":[[33195,32010,10],[33187,32008,10],[33202,32011,10],[33190,31998,10],[33177,32010,10],[33169,32010,10],[33198,31998,10],[33190,31990,10],[33178,31998,10],[33170,31998,10]],"curated":true,"minSpawns":4,"fixedPull":"bold","sourceFallback":true},{"id":"elder-forest-marsh","name":"Elder Forest — Brejo","monsters":["Marsh Stalker"],"recommended":55,"regions":[[33195,32010,10],[33187,32008,10],[33202,32011,10],[33190,31998,10],[33177,32010,10],[33169,32010,10],[33198,31998,10],[33190,31990,10],[33178,31998,10],[33170,31998,10]],"curated":true,"minSpawns":4,"fixedPull":"bold","sourceFallback":true}];
+const specs=[{"id":"frost-mines","name":"Frost Mines","monsters":["Ice Golem"],"recommended":null,"regions":[],"curated":true,"minSpawns":4,"sourceFallback":true},{"id":"lizard-steppe","name":"Lizard Steppe","monsters":["Lizard Sentinel","Lizard Templar","Lizard Snakecharmer","Killer Caiman","Lizard Zaogun"],"recommended":null,"regions":[],"curated":true,"minSpawns":5,"sourceFallback":true},{"id":"brimstone-cave","name":"Brimstone Cave","monsters":["Brimstone Bug","Lancer Beetle","Wailing Widow"],"recommended":null,"regions":[],"curated":true,"minSpawns":4,"sourceFallback":true},{"id":"quirefang-surface","name":"Quirefang Surface","monsters":["Waspoid","Crawler","Ladybug","Insectoid Worker"],"recommended":null,"regions":[],"curated":true,"minSpawns":4,"sourceFallback":true}];
 const hash="a80de1dda6a9aca3956a9d5b7fb2e0caebb451570d26853fc21beb40d5f31da2";
 function pack(raw){return {...raw,tiles:raw.tiles.map(t=>[t.x,t.y,t.walk?1:0,t.flags??null,t.stack])};}
 // Select the smallest lossless gzip encoding without changing the runtime data format.
@@ -22,7 +22,7 @@ function candidateRegions(all,spec){
  const fixed=spec.regions.map(([minX,minY,z],i)=>({id:spec.id+"-fixed-"+i,minX,maxX:minX+54,minY,maxY:minY+41,z,required:[]}));
  const local=all.filter(m=>spec.monsters.includes(m.name)&&spec.regions.some(([x,y,z])=>Math.abs(m.z-z)<=1&&Math.abs(m.x-(x+27))<=125&&Math.abs(m.y-(y+21))<=125));
  const source=spec.sourceFallback?all.filter(m=>spec.monsters.includes(m.name)):local;
- const frequencies=Object.fromEntries(spec.monsters.map(name=>[name,local.filter(m=>m.name===name).length]));
+ const frequencies=Object.fromEntries(spec.monsters.map(name=>[name,source.filter(m=>m.name===name).length]));
  const rare=[...spec.monsters].sort((a,b)=>frequencies[a]-frequencies[b])[0],seen=new Set(fixed.map(r=>[r.minX,r.minY,r.z].join(","))),ranked=[];
  for(const anchor of source.filter(m=>m.name===rare)){
   for(const dx of [8,18,27,36,46])for(const dy of [6,14,21,28,35]){
@@ -32,7 +32,7 @@ function candidateRegions(all,spec){
    const spawns=source.filter(m=>m.z===z&&m.x>=region.minX&&m.x<=region.maxX&&m.y>=region.minY&&m.y<=region.maxY);
    if(!eligibleSpawns(spawns,spec))continue;
    const balance=Math.min(...spec.monsters.map(name=>spawns.filter(m=>m.name===name).length));
-   const distance=Math.min(...spec.regions.map(([x,y,floor])=>Math.abs(minX-x)+Math.abs(minY-y)+60*Math.abs(z-floor)));ranked.push({region,balance,count:spawns.length,distance});
+   const distance=spec.regions.length?Math.min(...spec.regions.map(([x,y,floor])=>Math.abs(minX-x)+Math.abs(minY-y)+60*Math.abs(z-floor))):0;ranked.push({region,balance,count:spawns.length,distance});
   }
  }
  ranked.sort((a,b)=>(a.distance>180)-(b.distance>180)||b.balance-a.balance||b.count-a.count||a.distance-b.distance||a.region.z-b.region.z||a.region.minX-b.region.minX||a.region.minY-b.region.minY);
