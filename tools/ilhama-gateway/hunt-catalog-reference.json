@@ -369,17 +369,20 @@
       "frost-mines",
       "brimstone-cave",
       "quirefang-surface",
+      "lizard-steppe",
+      "lizard-steppe-caimans",
+      "lizard-steppe-zaoguns",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
     "legacySpawnsRemoved": 19,
     "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
-    "deployment": "63 physical maps registered; 50 visible hunts. VPS unverified.",
-    "totalHunts": 63,
-    "totalModes": 175,
-    "visibleCatalogueEntries": 50,
-    "visibleCatalogueModes": 147
+    "deployment": "66 physical maps registered; 51 visible hunts. VPS unverified.",
+    "totalHunts": 66,
+    "totalModes": 184,
+    "visibleCatalogueEntries": 51,
+    "visibleCatalogueModes": 150
   },
   "nativeMapBatch5": {
     "maps": [
@@ -2805,7 +2808,7 @@
     }
   },
   "nativeMapBatch30": {
-    "status": "split-source group prepared; extraction pending",
+    "status": "all three areas validated; publication checks pending",
     "reason": "No single candidate contained all five original source species in batch 29.",
     "scope": "Three original-map regions grouped under one Lizard Steppe catalogue entry. No fabricated spawns; all three areas required for atomic publication. Terrain labels describe proposed areas, not independently verified geography.",
     "maps": [
@@ -2817,7 +2820,7 @@
           "Lizard Templar",
           "Lizard Snakecharmer"
         ],
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "lizard-steppe-caimans",
@@ -2825,7 +2828,7 @@
         "monsters": [
           "Killer Caiman"
         ],
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "lizard-steppe-zaoguns",
@@ -2833,7 +2836,7 @@
         "monsters": [
           "Lizard Zaogun"
         ],
-        "status": "pending"
+        "status": "validated native map"
       }
     ],
     "limitations": "Mode density uses existing runtime logic. Exact Huntera area geometry and level not visible. Existing 1 MiB per-file deployment limit enforced.",

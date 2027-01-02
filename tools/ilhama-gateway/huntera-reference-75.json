@@ -47,7 +47,32 @@
           "Lizard Zaogun"
         ]
       },
-      "stage": "batch30-split-native-candidate"
+      "stage": "validated-native-map",
+      "areas": [
+        {
+          "id": "lizard-steppe",
+          "label": "Templos",
+          "monsters": [
+            "Lizard Sentinel",
+            "Lizard Templar",
+            "Lizard Snakecharmer"
+          ]
+        },
+        {
+          "id": "lizard-steppe-caimans",
+          "label": "Pântano",
+          "monsters": [
+            "Killer Caiman"
+          ]
+        },
+        {
+          "id": "lizard-steppe-zaoguns",
+          "label": "Fortificação",
+          "monsters": [
+            "Lizard Zaogun"
+          ]
+        }
+      ]
     },
     {
       "order": 3,
