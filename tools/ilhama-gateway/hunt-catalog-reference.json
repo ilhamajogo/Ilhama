@@ -4622,7 +4622,7 @@
     "publishedCommit": "073b1aacbc39029a144143639ef8bca7d52d2ec4"
   },
   "nativeMapBatch48": {
-    "status": "validated extraction; 6 of 7 catalogue hunts passed; pending publication checks",
+    "status": "six native maps published; Catacombs pending",
     "maps": [
       {
         "id": "marapur-naga",
@@ -4799,6 +4799,109 @@
       "Flimsy Lost Soul",
       "Freakish Lost Soul",
       "Mean Lost Soul"
-    ]
+    ],
+    "validation": {
+      "run": 53314738364,
+      "publishedCommit": "4ceb0145461abf6c9cb85041b1303da19556f42f",
+      "testsPassed": 31,
+      "totalMaps": 121,
+      "visibleHunts": 106,
+      "verifiedNativeSpawns": 2600,
+      "mismatchCount": 0,
+      "assetBytes": [
+        890863,
+        891197
+      ],
+      "headroomBytes": [
+        157713,
+        157379
+      ]
+    }
+  },
+  "nativeMapBatch49": {
+    "status": "five advanced native candidates prepared; extraction and import pending",
+    "maps": [
+      {
+        "id": "nimmersatt-dragons",
+        "name": "Nimmersatt Dragons",
+        "monsters": [
+          "Dragolisk",
+          "Mega Dragon",
+          "Wardragon"
+        ],
+        "topMode": "hardcore",
+        "minPull": 3,
+        "status": "pending"
+      },
+      {
+        "id": "energy-library",
+        "name": "Energy Library",
+        "monsters": [
+          "Energetic Book",
+          "Brain Squid",
+          "Energuardian of Tales",
+          "Knowledge Elemental"
+        ],
+        "topMode": "hardcore",
+        "minPull": 2,
+        "status": "pending"
+      },
+      {
+        "id": "claustrophobic-inferno",
+        "name": "Claustrophobic Inferno",
+        "monsters": [
+          "Brachiodemon",
+          "Infernal Demon",
+          "Infernal Phantom"
+        ],
+        "topMode": "hardcore",
+        "minPull": 3,
+        "status": "pending"
+      },
+      {
+        "id": "rotten-wasteland",
+        "name": "Rotten Wasteland",
+        "monsters": [
+          "Branchy Crawler",
+          "Rotten Golem",
+          "Mould Phantom"
+        ],
+        "topMode": "hardcore",
+        "minPull": 3,
+        "status": "pending"
+      },
+      {
+        "id": "furious-crater",
+        "name": "Furious Crater",
+        "monsters": [
+          "Courage Leech",
+          "Cloak of Terror",
+          "Vibrant Phantom"
+        ],
+        "topMode": "hardcore",
+        "minPull": 3,
+        "status": "pending"
+      }
+    ],
+    "sourceFiles": [
+      "data-otservbr-global/monster/dragons/dragolisk.lua",
+      "data-otservbr-global/monster/dragons/mega_dragon.lua",
+      "data-otservbr-global/monster/dragons/war_dragon.lua",
+      "data-otservbr-global/monster/elementals/knowledge_elemental.lua",
+      "data-otservbr-global/monster/magicals/brain_squid.lua",
+      "data-otservbr-global/monster/magicals/energetic_book.lua",
+      "data-otservbr-global/monster/magicals/energuardian_of_tales.lua",
+      "data-otservbr-global/monster/quests/soul_war/normal_monsters/brachiodemon.lua",
+      "data-otservbr-global/monster/quests/soul_war/normal_monsters/infernal_demon.lua",
+      "data-otservbr-global/monster/quests/soul_war/normal_monsters/infernal_phantom.lua",
+      "data-otservbr-global/monster/quests/soul_war/normal_monsters/branchy_crawler.lua",
+      "data-otservbr-global/monster/quests/soul_war/normal_monsters/rotten_golem.lua",
+      "data-otservbr-global/monster/quests/soul_war/normal_monsters/mould_phantom.lua",
+      "data-otservbr-global/monster/quests/soul_war/normal_monsters/furious_crater/cloak_of_terror.lua",
+      "data-otservbr-global/monster/quests/soul_war/normal_monsters/furious_crater/courage_leech.lua",
+      "data-otservbr-global/monster/quests/soul_war/normal_monsters/furious_crater/vibrant_phantom.lua"
+    ],
+    "limitations": "Existing Hardcore difficulty retained. Map geometry and exact Huntera density not verified; unsupported special attacks and Soul War mechanics are not claimed implemented. Ebb and Flow deferred because Hazardous Phantom source lacks raceId and CharmsPoints and flooding mechanic remains pending. Six prior recovery hunts remain pending. Server file cap remains 1048576 bytes; next storage expansion may be necessary. VPS unverified.",
+    "vps": "Unverified"
   }
 }

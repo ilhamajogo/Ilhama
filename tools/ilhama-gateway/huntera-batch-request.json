@@ -1,12 +1,10 @@
 {
-  "batch": 48,
+  "batch": 49,
   "ids": [
-    "marapur-naga",
-    "netherworld",
-    "summer-court",
-    "winter-court",
-    "catacombs",
-    "ice-library",
-    "fire-library"
+    "nimmersatt-dragons",
+    "energy-library",
+    "claustrophobic-inferno",
+    "rotten-wasteland",
+    "furious-crater"
   ]
 }
