@@ -1062,7 +1062,7 @@
           "Undead Dragon"
         ]
       },
-      "stage": "batch44-native-candidate"
+      "stage": "pending-source-region"
     },
     {
       "order": 46,
@@ -1150,7 +1150,7 @@
           "Demon"
         ]
       },
-      "stage": "batch44-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 50,

@@ -409,17 +409,18 @@
       "inquisition-blood-halls",
       "lower-roshamuul",
       "haunted-tomb",
+      "infernal-gate",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
     "legacySpawnsRemoved": 19,
     "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
-    "deployment": "103 physical maps registered; 88 visible hunts. VPS unverified.",
-    "totalHunts": 103,
-    "totalModes": 295,
-    "visibleCatalogueEntries": 88,
-    "visibleCatalogueModes": 261
+    "deployment": "104 physical maps registered; 89 visible hunts. VPS unverified.",
+    "totalHunts": 104,
+    "totalModes": 298,
+    "visibleCatalogueEntries": 89,
+    "visibleCatalogueModes": 264
   },
   "nativeMapBatch5": {
     "maps": [
@@ -4165,7 +4166,7 @@
     }
   },
   "nativeMapBatch44": {
-    "status": "Pits of Inferno grouped candidates and Infernal Gate prepared; extraction pending",
+    "status": "validated extraction; 1 of 2 catalogue hunts passed; pending publication checks",
     "maps": [
       {
         "id": "pits-of-inferno",
@@ -4175,7 +4176,7 @@
           "Banshee"
         ],
         "group": "pits-of-inferno",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "pits-of-inferno-wraiths",
@@ -4186,7 +4187,7 @@
           "Lost Soul"
         ],
         "group": "pits-of-inferno",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "pits-of-inferno-plague",
@@ -4198,7 +4199,7 @@
           "Defiler"
         ],
         "group": "pits-of-inferno",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "pits-of-inferno-fortress",
@@ -4209,7 +4210,7 @@
           "Fury"
         ],
         "group": "pits-of-inferno",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "pits-of-inferno-fire",
@@ -4220,7 +4221,7 @@
           "Demon"
         ],
         "group": "pits-of-inferno",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "pits-of-inferno-depths",
@@ -4231,7 +4232,7 @@
           "Undead Dragon"
         ],
         "group": "pits-of-inferno",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "infernal-gate",
@@ -4239,7 +4240,7 @@
         "monsters": [
           "Demon"
         ],
-        "status": "pending"
+        "status": "validated native map"
       }
     ],
     "groups": [
