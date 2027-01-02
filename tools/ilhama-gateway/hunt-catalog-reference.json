@@ -5697,7 +5697,7 @@
     }
   },
   "nativeMapBatch52": {
-    "status": "validated extraction; 1 of 4 catalogue hunts passed; pending publication checks",
+    "status": "Catacombs published; Rat Cellars audit corrected; three Warzones pending",
     "maps": [
       {
         "id": "warzone-4",
@@ -5973,6 +5973,233 @@
       }
     ],
     "limitations": "Catacombs split into five source-connected areas; Juggernaut remains Hardcore-only. Recovery may omit unrecognized appearance tiles as closed void only; records retained in omittedClosedUnknownTiles; no traversable tiles added or spawn locations changed. Known solid, avoid, house, flagged and unparsed tiles stay closed. Diagnostics classify missing, unrecognized, flagged and blocked source spawn tiles. Rat Cellars workflow decodes existing packed map before checking it. Remaining storage about 122 KB combined; cap enforced. Ebb and Flow and Mirrored Nightmare mechanics pending; VPS unverified.",
+    "vps": "Unverified",
+    "validation": {
+      "run": 53319536044,
+      "publishedCommit": "899228df48f1941e8f15663ad21d9ab21d9e37fa",
+      "testsPassed": 38,
+      "totalMaps": 145,
+      "visibleHunts": 117,
+      "verifiedNativeSpawns": 3128,
+      "mismatchCount": 0,
+      "assetBytes": [
+        1012882,
+        1013070
+      ],
+      "headroomBytes": [
+        35694,
+        35506
+      ],
+      "ratWorkflow": {
+        "run": 53319536098,
+        "status": "success"
+      }
+    }
+  },
+  "nativeMapBatch53": {
+    "status": "three Warzone recovery groups prepared; extraction pending",
+    "maps": [
+      {
+        "id": "warzone-4",
+        "name": "Warzone 4",
+        "monsters": [
+          "Chasm Spawn"
+        ],
+        "group": "warzone-4",
+        "status": "pending"
+      },
+      {
+        "id": "warzone-4-elder-wyrm",
+        "name": "Warzone 4 — Elder Wyrm",
+        "monsters": [
+          "Elder Wyrm"
+        ],
+        "group": "warzone-4",
+        "status": "pending"
+      },
+      {
+        "id": "warzone-4-mole",
+        "name": "Warzone 4 — Mole",
+        "monsters": [
+          "Mole"
+        ],
+        "group": "warzone-4",
+        "status": "pending"
+      },
+      {
+        "id": "warzone-4-drillworm",
+        "name": "Warzone 4 — Drillworm",
+        "monsters": [
+          "Drillworm"
+        ],
+        "group": "warzone-4",
+        "status": "pending"
+      },
+      {
+        "id": "warzone-5",
+        "name": "Warzone 5",
+        "monsters": [
+          "Cave Devourer"
+        ],
+        "group": "warzone-5",
+        "status": "pending"
+      },
+      {
+        "id": "warzone-5-tunnel",
+        "name": "Warzone 5 — Tunnel Tyrant",
+        "monsters": [
+          "Tunnel Tyrant"
+        ],
+        "group": "warzone-5",
+        "status": "pending"
+      },
+      {
+        "id": "warzone-5-voltage",
+        "name": "Warzone 5 — High Voltage Elemental",
+        "monsters": [
+          "High Voltage Elemental"
+        ],
+        "group": "warzone-5",
+        "status": "pending"
+      },
+      {
+        "id": "warzone-6",
+        "name": "Warzone 6",
+        "monsters": [
+          "Diremaw"
+        ],
+        "group": "warzone-6",
+        "status": "pending"
+      },
+      {
+        "id": "warzone-6-deepworm",
+        "name": "Warzone 6 — Deepworm",
+        "monsters": [
+          "Deepworm"
+        ],
+        "group": "warzone-6",
+        "status": "pending"
+      }
+    ],
+    "groups": [
+      {
+        "id": "warzone-4",
+        "minPull": 2,
+        "fourPulls": true,
+        "areas": [
+          {
+            "id": "warzone-4",
+            "label": "Chasm Spawn",
+            "monsters": [
+              "Chasm Spawn"
+            ],
+            "sourceFloors": [
+              15
+            ]
+          },
+          {
+            "id": "warzone-4-elder-wyrm",
+            "label": "Elder Wyrm",
+            "monsters": [
+              "Elder Wyrm"
+            ]
+          },
+          {
+            "id": "warzone-4-mole",
+            "label": "Mole",
+            "monsters": [
+              "Mole"
+            ],
+            "sourceFloors": [
+              15
+            ]
+          },
+          {
+            "id": "warzone-4-drillworm",
+            "label": "Drillworm",
+            "monsters": [
+              "Drillworm"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "warzone-5",
+        "minPull": 2,
+        "fourPulls": true,
+        "areas": [
+          {
+            "id": "warzone-5",
+            "label": "Cave Devourer",
+            "monsters": [
+              "Cave Devourer"
+            ],
+            "sourceFloors": [
+              15
+            ]
+          },
+          {
+            "id": "warzone-5-tunnel",
+            "label": "Tunnel Tyrant",
+            "monsters": [
+              "Tunnel Tyrant"
+            ]
+          },
+          {
+            "id": "warzone-5-voltage",
+            "label": "High Voltage Elemental",
+            "monsters": [
+              "High Voltage Elemental"
+            ],
+            "sourceFloors": [
+              13
+            ]
+          }
+        ]
+      },
+      {
+        "id": "warzone-6",
+        "minPull": 2,
+        "fourPulls": true,
+        "areas": [
+          {
+            "id": "warzone-6",
+            "label": "Diremaw",
+            "monsters": [
+              "Diremaw"
+            ]
+          },
+          {
+            "id": "warzone-6-deepworm",
+            "label": "Deepworm",
+            "monsters": [
+              "Deepworm"
+            ]
+          }
+        ]
+      }
+    ],
+    "flagPolicy": {
+      "source": "src/io/io_definitions.hpp; src/io/iomap.cpp",
+      "allow": [
+        4,
+        8,
+        12
+      ],
+      "deny": "Protection zone (1), PvP zone (16), and unrecognized flags; known solid/avoid/house/unparsed tiles remain blocked",
+      "scope": [
+        "warzone-4",
+        "warzone-4-elder-wyrm",
+        "warzone-4-mole",
+        "warzone-4-drillworm",
+        "warzone-5",
+        "warzone-5-tunnel",
+        "warzone-5-voltage",
+        "warzone-6",
+        "warzone-6-deepworm"
+      ]
+    },
+    "limitations": "No-PvP and no-logout flags describe original zone policy rather than collision. Retain exact source flags; permit walking only in named isolated Warzone maps with explicit sourceFlagPolicy. Full native no-logout semantics not implemented; existing account session rules retained. Source regions and density adapted, original spawn records unchanged. If storage capacity insufficient the workflow must fail without publishing. Ebb and Flow and Mirrored Nightmare pending. VPS unverified.",
     "vps": "Unverified"
   }
 }

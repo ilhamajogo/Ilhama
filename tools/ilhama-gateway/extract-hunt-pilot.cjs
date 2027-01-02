@@ -11,9 +11,11 @@ function parseSpawns(xml){
  if(list.length!==(xml.match(/<monster\s+name=/g)||[]).length)throw Error("Unparsed spawn records");return list;
 }
 function candidates(spawns){return regions.map(r=>({...r,spawns:spawns.filter(s=>s.z===r.z&&s.x>=r.minX&&s.x<=r.maxX&&s.y>=r.minY&&s.y<=r.maxY)})).filter(r=>r.spawns.length>=4&&r.spawns.length<=16&&r.spawns.every(s=>allowed.has(s.name)&&s.respawnSeconds>0)&&new Set(r.spawns.filter(s=>next.has(s.name)).map(s=>s.name)).size>=2);}
+// OTBM flags 4 (no PvP), 8 (no logout): zone policies, not solid geometry. Opt-in only.
+function blocksHuntTileFlags(flags,allow=false){return !!flags&&!(allow&&[4,8,12].includes(flags));}
 function validateRegion(r,source,terrain){
  const width=r.maxX-r.minX+1,height=r.maxY-r.minY+1,key=(x,y)=>x+","+y,tiles=new Map(),unknown=new Set();
- for(const t of source.tiles){const stack=[...t.inlineItems,...t.items.map(i=>i.id)];let ground=false,blocked=!t.attributesFullyDecoded||!!t.houseId||!!t.flags,missing=false;for(const id of stack){const f=terrain[id]?.[0]?.mapFlags;if(!f||!["ground","solid","sight","avoid"].every(k=>typeof f[k]==="boolean")){missing=true;unknown.add(id);continue;}ground||=f.ground;blocked||=f.solid||f.avoid;}const x=t.x-r.minX,y=t.y-r.minY;tiles.set(key(x,y),{x,y,stack,walk:ground&&!blocked&&!missing,flags:t.flags});}
+ for(const t of source.tiles){const stack=[...t.inlineItems,...t.items.map(i=>i.id)];let ground=false,blocked=!t.attributesFullyDecoded||!!t.houseId||blocksHuntTileFlags(t.flags,r.allowNonCollisionFlags===true),missing=false;for(const id of stack){const f=terrain[id]?.[0]?.mapFlags;if(!f||!["ground","solid","sight","avoid"].every(k=>typeof f[k]==="boolean")){missing=true;unknown.add(id);continue;}ground||=f.ground;blocked||=f.solid||f.avoid;}const x=t.x-r.minX,y=t.y-r.minY;tiles.set(key(x,y),{x,y,stack,walk:ground&&!blocked&&!missing,flags:t.flags});}
  const walk=(x,y)=>tiles.get(key(x,y))?.walk===true,spawns=r.spawns.map(s=>({...s,localX:s.x-r.minX,localY:s.y-r.minY}));
  const fail=reason=>({valid:false,reason,unknown:[...unknown]});
  if(!spawns.length||new Set(spawns.map(s=>key(s.localX,s.localY))).size!==spawns.length||!spawns.every(s=>walk(s.localX,s.localY)))return fail("spawn blocked, unknown or duplicated");
@@ -65,5 +67,5 @@ function main(){
  const selected=valid[0];fs.writeFileSync(output,JSON.stringify({schema:1,status:"validated-static-preview",mapRelease:"Canary v3.6.1",mapSha256:sha,spawnSource:"data-otservbr-global/world/otservbr-monster.xml",appearanceSource:"data/items/appearances.dat",...selected},null,2)+"\n",{flag:"wx"});
  console.log(JSON.stringify({id:selected.id,origin:selected.origin,entry:selected.entry,spawns:selected.spawns,connectedWalkableTiles:selected.connectedWalkableTiles}));
 }
-if(typeof module!=="undefined")module.exports={parseSpawns,candidates,validateRegion,selfTest};
+if(typeof module!=="undefined")module.exports={parseSpawns,candidates,validateRegion,blocksHuntTileFlags,selfTest};
 if(typeof require!=="undefined"&&require.main===module)main();

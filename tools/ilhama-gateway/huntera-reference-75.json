@@ -785,7 +785,7 @@
           "Drillworm"
         ]
       },
-      "stage": "pending-source-region"
+      "stage": "batch53-native-candidate"
     },
     {
       "order": 35,
@@ -808,7 +808,7 @@
           "High Voltage Elemental"
         ]
       },
-      "stage": "pending-source-region"
+      "stage": "batch53-native-candidate"
     },
     {
       "order": 36,
@@ -829,7 +829,7 @@
           "Deepworm"
         ]
       },
-      "stage": "pending-source-region"
+      "stage": "batch53-native-candidate"
     },
     {
       "order": 37,

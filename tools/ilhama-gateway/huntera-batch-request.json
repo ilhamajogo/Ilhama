@@ -1,10 +1,9 @@
 {
-  "batch": 52,
+  "batch": 53,
   "ids": [
     "warzone-4",
     "warzone-5",
-    "warzone-6",
-    "catacombs"
+    "warzone-6"
   ],
   "groups": [
     {
@@ -100,53 +99,6 @@
           "monsters": [
             "Deepworm"
           ]
-        }
-      ]
-    },
-    {
-      "id": "catacombs",
-      "minPull": 2,
-      "fourPulls": true,
-      "topMode": "hardcore",
-      "areas": [
-        {
-          "id": "catacombs",
-          "label": "Hellspawn",
-          "monsters": [
-            "Hellspawn"
-          ]
-        },
-        {
-          "id": "catacombs-reapers",
-          "label": "Grim Reaper",
-          "monsters": [
-            "Grim Reaper"
-          ]
-        },
-        {
-          "id": "catacombs-demons",
-          "label": "Demon",
-          "monsters": [
-            "Demon"
-          ]
-        },
-        {
-          "id": "catacombs-destroyers",
-          "label": "Destroyer",
-          "monsters": [
-            "Destroyer"
-          ]
-        },
-        {
-          "id": "catacombs-depths",
-          "label": "Profundezas",
-          "monsters": [
-            "Dark Torturer",
-            "Juggernaut"
-          ],
-          "tiers": {
-            "Juggernaut": 5
-          }
         }
       ]
     }

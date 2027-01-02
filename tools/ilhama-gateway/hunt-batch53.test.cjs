@@ -1,0 +1,17 @@
+"use strict";
+const fs=require("node:fs"),path=require("node:path"),test=require("node:test"),assert=require("node:assert/strict"),{blocksHuntTileFlags}=require("./extract-hunt-pilot.cjs"),{selectConnected}=require("./extract-rat-cellars.cjs"),read=f=>fs.readFileSync(path.join(__dirname,f),"utf8");
+test("Warzone non-collision flags retain original geometry and protected flags stay closed",()=>{
+ for(const f of [4,8,12]){assert.equal(blocksHuntTileFlags(f,true),false);assert.equal(blocksHuntTileFlags(f,false),true);}
+ for(const f of [1,5,9,16,20,32,2,13])assert.equal(blocksHuntTileFlags(f,true),true);
+ const region={minX:100,maxX:154,minY:100,maxY:141,z:15,spawns:[{name:"Chasm Spawn",x:103,y:103,z:15,respawnSeconds:60,radius:1},{name:"Chasm Spawn",x:104,y:104,z:15,respawnSeconds:60,radius:1}],requiredSpecies:["Chasm Spawn"],minSpawns:2,recovery:true,allowNonCollisionFlags:true},source={tiles:Array.from({length:55*42},(_,i)=>({x:100+i%55,y:100+Math.floor(i/55),inlineItems:[1],items:[],flags:12,houseId:null,attributesFullyDecoded:true}))},terrain={1:[{mapFlags:{ground:true,solid:false,sight:false,avoid:false}}]};
+ assert.equal(selectConnected({...region,allowNonCollisionFlags:false},source,terrain),null);const v=selectConnected(region,source,terrain);assert.ok(v?.valid);assert.ok(v.tiles.every(t=>t.flags===12));assert.ok(v.spawns.every(m=>region.spawns.some(r=>r.x===m.x&&r.y===m.y)));
+ const lines=read("server.cjs").split("\n"),validate=new Function(lines.find(l=>l.startsWith("const vorvikPilotCombat="))+"\n"+lines.find(l=>l.startsWith("function validateVorvikHuntPilot("))+"\nreturn validateVorvikHuntPilot;")();
+ const raw={...v,schema:1,status:"validated-static-preview",mapSha256:"a80de1dda6a9aca3956a9d5b7fb2e0caebb451570d26853fc21beb40d5f31da2",id:"warzone-4",revision:2,sourceFlagPolicy:"warzone-nopvp-nologout"};
+ assert.ok(validate(raw));assert.equal(validate({...raw,sourceFlagPolicy:null}),null);assert.equal(validate({...raw,id:"rat-cellars",spawns:[...raw.spawns,...raw.spawns]}),null);
+ const bad={...raw,tiles:raw.tiles.map((t,i)=>i===0?{...t,flags:13}:t)};assert.equal(validate(bad),null);
+ source.tiles.find(t=>t.x===103&&t.y===103).flags=1;assert.equal(selectConnected(region,source,terrain),null);
+});
+test("Published Warzones retain only approved flags and complete source rosters",()=>{
+ const server=read("server.cjs").split("\n"),parse=p=>JSON.parse(server.find(l=>l.startsWith(p)).slice(p.length,-1)),groups=parse("const vorvikHuntGroups="),specs=parse("const vorvikExtraHuntSpecs="),refs=JSON.parse(read("huntera-reference-75.json")).hunts,planned=JSON.parse(read("hunt-catalog-reference.json")).nativeMapBatch53.groups,packed=require("./hunt-storage.cjs").mergeMaps(read("central-assets.js"),read("native-world.js")),decode=new Function("require",server.find(l=>l.startsWith("function decodeVorvikHunt("))+"\nreturn decodeVorvikHunt;")(require);
+ for(const g of planned){const ref=refs.find(r=>r.id===g.id),registered=groups.find(r=>r.id===g.id),members=g.areas.map(a=>specs.find(s=>s.id===a.id));if(!registered){assert.ok(members.every(x=>!x));assert.notEqual(ref.stage,"validated-native-map");continue;}assert.ok(members.every(Boolean));assert.deepEqual([...new Set(members.flatMap(m=>m.monsters))].sort(),ref.monsters.slice().sort());for(const a of g.areas){const raw=decode(packed[a.id]);assert.equal(raw.sourceFlagPolicy,"warzone-nopvp-nologout");assert.ok(raw.tiles.filter(t=>t.walk).every(t=>!t.flags||[4,8,12].includes(t.flags)));}}
+});
