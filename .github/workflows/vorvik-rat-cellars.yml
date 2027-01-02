@@ -29,7 +29,7 @@ jobs:
           node - <<'NODE'
           const fs=require("node:fs"),file="tools/ilhama-gateway/native-world.js",source=fs.readFileSync(file,"utf8"),raw=JSON.parse(fs.readFileSync("/tmp/rat-cellars.json","utf8")),start="/* VORVIK_DATA_HUNT_RAT_CELLARS_BEGIN\n",end="\nVORVIK_DATA_HUNT_RAT_CELLARS_END */";
           const i=source.indexOf(start),j=source.indexOf(end,i+start.length);if(i<0||j<0)throw Error("Rat map marker missing");
-          const existing=JSON.parse(source.slice(i+start.length,j));if(existing!==null){if(existing.valid!==true||existing.schema!==1||existing.mapSha256!==raw.mapSha256)throw Error("Existing Rat map invalid");console.log("Rat map already published; preserving current map");process.exit(0);}
+          const existing=require("./tools/ilhama-gateway/compact-hunt-headroom.cjs").decode(JSON.parse(source.slice(i+start.length,j)));if(existing!==null){if(existing.valid!==true||existing.schema!==1||existing.mapSha256!==raw.mapSha256)throw Error("Existing Rat map invalid");console.log("Rat map already published; preserving current map");process.exit(0);}
           const output=source.replace(start+"null"+end,start+JSON.stringify(raw)+end);
           if(Buffer.byteLength(output)>1048576)throw Error("VPS file size limit");
           fs.writeFileSync(file,output);

@@ -5204,7 +5204,7 @@
     }
   },
   "nativeMapBatch51": {
-    "status": "validated extraction; 2 of 6 catalogue hunts passed; pending publication checks",
+    "status": "Pits of Inferno and Lion Bastion published; remaining four groups pending",
     "maps": [
       {
         "id": "warzone-4",
@@ -5668,6 +5668,306 @@
       }
     ],
     "limitations": "Recovery candidates use original source anchors with denser search and source-only subsets up to 32 spawn records per connected region. Minimum two source records for these recovery areas, at least 40 connected walkable tiles; original collision, coordinates, respawn, and known appearance checks remain required. Area labels/grouping and reduced density are VorviK adaptations, not exact Huntera geography. Atomic publication requires every group area. Ebb and Flow source bestiary metadata and flooding pending. Mirrored Nightmare four Apparition types have no static XML spawn records; transformation runtime pending. VPS unverified.",
+    "vps": "Unverified",
+    "validation": {
+      "run": 53318799431,
+      "publishedCommit": "4bac093d43626fc3aa3ad2834d0708d302dfee32",
+      "testsPassed": 36,
+      "totalMaps": 140,
+      "visibleHunts": 116,
+      "verifiedNativeSpawns": 3053,
+      "mismatchCount": 0,
+      "assetBytes": [
+        985145,
+        989672
+      ],
+      "headroomBytes": [
+        63431,
+        58904
+      ],
+      "separateRatWorkflow": {
+        "run": 53318799234,
+        "status": "failed on packed existing map; reader fix prepared"
+      }
+    }
+  },
+  "nativeMapBatch52": {
+    "status": "four recovery groups prepared; extraction pending",
+    "maps": [
+      {
+        "id": "warzone-4",
+        "name": "Warzone 4",
+        "monsters": [
+          "Chasm Spawn"
+        ],
+        "group": "warzone-4",
+        "status": "pending"
+      },
+      {
+        "id": "warzone-4-elder-wyrm",
+        "name": "Warzone 4 — Elder Wyrm",
+        "monsters": [
+          "Elder Wyrm"
+        ],
+        "group": "warzone-4",
+        "status": "pending"
+      },
+      {
+        "id": "warzone-4-mole",
+        "name": "Warzone 4 — Mole",
+        "monsters": [
+          "Mole"
+        ],
+        "group": "warzone-4",
+        "status": "pending"
+      },
+      {
+        "id": "warzone-4-drillworm",
+        "name": "Warzone 4 — Drillworm",
+        "monsters": [
+          "Drillworm"
+        ],
+        "group": "warzone-4",
+        "status": "pending"
+      },
+      {
+        "id": "warzone-5",
+        "name": "Warzone 5",
+        "monsters": [
+          "Cave Devourer"
+        ],
+        "group": "warzone-5",
+        "status": "pending"
+      },
+      {
+        "id": "warzone-5-tunnel",
+        "name": "Warzone 5 — Tunnel Tyrant",
+        "monsters": [
+          "Tunnel Tyrant"
+        ],
+        "group": "warzone-5",
+        "status": "pending"
+      },
+      {
+        "id": "warzone-5-voltage",
+        "name": "Warzone 5 — High Voltage Elemental",
+        "monsters": [
+          "High Voltage Elemental"
+        ],
+        "group": "warzone-5",
+        "status": "pending"
+      },
+      {
+        "id": "warzone-6",
+        "name": "Warzone 6",
+        "monsters": [
+          "Diremaw"
+        ],
+        "group": "warzone-6",
+        "status": "pending"
+      },
+      {
+        "id": "warzone-6-deepworm",
+        "name": "Warzone 6 — Deepworm",
+        "monsters": [
+          "Deepworm"
+        ],
+        "group": "warzone-6",
+        "status": "pending"
+      },
+      {
+        "id": "catacombs",
+        "name": "Catacombs",
+        "monsters": [
+          "Hellspawn"
+        ],
+        "group": "catacombs",
+        "status": "pending"
+      },
+      {
+        "id": "catacombs-reapers",
+        "name": "Catacombs — Grim Reaper",
+        "monsters": [
+          "Grim Reaper"
+        ],
+        "group": "catacombs",
+        "status": "pending"
+      },
+      {
+        "id": "catacombs-demons",
+        "name": "Catacombs — Demon",
+        "monsters": [
+          "Demon"
+        ],
+        "group": "catacombs",
+        "status": "pending"
+      },
+      {
+        "id": "catacombs-destroyers",
+        "name": "Catacombs — Destroyer",
+        "monsters": [
+          "Destroyer"
+        ],
+        "group": "catacombs",
+        "status": "pending"
+      },
+      {
+        "id": "catacombs-depths",
+        "name": "Catacombs — Profundezas",
+        "monsters": [
+          "Dark Torturer",
+          "Juggernaut"
+        ],
+        "group": "catacombs",
+        "status": "pending"
+      }
+    ],
+    "groups": [
+      {
+        "id": "warzone-4",
+        "minPull": 2,
+        "fourPulls": true,
+        "areas": [
+          {
+            "id": "warzone-4",
+            "label": "Chasm Spawn",
+            "monsters": [
+              "Chasm Spawn"
+            ],
+            "sourceFloors": [
+              15
+            ]
+          },
+          {
+            "id": "warzone-4-elder-wyrm",
+            "label": "Elder Wyrm",
+            "monsters": [
+              "Elder Wyrm"
+            ]
+          },
+          {
+            "id": "warzone-4-mole",
+            "label": "Mole",
+            "monsters": [
+              "Mole"
+            ],
+            "sourceFloors": [
+              15
+            ]
+          },
+          {
+            "id": "warzone-4-drillworm",
+            "label": "Drillworm",
+            "monsters": [
+              "Drillworm"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "warzone-5",
+        "minPull": 2,
+        "fourPulls": true,
+        "areas": [
+          {
+            "id": "warzone-5",
+            "label": "Cave Devourer",
+            "monsters": [
+              "Cave Devourer"
+            ],
+            "sourceFloors": [
+              15
+            ]
+          },
+          {
+            "id": "warzone-5-tunnel",
+            "label": "Tunnel Tyrant",
+            "monsters": [
+              "Tunnel Tyrant"
+            ]
+          },
+          {
+            "id": "warzone-5-voltage",
+            "label": "High Voltage Elemental",
+            "monsters": [
+              "High Voltage Elemental"
+            ],
+            "sourceFloors": [
+              13
+            ]
+          }
+        ]
+      },
+      {
+        "id": "warzone-6",
+        "minPull": 2,
+        "fourPulls": true,
+        "areas": [
+          {
+            "id": "warzone-6",
+            "label": "Diremaw",
+            "monsters": [
+              "Diremaw"
+            ]
+          },
+          {
+            "id": "warzone-6-deepworm",
+            "label": "Deepworm",
+            "monsters": [
+              "Deepworm"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catacombs",
+        "minPull": 2,
+        "fourPulls": true,
+        "topMode": "hardcore",
+        "areas": [
+          {
+            "id": "catacombs",
+            "label": "Hellspawn",
+            "monsters": [
+              "Hellspawn"
+            ]
+          },
+          {
+            "id": "catacombs-reapers",
+            "label": "Grim Reaper",
+            "monsters": [
+              "Grim Reaper"
+            ]
+          },
+          {
+            "id": "catacombs-demons",
+            "label": "Demon",
+            "monsters": [
+              "Demon"
+            ]
+          },
+          {
+            "id": "catacombs-destroyers",
+            "label": "Destroyer",
+            "monsters": [
+              "Destroyer"
+            ]
+          },
+          {
+            "id": "catacombs-depths",
+            "label": "Profundezas",
+            "monsters": [
+              "Dark Torturer",
+              "Juggernaut"
+            ],
+            "tiers": {
+              "Juggernaut": 5
+            }
+          }
+        ]
+      }
+    ],
+    "limitations": "Catacombs split into five source-connected areas; Juggernaut remains Hardcore-only. Recovery may omit unrecognized appearance tiles as closed void only; records retained in omittedClosedUnknownTiles; no traversable tiles added or spawn locations changed. Known solid, avoid, house, flagged and unparsed tiles stay closed. Diagnostics classify missing, unrecognized, flagged and blocked source spawn tiles. Rat Cellars workflow decodes existing packed map before checking it. Remaining storage about 122 KB combined; cap enforced. Ebb and Flow and Mirrored Nightmare mechanics pending; VPS unverified.",
     "vps": "Unverified"
   }
 }
