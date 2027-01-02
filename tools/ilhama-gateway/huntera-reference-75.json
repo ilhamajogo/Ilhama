@@ -1949,7 +1949,7 @@
           "Many Faces"
         ]
       },
-      "stage": "batch56-native-candidate",
+      "stage": "validated-native-map",
       "referenceMechanic": "Mirror Image runtime transform prepared; publication and gameplay validation pending",
       "sourceSpawnRoster": [
         "Mirror Image",

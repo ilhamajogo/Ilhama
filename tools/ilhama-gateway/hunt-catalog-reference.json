@@ -460,17 +460,18 @@
       "warzone-5-voltage",
       "warzone-6",
       "warzone-6-deepworm",
+      "mirrored-nightmare",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
     "legacySpawnsRemoved": 19,
     "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
-    "deployment": "154 physical maps registered; 120 visible hunts. VPS unverified.",
-    "totalHunts": 154,
-    "totalModes": 458,
-    "visibleCatalogueEntries": 120,
-    "visibleCatalogueModes": 362
+    "deployment": "155 physical maps registered; 121 visible hunts. VPS unverified.",
+    "totalHunts": 155,
+    "totalModes": 461,
+    "visibleCatalogueEntries": 121,
+    "visibleCatalogueModes": 365
   },
   "nativeMapBatch5": {
     "maps": [
@@ -6458,7 +6459,7 @@
     }
   },
   "nativeMapBatch56": {
-    "status": "Mirrored Nightmare runtime hooks and source map candidate prepared; publication pending",
+    "status": "validated extraction; 1 of 1 catalogue hunts passed; pending publication checks",
     "maps": [
       {
         "id": "mirrored-nightmare",
@@ -6468,7 +6469,7 @@
           "Distorted Phantom",
           "Many Faces"
         ],
-        "status": "pending"
+        "status": "validated native map"
       }
     ],
     "dynamicForms": [
