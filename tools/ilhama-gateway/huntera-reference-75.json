@@ -232,7 +232,7 @@
           "Mutated Tiger"
         ]
       },
-      "stage": "batch33-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 10,
@@ -251,7 +251,7 @@
           "Bog Raider"
         ]
       },
-      "stage": "batch33-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 11,
@@ -270,7 +270,7 @@
           "Giant Spider"
         ]
       },
-      "stage": "batch33-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 12,
@@ -301,7 +301,7 @@
           "Deepling Warrior"
         ]
       },
-      "stage": "batch33-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 13,
