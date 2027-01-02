@@ -404,7 +404,7 @@
           "Werebadger"
         ]
       },
-      "stage": "batch35-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 18,
@@ -433,7 +433,7 @@
           "Moohtant"
         ]
       },
-      "stage": "batch35-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 19,
@@ -454,7 +454,7 @@
           "Werebear"
         ]
       },
-      "stage": "batch35-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 20,
@@ -473,7 +473,7 @@
           "Dragon Lord"
         ]
       },
-      "stage": "batch35-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 21,
