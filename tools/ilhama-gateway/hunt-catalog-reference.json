@@ -414,17 +414,21 @@
       "grounds-of-damnation",
       "halls-of-the-reaper",
       "grounds-of-fire",
+      "grounds-of-despair",
+      "falcons-eye",
+      "falcon-bastion",
+      "grounds-of-plague",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
     "legacySpawnsRemoved": 19,
     "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
-    "deployment": "108 physical maps registered; 93 visible hunts. VPS unverified.",
-    "totalHunts": 108,
-    "totalModes": 310,
-    "visibleCatalogueEntries": 93,
-    "visibleCatalogueModes": 276
+    "deployment": "112 physical maps registered; 97 visible hunts. VPS unverified.",
+    "totalHunts": 112,
+    "totalModes": 322,
+    "visibleCatalogueEntries": 97,
+    "visibleCatalogueModes": 288
   },
   "nativeMapBatch5": {
     "maps": [
@@ -4461,7 +4465,7 @@
     }
   },
   "nativeMapBatch46": {
-    "status": "four native candidates prepared; extraction pending",
+    "status": "validated extraction; 4 of 4 catalogue hunts passed; pending publication checks",
     "maps": [
       {
         "id": "grounds-of-despair",
@@ -4473,7 +4477,7 @@
           "Hellflayer",
           "Vexclaw"
         ],
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "falcons-eye",
@@ -4482,7 +4486,7 @@
           "Falcon Knight",
           "Falcon Paladin"
         ],
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "falcon-bastion",
@@ -4494,7 +4498,7 @@
         "distinctFrom": [
           "falcons-eye"
         ],
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "grounds-of-plague",
@@ -4505,7 +4509,7 @@
           "Hellflayer",
           "Defiler"
         ],
-        "status": "pending"
+        "status": "validated native map"
       }
     ],
     "unsupportedCombat": {
