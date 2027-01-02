@@ -1,0 +1,39 @@
+name: VorviK asset headroom migration
+on:
+  push:
+    branches: [ilhama-vps-deploy]
+    paths:
+      - .github/workflows/vorvik-hunt-headroom.yml
+      - tools/ilhama-gateway/compact-hunt-headroom.cjs
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  compact:
+    if: github.ref == 'refs/heads/ilhama-vps-deploy'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/ilhama-gateway
+            data-otservbr-global/world/otservbr-monster.xml
+      - name: Validate migration before writing
+        run: node --test tools/ilhama-gateway/hunt-headroom.test.cjs
+      - name: Compact existing passive and timed equipment blocks
+        run: node tools/ilhama-gateway/compact-hunt-headroom.cjs
+      - name: Validate decoded gear and published hunts
+        run: |
+          node --check tools/ilhama-gateway/central-assets.js
+          node --check tools/ilhama-gateway/import-passive-gear.cjs
+          node --check tools/ilhama-gateway/import-timed-gear.cjs
+          node --test tools/ilhama-gateway/hunt-headroom.test.cjs tools/ilhama-gateway/published-hunts.test.cjs tools/ilhama-gateway/hunt-source-audit.test.cjs
+          node --test --test-name-pattern='equipment|ring|gear|augment' tools/ilhama-gateway/native-world.test.cjs
+      - name: Publish verified compact assets only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/ilhama-gateway/central-assets.js
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Hunts: publish lossless gear asset compaction"
+          git push origin HEAD:ilhama-vps-deploy

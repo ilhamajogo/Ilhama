@@ -2666,9 +2666,22 @@
     }
   },
   "nativeMapBatch26": {
-    "status": "source provenance check added; execution pending",
+    "status": "passed; no source mismatches",
     "scope": "Compare monster name, original position, respawn interval and spawn radius in each published hunt against current repository Canary XML.",
     "exceptions": "Six Bug & Bat Cave pilot spawn additions explicitly marked vorvik-extra are documented and counted separately; no new spawns or map changes.",
-    "vps": "Public diagnostics URL inaccessible from assistant; deployment and gameplay not confirmed."
+    "vps": "Public diagnostics URL inaccessible from assistant; deployment and gameplay not confirmed.",
+    "validation": {
+      "workflowRun": 53236000058,
+      "maps": 60,
+      "verifiedNativeSpawns": 1080,
+      "documentedPilotAdditions": 6,
+      "mismatchCount": 0
+    }
+  },
+  "nativeMapBatch27": {
+    "status": "lossless storage migration prepared; execution pending",
+    "reason": "Only 9466 bytes free in central-assets.js under current 1 MiB VPS limit.",
+    "scope": "Compress passive and timed equipment JSON using existing runtime format. Update importers and tests to support compressed and plain values. Preserve all decoded rows, all other asset blocks, and the existing 60 maps.",
+    "vps": "Public site and diagnostics not accessible from assistant; unverified."
   }
 }

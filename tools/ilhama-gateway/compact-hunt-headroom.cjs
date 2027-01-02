@@ -1,0 +1,10 @@
+"use strict";
+const assert=require("node:assert/strict"),zlib=require("node:zlib"),crypto=require("node:crypto");
+function decode(v){if(v?.encoding!=="gzip-json-v1")return v;if(typeof v.gzip!=="string"||v.gzip.length>1048576)throw Error("Invalid packed data");return JSON.parse(zlib.gunzipSync(Buffer.from(v.gzip,"base64"),{maxOutputLength:2097152}).toString("utf8"));}
+function pack(v){const json=JSON.stringify(v);assert.ok(Buffer.byteLength(json)<=2097152);const result={encoding:"gzip-json-v1",gzip:zlib.gzipSync(json,{level:9}).toString("base64")};assert.deepEqual(decode(result),v);return result;}
+function locate(src,key){const a="/* VORVIK_DATA_"+key+"_BEGIN\n",b="\nVORVIK_DATA_"+key+"_END */",i=src.indexOf(a),j=src.indexOf(b,i+a.length);assert.ok(i>=0&&j>=0&&src.indexOf(a,i+1)<0,key);return [i+a.length,j];}
+function raw(src,key){const [i,j]=locate(src,key);return JSON.parse(src.slice(i,j));}
+function replace(src,key,value){const [i,j]=locate(src,key),before=raw(src,key);return src.slice(0,i)+JSON.stringify(before?.encoding==="gzip-json-v1"?pack(value):value)+src.slice(j);}
+function compact(src){let next=src;const stats={};for(const key of ["PASSIVE_GEAR","TIMED_GEAR"]){const [i,j]=locate(next,key),value=decode(raw(next,key)),packed=pack(value),json=JSON.stringify(packed);assert.ok(Array.isArray(value));stats[key]={rows:value.length,hash:crypto.createHash("sha256").update(JSON.stringify(value)).digest("hex"),before:Buffer.byteLength(next.slice(i,j)),after:Buffer.byteLength(json)};assert.ok(stats[key].after<=stats[key].before);next=next.slice(0,i)+json+next.slice(j);assert.deepEqual(decode(raw(next,key)),value);}assert.ok(Buffer.byteLength(next)<=1048576);new Function(next);return {next,stats};}
+if(require.main===module){const fs=require("node:fs"),path=require("node:path"),file=path.join(__dirname,"central-assets.js"),source=fs.readFileSync(file,"utf8"),{next,stats}=compact(source);fs.writeFileSync(file,next);console.log(JSON.stringify({before:Buffer.byteLength(source),after:Buffer.byteLength(next),headroom:1048576-Buffer.byteLength(next),stats}));}
+module.exports={decode,pack,raw,replace,compact};
