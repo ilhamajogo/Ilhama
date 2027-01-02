@@ -372,17 +372,21 @@
       "lizard-steppe",
       "lizard-steppe-caimans",
       "lizard-steppe-zaoguns",
+      "warzone-earth-plague",
+      "golem-workshop",
+      "crystal-grounds",
+      "vampire-crypt",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
     "legacySpawnsRemoved": 19,
     "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
-    "deployment": "66 physical maps registered; 51 visible hunts. VPS unverified.",
-    "totalHunts": 66,
-    "totalModes": 184,
-    "visibleCatalogueEntries": 51,
-    "visibleCatalogueModes": 150
+    "deployment": "70 physical maps registered; 55 visible hunts. VPS unverified.",
+    "totalHunts": 70,
+    "totalModes": 196,
+    "visibleCatalogueEntries": 55,
+    "visibleCatalogueModes": 162
   },
   "nativeMapBatch5": {
     "maps": [
@@ -2876,7 +2880,7 @@
     }
   },
   "nativeMapBatch32": {
-    "status": "four native candidates prepared; extraction pending",
+    "status": "validated extraction; 4 of 4 maps passed; pending publication checks",
     "maps": [
       {
         "id": "warzone-earth-plague",
@@ -2886,7 +2890,7 @@
           "Massive Earth Elemental",
           "Wiggler"
         ],
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "golem-workshop",
@@ -2894,7 +2898,7 @@
         "monsters": [
           "Enraged Crystal Golem"
         ],
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "crystal-grounds",
@@ -2904,7 +2908,7 @@
           "Earth Elemental",
           "Wyvern"
         ],
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "vampire-crypt",
@@ -2914,7 +2918,7 @@
           "Vampire Viscount",
           "Vampire Bride"
         ],
-        "status": "pending"
+        "status": "validated native map"
       }
     ],
     "unsupportedCombat": {

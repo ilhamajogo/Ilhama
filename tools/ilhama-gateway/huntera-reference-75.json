@@ -143,7 +143,7 @@
           "Wiggler"
         ]
       },
-      "stage": "batch32-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 6,
@@ -162,7 +162,7 @@
           "Enraged Crystal Golem"
         ]
       },
-      "stage": "batch32-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 7,
@@ -185,7 +185,7 @@
           "Wyvern"
         ]
       },
-      "stage": "batch32-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 8,
@@ -211,7 +211,7 @@
           "Vampire Bride"
         ]
       },
-      "stage": "batch32-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 9,
