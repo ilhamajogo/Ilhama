@@ -1,6 +1,41 @@
 {
-  "batch": 56,
+  "batch": 57,
   "ids": [
-    "mirrored-nightmare"
+    "ebb-and-flow"
+  ],
+  "groups": [
+    {
+      "id": "ebb-and-flow",
+      "minPull": 3,
+      "fourPulls": true,
+      "topMode": "hardcore",
+      "areas": [
+        {
+          "id": "ebb-and-flow",
+          "label": "Área superior",
+          "monsters": [
+            "Turbulent Elemental",
+            "Bony Sea Devil",
+            "Capricious Phantom",
+            "Hazardous Phantom"
+          ],
+          "sourceFloors": [
+            8
+          ]
+        },
+        {
+          "id": "ebb-and-flow-lower",
+          "label": "Área inferior",
+          "monsters": [
+            "Turbulent Elemental",
+            "Bony Sea Devil",
+            "Capricious Phantom"
+          ],
+          "sourceFloors": [
+            9
+          ]
+        }
+      ]
+    }
   ]
 }

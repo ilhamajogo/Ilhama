@@ -6459,7 +6459,7 @@
     }
   },
   "nativeMapBatch56": {
-    "status": "validated extraction; 1 of 1 catalogue hunts passed; pending publication checks",
+    "status": "Mirrored Nightmare published; special attack parity and VPS pending",
     "maps": [
       {
         "id": "mirrored-nightmare",
@@ -6480,6 +6480,80 @@
     ],
     "source": "data-otservbr-global/monster/quests/soul_war/mirror_image.lua",
     "limitations": "Mirror Image transforms on first supported attack, using the 70% same-vocation event, no Monk. Physical catalogue lists Mirror Image spawn counts, possibleForms lists dynamic species; no fabricated independent apparition spawns. Mirror Image has no race ID or charms and grants no bestiary entry. Original respawn restores Mirror Image. Other source attacks (ice chain, special Soul War events) not fully implemented. Ebb and Flow remains pending pending actual overlay integration. VPS unverified.",
+    "vps": "Unverified",
+    "validation": {
+      "run": 53324024409,
+      "publishedCommit": "17e68e6d3f0c7ddbaf5fac19242e763058617c70",
+      "testsPassed": 43,
+      "totalMaps": 155,
+      "visibleHunts": 121,
+      "verifiedNativeSpawns": 3311,
+      "mismatchCount": 0
+    }
+  },
+  "nativeMapBatch57": {
+    "status": "final two-floor candidate and tide runtime prepared; tests pending",
+    "maps": [
+      {
+        "id": "ebb-and-flow",
+        "name": "Ebb and Flow",
+        "monsters": [
+          "Turbulent Elemental",
+          "Bony Sea Devil",
+          "Capricious Phantom",
+          "Hazardous Phantom"
+        ],
+        "group": "ebb-and-flow",
+        "status": "pending"
+      },
+      {
+        "id": "ebb-and-flow-lower",
+        "name": "Ebb and Flow — Área inferior",
+        "monsters": [
+          "Turbulent Elemental",
+          "Bony Sea Devil",
+          "Capricious Phantom"
+        ],
+        "group": "ebb-and-flow",
+        "status": "pending"
+      }
+    ],
+    "groups": [
+      {
+        "id": "ebb-and-flow",
+        "minPull": 3,
+        "fourPulls": true,
+        "topMode": "hardcore",
+        "areas": [
+          {
+            "id": "ebb-and-flow",
+            "label": "Área superior",
+            "monsters": [
+              "Turbulent Elemental",
+              "Bony Sea Devil",
+              "Capricious Phantom",
+              "Hazardous Phantom"
+            ],
+            "sourceFloors": [
+              8
+            ]
+          },
+          {
+            "id": "ebb-and-flow-lower",
+            "label": "Área inferior",
+            "monsters": [
+              "Turbulent Elemental",
+              "Bony Sea Devil",
+              "Capricious Phantom"
+            ],
+            "sourceFloors": [
+              9
+            ]
+          }
+        ]
+      }
+    ],
+    "limitations": "Original OTBM overlays, source spawn positions, 120-second tide. Grouped-map adaptation: lower closes, players return to upper entry or city if occupied; exact native boat travel and refuge coordinates not reproduced. Hazardous Phantom no synthetic bestiary ID; fear, ice chain and source death event not fully integrated. Publication requires both areas and wet map validation. VPS unverified.",
     "vps": "Unverified"
   }
 }

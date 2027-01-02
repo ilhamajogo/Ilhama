@@ -1,0 +1,7 @@
+"use strict";
+const fs=require("node:fs"),path=require("node:path"),{extract}=require("./extract-quest-map.cjs"),{validateRegion}=require("./extract-hunt-pilot.cjs");
+const dir=path.resolve(__dirname,"../../data-otservbr-global/world/quest/soul_war/ebb_and_flow");
+function overlay(base,patch){const key=t=>t.x+","+t.y+","+t.z,map=new Map(base.tiles.map(t=>[key(t),t]));for(const t of patch.tiles)map.set(key(t),t);return {...base,tiles:[...map.values()].sort((a,b)=>a.y-b.y||a.x-b.x)};}
+function ebbRegions(regions,original){const read=n=>fs.readFileSync(path.join(dir,n)),base=extract(read("ebb-flow.otbm"),regions),dry=extract(read("ebb-flow-empty.otbm"),regions),wet=extract(read("ebb-flow-inundate.otbm"),regions);const common=original.regions.map((r,i)=>overlay(r,base.regions[i]));return {dry:common.map((r,i)=>overlay(r,dry.regions[i])),wet:common.map((r,i)=>overlay(r,wet.regions[i]))};}
+function validateFloodVariant(region,dry,source,terrain){if(!source)return null;const known=source.tiles.filter(t=>[...t.inlineItems,...t.items.map(i=>i.id)].every(id=>terrain[id]?.[0]?.mapFlags)),wet=validateRegion({...region,spawns:dry.spawns.map(({localX,localY,...m})=>m)}, {...source,tiles:known},terrain);if(!wet.valid||JSON.stringify(wet.spawns)!==JSON.stringify(dry.spawns))return null;const old=new Map(dry.tiles.map(t=>[t.x+","+t.y,JSON.stringify(t)]));if(!wet.tiles.some(t=>old.get(t.x+","+t.y)!==JSON.stringify(t))&&wet.tiles.length===dry.tiles.length)return null;return wet;}
+module.exports={overlay,ebbRegions,validateFloodVariant};
