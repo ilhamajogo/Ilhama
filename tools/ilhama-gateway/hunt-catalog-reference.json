@@ -421,17 +421,23 @@
       "cobra-bastion",
       "hell-hub",
       "grounds-of-undeath",
+      "marapur-naga",
+      "netherworld",
+      "summer-court",
+      "winter-court",
+      "ice-library",
+      "fire-library",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
     "legacySpawnsRemoved": 19,
     "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
-    "deployment": "115 physical maps registered; 100 visible hunts. VPS unverified.",
-    "totalHunts": 115,
-    "totalModes": 331,
-    "visibleCatalogueEntries": 100,
-    "visibleCatalogueModes": 297
+    "deployment": "121 physical maps registered; 106 visible hunts. VPS unverified.",
+    "totalHunts": 121,
+    "totalModes": 351,
+    "visibleCatalogueEntries": 106,
+    "visibleCatalogueModes": 317
   },
   "nativeMapBatch5": {
     "maps": [
@@ -4616,7 +4622,7 @@
     "publishedCommit": "073b1aacbc39029a144143639ef8bca7d52d2ec4"
   },
   "nativeMapBatch48": {
-    "status": "seven native candidates prepared; source import and extraction pending",
+    "status": "validated extraction; 6 of 7 catalogue hunts passed; pending publication checks",
     "maps": [
       {
         "id": "marapur-naga",
@@ -4626,7 +4632,7 @@
           "Naga Warrior",
           "Makara"
         ],
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "netherworld",
@@ -4638,7 +4644,7 @@
         ],
         "topMode": "hardcore",
         "minPull": 3,
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "summer-court",
@@ -4650,7 +4656,7 @@
           "Insane Siren",
           "Thanatursus"
         ],
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "winter-court",
@@ -4662,7 +4668,7 @@
           "Arachnophobica",
           "Thanatursus"
         ],
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "catacombs",
@@ -4677,7 +4683,7 @@
         ],
         "topMode": "hardcore",
         "minPull": 2,
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "ice-library",
@@ -4689,7 +4695,7 @@
         ],
         "topMode": "hardcore",
         "minPull": 2,
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "fire-library",
@@ -4702,7 +4708,7 @@
         ],
         "topMode": "hardcore",
         "minPull": 2,
-        "status": "pending"
+        "status": "validated native map"
       }
     ],
     "sourceFiles": [
@@ -4729,6 +4735,70 @@
       "data-otservbr-global/monster/undeads/mean_lost_soul.lua"
     ],
     "limitations": "Hardcore is a fifth density tier only for reference hunts specifying it, with Extremo retained as tier 4; existing hunts retain their modes. Density ratios and intermediate Catacombs rosters are provisional VorviK balancing choices, not verified screenshot counts. Unsupported Lua spells and source reflection are logged rather than invented. Single-floor candidates must pass original source and connectivity audits. Lion Bastion, Pits of Inferno and Warzones 4-6 remain pending. VPS unverified.",
-    "vps": "Unverified"
+    "vps": "Unverified",
+    "unsupportedCombat": {
+      "Makara": [
+        "combat COMBAT_PHYSICALDAMAGE: no supported geometry",
+        "makarawatersplash: no supported geometry"
+      ],
+      "Crazed Summer Rearguard": [
+        "reflection not implemented"
+      ],
+      "Crazed Summer Vanguard": [
+        "sparks chain: unsupported spell",
+        "reflection not implemented"
+      ],
+      "Crazed Winter Rearguard": [
+        "reflection not implemented"
+      ],
+      "Crazed Winter Vanguard": [
+        "reflection not implemented"
+      ],
+      "Insane Siren": [
+        "sparks chain: unsupported spell"
+      ],
+      "Soul-Broken Harbinger": [
+        "reflection not implemented"
+      ],
+      "Arachnophobica": [
+        "arachnophobicawavedice: no supported geometry",
+        "arachnophobicawaveenergy: no supported geometry"
+      ],
+      "Naga Archer": [
+        "nagadeathattack: unsupported spell",
+        "nagadeath: no supported geometry",
+        "death chain: unsupported spell"
+      ],
+      "Naga Warrior": [
+        "combat COMBAT_PHYSICALDAMAGE: no supported geometry",
+        "nagadeathattack: no supported geometry"
+      ],
+      "Ink Blob": [
+        "condition: unsupported spell"
+      ]
+    },
+    "importedCombat": [
+      "Makara",
+      "Crazed Summer Rearguard",
+      "Crazed Summer Vanguard",
+      "Crazed Winter Rearguard",
+      "Crazed Winter Vanguard",
+      "Insane Siren",
+      "Soul-Broken Harbinger",
+      "Animated Feather",
+      "Arachnophobica",
+      "Burning Book",
+      "Guardian of Tales",
+      "Icecold Book",
+      "Rage Squid",
+      "Squid Warden",
+      "Thanatursus",
+      "Naga Archer",
+      "Naga Warrior",
+      "Ink Blob",
+      "Flimsy Lost Soul",
+      "Freakish Lost Soul",
+      "Mean Lost Soul"
+    ]
   }
 }

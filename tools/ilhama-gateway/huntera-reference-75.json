@@ -1395,7 +1395,7 @@
           "Makara"
         ]
       },
-      "stage": "batch48-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 60,
@@ -1418,7 +1418,7 @@
           "Freakish Lost Soul"
         ]
       },
-      "stage": "batch48-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 61,
@@ -1445,7 +1445,7 @@
           "Thanatursus"
         ]
       },
-      "stage": "batch48-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 62,
@@ -1472,7 +1472,7 @@
           "Thanatursus"
         ]
       },
-      "stage": "batch48-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 63,
@@ -1509,7 +1509,7 @@
           "Juggernaut"
         ]
       },
-      "stage": "batch48-native-candidate"
+      "stage": "pending-source-region"
     },
     {
       "order": 64,
@@ -1533,7 +1533,7 @@
           "Squid Warden"
         ]
       },
-      "stage": "batch48-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 65,
@@ -1559,7 +1559,7 @@
           "Ink Blob"
         ]
       },
-      "stage": "batch48-native-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 66,
