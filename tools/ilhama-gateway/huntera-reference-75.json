@@ -20,7 +20,7 @@
           "Ice Golem"
         ]
       },
-      "stage": "batch29-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 2,
@@ -70,7 +70,7 @@
           "Wailing Widow"
         ]
       },
-      "stage": "batch29-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 4,
@@ -95,7 +95,7 @@
           "Insectoid Worker"
         ]
       },
-      "stage": "batch29-candidate"
+      "stage": "validated-native-map"
     },
     {
       "order": 5,

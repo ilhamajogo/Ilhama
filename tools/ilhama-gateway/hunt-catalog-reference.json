@@ -366,17 +366,20 @@
       "elder-forest-marsh",
       "elder-forest-roots",
       "elder-forest-depths",
+      "frost-mines",
+      "brimstone-cave",
+      "quirefang-surface",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
     "legacySpawnsRemoved": 19,
     "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
-    "deployment": "60 physical maps registered in current published GitHub assets, including Rat Cellars and Bug & Bat Cave; 47 grouped catalogue entries. VPS unverified.",
-    "totalHunts": 60,
-    "totalModes": 166,
-    "visibleCatalogueEntries": 47,
-    "visibleCatalogueModes": 138
+    "deployment": "63 physical maps registered; 50 visible hunts. VPS unverified.",
+    "totalHunts": 63,
+    "totalModes": 175,
+    "visibleCatalogueEntries": 50,
+    "visibleCatalogueModes": 147
   },
   "nativeMapBatch5": {
     "maps": [
@@ -2711,7 +2714,7 @@
     }
   },
   "nativeMapBatch29": {
-    "status": "four candidates prepared; extraction pending",
+    "status": "validated extraction; 3 of 4 maps passed; pending publication checks",
     "referenceCount": 75,
     "screenCount": 82,
     "maps": [
@@ -2721,7 +2724,7 @@
         "monsters": [
           "Ice Golem"
         ],
-        "status": "pending native extraction"
+        "status": "validated native map, published by workflow"
       },
       {
         "id": "lizard-steppe",
@@ -2733,7 +2736,7 @@
           "Killer Caiman",
           "Lizard Zaogun"
         ],
-        "status": "pending native extraction"
+        "status": "pending source region"
       },
       {
         "id": "brimstone-cave",
@@ -2743,7 +2746,7 @@
           "Lancer Beetle",
           "Wailing Widow"
         ],
-        "status": "pending native extraction"
+        "status": "validated native map, published by workflow"
       },
       {
         "id": "quirefang-surface",
@@ -2754,7 +2757,7 @@
           "Ladybug",
           "Insectoid Worker"
         ],
-        "status": "pending native extraction"
+        "status": "validated native map, published by workflow"
       }
     ],
     "unsupportedCombat": {
