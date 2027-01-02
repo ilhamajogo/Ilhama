@@ -4123,7 +4123,7 @@
     }
   },
   "nativeMapBatch43": {
-    "status": "lossless migration validated; publication checks pending",
+    "status": "lossless storage migration published",
     "limitations": "No new hunt in migration. Original four-file 1 MiB deployment bounds retained. Pilot and Rat Cellars packed with existing gzip-json-v1 static decoder; per-map Brotli chosen only when smaller than gzip, original decoded map exact equality required. No data or provenance removed. VPS verification pending.",
     "beforeBytes": [
       1003338,
@@ -4154,7 +4154,181 @@
       "headroom": [
         244130,
         244073
-      ]
+      ],
+      "run": 53310500106,
+      "publishedCommit": "be0930ce4e97af43526f629c6c74d0636eecd9b1",
+      "testsPassed": 27,
+      "totalMaps": 103,
+      "visibleHunts": 88,
+      "verifiedNativeSpawns": 2104,
+      "mismatchCount": 0
     }
+  },
+  "nativeMapBatch44": {
+    "status": "Pits of Inferno grouped candidates and Infernal Gate prepared; extraction pending",
+    "maps": [
+      {
+        "id": "pits-of-inferno",
+        "name": "Pits of Inferno",
+        "monsters": [
+          "Phantasm",
+          "Banshee"
+        ],
+        "group": "pits-of-inferno",
+        "status": "pending"
+      },
+      {
+        "id": "pits-of-inferno-wraiths",
+        "name": "Pits of Inferno — Cripta dos espectros",
+        "monsters": [
+          "Betrayed Wraith",
+          "Hand of Cursed Fate",
+          "Lost Soul"
+        ],
+        "group": "pits-of-inferno",
+        "status": "pending"
+      },
+      {
+        "id": "pits-of-inferno-plague",
+        "name": "Pits of Inferno — Galerias da praga",
+        "monsters": [
+          "Plaguesmith",
+          "Blightwalker",
+          "Son of Verminor",
+          "Defiler"
+        ],
+        "group": "pits-of-inferno",
+        "status": "pending"
+      },
+      {
+        "id": "pits-of-inferno-fortress",
+        "name": "Pits of Inferno — Fortaleza infernal",
+        "monsters": [
+          "Dark Torturer",
+          "Destroyer",
+          "Fury"
+        ],
+        "group": "pits-of-inferno",
+        "status": "pending"
+      },
+      {
+        "id": "pits-of-inferno-fire",
+        "name": "Pits of Inferno — Galerias de fogo",
+        "monsters": [
+          "Hellfire Fighter",
+          "Hellhound",
+          "Demon"
+        ],
+        "group": "pits-of-inferno",
+        "status": "pending"
+      },
+      {
+        "id": "pits-of-inferno-depths",
+        "name": "Pits of Inferno — Profundezas",
+        "monsters": [
+          "Juggernaut",
+          "Lich",
+          "Undead Dragon"
+        ],
+        "group": "pits-of-inferno",
+        "status": "pending"
+      },
+      {
+        "id": "infernal-gate",
+        "name": "Infernal Gate",
+        "monsters": [
+          "Demon"
+        ],
+        "status": "pending"
+      }
+    ],
+    "groups": [
+      {
+        "id": "pits-of-inferno",
+        "minPull": 1,
+        "fourPulls": false,
+        "areas": [
+          {
+            "id": "pits-of-inferno",
+            "label": "Salões espectrais",
+            "monsters": [
+              "Phantasm",
+              "Banshee"
+            ]
+          },
+          {
+            "id": "pits-of-inferno-wraiths",
+            "label": "Cripta dos espectros",
+            "monsters": [
+              "Betrayed Wraith",
+              "Hand of Cursed Fate",
+              "Lost Soul"
+            ]
+          },
+          {
+            "id": "pits-of-inferno-plague",
+            "label": "Galerias da praga",
+            "monsters": [
+              "Plaguesmith",
+              "Blightwalker",
+              "Son of Verminor",
+              "Defiler"
+            ]
+          },
+          {
+            "id": "pits-of-inferno-fortress",
+            "label": "Fortaleza infernal",
+            "monsters": [
+              "Dark Torturer",
+              "Destroyer",
+              "Fury"
+            ]
+          },
+          {
+            "id": "pits-of-inferno-fire",
+            "label": "Galerias de fogo",
+            "monsters": [
+              "Hellfire Fighter",
+              "Hellhound",
+              "Demon"
+            ]
+          },
+          {
+            "id": "pits-of-inferno-depths",
+            "label": "Profundezas",
+            "monsters": [
+              "Juggernaut",
+              "Lich",
+              "Undead Dragon"
+            ]
+          }
+        ]
+      }
+    ],
+    "unsupportedCombat": {
+      "Phantasm": [
+        "phantasm drown",
+        "drunk",
+        "defense: invisible"
+      ],
+      "Blightwalker": [
+        "blightwalker curse"
+      ],
+      "Son of Verminor": [
+        "defense: outfit",
+        "defense: outfit",
+        "defense: outfit",
+        "defense: outfit"
+      ],
+      "Defiler": [
+        "condition CONDITION_POISON",
+        "condition CONDITION_POISON"
+      ],
+      "Undead Dragon": [
+        "undead dragon curse"
+      ]
+    },
+    "limitations": "Six proposed thematic source-region groups, not verified geographic equivalents. Publish Pits only if all six maps and all 18 species pass original source and connectivity checks. Infernal Gate independent. Native supported haste/slow effects retained; custom conditions remain pending. No invented spawns. Warzones 4-6 still pending. VPS unverified.",
+    "vps": "Unverified"
   }
 }
