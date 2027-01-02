@@ -446,17 +446,22 @@
       "pits-of-inferno-dragons",
       "lion-bastion",
       "lion-bastion-chickens",
+      "catacombs",
+      "catacombs-reapers",
+      "catacombs-demons",
+      "catacombs-destroyers",
+      "catacombs-depths",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
     "legacySpawnsRemoved": 19,
     "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
-    "deployment": "140 physical maps registered; 116 visible hunts. VPS unverified.",
-    "totalHunts": 140,
-    "totalModes": 411,
-    "visibleCatalogueEntries": 116,
-    "visibleCatalogueModes": 349
+    "deployment": "145 physical maps registered; 117 visible hunts. VPS unverified.",
+    "totalHunts": 145,
+    "totalModes": 431,
+    "visibleCatalogueEntries": 117,
+    "visibleCatalogueModes": 353
   },
   "nativeMapBatch5": {
     "maps": [
@@ -5692,7 +5697,7 @@
     }
   },
   "nativeMapBatch52": {
-    "status": "four recovery groups prepared; extraction pending",
+    "status": "validated extraction; 1 of 4 catalogue hunts passed; pending publication checks",
     "maps": [
       {
         "id": "warzone-4",
@@ -5701,7 +5706,7 @@
           "Chasm Spawn"
         ],
         "group": "warzone-4",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "warzone-4-elder-wyrm",
@@ -5710,7 +5715,7 @@
           "Elder Wyrm"
         ],
         "group": "warzone-4",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "warzone-4-mole",
@@ -5719,7 +5724,7 @@
           "Mole"
         ],
         "group": "warzone-4",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "warzone-4-drillworm",
@@ -5728,7 +5733,7 @@
           "Drillworm"
         ],
         "group": "warzone-4",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "warzone-5",
@@ -5737,7 +5742,7 @@
           "Cave Devourer"
         ],
         "group": "warzone-5",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "warzone-5-tunnel",
@@ -5746,7 +5751,7 @@
           "Tunnel Tyrant"
         ],
         "group": "warzone-5",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "warzone-5-voltage",
@@ -5755,7 +5760,7 @@
           "High Voltage Elemental"
         ],
         "group": "warzone-5",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "warzone-6",
@@ -5764,7 +5769,7 @@
           "Diremaw"
         ],
         "group": "warzone-6",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "warzone-6-deepworm",
@@ -5773,7 +5778,7 @@
           "Deepworm"
         ],
         "group": "warzone-6",
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "catacombs",
@@ -5782,7 +5787,7 @@
           "Hellspawn"
         ],
         "group": "catacombs",
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "catacombs-reapers",
@@ -5791,7 +5796,7 @@
           "Grim Reaper"
         ],
         "group": "catacombs",
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "catacombs-demons",
@@ -5800,7 +5805,7 @@
           "Demon"
         ],
         "group": "catacombs",
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "catacombs-destroyers",
@@ -5809,7 +5814,7 @@
           "Destroyer"
         ],
         "group": "catacombs",
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "catacombs-depths",
@@ -5819,7 +5824,7 @@
           "Juggernaut"
         ],
         "group": "catacombs",
-        "status": "pending"
+        "status": "validated native map"
       }
     ],
     "groups": [
