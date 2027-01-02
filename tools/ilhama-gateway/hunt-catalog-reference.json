@@ -399,17 +399,18 @@
       "inquisition-arcanum",
       "warzone-1",
       "warzone-2",
+      "warzone-3",
       "canary-pilot"
     ],
     "pilotDisplayName": "Bug & Bat Cave",
     "legacySpawnsRemoved": 19,
     "temporarilyUnavailable": [],
     "preservation": "Existing monster definitions, equipment, loot, Bestiary counters and cumulative EXP bonuses unchanged. Characters saved in retired zones are restored to city; no persistent records deleted. Native pilot ID retained for favorites and saved positions.",
-    "deployment": "93 physical maps registered; 78 visible hunts. VPS unverified.",
-    "totalHunts": 93,
-    "totalModes": 265,
-    "visibleCatalogueEntries": 78,
-    "visibleCatalogueModes": 231
+    "deployment": "94 physical maps registered; 79 visible hunts. VPS unverified.",
+    "totalHunts": 94,
+    "totalModes": 268,
+    "visibleCatalogueEntries": 79,
+    "visibleCatalogueModes": 234
   },
   "nativeMapBatch5": {
     "maps": [
@@ -3616,7 +3617,7 @@
     }
   },
   "nativeMapBatch39": {
-    "status": "four native candidates prepared; extraction pending",
+    "status": "validated extraction; 1 of 4 maps passed; pending publication checks",
     "maps": [
       {
         "id": "warzone-3",
@@ -3629,7 +3630,7 @@
         ],
         "minPull": 2,
         "fourPulls": true,
-        "status": "pending"
+        "status": "validated native map"
       },
       {
         "id": "warzone-4",
@@ -3642,7 +3643,7 @@
         ],
         "minPull": 2,
         "fourPulls": true,
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "warzone-5",
@@ -3654,7 +3655,7 @@
         ],
         "minPull": 2,
         "fourPulls": true,
-        "status": "pending"
+        "status": "pending source region"
       },
       {
         "id": "warzone-6",
@@ -3665,7 +3666,7 @@
         ],
         "minPull": 2,
         "fourPulls": true,
-        "status": "pending"
+        "status": "pending source region"
       }
     ],
     "unsupportedCombat": {
