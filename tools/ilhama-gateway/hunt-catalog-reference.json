@@ -3150,7 +3150,7 @@
     }
   },
   "nativeMapBatch35": {
-    "status": "validated extraction; 4 of 4 maps passed; pending publication checks",
+    "status": "all four native maps published",
     "maps": [
       {
         "id": "grimvale-warrens",
@@ -3272,6 +3272,85 @@
       ]
     },
     "limitations": "No verified recommended levels or exact Huntera map geometry. All observed cautious roster species retained across three density modes; other rosters not observed. Runtime range and targeting conventions apply; custom effects and second independent Wereboar melee attack pending. No fabricated spawns.",
+    "vps": "Unverified",
+    "validation": {
+      "run": 53247463110,
+      "publishedCommit": "4c060eb511c6e24e7a7053c6bb6997aba5f11b45",
+      "testsPassed": 11,
+      "totalMaps": 82,
+      "visibleHunts": 67,
+      "verifiedNativeSpawns": 1578,
+      "mismatchCount": 0,
+      "assetBytes": [
+        875489,
+        880803
+      ],
+      "headroomBytes": [
+        173087,
+        167773
+      ]
+    }
+  },
+  "nativeMapBatch36": {
+    "status": "four native candidates prepared; extraction pending",
+    "maps": [
+      {
+        "id": "factory-quarter",
+        "name": "Factory Quarter",
+        "monsters": [
+          "War Golem"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "corrupted-terraces",
+        "name": "Corrupted Terraces",
+        "monsters": [
+          "Lizard Chosen"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "hyaena-lairs",
+        "name": "Hyaena Lairs",
+        "monsters": [
+          "Werehyaena",
+          "Werehyaena Shaman"
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "lion-sanctum",
+        "name": "Lion Sanctum",
+        "monsters": [
+          "Werelion",
+          "Werelioness",
+          "White Lion"
+        ],
+        "status": "pending"
+      }
+    ],
+    "unsupportedCombat": {
+      "War Golem": [
+        "outfit",
+        "war golem electrify",
+        "war golem skill reducer",
+        "defense: speed"
+      ],
+      "Lizard Chosen": [
+        "condition CONDITION_POISON"
+      ],
+      "Werehyaena": [
+        "defense: speed"
+      ],
+      "Werehyaena Shaman": [
+        "defense: speed"
+      ],
+      "Werelion": [
+        "werelion wave"
+      ]
+    },
+    "limitations": "No verified recommended levels or exact Huntera map geometry. All observed cautious roster species retained across three density modes. Runtime range and targeting conventions apply. White Lion explicit zero-chance melee and holy attacks preserved; other custom effects pending. No fabricated spawns.",
     "vps": "Unverified"
   }
 }

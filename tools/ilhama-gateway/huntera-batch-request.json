@@ -1,9 +1,9 @@
 {
-  "batch": 35,
+  "batch": 36,
   "ids": [
-    "grimvale-warrens",
-    "rathleton-minotaur-camp",
-    "grimvale-dens",
-    "dragon-lord-peak"
+    "factory-quarter",
+    "corrupted-terraces",
+    "hyaena-lairs",
+    "lion-sanctum"
   ]
 }
